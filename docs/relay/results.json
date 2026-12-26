@@ -1,0 +1,50 @@
+{
+  "engine": "Chromium 161.0.8219.4",
+  "physicalDevice": false,
+  "fixture": true,
+  "results": [
+    {
+      "island": "赤松炭谷",
+      "id": 8,
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "beginning": "续上窑火 · 10 分",
+      "late": "回上一站补充",
+      "lateAfterReload": true,
+      "restart": "续上窑火 · 55 分",
+      "limit": 55,
+      "remaining": 40,
+      "steps": [
+        2,
+        3
+      ],
+      "after": {},
+      "errors": []
+    },
+    {
+      "island": "黑沙缆场",
+      "id": 14,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "beginning": "测试终端 · 10 分",
+      "late": "回上一站补充",
+      "lateAfterReload": true,
+      "restart": "测试终端 · 64 分",
+      "limit": 64,
+      "remaining": 39,
+      "steps": [
+        3,
+        4
+      ],
+      "after": {
+        "piece": 2,
+        "star": 2
+      },
+      "errors": []
+    }
+  ]
+}

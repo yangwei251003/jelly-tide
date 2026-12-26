@@ -1,0 +1,115 @@
+{
+  "url": "http://127.0.0.1:4320/",
+  "physicalDevice": false,
+  "browser": "161.0.8219.4",
+  "network": {
+    "offline": false,
+    "latency": 150,
+    "downloadThroughput": 200000,
+    "uploadThroughput": 93750
+  },
+  "viewport": [
+    390,
+    844
+  ],
+  "issues": [],
+  "events": [
+    {
+      "event": "loader",
+      "ms": 220
+    },
+    {
+      "event": "buttons",
+      "ms": 4170
+    },
+    {
+      "event": "terrainDownloaded",
+      "ms": 5297
+    },
+    {
+      "event": "camp",
+      "ms": 7905
+    },
+    {
+      "event": "beforeWorkshop",
+      "ms": 8980
+    },
+    {
+      "event": "workshop",
+      "ms": 9274
+    },
+    {
+      "event": "inventoryReady",
+      "ms": 13070
+    }
+  ],
+  "inventoryPixels": [
+    1261,
+    1247
+  ],
+  "requests": [
+    {
+      "file": "/",
+      "start": 0,
+      "end": 207,
+      "bytes": 799,
+      "raw": 1127
+    },
+    {
+      "file": "/assets/index-D3wiX_06.js",
+      "start": 217,
+      "end": 1236,
+      "bytes": 147990,
+      "raw": 350774
+    },
+    {
+      "file": "/assets/index-f-Qx6zhZ.css",
+      "start": 218,
+      "end": 579,
+      "bytes": 15955,
+      "raw": 56712
+    },
+    {
+      "file": "/mark.svg",
+      "start": 218,
+      "end": 409,
+      "bytes": 572,
+      "raw": 572
+    },
+    {
+      "file": "/assets/three-core-BhBu4PQu.js",
+      "start": 1243,
+      "end": 2031,
+      "bytes": 61585,
+      "raw": 228368
+    },
+    {
+      "file": "/assets/three-renderer-DlLhZv53.js",
+      "start": 1243,
+      "end": 2170,
+      "bytes": 85935,
+      "raw": 360994
+    },
+    {
+      "file": "/assets/terrain-rsLrC4u8.webp",
+      "start": 2437,
+      "end": 5180,
+      "bytes": 508516,
+      "raw": 508516
+    },
+    {
+      "file": "/assets/bay-BE8T09EK.webp",
+      "start": 6776,
+      "end": 8991,
+      "bytes": 408326,
+      "raw": 408326
+    },
+    {
+      "file": "/assets/inventory-COcJp3SW.webp",
+      "start": 9189,
+      "end": 12899,
+      "bytes": 697356,
+      "raw": 697356
+    }
+  ]
+}

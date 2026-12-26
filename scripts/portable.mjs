@@ -3,7 +3,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises'
 
 // A separate browser-only build, also used by the offline smoke test.
 // It deliberately ships the exact same shaders, UI and simulation as the website.
-const output = 'releases/果冻屿-潮汐手记.html'
+const output = 'releases/果冻屿-孤岛求生.html'
 const bundles = await build({
   configFile: false,
   publicDir: false,
@@ -11,6 +11,7 @@ const bundles = await build({
     target: 'es2022',
     write: false,
     cssCodeSplit: false,
+    assetsInlineLimit: 10485760,
     modulePreload: false,
     rolldownOptions: { input: 'src/main.ts', output: { format: 'iife', codeSplitting: false } },
   },

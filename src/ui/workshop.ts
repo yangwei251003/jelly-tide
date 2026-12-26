@@ -1,17 +1,25 @@
-import { type Editor, adjustment, isBrush, toolNames, type Tool } from '../game/editor'
+import { type Editor, brushes, adjustment, isBrush, toolNames, type Tool } from '../game/editor'
 import { soils } from '../game/terrain'
 import { type World, formatTime } from '../game/state'
 import { assetName, builds, nodes, library, skyStyles, weatherNames } from '../data/world'
 import { btn, round, range, notes, toggle, tabs, badge, heading } from './parts'
-import { tile, icon, weatherIcon, escapeHtml } from './icons'
+import { tile, icon, weatherIcon } from './icons'
 import type { MenuState } from './system'
-const brushList: Tool[] = ['orbit', 'select', 'raise', 'lower', 'smooth', 'flatten', 'paint']
+import { currentChart, explored } from '../game/voyage'
+import { touchDevice } from '../core/device'
+const brushList: Tool[] = ['orbit', 'select', ...brushes]
 export const labels: Record<string, string> = {
   raise: '拖动抬高地形',
   lower: '拖动降低地形',
   smooth: '拖动柔化坡面',
   flatten: '按下取高度，再拖动整平',
   paint: '拖动涂抹地表',
+  drag: '拖动土层，连同纹理一起推移',
+  channel: '划开水道，在两侧堆起堤岸',
+  ridge: '顺着笔迹筑一道山脊',
+  terrace: '将山坡切成等高台阶',
+  stamp: '点按取样，再移到别处拓印',
+  restore: '局部恢复这座岛的原始地貌',
   orbit: '拖动环绕 · 右键旋转 · 滚轮缩放',
   select: '点选物体以移动、旋转或复制',
   move: '选择新的落点',
@@ -22,8 +30,9 @@ export function editorHud(e: Editor) {
     h = w.editor
   const bad = w.objects.filter((o) => adjustment(w, o))
   return `<div class="edit-head">
-  <div class="glass world-name">${icon('island', 27)}<b>${escapeHtml(w.name)}</b>${badge('创造')}</div>
-  <div class="glass history">
+  <button class="glass world-name" data-act="atlas" aria-label="群岛航图">${icon('compass', 24)}<b>${currentChart(w).name}</b><em>${explored(w, w.atlas.current)}%</em>${icon('next', 15)}</button>
+  ${btn('toggleWalk', '无敌探索', 'play', 'ochre explore-toggle')}
+   <div class="glass history">
    ${round('undo', 'undo', '撤销', 'tiny', h.undo.length ? '' : 'disabled')}
    ${round('redo', 'redo', '重做', 'tiny', h.redo.length ? '' : 'disabled')}
   </div>
@@ -34,33 +43,38 @@ export function editorHud(e: Editor) {
    ${round('save', 'save', '保存地图')}
    ${round('pause', 'pause', '暂停游戏')}
  </div>
- <div class="edit-tools glass">
+ <div class="edit-tools glass"><div class="pencils">
    ${brushList.map((k) => btn(`tool:${k}`, toolNames[k], k, `tool ${e.tool === k ? 'selected' : ''}`, `aria-pressed="${e.tool === k}"`)).join('')}
-   <i></i>${btn('catalog', '资产库', 'plus', `tool wide-tool ${e.tool === 'place' ? 'selected' : ''}`)}
+   </div>${btn('brushMore', '', 'next', 'more-tools', '', '浏览更多工具')}${btn('catalog', '资产库', 'plus', `tool wide-tool ${e.tool === 'place' ? 'selected' : ''}`)}
  </div>
  <div class="edit-aside">
   ${toolCard(e)}
   ${bad.length ? btn('fix', `整理 · ${bad.length}`, 'warning', 'fix small') : ''}
  </div>
- <div class="edit-note" id="location">${labels[e.tool]}</div>
- <div class="cam-tools glass">${round('center', 'island', '全岛视角', 'tiny')}${round('in', 'plus', '放大', 'tiny')}${round('out', 'minus', '缩小', 'tiny')}
+ <div class="edit-note" id="location">${e.tool === 'stamp' && e.stamp ? '已取样 · 点按或拖动拓印' : e.tool === 'orbit' && touchDevice() ? '单指转向 · 双指缩放' : labels[e.tool]}</div>
+ <div class="cam-tools glass">${round('map', 'map', '本岛地图', 'tiny')}${round('center', 'island', '全岛视角', 'tiny')}${round('in', 'plus', '放大', 'tiny')}${round('out', 'minus', '缩小', 'tiny')}
   ${round('flightUp', 'raise', '升高镜头', 'tiny')}${round('flightDown', 'lower', '降低镜头', 'tiny')}
  </div>`
 }
 export function toolCard(e: Editor) {
   const b = isBrush(e.tool)
   const pick = e.current
+  if (b && e.folded)
+    return btn('foldBrush', `${toolNames[e.tool]} · 调节`, 'gear', 'glass unfold', '', '展开笔刷设置')
   if (b)
     return `<section class="glass editor-panel">
-  <div class="between"><h3>${icon(e.tool, 20)}${toolNames[e.tool]}</h3>${round('cancelTool', 'close', '收起工具', 'tiny')}</div>
-  ${range('半径', 'size', e.size, 0.7, 5, 0.1)}
-  ${e.tool === 'paint' ? `<div class="soils">${soils.map((name, i) => btn(`soil:${i}`, name, '', `soil s${i}${e.soil === i ? ' chosen' : ''}`)).join('')}</div>` : range('强度', 'strength', e.strength, 0.05, 1, 0.05, '%', 100)}
+  <div class="between"><h3>${icon(e.tool, 20)}${toolNames[e.tool]}</h3>${round('foldBrush', 'next', '收起设置，继续塑形', 'tiny fold')}</div>
+  ${range('半径', 'size', e.size, 0.75, 11, 0.05)}
+  ${e.tool !== 'paint' ? range('硬度', 'hardness', e.hardness, 0, 0.9, 0.01, '%', 100) : ''}
+  ${e.tool === 'terrace' ? range('阶高', 'terrace', e.terrace, 0.25, 1.4, 0.01) : ''}
+  ${e.tool === 'stamp' ? btn('resample', e.stamp ? '重新取样' : '先点地图取样', 'pin', 'small', e.stamp ? '' : 'disabled') : ''}
+  ${e.tool === 'paint' ? `<div class="soils" aria-label="地表材质">${soils.map((name, i) => btn(`soil:${i}`, name, '', `soil s${i}${e.soil === i ? ' chosen' : ''}`)).join('')}</div>` : range('强度', 'strength', e.strength, 0.05, 1, 0.05, '%', 100)}
   ${range('海面', 'sea', e.w.ground.sea, -1.8, 2.6, 0.05)}
  </section>`
   if (!pick && e.tool !== 'place') return ''
   const id = pick?.kind ?? e.asset
   return `<section class="glass editor-panel">
-   <div class="between"><h3>${tile(id, 19)}${assetName(id)}</h3>${round('cancelTool', 'close', '取消选择', 'tiny')}</div>
+   <div class="between"><h3>${tile(id, 19, true)}${assetName(id)}</h3>${round('cancelTool', 'close', '取消选择', 'tiny')}</div>
    <div class="object-edit">${btn('rotate', '旋转', 'rotate', 'small')}${round('shrink', 'minus', '缩小物体', 'tiny')}<span>${Math.round(e.scale * 100)}%</span>${round('grow', 'plus', '放大物体', 'tiny')}</div>
    ${e.tool === 'select' ? `<div class="object-edit">${btn('moveObject', '移动', 'move', 'small')}${btn('duplicate', '复制', 'copy', 'small')}${round('deleteObject', 'trash', '删除物体', 'tiny')}</div>` : btn('cancelTool', `取消${toolNames[e.tool]}`, 'close', 'small')}
  </section>`
@@ -68,20 +82,40 @@ export function toolCard(e: Editor) {
 const libraryCategories = ['全部', '建筑', '植被', '矿石', '装饰', '岛灵']
 function group(id: string) {
   if (['tuan', 'sprig', 'pearl', 'ruan', 'shoal'].includes(id)) return 5
-  if (builds[id] || ['hut', 'bridge', 'broken', 'lift', 'dock', 'arch', 'boat', 'signal'].includes(id))
+  if (
+    builds[id] ||
+    [
+      'hut',
+      'bridge',
+      'broken',
+      'lift',
+      'dock',
+      'arch',
+      'boat',
+      'signal',
+      'kiln',
+      'well',
+      'shack',
+      'stonegate',
+      'relay',
+      'winch',
+      'mast',
+      'lensstand',
+    ].includes(id)
+  )
     return 1
-  if (['ore', 'stone', 'crystal', 'relic', 'rock', 'geode'].includes(id)) return 3
+  if (['ore', 'stone', 'crystal', 'relic', 'rock', 'geode', 'column', 'ice'].includes(id)) return 3
   if (['drift', 'shell', 'coral'].includes(id)) return 4
-  if (nodes[id] || ['flowers', 'bush'].includes(id)) return 2
+  if (nodes[id] || ['flowers', 'bush', 'pine', 'ashTree', 'reed', 'kelp'].includes(id)) return 2
   return 4
 }
-export function catalogScreen(m: MenuState) {
+export function catalogScreen(m: MenuState, w: World) {
   const list = library.filter((k) => !m.tab || group(k) === m.tab)
   return heading(
     '岛屿资产库',
     'box',
     `<div class="stack">${tabs('tab', libraryCategories, libraryCategories[m.tab])}
-  <div class="catalog">${list.map((id) => `<button class="item-cell" data-act="asset:${id}">${tile(id, 32)}<strong>${assetName(id)}</strong></button>`).join('')}</div>${notes('可无限摆放。选中岛上的物体可以移动、旋转、缩放、复制或删除。')}</div>`,
+  <div class="catalog">${list.map((id) => `<button class="item-cell" data-act="asset:${id}">${tile(id, 32, true)}<strong>${assetName(id)}</strong></button>`).join('')}</div>${notes(`无需材料 · 岛上物件 ${w.objects.length} / 1800。点选后可移动、旋转、缩放、复制或删除。`)}</div>`,
     'wide-panel',
   )
 }

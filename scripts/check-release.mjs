@@ -8,15 +8,15 @@ import { preview } from 'vite'
 const engine = process.env.TIDE_ENGINE ?? 'chromium'
 if (!['chromium', 'webkit', 'firefox'].includes(engine)) throw Error('Expected chromium, firefox or webkit')
 const remote = process.env.TIDE_PAGE
-const local = pathToFileURL(resolve('releases/果冻屿-潮汐手记.html')).href
+const local = pathToFileURL(resolve('releases/果冻屿-孤岛求生.html')).href
 const server = remote
   ? null
-  : await preview({ preview: { host: '127.0.0.1', port: 4298, strictPort: true, open: false } })
+  : await preview({ preview: { host: '127.0.0.1', port: 4308, strictPort: true, open: false } })
 const urls = remote
   ? [remote]
   : engine === 'chromium'
-    ? [local, 'http://127.0.0.1:4298/']
-    : ['http://127.0.0.1:4298/']
+    ? [local, 'http://127.0.0.1:4308/']
+    : ['http://127.0.0.1:4308/']
 const extra =
   process.platform === 'win32' && !process.env.SOFTWARE_GL
     ? ['--use-angle=d3d11']
@@ -96,11 +96,13 @@ try {
       await ready()
       await click('resume')
       await btn('cycle').waitFor()
-      assert.match(await btn('cycle').innerText(), /软胶斧/)
+      assert.match(await btn('cycle').innerText(), /石刃斧/)
       await page.screenshot({ path: `.local/${label}-camp.png` })
       await click('pause')
       await click('home')
       await click('new:creative')
+      assert.equal(await page.locator('[data-field=chart] option:enabled').count(), 19)
+      await page.locator('[data-field=chart]').selectOption('13')
       await click('create')
       await click('tool:raise')
       await page.mouse.click(739, 512)
@@ -119,11 +121,33 @@ try {
       await click('time:2')
       await click('back')
       await page.screenshot({ path: `.local/${label}-creative.png` })
+      await click('toggleWalk')
+      await btn('map').waitFor()
+      assert.match(await page.locator('#clock').innerText(), /雪线驿道/)
+      await click('map')
+      await click('atlas')
+      await click('inspect:8')
+      await click('sail:8')
+      await page.locator('.cloud-pass').waitFor({ state: 'detached' })
+      await page.waitForFunction(() => document.getElementById('clock')?.textContent.includes('赤松炭谷'))
+      await page.screenshot({ path: `.local/${label}-ash.png` })
+      await page.reload()
+      await ready()
+      await click('resume')
+      await page.waitForFunction(() => document.getElementById('clock')?.textContent.includes('赤松炭谷'))
+      await click('map')
+      await click('atlas')
+      await click('inspect:13')
+      await click('sail:13')
+      await page.locator('.cloud-pass').waitFor({ state: 'detached' })
+      await page.waitForFunction(() => document.getElementById('clock')?.textContent.includes('雪线驿道'))
+      await click('toggleWalk')
+      assert.equal(await btn('redo').isEnabled(), true)
       await page.close()
       assert.deepEqual(issues, [])
       console.log(
         label,
-        'PASS | survival tutorial, axe retained, brush history, weather, no QA API | resources',
+        'PASS | survival tutorial, axe retained, brush history, weather, 19 global entries, per-island saves and clouds, no QA API | resources',
         new Set(requests).size,
         'issues',
         issues.length,

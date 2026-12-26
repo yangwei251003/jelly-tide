@@ -15,6 +15,6 @@ export default defineConfig({
       },
     },
   },
-  server: { port: 5193, strictPort: true },
+  server: { port: 5193, strictPort: true, watch: { ignored: ['**/.local/**', '**/releases/**'] } },
   preview: { port: 4193, strictPort: true },
 })

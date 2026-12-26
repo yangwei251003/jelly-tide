@@ -1,98 +1,120 @@
-# 果冻屿 · 潮汐手记
+# 果冻屿 · 孤岛求生
 
-[在线游玩](https://yangwei251003.github.io/jelly-tide/) · [下载离线单文件](https://github.com/yangwei251003/jelly-tide/releases/download/v1.0.0/Jelly-Tide-1.0.0.html) · [下载静态网站](https://github.com/yangwei251003/jelly-tide/releases/download/v1.0.0/Jelly-Tide-1.0.0-web.zip) · [查看测试与帧率](docs/testing.md)
+[**手机与电脑直接游玩**](https://yangwei251003.github.io/jelly-tide/)　·　[离线单文件](https://github.com/yangwei251003/jelly-tide/releases/download/v2.0.0/Jelly-Tide-2.0.0.html)　·　[静态网页包](https://github.com/yangwei251003/jelly-tide/releases/download/v2.0.0/Jelly-Tide-2.0.0-web.zip)　·　[版本记录](CHANGELOG.md)
 
-![实际游戏画面，软软与潮团在营地迎接来客](docs/screenshots/01-title.png)
+[![游戏主画面与靠岸营地](docs/screenshots/01-title.png)](https://yangwei251003.github.io/jelly-tide/)
 
-软软漂到了一座会回弹的岛上。天亮了，包里只装得下几样东西。带斧头进雨林找造船的木料，还是点亮萤糖提灯，去看看洞里的刻盘？如果只想造一座自己的岛，选「自由创造」就好。
+<table><tr><td width="150"><a href="https://yangwei251003.github.io/jelly-tide/"><img width="144" src="docs/play.png" alt="扫描进入游戏"></a></td><td>
 
-这是一个面向桌面和触屏的中文单机游戏，使用 Three.js、TypeScript 和 Web Audio。游戏直接在本机运行，无需账号和服务器端程序。声音在首次点击或按键后启动。可以按住主角或身旁的小岛灵，轻轻拖一下再松开。
+潮水带走了船帆。你在泊舟岛醒来，岸上有一堆还没熄灭的炭火。把碎木捆成斧柄，装上第一壶淡水，再决定往哪片海走。
 
-| 生存探险 | 自由创造 |
-| --- | --- |
-| [![营地的第一个清晨](docs/screenshots/02-camp.png)](docs/screenshots/02-camp.png) | [![从上空观察可编辑的岛屿](docs/screenshots/08-editor.png)](docs/screenshots/08-editor.png) |
-| 收集食物，经营营地，结识岛灵，抵御寒潮和夜袭。寻找信标或修复帆船。 | 雕刻地形、画地表、调整海面、布置建筑与生物。换一场雨，等一个日落，拍照留念。 |
+**生存探险**　修船冲过海门，或翻过雪山，重启高地信标。
 
-## 开始玩
+**自由创造**　直接进入任一岛，塑造海岸，搭桥，或以无敌状态下地探索。
 
-- **浏览器**　点击上方在线入口，或下载单文件 HTML 并在支持 WebGL 2 的现代浏览器中打开。发布包不从 CDN 加载代码、字体、模型或音乐。
-- **第一天**　按引导走动，采漂流木和蓝胶岩，做一把软胶斧，再回营休息、查看手记。点击左上状态栏可以查明身体不适的原因。缺材料时，从配方查已知采集地。引导可跳过，在「操作帮助」里可以重看。
-- **过夜前**　留意右上角预报。第 3 天有寒潮，准备衣物、篝火和热食。体力不支先回营，外伤用绷带，内伤喝药汤。围栏和守夜能降低夜袭损失。昏迷后潮团会送你回营。
-- **想换一种玩法**　在「我的存档」中将生存世界复制到另一个槽，就能自由改造岛屿。原存档保留。创造世界独立保存，不解锁生存纪念。
-- **想看攻略或调整数值**　参阅[内容、行动成本与两条路线](docs/content.md)。其中包含解锁条件。另有[浏览器截图索引](docs/screenshots/README.md)和[版本记录](CHANGELOG.md)。
+</td></tr></table>
 
-## 操作
+[**手机航行手册**](https://yangwei251003.github.io/jelly-tide/guide/)　·　[19 岛实景与地图](docs/atlas/README.md)　·　[玩法截图](docs/screenshots/README.md)　·　[关卡表与数值](docs/content.md)　·　[桌面航程表](docs/journeys.md)　·　[竖屏通关记录](https://yangwei251003.github.io/jelly-tide/guide/#trips)　·　[调研对照](docs/research-v2.md)　·　[测试结果](docs/testing.md)
 
-拖动空地环绕视角，滚轮缩放。按 `P` 隐藏界面进入拍照，`Enter` 保存图片，`P` 或 `Esc` 返回。`Ctrl + S` 保存进度，战斗期间需先脱战。`Esc` 依次取消工具、关闭面板、暂停。
+## 开始游玩
 
-| 按键 | 生存探险 | 自由创造 |
-| --- | --- | --- |
-| WASD / 方向键 | 相对镜头移动 | 平移视野 |
-| Shift | 奔跑 | 加速移镜 |
-| 左键 | 点地面寻路，点物体靠近互动，拖拽果冻 | 使用当前笔刷、摆放或选择物体 |
-| 右键拖动 / 中键拖动 | 环绕镜头 | 环绕 / 平移 |
-| E / Q | 互动 / 切换武器 | 升高 / 降低镜头 |
-| F / 空格 | 攻击 / 沿移动方向闪避 | — |
-| Tab / C / B | 背包 / 制作与烹饪 / 建造 | — |
-| R | 旋转建造预览 | 旋转预览或选中物体 |
-| M / J / L / H | 地图 / 手记与目标 / 日志 / 休息 | — |
-| Ctrl + D / Delete | — | 复制 / 删除 |
-| Ctrl + Z / Ctrl + Y | — | 撤销 / 重做 |
+- **手机**　扫码或在支持 WebGL 2 的浏览器中打开上方链接。左下摇杆移动，右手互动、闪避、攻击。也可点地面行走，点物品自动靠近。空地上单指拖动看四周，双指捏合缩放。竖屏可完成游戏，横屏有更宽的操作区。
+- **查路线**　[航行手册](https://yangwei251003.github.io/jelly-tide/guide/)可切换实景、大地图和小地图，按地貌、物资或工具搜索。选岛后可复制地址分享，例如[雪线驿道](https://yangwei251003.github.io/jelly-tide/guide/#sea-14)。外岛的准备清单下面还能看[这一段的时间和补给变化](https://yangwei251003.github.io/jelly-tide/guide/#signal-14)，再点路线回到地图。网页不读取玩家存档。
+- **第一天**　走动、拾漂流木和燧石、制石刃斧、休息，再读手记。点状态栏可查生病、受伤或失温原因。出发前储存多余材料，带水、食物和绷带。在工作台用 1 份帆布、3 份藤丝和 2 份木料做藤编背架，负重上限从 44 提高到 68。营地外的时间、天气和路途都会消耗补给。
+- **远航**　从地图进入群岛航图。前五座探路岛按顺序开放，随后分为修船与呼救两条航线，各五关。三座支线岛与散落的 18 份记录可选做。大地图上的金圈是当前目标，红圈是风险区。返回泊舟岛可整理库存、领取寄存补给。
+- **创造**　选“自由创造”，用初始岛列表或航图从任一海域开始。第一次就能选 19 座岛。切换“无敌探索”和“塑形”可随时查看改建效果。左上角岛名打开航图，进度只记录到访和调查。
+- **塑形**　横向滑工具条选笔刷，面板可折叠。按住抬高或降低，沿着手指拖动开渠、筑堤或推土。拓印要先点取样区。双指平移缩放，撤销和重做按整笔计。若地表变化造成物件被淹或坡度过大，用“整理”定位。按住潮团的伞面可拖动胶质，再松手观察回弹。
 
-**触摸操作**　左侧摇杆移动，右侧互动、攻击、闪避。单指滑动空地旋转，双指捏合缩放。造岛时先选「镜头」再单指拖动，选笔刷可直接作画，用双指移动和缩放视野。拍照时轻触画面唤出操作栏。
+| 岛上营地 | 冰川小径 | 风暴与外伤 |
+|---|---|---|
+|![竖屏生存](docs/screenshots/12-mobile-game.png)|![雪线驿道](docs/screenshots/mobile-snow.png)|![风暴深夜](docs/screenshots/35-storm.png)|
 
-## 保存与迁移
+## 键盘和鼠标
 
-- 6 个世界槽。设置与跨周目的图鉴、纪念单独保存。回营、休息、推进关键任务及定时检查会触发存档，若正在战斗会推迟。查看面板、暂停、切到后台或关闭游戏都不会产生离线生存消耗。
-- 进度写入当前浏览器的本地存储。不同设备、浏览器、网址和本地文件之间不自动同步。隐私窗口、清理网站数据、改名移动离线文件可能让旧进度不可用。
-- 迁移时先在「我的存档」导出世界 JSON，到新环境选择导入并指定空槽。导入会检查版本与内容，占用中的位置需要明确确认。世界文件不含全局设置与跨档纪念。写入会校验临时副本，并保留上一份有效记录。
-- 创造模式保留最近 80 步编辑历史。大地图或多槽可能达到浏览器存储配额，遇到空间提示先导出备份。海面或山坡改变后，请用「整理」定位需要调整的摆件。
+|操作|步行与生存|创造编辑|
+|---|---|---|
+|WASD 或方向键、Shift|相对镜头移动，按住 Shift 奔跑|平移，按住 Shift 加速|
+|鼠标左键|点地面寻路，点物体靠近互动|使用笔刷、放置、选择或移动物件|
+|右键拖动、滚轮|旋转、缩放|旋转、缩放，中键平移|
+|E / Q|互动 / 换武器|升高 / 降低镜头|
+|F / 空格|攻击 / 沿移动方向闪避|—|
+|Tab / C / B / R|背包 / 制作 / 建造 / 旋转建造预览|R 旋转物件|
+|M / G|本岛地图 / 群岛航图|本岛地图 / 群岛航图|
+|J / L / H|手记 / 日志 / 休息|—|
+|V|创造档返回塑形|无敌探索|
+|Ctrl + D / Delete|—|复制 / 删除|
+|Ctrl + Z / Ctrl + Y|—|撤销 / 重做|
+|P / Enter / Esc|进入拍照 / 拍下照片 / 返回|相同|
+|Ctrl + S|脱战后存档|存档|
 
-## 本地开发
+## 存档与兼容
 
-验证环境为 Node.js 24、npm 11。使用锁文件安装。开发和测试需要 Node.js，游玩发布版无需安装依赖。
+- 共 6 个世界槽。游戏写入当前浏览器的本地存储，设置、图鉴与周目纪念单独保存。战斗中推迟保存。暂停、切出和关闭网页不会产生离线生存消耗。
+- 原站点和存储键沿用。格式 1 和 2 可迁移到 3。迁移后的旧生存档仍能按原条件完成逃生。创造档的到访与探索按各自世界记录。新建时默认选择空槽，覆盖已有世界需要确认。
+- **[换设备前](https://yangwei251003.github.io/jelly-tide/guide/#transfer)**　在“我的存档”中导出世界 JSON，再在另一台设备导入到空位。设置和跨档纪念不随文件迁移。离线文件和网页、不同浏览器之间不会自动同步。清除网站数据、使用隐私窗口或移动离线文件都有可能失去进度。
+- 每岛保存最近 80 步编辑、海面和环境设置。内置备份可应对部分写入中断。高密度编辑或多个大世界仍可能耗尽浏览器存储，建议定期导出。每岛总量最多 1,800 个物件，包含原生物件。
+
+## 运行、测试与打包
+
+使用 Node.js 24、npm 11 和仓库内的锁文件。玩家使用已发布网页或离线文件时无需 Node。
 
 ```sh
 npm ci
 npm run dev
 ```
 
-开发地址为 <http://127.0.0.1:5193/>。在另一个终端执行检查。端到端测试会复用这个开发服务器，或自行启动它。
+开发入口为 <http://127.0.0.1:5193/>。另开终端执行下列命令。端到端套件也能自己启动开发服务。
 
 ```sh
-npx playwright install chromium
+npx playwright install chromium firefox webkit
 npm run lint
 npm test
+npm run physics
 npm run e2e
-```
-
-```sh
 npm run build
 npm run portable
 npm run verify:release
+npm run verify:touch
+npm run verify:insets
+npm run verify:network
+npm run verify:transfer
+npm run verify:stamps
+npm run verify:adaptive
+npm run verify:distance
+npm run verify:startup
+npm run verify:placements
+npm run verify:trails
+npm run verify:march
+npm run verify:cycle
+npm run verify:returns
+npm run verify:relay
+npm run atlas
+npm run icons
+npm run measure:brush
 npm run measure
 npm run preview
 ```
 
-- `build` 生成 `dist/`。把目录**内的所有文件**部署到静态站点或子路径，保留 `assets/` 路径和 `NOTICE.txt`。用 <http://127.0.0.1:4193/> 预览。普通构建使用 ES 模块，适合经 HTTP(S) 访问。
-- `portable` 将相同的玩法、渲染、样式与许可嵌入 `releases/果冻屿-潮汐手记.html`，用于双击离线运行。`verify:release` 分别检查离线 HTML 和静态构建，`measure` 用生产构建采样帧间隔。详见[复现说明](docs/testing.md)。
-- 主分支保留完整源码、锁文件、测试、文档与实际截图。`gh-pages` 分支部署静态构建。单文件和 ZIP 放在 [Releases](https://github.com/yangwei251003/jelly-tide/releases)。依赖目录、浏览器档案、测试追踪和本地存档均不入库。
+- `build` 输出 `dist/`。使用 HTTP(S) 部署其中的全部文件，保留 `assets/`、`mark.svg` 和 `NOTICE.txt`。本地预览入口为 <http://127.0.0.1:4193/>。
+- `portable` 输出 `releases/果冻屿-孤岛求生.html`，双击即可离线试玩。`verify:release` 检查离线单文件与静态构建。`verify:touch` 在移动视口用触摸事件操作打包版。`verify:distance` 比较全部 19 岛的远景绘制与近景还原，`verify:adaptive` 限制动画回调以复测动态分辨率，`verify:startup` 依次新开五个 WebKit 进程复核首次打开，`verify:placements` 逐个检查 101 组种子下各岛的初始落点。`verify:cycle` 检查连续 57 次跨岛后的 WebGL 对象和内存。`verify:relay` 在竖屏下从构造的中途档验证两次接力超时、刷新、免费补充与完成。`verify:returns` 生成两条模拟通关档，在发布包导入、重开、继续和导出。`atlas` 按实际航行重新生成地图对照。`icons` 检查物品和资产图集。`physics` 写出物理曲线和 CSV，`measure:brush` 单独测地表网格更新耗时，`measure` 用发布构建采样帧间隔。[完整复现步骤](docs/testing.md)
+- `verify:insets` 模拟刘海屏和底部手势区。`verify:transfer` 在 WebKit 触屏和 Chromium 桌面环境之间导入和导出创造档。`verify:stamps` 检查航图的 19 张缩略图。`verify:network` 限速后打开制作工坊，并主动拦截物品和摆件的高清图集，检查内嵌缩略图能否继续显示。`verify:trails` 按通路实际三角面检查岸线，`verify:march` 以固定步长让角色沿路往返。详见[测试数据与适用范围](docs/testing.md)。
+- 航行手册为独立静态页面。构建手册需 FFmpeg（开发时使用 8.1.2，启用 libwebp）以及仓库内的实拍图。运行 `npm run guide`、`npm run verify:guide`，将生成的 `releases/guide/` 作为 `guide/` 目录放到网站根目录。网页 ZIP 含手册。游戏本身不依赖手册或 FFmpeg。
+- `main` 包含源码、锁文件、测试、素材和文档。`gh-pages` 保存网页静态构建。单文件与 ZIP 放在 [Releases](https://github.com/yangwei251003/jelly-tide/releases)。依赖目录、浏览器档案、测试追踪与个人存档不提交。
 
-## 目录与技术取舍
+## 工程目录
 
-| 位置 | 职责 |
-| --- | --- |
-| [src/core](src/core) · [src/data](src/data) | 固定时间步、种子随机数、几何计算、物品、配方、区域和世界参数 |
-| [src/game](src/game) | 纯 TypeScript 的模拟、战斗、寻路、天气、任务、地形、编辑历史、存档校验与迁移 |
-| [src/render](src/render) | Three.js 正交相机、程序化造型、局部弹簧变形、海岸与地形、光照和结局演出 |
-| [src/ui](src/ui) · [src/assets](src/assets) | 中文面板、触屏布局、SVG 图标、Web Audio 合成 |
-| [src/app.ts](src/app.ts) · [src/input.ts](src/input.ts) | 输入、命令分派、浏览器生命周期与视图协调 |
-| [tests](tests) · [scripts](scripts) | Vitest、Playwright、离线打包、发布检查与性能采样 |
+|目录|用途|
+|---|---|
+|[src/core](src/core) · [src/data](src/data)|时钟、几何计算、物品配方、群岛航线与参数|
+|[src/game](src/game)|地形、局部弹性、气候、生存、战斗、寻路、调查、编辑与存档|
+|[src/render](src/render)|Three.js 实时几何、材质、海底与海面、折射、昼夜、雨雪和溅水|
+|[src/art](src/art) · [src/ui](src/ui) · [src/assets](src/assets)|图集、中文界面、触控、地图与程序化声音|
+|[src/app.ts](src/app.ts) · [src/input.ts](src/input.ts)|输入、游戏状态和浏览器生命周期|
+|[guide](guide)|可切换 19 座岛的实景、大小地图、物资与风险，含新旧版本对照和测试说明|
+|[tests](tests) · [scripts](scripts)|逻辑测试、浏览器回归、打包、验证与数据采样|
 
-游戏以固定步长计算、插值绘制。果冻的表面触点与整体压缩分别响应弹簧，材质用厚度吸收、边缘透光、局部折射与分层高光近似凝胶。植被和建筑以根部为锚点，海面使用着色器程序波纹。几何碰撞独立于画面的拉伸，岛屿采用高度场。设置可切换高、中、低画质和减少动态效果。
+## 限制及归属
 
-## 限制与许可
+需要 WebGL 2。几何地形为有限高度场，不能挖出上下重叠的洞层。胶质和海水采用局部弹性与实时着色，触屏设备默认采用中画质，持续掉帧时自动降低内部渲染分辨率，负载恢复后逐档回升。高、低画质固定。低性能设备也可以启用减少动态效果。Android 模拟器、桌面浏览器和移动视口结果见[测试记录](docs/testing.md)。实体手机与原生 iOS Safari 尚未实测。
 
-需要 WebGL 2 和可用的浏览器存储。桌面 Chromium 完成整局测试，Firefox 和 WebKit 通过了静态包的两种模式与存读档检查。触屏使用 Chromium 移动模拟。物理手机、原生 Safari、不同显卡与驱动仍需实测。首次游玩的 35–60 分钟是设计目标，熟练跑线用时不能代表首次玩家。物理效果采用局部近似，编辑器采用有限高度场和历史长度，存档无云端副本。
-
-原创代码、造型、图标、程序化声音与文档按 [MIT](LICENSE) 发布。浏览器运行库 [Three.js](https://github.com/mrdoob/three.js) 和 [fflate](https://github.com/101arrowz/fflate) 的声明随 [NOTICE.txt](public/NOTICE.txt) 提供。字体使用系统字体栈。参考研究及范围见[设计资料说明](docs/research.md)。
+这是独立原创游戏，与参考游戏的开发商无从属关系。地图、故事、角色和建模为本作独立设计。概念图与部分纹理、物品图集使用图像生成辅助创作，详情见[美术依据](docs/reference/README.md)。程序化声音沿用工程内的 Web Audio 实现，字体使用系统字体栈。项目原创内容在可授权范围内按 [MIT](LICENSE) 发布。[Three.js](https://github.com/mrdoob/three.js) 与 [fflate](https://github.com/101arrowz/fflate) 的许可随 [NOTICE.txt](public/NOTICE.txt) 提供。保留[首版资料记录](docs/research.md)。

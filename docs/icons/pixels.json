@@ -1,0 +1,482 @@
+[
+  {
+    "file": "inventory",
+    "variant": "preview",
+    "cssSize": 46,
+    "scale": 2,
+    "compared": 561,
+    "closest": [
+      {
+        "first": "石箭",
+        "second": "石尖长矛",
+        "offset": [
+          1,
+          1
+        ],
+        "meanAbsChannel": 21.3988
+      },
+      {
+        "first": "石尖长矛",
+        "second": "猎弓",
+        "offset": [
+          1,
+          1
+        ],
+        "meanAbsChannel": 23.6367
+      },
+      {
+        "first": "椰露",
+        "second": "烤椰露",
+        "offset": [
+          1,
+          0
+        ],
+        "meanAbsChannel": 24.8784
+      },
+      {
+        "first": "虹贝",
+        "second": "绷带",
+        "offset": [
+          -1,
+          -1
+        ],
+        "meanAbsChannel": 27.8877
+      },
+      {
+        "first": "硬木",
+        "second": "琥珀树脂",
+        "offset": [
+          1,
+          1
+        ],
+        "meanAbsChannel": 27.9794
+      },
+      {
+        "first": "矿镐",
+        "second": "石尖长矛",
+        "offset": [
+          -1,
+          0
+        ],
+        "meanAbsChannel": 28.1481
+      },
+      {
+        "first": "野薯",
+        "second": "琥珀树脂",
+        "offset": [
+          1,
+          1
+        ],
+        "meanAbsChannel": 29.2065
+      },
+      {
+        "first": "石刃斧",
+        "second": "矿镐",
+        "offset": [
+          -1,
+          -1
+        ],
+        "meanAbsChannel": 29.9349
+      },
+      {
+        "first": "虹贝",
+        "second": "航海粮",
+        "offset": [
+          1,
+          1
+        ],
+        "meanAbsChannel": 31.2856
+      },
+      {
+        "first": "青花鱼",
+        "second": "猎弓",
+        "offset": [
+          1,
+          1
+        ],
+        "meanAbsChannel": 31.9452
+      },
+      {
+        "first": "野薯",
+        "second": "防水船板",
+        "offset": [
+          1,
+          1
+        ],
+        "meanAbsChannel": 32.0146
+      },
+      {
+        "first": "青花鱼",
+        "second": "石尖长矛",
+        "offset": [
+          -1,
+          0
+        ],
+        "meanAbsChannel": 32.7596
+      }
+    ],
+    "meanThreshold": 2,
+    "pairMatches": [],
+    "minInk": 1761
+  },
+  {
+    "file": "inventory",
+    "variant": "full",
+    "cssSize": 46,
+    "scale": 2,
+    "compared": 561,
+    "closest": [
+      {
+        "first": "石箭",
+        "second": "石尖长矛",
+        "offset": [
+          1,
+          1
+        ],
+        "meanAbsChannel": 22.0477
+      },
+      {
+        "first": "石尖长矛",
+        "second": "猎弓",
+        "offset": [
+          1,
+          1
+        ],
+        "meanAbsChannel": 25.0621
+      },
+      {
+        "first": "椰露",
+        "second": "烤椰露",
+        "offset": [
+          1,
+          0
+        ],
+        "meanAbsChannel": 28.3316
+      },
+      {
+        "first": "矿镐",
+        "second": "石尖长矛",
+        "offset": [
+          -1,
+          0
+        ],
+        "meanAbsChannel": 29.4035
+      },
+      {
+        "first": "石刃斧",
+        "second": "矿镐",
+        "offset": [
+          -1,
+          -1
+        ],
+        "meanAbsChannel": 32.0968
+      },
+      {
+        "first": "野薯",
+        "second": "琥珀树脂",
+        "offset": [
+          1,
+          1
+        ],
+        "meanAbsChannel": 32.1079
+      },
+      {
+        "first": "虹贝",
+        "second": "绷带",
+        "offset": [
+          -1,
+          -1
+        ],
+        "meanAbsChannel": 32.118
+      },
+      {
+        "first": "硬木",
+        "second": "琥珀树脂",
+        "offset": [
+          1,
+          1
+        ],
+        "meanAbsChannel": 32.3587
+      },
+      {
+        "first": "青花鱼",
+        "second": "猎弓",
+        "offset": [
+          1,
+          1
+        ],
+        "meanAbsChannel": 33.6045
+      },
+      {
+        "first": "野薯",
+        "second": "防水船板",
+        "offset": [
+          1,
+          1
+        ],
+        "meanAbsChannel": 33.6532
+      },
+      {
+        "first": "石箭",
+        "second": "石刃斧",
+        "offset": [
+          1,
+          -1
+        ],
+        "meanAbsChannel": 33.9863
+      },
+      {
+        "first": "青花鱼",
+        "second": "石尖长矛",
+        "offset": [
+          -1,
+          1
+        ],
+        "meanAbsChannel": 34.0597
+      }
+    ],
+    "meanThreshold": 2,
+    "pairMatches": [],
+    "minInk": 1517
+  },
+  {
+    "file": "models",
+    "variant": "preview",
+    "cssSize": 54,
+    "scale": 2,
+    "compared": 2211,
+    "closest": [
+      {
+        "first": "年轮古木",
+        "second": "琥珀木",
+        "offset": [
+          0,
+          0
+        ],
+        "meanAbsChannel": 12.3206
+      },
+      {
+        "first": "年轮古木",
+        "second": "焦木",
+        "offset": [
+          0,
+          -1
+        ],
+        "meanAbsChannel": 12.5592
+      },
+      {
+        "first": "风向桅",
+        "second": "听风铃",
+        "offset": [
+          -1,
+          1
+        ],
+        "meanAbsChannel": 14.3191
+      },
+      {
+        "first": "浮冰",
+        "second": "潮生体",
+        "offset": [
+          1,
+          0
+        ],
+        "meanAbsChannel": 14.3656
+      },
+      {
+        "first": "薄荷丛",
+        "second": "圆叶丛",
+        "offset": [
+          1,
+          1
+        ],
+        "meanAbsChannel": 14.6281
+      },
+      {
+        "first": "储物箱",
+        "second": "打捞箱",
+        "offset": [
+          0,
+          -1
+        ],
+        "meanAbsChannel": 14.9953
+      },
+      {
+        "first": "琥珀木",
+        "second": "风松",
+        "offset": [
+          1,
+          1
+        ],
+        "meanAbsChannel": 16.4584
+      },
+      {
+        "first": "年轮古木",
+        "second": "风松",
+        "offset": [
+          1,
+          1
+        ],
+        "meanAbsChannel": 17.1998
+      },
+      {
+        "first": "薄荷丛",
+        "second": "野薯苗",
+        "offset": [
+          1,
+          1
+        ],
+        "meanAbsChannel": 17.6218
+      },
+      {
+        "first": "漂流木",
+        "second": "礁岸蟹",
+        "offset": [
+          -1,
+          1
+        ],
+        "meanAbsChannel": 17.9576
+      },
+      {
+        "first": "节理岩",
+        "second": "洞窟岩柱",
+        "offset": [
+          1,
+          -1
+        ],
+        "meanAbsChannel": 17.989
+      },
+      {
+        "first": "野薯苗",
+        "second": "圆叶丛",
+        "offset": [
+          1,
+          1
+        ],
+        "meanAbsChannel": 18.1204
+      }
+    ],
+    "meanThreshold": 2,
+    "pairMatches": [],
+    "minInk": 1953
+  },
+  {
+    "file": "models",
+    "variant": "full",
+    "cssSize": 54,
+    "scale": 2,
+    "compared": 2211,
+    "closest": [
+      {
+        "first": "年轮古木",
+        "second": "琥珀木",
+        "offset": [
+          0,
+          0
+        ],
+        "meanAbsChannel": 14.7739
+      },
+      {
+        "first": "风向桅",
+        "second": "听风铃",
+        "offset": [
+          -1,
+          1
+        ],
+        "meanAbsChannel": 15.3471
+      },
+      {
+        "first": "年轮古木",
+        "second": "焦木",
+        "offset": [
+          1,
+          -1
+        ],
+        "meanAbsChannel": 15.4541
+      },
+      {
+        "first": "浮冰",
+        "second": "潮生体",
+        "offset": [
+          1,
+          0
+        ],
+        "meanAbsChannel": 16.7008
+      },
+      {
+        "first": "储物箱",
+        "second": "打捞箱",
+        "offset": [
+          0,
+          -1
+        ],
+        "meanAbsChannel": 16.7139
+      },
+      {
+        "first": "薄荷丛",
+        "second": "圆叶丛",
+        "offset": [
+          1,
+          1
+        ],
+        "meanAbsChannel": 16.7692
+      },
+      {
+        "first": "琥珀木",
+        "second": "风松",
+        "offset": [
+          1,
+          1
+        ],
+        "meanAbsChannel": 19.0001
+      },
+      {
+        "first": "薄荷丛",
+        "second": "野薯苗",
+        "offset": [
+          1,
+          0
+        ],
+        "meanAbsChannel": 19.318
+      },
+      {
+        "first": "年轮古木",
+        "second": "风松",
+        "offset": [
+          1,
+          1
+        ],
+        "meanAbsChannel": 19.3942
+      },
+      {
+        "first": "节理岩",
+        "second": "洞窟岩柱",
+        "offset": [
+          1,
+          -1
+        ],
+        "meanAbsChannel": 19.6902
+      },
+      {
+        "first": "野薯苗",
+        "second": "圆叶丛",
+        "offset": [
+          0,
+          1
+        ],
+        "meanAbsChannel": 19.8255
+      },
+      {
+        "first": "漂流木",
+        "second": "礁岸蟹",
+        "offset": [
+          -1,
+          1
+        ],
+        "meanAbsChannel": 20.095
+      }
+    ],
+    "meanThreshold": 2,
+    "pairMatches": [],
+    "minInk": 1617
+  }
+]

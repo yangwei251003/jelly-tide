@@ -25,7 +25,13 @@ const play: Record<string, string> = {
   KeyM: 'map',
 }
 const edit: Record<string, string> = { KeyR: 'rotate', Delete: 'deleteObject', Backspace: 'deleteObject' }
-const common: Record<string, string> = { KeyP: 'photo', Escape: 'back' }
+const common: Record<string, string> = {
+  KeyP: 'photo',
+  KeyG: 'atlas',
+  KeyV: 'toggleWalk',
+  KeyM: 'map',
+  Escape: 'back',
+}
 const shortcuts: Record<string, string> = { KeyZ: 'undo', KeyY: 'redo', KeyD: 'duplicate' }
 const same: Record<string, string> = {
   Tab: 'bag',
@@ -39,6 +45,8 @@ const same: Record<string, string> = {
 export class Inputs {
   private keys = new Set<string>()
   private points = new Map<number, Contact>()
+  private historyTouch?: { id: number; button: HTMLButtonElement; x: number; y: number }
+  private historyRelease = -Infinity
   private joy?: HTMLElement
   private joyId = -1
   private stick = point(0, 0)
@@ -69,7 +77,17 @@ export class Inputs {
       },
       { passive: false },
     )
+    // A fast tap after a canvas stroke can arrive as down/up without a click.
+    // Act on the release once. Preserve mouse, keyboard and assistive clicks.
+    const history = '.history button[data-act="undo"], .history button[data-act="redo"]'
     app.root.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse') this.historyRelease = -Infinity
+      const button = (e.target as Element).closest<HTMLButtonElement>(history)
+      if (button && !button.disabled && e.isPrimary && e.pointerType === 'touch') {
+        this.historyTouch = { id: e.pointerId, button, x: e.clientX, y: e.clientY }
+        button.setPointerCapture(e.pointerId)
+        return
+      }
       const node = (e.target as HTMLElement).closest<HTMLElement>('[data-joy]')
       if (!node || this.joy) return
       e.preventDefault()
@@ -79,9 +97,27 @@ export class Inputs {
       this.joystick(e)
     })
     app.root.addEventListener('pointermove', this.joystick)
+    app.root.addEventListener(
+      'click',
+      (e) => {
+        if (e.detail && e.timeStamp - this.historyRelease < 700 && (e.target as Element).closest(history)) {
+          e.preventDefault()
+          e.stopImmediatePropagation()
+        }
+      },
+      true,
+    )
     for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'] as const)
       app.root.addEventListener(type, (e) => {
         if (e.pointerId === this.joyId) this.restJoy()
+        const tap = this.historyTouch
+        if (tap?.id !== e.pointerId) return
+        this.historyTouch = undefined
+        if (type !== 'pointerup') return
+        this.historyRelease = e.timeStamp
+        if (Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 14) return
+        const hit = document.elementFromPoint(e.clientX, e.clientY)
+        if (hit && tap.button.contains(hit)) tap.button.click()
       })
   }
   private joystick = (e: PointerEvent) => {
@@ -102,6 +138,7 @@ export class Inputs {
     this.stick = point(0, 0)
   }
   clear() {
+    this.historyTouch = undefined
     this.keys.clear()
     this.points.clear()
     this.restJoy()
@@ -202,7 +239,7 @@ export class Inputs {
       canvas = s.canvas,
       x = ev.clientX,
       y = ev.clientY
-    if (app.overlays.active) return
+    if (app.overlays.active || app.crossing) return
     if (app.photo) app.revealPhoto()
     ev.preventDefault()
     canvas.focus({ preventScroll: true })
@@ -212,7 +249,7 @@ export class Inputs {
     app.hint()
     if (points.size > 1) {
       s.release()
-      e?.end()
+      e?.finishGesture()
       for (const point of points.values()) {
         point.action = 'pinch'
         point.moved = true
@@ -231,7 +268,7 @@ export class Inputs {
       if (pos) {
         app.changed()
         app.preview(pos)
-        e.begin(pos)
+        e.begin(pos, ev.pressure || 0.5)
       }
       return
     }
@@ -284,7 +321,7 @@ export class Inputs {
     else if (p.action === 'brush' || p.action === 'place') {
       const pos = s.world(x, y)
       app.preview(pos)
-      if (pos && e?.painting) e.drag(pos)
+      if (pos && e?.painting) e.drag(pos, ev.pressure || 0.5)
     } else if (p.moved && p.action === 'turn' && !s.title) {
       s.yaw -= dx * 0.0068
       s.pitch = clamp(s.pitch + dy * 0.0051, 0.32, 1.373)
@@ -309,7 +346,8 @@ export class Inputs {
       if (p.moved) app.sound.play('bubble', 0.8, 0.739)
     }
     if (p.action === 'brush') {
-      app.editor?.end()
+      if (tap) app.editor?.end()
+      else app.editor?.finishGesture()
       app.paintBase()
       if (ev.pointerType === 'touch') app.preview(null)
       return

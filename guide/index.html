@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#122d31">
+<meta name="description" content="果冻屿孤岛求生航行手册。翻看十九座岛的实景、地图、资源、装备和调查顺序，查看新版对照与测试记录。">
+<link rel="icon" href="images/mark.svg" type="image/svg+xml">
+<title>航行手册 · 果冻屿</title>
+<!-- GUIDE_STYLE -->
+</head>
+<body>
+<header>
+  <div class="shell">
+    <a class="flag" href="#islands"><img src="images/mark.svg" width="40" height="40" alt="">果冻屿 <span>航行手册</span></a>
+    <nav aria-label="手册目录">
+      <a href="#islands">群岛</a><a href="#start">生存</a><a href="#sculpt">塑形</a><a href="#changes">改版</a><a href="#proof">实测</a>
+    </nav>
+    <a class="play" href="../index.html"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4 20 12 6 20Z" fill="currentColor"/></svg>进入游戏</a>
+  </div>
+</header>
+<main>
+  <section id="islands" class="shell">
+    <div class="atlas-nav">
+      <button type="button" id="showIndex" class="catalog" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg>全部岛屿 <i>19</i></button>
+      <span class="rule"></span>
+      <div class="stepper">
+        <button type="button" id="prev" aria-label="上一座岛">‹</button>
+        <span id="counter">01 / 19</span>
+        <button type="button" id="next" aria-label="下一座岛">›</button>
+      </div>
+    </div>
+    <div class="atlas">
+      <div class="plate">
+        <button class="photograph" type="button" id="enlarge" aria-label="放大当前地图或实景" aria-haspopup="dialog">
+          <img src="images/01.jpg" width="756" height="756" alt="泊舟岛实景" id="scene" fetchpriority="high">
+          <svg aria-hidden="true" class="enlarge" width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 17v-7h7m6 0h7v7m0 6v7h-7m-6 0h-7v-7"/></svg>
+        </button>
+        <fieldset id="medium" class="switch" aria-label="显示方式">
+          <button type="button" aria-pressed="true" data-m="0">全岛实景</button>
+          <button type="button" aria-pressed="false" data-m="1">大地图</button>
+          <button type="button" aria-pressed="false" data-m="2">小地图</button>
+        </fieldset>
+      </div>
+      <article class="entry" aria-live="polite" aria-atomic="true">
+        <div class="eyebrow" id="route"></div>
+        <h1 id="isle">泊舟岛</h1>
+        <p id="brief"></p>
+        <dl id="features"></dl>
+        <div class="hazard"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 20 12 4l9 16Zm9-10v5m0 2v1"/></svg><div id="risk"></div></div>
+        <fieldset class="tabs" aria-label="本岛提示">
+          <button type="button" aria-pressed="true" data-t="pack">出发准备</button>
+          <button type="button" aria-pressed="false" data-t="tasks">行动顺序</button>
+          <button type="button" aria-pressed="false" data-t="resources">当地资源</button>
+        </fieldset>
+        <div id="facts"></div>
+        <div id="crossings" hidden>
+          <strong>从出发到探索 100%</strong>
+          <p>点航线查补给变化。用时包括去程、调查和可选手记。</p>
+          <div id="sailLinks"></div>
+        </div>
+      </article>
+    </div>
+    <aside class="map-note"><span><b>读图</b>　地图正北朝上，金圈为当前目标，红圈为风险，问号为可选记录。图册采用种子 842719。</span><a href="#start">先看入门 ↓</a></aside>
+  </section>
+  <div class="paper">
+    <section class="shell spread" id="start">
+      <div class="copy">
+        <p class="kicker">01　/　生存探险</p>
+        <h2>从一把石刃斧出发</h2>
+        <p>左下摇杆走动，右手互动、闪避和攻击。直接点物资可以自动靠近。单指拖空地转视角，双指缩放。电脑用 WASD 移动，E 互动，F 攻击，空格闪避，M 开地图。</p>
+        <details open><summary>第一天先做什么</summary><p>找到漂流木和燧石，点制作，做一把石刃斧。休息后打开手记。下雨之前备好淡水和食物，做些绷带。要砍硬木，先修好营地西北侧的断桥。材料装不下时用储物箱。</p></details>
+        <details><summary>下雨、失温或受伤怎么办</summary><p>点左上查看生命、外伤、体温和提示。降温时穿防寒衣、吃热食或靠近营火。外伤用绷带，内伤用药汤。生命越低，画面边缘越暗。游戏内遇到风暴，野兽更易发现你。离开营地前修好武器。</p></details>
+        <details id="routeHelp"><summary>两条航线怎么选</summary><p>先完成海域 02 至 06。修船走 07 至 11，回港建修船坞，分四次修好帆船。呼救走 12 至 16，读石碑、修索桥，在高地装透镜、敲风铃。17 至 19 是支线。外岛每份可选记录只影响探索进度。旧生存档沿用原结局条件。<a href="#trips">看两局逐岛航行记录</a></p></details>
+        <details id="transfer">
+          <summary>怎么接着旧档玩，或换到另一部手机</summary>
+          <p><b>同一台设备</b>　用原来的浏览器打开游戏，点“我的存档”，找到自己的岛并选“读取”。想保留原进度又试试新航线，可以在空位另开生存档。要在原来的岛上造景，点“转创造”，把副本放进空位。</p>
+          <p><b>换设备或浏览器</b>　在原设备的“我的存档”中点“导出”。把 JSON 文件传到新设备，打开同一网址，在“我的存档”点“导入 JSON”，选择文件后在空白存档旁点“选这里”。载入核对岛名和进度后再收好备份。设置和图鉴记录留在原浏览器。</p>
+          <p>存档只保存在本机。清除网站数据、关闭隐私窗口或删除浏览器会有丢失进度的风险。新版保存的世界请用新版打开。</p>
+        </details>
+        <details>
+          <summary>图标模糊或游戏卡顿怎么办</summary>
+          <p>网速慢时先显示缩略图。若图片加载中断，恢复网络后等半分钟再打开工坊或物件目录。拖动不顺时，在设置里把画质改为“低 · 轻盈”，打开减少动态效果。游戏需要浏览器支持 WebGL 2。</p>
+        </details>
+      </div>
+      <figure class="screens"><img src="images/craft.webp" width="780" height="1688" alt="石刃斧制作材料" loading="lazy"><img src="images/storm.webp" width="780" height="1688" alt="风暴中生命 26 的危险提醒" loading="lazy"><figcaption>手机视口下的制作工坊与风暴夜间</figcaption></figure>
+    </section>
+  </div>
+  <section class="shell spread" id="sculpt">
+    <figure class="single"><img src="images/brush.webp" loading="lazy" alt="抬高地表和调整笔刷的实际界面" width="780" height="1688"></figure>
+    <div class="copy">
+      <p class="kicker">02　/　自由创造</p>
+      <h2>从任意一座岛开始</h2>
+      <p>新建创造档就能选全部海域。进入无敌探索，完成调查或寻找手记。到访和调查随创造档独立记录。点“塑形”回到编辑视角。</p>
+      <p>按下，地面暂时凹陷。沿地图拖动，松手等余振消退，留下新地形。双指可以调整视角。每次落笔算一次操作，每岛保留最近 80 步。</p>
+      <h3>点选笔刷看用途</h3>
+      <fieldset id="tools" class="choices" aria-label="笔刷用途"></fieldset>
+      <p id="method" aria-live="polite"></p>
+      <details id="contact">
+        <summary>松手后，山丘能留下多高？</summary>
+        <p>用抬高笔刷按住 1.2 秒。地面先被压下，随后一边受压一边抬高。松手后，标桩会跟着地表弹跳，最后停在新的高度。</p>
+        <div class="plot-box">
+          <div class="trace-head">
+            <strong>按压回放</strong>
+            <fieldset id="rates" aria-label="输入步频"></fieldset>
+          </div>
+          <svg id="trace" viewBox="0 0 332 178" role="img" aria-label="游戏物理仿真曲线，虚线代表留在地图里的高度，实线代表地表标桩的即时高度。浅色背景为按住阶段。">
+            <rect x="28" y="26" width="109.5" height="122" fill="#e8eadf"/>
+            <path d="M28 48H320 M28 86H320 M28 124H320" fill="none" stroke="#c9ccbe" stroke-width="1"/>
+            <g text-anchor="end"><text x="20" y="52">2</text><text x="20" y="90">1</text><text x="20" y="128">0</text></g>
+            <g text-anchor="middle"><text x="82" y="17">按住</text><text x="137.5" y="17">松手</text><text x="232" y="17">回弹与停稳</text></g>
+            <path d="M137.5 24V152" fill="none" stroke="#9e9877" stroke-dasharray="2 4"/>
+            <path id="surfacePath" fill="none" stroke="#087269" stroke-width="3.4" stroke-linejoin="round"/>
+            <path id="heightPath" fill="none" stroke="#a54b1d" stroke-width="1.9" stroke-dasharray="5 4"/>
+            <path id="readAt" stroke="#2a393d" stroke-width="1.25"/>
+            <circle id="heightDot" r="4.2" fill="#a54b1d" stroke="#fffef6" stroke-width="1.5"/>
+            <circle id="surfaceDot" r="4.2" fill="#087269" stroke="#fffef6" stroke-width="1.5"/>
+            <text x="25" y="170">0</text><text x="137.5" y="170" text-anchor="middle">1.2 秒</text><text x="320" y="170" text-anchor="end">3.2 秒</text>
+          </svg>
+          <div class="travel-time">
+            <button id="replay" type="button">播放</button>
+            <input id="moment" aria-label="按压回放时间" type="range" min="0" max="192" step="1" value="72">
+            <span id="stamp"></span>
+          </div>
+          <dl id="measure">
+            <div><dt>标桩高度差</dt><dd id="actual"></dd></div>
+            <div><dt>保留高度差</dt><dd id="stays"></dd></div>
+            <div><dt>弹性位移</dt><dd id="delta"></dd></div>
+          </dl>
+          <fieldset id="marks" aria-label="关键时刻"></fieldset>
+          <p id="phase"></p>
+        </div>
+        <p class="chart-link">以上是游戏物理仿真。高度相对落笔前，单位为场景长度。可选择步频并拖动时间轴。<a class="more" href="images/contact.svg" target="_blank" rel="noopener">查看 60 Hz 完整曲线 ↗</a></p>
+      </details>
+    </div>
+  </section>
+  <div class="dark">
+    <section class="shell section" id="changes">
+      <p class="kicker">03　/　从潮汐手记到孤岛求生</p>
+      <h2>同一片岸，两个版本</h2>
+      <p>拖动分界线对照两个版本的真实画面。旧版和新版保留同一座主岛的六片步行区域及三处关隘。新版另有 18 座外岛，每座独立成关。可停靠地图从 1 张增至 19 张。</p>
+      <fieldset id="viewButtons" class="switch" aria-label="改版对照场景"></fieldset>
+      <div class="comparison">
+        <img id="newImage" src="images/v2-0.webp" width="1440" height="900" alt="新版海岸营地" loading="lazy">
+        <img id="oldImage" src="images/v1-0.webp" width="1440" height="900" alt="原版海岸营地" loading="lazy">
+        <span class="left">原版 1.0</span><span class="right">新版 2.0</span>
+        <div class="grip" aria-hidden="true"><b>‹　›</b></div>
+        <input aria-label="原版画面占比" id="divider" type="range" min="0" max="100" value="50">
+      </div>
+      <p class="credit">按方向键也能调整分界。原始分辨率截图收录在<a href="https://github.com/yangwei251003/jelly-tide/blob/main/docs/research-v2.md">调研对照</a>中。</p>
+    </section>
+  </div>
+  <section class="shell spread references">
+    <div class="copy">
+      <p class="kicker">04　/　实机资料</p>
+      <h2>远行之前，先想怎样过冬</h2>
+      <p>对照《荒野日记：孤岛》多位玩家的实机片段，观察路上耗时、天气、背包、保暖和装备如何牵动决策。下面的时间可跳到视频对应位置。</p>
+      <ol class="cuts">
+        <li><a href="https://www.bilibili.com/video/BV1Bv411a7Wm/?t=290">04:50</a>逢小枫 · 过冬时检查燃料和取暖时间</li>
+        <li><a href="https://www.bilibili.com/video/BV1DA4m1L7bh/?t=2530">42:10</a>起个这破名 · 沼泽里的鳄鱼和推进次数</li>
+        <li><a href="https://www.bilibili.com/video/BV1dS4y1w7mW/?t=13">00:13</a>梨子酱-baby · 出发前的负重取舍</li>
+        <li><a href="https://www.bilibili.com/video/BV1fm411Q7f7/?t=47">00:47</a>米奇不妙咯 · 逃生路线的不同前置条件</li>
+      </ol>
+      <p>资料核对至 2026 年 12 月 26 日。平台记录分别为 <a href="https://www.taptap.cn/app/36716/all-info">Android 1.8.9.0</a> 和 <a href="https://apps.apple.com/cn/app/id1246083840">iOS 1.2.5</a>。抽看 47 处时间点，视频未能确认安装包号。</p>
+      <a class="more" href="https://github.com/yangwei251003/jelly-tide/blob/main/docs/research-v2.md">查看资料日期、观察和改版取舍 ↗</a>
+    </div>
+    <figure><img src="images/idea.webp" width="1122" height="1402" loading="lazy" alt="原创建模参考，清浅海床、帆布帐篷与求生者">
+      <figcaption>ImageGen 原创概念图，供海床透光、帆布、人物比例和色彩参考。游戏截图见上方对照。</figcaption>
+    </figure>
+  </section>
+  <div class="paper">
+    <section class="shell section" id="proof">
+      <p class="kicker">05　/　测试记录</p>
+      <h2>哪些情形已经测过</h2>
+      <div class="records">
+        <article><strong>19 / 19</strong><h3>首次自由选岛</h3><p>在空存档和生存关卡只开一部分时逐岛新建，均可直达 19 岛。刷新后独立记录到访和调查，原档与备份不变。</p></article>
+        <article><strong>30 · 60 · 120 <small>Hz</small></strong><h3>连压和回弹</h3><p>相同参数按住 1.2 秒，三档步频最终抬高量都为 2.542。另测试快速横划、100 轮反复拖动、撤销与重做。<a href="#contact">拖动回放</a></p></article>
+        <article><strong>57 <small>次</small></strong><h3>连续跨岛</h3><p>移动视口中沿全部岛屿航行三圈，每圈回到同一位置。纹理、缓冲对象和页面元素数量稳定。</p></article>
+      </div>
+      <details id="trips">
+        <summary>两次竖屏通关，逐岛看耗时和补给</summary>
+        <div class="crossing-board">
+          <div class="log-head">
+            <fieldset class="row" id="tripModes" aria-label="选择通关路线"></fieldset>
+            <span id="sailSummary"></span>
+          </div>
+          <p class="bar-caption">从泊舟岛起航至本岛探索 100% 的游戏分钟数。点选柱形查看首尾记录。</p>
+          <fieldset id="tripBars" aria-label="按海域查看一次航行"></fieldset>
+          <div class="trip-detail" aria-live="polite">
+            <div class="trip-place">
+              <span id="tripIndex"></span>
+              <h3 id="tripName">白沫浅湾</h3>
+              <a href="#islands" id="tripGo">查这座岛的路线 →</a>
+            </div>
+            <div>
+              <p id="tripSpan"></p>
+              <div id="tripNumbers"></div>
+            </div>
+          </div>
+          <p class="trip-note">两局均从新档出发，用 Chromium 竖屏触控模拟走完全程。海域按出航顺序排列。每段计入去程、调查和可选手记，回港与营地筹备另计。负重取整。两局出海前都做了<!-- GUIDE_PACK -->，途中能拾取、进食和包扎，数值只反映首尾变化。</p>
+        </div>
+      </details>
+      <p>测试覆盖桌面浏览器、模拟触摸和 Android 14 虚拟设备。尚未在实体手机或原生 iOS Safari 上实测。实际帧率与设备、浏览器和温度有关。需要 WebGL 2。</p>
+      <div class="links"><a href="https://github.com/yangwei251003/jelly-tide/blob/main/docs/testing.md">验证方法和结果 ↗</a><a href="https://github.com/yangwei251003/jelly-tide/blob/main/docs/content.md">关卡与数值 ↗</a><a href="https://github.com/yangwei251003/jelly-tide/tree/main/docs/screenshots">原始截图 ↗</a></div>
+    </section>
+  </div>
+</main>
+<footer class="endmatter">
+  <div class="shell">
+    <img width="116" height="116" src="images/play.png" alt="扫描进入果冻屿" loading="lazy">
+    <div><p class="kicker">果冻屿 · 孤岛求生　2.0</p>
+      <p>扫码或直接进入游戏。手机与电脑使用同一网址，存档留在各自的浏览器中。<a href="#transfer">换设备时怎样带走进度</a></p>
+      <a class="play" href="../index.html">进入游戏 →</a>　<a href="https://github.com/yangwei251003/jelly-tide/releases/tag/v2.0.0">离线版与源码</a>
+    </div>
+  </div>
+</footer>
+<dialog id="drawer" aria-labelledby="indexTitle">
+  <div class="drawerTop">
+    <div class="row"><h2 id="indexTitle">选择岛屿</h2><button type="button" class="close" aria-label="关闭岛屿列表">×</button></div>
+    <input id="lookup" aria-label="查找岛名、资源或工具" type="search" placeholder="查找岛名、地貌、资源或工具">
+    <fieldset id="sectors" class="choices" aria-label="航线筛选"></fieldset>
+  </div>
+  <div class="islandList" id="links"></div>
+</dialog>
+<dialog id="magnify" aria-label="放大查看">
+  <button class="close" type="button" aria-label="关闭大图">×</button><img id="bigScene" alt="">
+</dialog>
+<!-- GUIDE_DATA -->
+<!-- GUIDE_CODE -->
+</body>
+</html>

@@ -1,4 +1,5 @@
 import * as T from 'three'
+import soilAtlas from '../art/terrain.webp'
 import { extent, N, spacing } from '../game/terrain'
 
 const shared = `
@@ -60,6 +61,10 @@ const output = `
 `
 const solidVert = `
 attribute vec3 color;
+#ifdef TERRAIN
+ attribute vec4 weave;
+ varying vec4 strata;
+#endif
 attribute vec2 coat;
 varying vec3 P, Norm, Albedo, localP;
 varying vec2 Coat;
@@ -71,6 +76,9 @@ uniform float blink;
 void main(){
   vec3 p=position,n=normal;
   localP=p;
+  #ifdef TERRAIN
+   strata=weave;
+  #endif
   #ifdef LIVING
     if(color.r<.065&&color.g<.087&&color.b<.13&&p.y>.64&&abs(p.x)>.11&&p.z>.37){
       float eyeY=position.z>.58?.826:.736;
@@ -107,6 +115,14 @@ const solidFrag = `${shared}
 varying vec3 P,Norm,Albedo,localP;
 varying vec2 Coat;
 uniform float alpha;
+uniform sampler2D soilAtlas;
+#ifdef TERRAIN
+ varying vec4 strata;
+#endif
+vec3 fiber(vec2 p,vec2 cell){
+ vec2 uv=abs(fract(p*.5)*2.-1.);
+ return texture2D(soilAtlas,(cell+.018+uv*.964)*.5).rgb;
+}
 uniform vec3 flash;
 uniform sampler2D glass;
 uniform vec3 eye;
@@ -152,6 +168,24 @@ void main() {
   float thickness=max(.08,ndv*1.9);
   vec3 atten=exp(-(1.-tint)*thickness*1.7);
   float coat=Coat.x;
+  float rain=sat(roughSea);
+  #ifndef GEL
+    #ifndef TERRAIN
+      float lightness=dot(tint,vec3(.27,.56,.17));
+      float grain=noise(localP.xz*vec2(33.,3.5)+localP.y*vec2(9.,19.));
+      float stain=noise(P.xz*2.8+P.y*3.1);
+      // Weathering follows the object. Raised edges catch light, ground-facing
+      // seams gather damp earth and stay dark even under a hard sun.
+      vec2 face=vec2(localP.x+.32*localP.z,localP.y+.47*localP.z);
+      vec3 tex=fiber(face*.947,lightness>.22?vec2(0.,0.):vec2(0.,1.));
+      float textureLight=dot(tex,vec3(.275,.58,.145));
+      tint=mix(vec3(lightness),tint,.81);
+      tint*=clamp(.61+grain*.28+1.52*textureLight+.17*stain,.6,1.44);
+      tint*=.79+.21*smoothstep(.01,.23,localP.y);
+      tint*=1.-rain*.13;
+      if(coat<1.)coat=coat*.29+rain*(.44+.24*stain);
+    #endif
+  #endif
   vec3 bounce=tint*(.59*vec3(.94,.98,1.10)*skyTint*wrap+.81*lightTint*lambert*(.24+.76*vis));
   float sss=Coat.y*(.04+.25*rim+.09*sat(-sun));
   vec3 c=bounce+sss*(atten+sqrt(tint)*.6)*skyTint;
@@ -169,36 +203,54 @@ void main() {
       +bubble(a,vec2(.436,.323),.056)+bubble(a,vec2(.53,.454),.024)
       +bubble(a,vec2(.593,.518),.037)+bubble(a,vec2(-.574,.865),.036)
       +bubble(a,vec2(.285,1.094),.03)+bubble(a,vec2(.369,1.132),.017);
-    vec3 glow=mix(tint,sqrt(tint),.4);
-    float low=1.-smoothstep(.0,.38,localP.y);
-    vec3 transmitted=through*atten;
-    c=mix(c*.75,transmitted*1.14+tint*.14,.48);
-    c+=mix(.64,.94,smoothstep(0.,.22,localP.z))*beads*vec3(.74,.97,.95);
-    c+=glow*low*.42;
-    c+=skyTint*glow*pow(1.-ndv,1.4)*.68;
-    c+=glints(n,v,.45);
-    c+=(.056+.18*belly)*sqrt(tint)*skyTint;
-    c+=mix(vec3(.02,.04,.03),vec3(.38,.47,.42),rim)*skyTint;
-    spec+=sky(R)*(.018+.16*rim)+glints(n,v,.76)*lightTint;
+    float inner=1.-rim;
+    float crest=smoothstep(.72,1.17,localP.y);
+    vec3 trans=through*exp(-vec3(.72,.19,.28)*thickness);
+    vec3 scatter=mix(vec3(.42,.7,.64),tint,.51)*skyTint;
+    float organ=1.-smoothstep(.15,.61,length((localP-vec3(0.,.48,.06))*vec3(1.,1.47,1.)));
+    c=trans*(.71+.29*inner)+scatter*(.045+.128*belly+.075*crest);
+    c+=vec3(.25,.42,.33)*inner*organ*.42;
+    c+=beads*vec3(.34,.54,.47)*skyTint;
+    c+=scatter*pow(1.-ndv,2.4)*.87;
+    c+=sky(R)*(.015+.1*rim)*skyTint;
+    spec=glints(n,v,.41)*lightTint+vec3(.32,.39,.34)*pow(rim,4.);
   #endif
   #ifdef TERRAIN
-    if(isCover>.5) {
-      float lip=1.14+.29*sin(P.x*1.5)+.098*cos(P.x*2.7)-.106*P.x*P.x;
-      float line=min(lip-P.z,P.y-.63);
-      vec3 grass=mix(vec3(.29,.718,.135),vec3(.45,.91,.238),noise(P.xz*1.44));
-      vec3 beach=mix(vec3(1.,.673,.375),vec3(1.,.854,.583),smoothstep(.05,.62,P.y));
-      vec3 plain=mix(beach,grass,smoothstep(-.035,.028,line));
-      plain+=.081*(1.-smoothstep(.018,.07,abs(line)));
-      c=plain*(.53*skyTint+.72*lightTint*lambert*(.18+.82*vis));
-    }
-    float grains=smoothstep(.814,.917,noise(P.xz*14.8));
-    c+=grains*vec3(.14,.096,.034);
-    float rings=smoothstep(.015,.13,abs(P.y-sea-.235));
-    c*=.86+.14*rings;
-    c+=.027*(noise(P.xz*3.4)-.5);
-    float band=1.-smoothstep(.0,.13,abs(P.y-sea-.16));
-    c+=vec3(.17,.09,.065)*band;
-    c+=vec3(.135,.09,.025)*pow(1.-sat(n.y),2.);
+    float beach=1.-smoothstep(sea-.18,sea+.2,P.y);
+    float wall=1.-smoothstep(.58,.91,n.y);
+    float patches=noise(P.xz*.59);
+    vec2 off=vec2(patches,noise(P.zx*.73))-.5;
+    vec2 bed=mat2(.959,.284,-.284,.959)*(P.xz+off*.74+P.y*vec2(.36,.24));
+    vec3 sand=fiber(bed*.273,vec2(0.,0.));
+    vec3 grass=mix(fiber(bed*.317,vec2(1.,0.)),fiber((P.zx+off)*.47,vec2(1.,0.)),.37);
+    vec3 stone=fiber((bed+P.y*.28)*.231,vec2(0.,1.));
+    vec3 dirt=mix(fiber(bed*.257,vec2(1.,1.)),sand,.35*patches+.22);
+    vec4 w=max(strata,vec4(0.));
+    vec3 detail=sand*w.x+grass*w.y+stone*w.z+dirt*w.w;
+    detail=mix(detail,sand,beach*.73);
+    // The stone beds remain part of the refracted scene. Broader, dark seams
+    // mark the seabed and recede under the surface absorption term.
+    float submerged=1.-smoothstep(-.21,.08,P.y-sea);
+    float reef=smoothstep(.32,.77,patches+.09*noise(P.xz*3.7));
+    detail=mix(detail,stone*mix(vec3(.68,.81,.77),vec3(.42,.58,.34),patches),submerged*(.29+.68*reef));
+    detail=mix(detail,stone,wall*.92);
+    float light=dot(detail,vec3(.27,.57,.16));
+    float luma=dot(tint,vec3(.27,.57,.16));
+    float grain=sat(.5+1.98*(light-.195));
+    vec3 tex=mix(tint,detail*(.93+luma*2.),.52);
+    tex=mix(tex,vec3(.84,.90,.94)*(.72+grain*.55),smoothstep(.5,.68,luma)*.79);
+    tex*=.695+grain*.54+patches*.151;
+    float damp=max(rain*.73,1.-smoothstep(.05,.48,P.y-sea));
+    float puddle=damp*smoothstep(.40,.72,patches+.1*grain)*smoothstep(.73,.96,n.y);
+    tint=tex*(1.-damp*.24);
+    vec3 lightbed=.46*skyTint*wrap+.93*lightTint*lambert*(.10+.90*vis);
+    c=tint*lightbed*(.84+.19*vis);
+    vec2 ripples=vec2(noise(P.xz*vec2(8.,19.)+uTime*.59),noise(P.zx*13.-uTime*.56))-.5;
+    vec3 wetN=normalize(n+vec3(ripples.x,0.,ripples.y)*.23);
+    float wetSpec=pow(sat(dot(normalize(eye+sunDir),wetN)),75.);
+    spec=skyTint*vec3(.74,.87,.96)*puddle*(.064+.23*rim+.076*rain)
+      +lightTint*wetSpec*damp*vis*(.088+.164*grain);
+    c*=.95+.05*smoothstep(.02,.15,abs(P.y-sea-.12));
   #endif
   if(coat>1.05)c+=Albedo*(coat-1.)*1.65;
   float glowFire=0.;
@@ -211,12 +263,20 @@ void main() {
   c+=firePower*vec3(1.,.38,.1)*min(glowFire,.98)*(.22+tint);
   c+=lampPower*vec3(.82,.75,.44)*pow(max(0.,1.-distance(P,lampPos)*.216),2.)*(.22+tint);
   c=air(c+spec+flash,P);
+  c=mix(vec3(dot(c,vec3(.27,.57,.16))),c,.891);
   gl_FragColor=vec4(c,alpha);
 ${output}}
 `
 
 export class Palette {
+  private soil = new T.TextureLoader().load(soilAtlas)
+  constructor() {
+    this.soil.flipY = false
+    this.soil.colorSpace = T.SRGBColorSpace
+    this.soil.anisotropy = 2
+  }
   shared = {
+    soilAtlas: { value: this.soil },
     isCover: { value: 0 },
     cave: { value: 0 },
     uTime: { value: 0 },
@@ -278,7 +338,8 @@ export class Palette {
   }
 }
 const waterFrag = `${shared}
-uniform sampler2D field;
+uniform sampler2D field,glass;
+uniform vec3 eye;
 uniform float title;
 varying vec3 P;
 float terrain(vec2 xy) {
@@ -296,35 +357,51 @@ float caustic(vec2 x,float t) {
 void main() {
   vec2 uv=gl_FragCoord.xy/screen;
   vec2 p=P.xz;
-  float t=uTime*(.57+roughSea*.62);
-  float wave=noise(p*1.32+vec2(t*.47,0.))*.62+noise(p*.94-vec2(.33,t*.41))*.38;
-  float d=max(0.,sea-terrain(p+.076*vec2(sin(3.7*p.y+t),cos(p.x*3.93-t)))+.14*(wave-.5));
-  vec3 deep=mix(vec3(.022,.42,.797),vec3(.024,.62,.842),noise(p*.16+t*.053));
-  vec3 lagoon=mix(vec3(.03,.79,.77),vec3(.31,.94,.88),wave);
-  vec3 c=mix(vec3(.76,1.,.90),lagoon,smoothstep(.0,.72,d));
-  c=mix(c,deep,smoothstep(.47,2.55,d));
-  vec2 q=vec2(p.x,p.y*1.5);
-  float bands=caustic(p*1.45,t)*.52+caustic(p*.88,-t*.62)*.48;
-  c+=vec3(.32,.27,.16)*bands*(1.-smoothstep(.36,2.5,d))*(.24+.76*wave);
-  c+=.073*(wave-.52)+.052*smoothstep(.76,.9,wave);
-  float surf=.049*sin(t*2.+p.x*1.45+p.y*.56)+.086*(wave-.48);
-  float white=1.-smoothstep(.018,.074,abs(d-.081+surf));
-  float second=1.-smoothstep(.014,.047,abs(d-.26+surf*.96));
-  float foam=white*1.16+second*smoothstep(.31,.72,wave)*.74;
-  foam+=smoothstep(.77,.89,noise(q*12.-t*.86))*(1.-smoothstep(.02,.36,d));
-  float flicker=sin(q.y*6.+wave*7.1+t+p.x*.48)*.5+.5;
-  float glint=smoothstep(.955,.999,flicker)*smoothstep(.67,.89,noise(q*2.4+t*.12));
-  if(roughSea>.96){
-    vec2 crest=vec2(.47*q.x+q.y*.83-.41*t,q.y*3.-q.x*1.22+t*.58);
-    float whitecap=smoothstep(.787,.934,noise(crest))*smoothstep(.19,.73,d);
-    c=mix(c*.83,vec3(.68,.944,1.),whitecap*.66);
+  float t=uTime*(.72+roughSea*.53);
+  float chop=1.+roughSea*.68;
+  vec2 ocean=vec2(.94*p.x-.33*p.y,.33*p.x+.94*p.y);
+  float swell=noise(ocean*vec2(.86,1.26)+vec2(.25,-.31)*t);
+  // Reduce sub-pixel glitter as the camera pulls up to the archipelago view.
+  float farView=smoothstep(.024,.103,max(length(dFdx(p)),length(dFdy(p))));
+  float broad=noise(ocean*vec2(.161,.249)+vec2(.06,-.09)*t);
+  vec2 q=ocean*vec2(1.23,3.08)+swell*.77;
+  float a=noise(q+vec2(.46,-.83)*t);
+  float b=noise(q*1.8+vec2(-.75,.47)*t);
+  float l=noise(q*3.94+vec2(t,-.5*t));
+  float d=max(.0,sea-terrain(p+.073*vec2(a-.5,swell-.5))+.126*(swell-.5));
+  vec2 rip=vec2(a+b*.51-.75,b+l*.63-.81)*chop*(1.-.52*farView);
+  vec3 n=normalize(vec3(.219*rip.x,1.,.266*rip.y));
+  float fres=pow(1.-sat(dot(n,eye)),3.);
+  vec2 shift=(mat3(viewMatrix)*vec3(rip.x,0.,rip.y)).xy;
+  vec3 bottom=texture2D(glass,clamp(uv+shift*(.004+.011*smoothstep(.07,1.3,d)),.002,.998)).rgb;
+  float nets=caustic(p*1.34,t*.66)*.68+caustic(p*.83,-t*.47)*.32;
+  float shadow=.8+.2*shade(P,n);
+  bottom*=.78+.22*swell+nets*.49*shadow*(1.-farView*.69);
+  float turb=smoothstep(.14,.91,broad*.74+swell*.29+.07*a);
+  vec3 deep=mix(vec3(.004,.018,.029),vec3(.012,.067,.079),turb);
+  vec3 jade=mix(vec3(.019,.142,.122),vec3(.055,.282,.249),turb);
+  vec3 medium=mix(jade,deep,smoothstep(.31,2.39,d));
+  vec3 path=exp(-vec3(1.86,.99,.91)*d);
+  path*=1.-smoothstep(1.2,2.48,d);
+  vec3 skyLight=mix(skyTint,lightTint,.25);
+  vec3 c=path*bottom+(1.-path)*medium*skyLight*shadow;
+  vec3 reflection=vec3(.39,.54,.61)*skyLight;
+  float horizon=smoothstep(.48,1.,uv.y);
+  c=mix(c,reflection,sat(.028+.129*horizon+.46*fres+.086*(a-.5)*(1.-.86*farView)));
+  float foamNoise=clamp(l*.62+b*.34+swell*.24,0.,1.);
+  float curl=.101+.081*sin(t*1.39+p.x*1.46+p.y*.49+swell*1.8)+.11*(swell-.45);
+  float lace=1.-smoothstep(.017,.105,abs(d-curl));
+  float strip=1.-smoothstep(.016,.061,abs(d-.177-curl*.86));
+  float foam=(lace+.57*strip)*smoothstep(.25,.89,foamNoise);
+  foam+=smoothstep(.68,.94,foamNoise)*(1.-smoothstep(.0,.59,d))*.76;
+  float spar=pow(sat(dot(n,normalize(eye+sunDir))),214.)*smoothstep(.17,.86,broad+.18*a);
+  float flicker=smoothstep(.78,.977,l)*smoothstep(.64,.94,a);
+  c+=vec3(1.,.898,.699)*lightTint*(spar*.232+flicker*.41)*shadow*(1.-.93*farView);
+  if(roughSea>.68){
+    float crest=noise(q*.78+vec2(-.63,.96)*t);
+    foam+=smoothstep(.73,.96,crest)*smoothstep(.45,1.,d)*roughSea*.69;
   }
-  float edge=smoothstep(.65,1.,uv.y);
-  c=mix(c,vec3(.57,.95,1.),edge*(.21+.45*title));
-  c=mix(c,vec3(.59,.956,1.),title*(1.-smoothstep(.08,.55,uv.x))*.56);
-  c=mix(c,vec3(.96,1.,1.),sat(foam+glint*.84));
-  c*=mix(skyTint,lightTint,.3)*(.74+.26*shade(P,vec3(0,1,0)));
-  c+=vec3(.05,.16,.27)*darkness;
+  c=mix(c,vec3(.83,.89,.85)*skyLight*shadow,sat(foam*.89));
   c=air(c,P);
   gl_FragColor=vec4(c,1.);
 ${output}}

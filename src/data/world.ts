@@ -1,4 +1,5 @@
 import type { Bag } from './catalog'
+import { marks } from './charts'
 export const tune = {
   minuteRate: 2.1,
   walk: 3.56,
@@ -10,7 +11,7 @@ export const tune = {
   extraPack: 24,
   safe: 6.6,
   reach: 2.15,
-  saveVersion: 2,
+  saveVersion: 3,
   history: 80,
   awake: { food: 3.21, water: 3.74, tired: 3.74, mind: 0.97 },
   rest: { food: 1.43, water: 1.65, tired: -9.3, mind: -7.2 },
@@ -35,7 +36,7 @@ export const tune = {
 }
 export const weatherNames = ['晴', '雨', '寒潮', '风暴']
 export const weatherOffset = [0, -5, -13, -9]
-export const skyStyles = ['自然', '蜜桃', '薄荷', '暮蓝']
+export const skyStyles = ['自然', '落日', '海雾', '暮蓝']
 export type Resource = {
   name: string
   yield: Bag
@@ -62,17 +63,17 @@ function resource(
 }
 export const nodes: Record<string, Resource> = {
   drift: resource('漂流木', 1, { wood: 3 }, 12, 5, 3, '', 'axe'),
-  palm: resource('椰露树', 1, { dew: 3 }, 14, 6, 3, '', 'axe', 0.47),
+  palm: resource('椰树', 1, { dew: 3 }, 14, 6, 3, '', 'axe', 0.47),
   shell: resource('虹贝滩', 1, { shell: 2 }, 9, 5, 3),
-  stone: resource('蓝胶岩', 1, { stone: 3 }, 15, 7, 3, '', 'pick'),
+  stone: resource('燧石堆', 1, { stone: 3 }, 15, 7, 3, '', 'pick'),
   shoal: resource('浅滩鱼群', 1, { fish: 2 }, 26, 7, 2, '', 'spear', 0.2),
   mint: resource('薄荷丛', 2, { mint: 3 }, 11, 5, 3),
   herb: resource('银叶药草', 2, { herb: 3 }, 14, 7, 2),
   vine: resource('垂丝藤', 2, { vine: 4 }, 16, 6, 3, '', 'axe'),
-  root: resource('蜜薯苗', 2, { root: 3 }, 15, 8, 3),
+  root: resource('野薯苗', 2, { root: 3 }, 15, 8, 3),
   cedar: resource('年轮古木', 3, { hard: 3 }, 31, 11, 3, 'axe', '', 0.63),
   sap: resource('琥珀木', 3, { resin: 2 }, 24, 10, 3, 'axe', '', 0.52),
-  berry: resource('星蜜树', 3, { fruit: 2 }, 19, 12, 2, '', '', 0.47),
+  berry: resource('浆果丛', 3, { fruit: 2 }, 19, 12, 2, '', '', 0.47),
   crystal: resource('星晶簇', 4, { star: 2 }, 27, 14, 2, 'pick', '', 0.56),
   ore: resource('雾银脉', 4, { ore: 3 }, 33, 12, 2, 'pick'),
   relic: resource('残缺刻盘', 4, { piece: 2 }, 29, 14, 2, 'pick'),
@@ -149,7 +150,7 @@ export const builds: Record<string, Building> = {
     benefit: '每只大箱提供 100 点仓储。',
   },
   fence: {
-    name: '奶糖围栏',
+    name: '木桩围栏',
     icon: 'fence',
     cost: { wood: 2 },
     minutes: 14,
@@ -209,7 +210,7 @@ export const enemies: Record<
   }
 > = {
   crab: {
-    name: '泡钳蟹',
+    name: '礁岸蟹',
     hp: 43,
     power: 11,
     reach: 1.6,
@@ -221,7 +222,7 @@ export const enemies: Record<
     tip: '先横移再双钳夹击。后退一步，等它落空。',
   },
   puff: {
-    name: '雾绒灯',
+    name: '刺水母',
     hp: 52,
     power: 12,
     reach: 5.8,
@@ -233,7 +234,7 @@ export const enemies: Record<
     tip: '会保持距离，向预瞄位置发射光泡。侧移躲开。',
   },
   thorn: {
-    name: '刺莓兽',
+    name: '野猪',
     hp: 79,
     power: 16,
     reach: 4.14,
@@ -274,7 +275,7 @@ export const spirits: Record<
     food: 'mint',
     request: { herb: 2 },
     story: '“上次下雨，窝里的小苗都着凉了。能不能帮我找两片银叶？”',
-    reward: '赠送星蜜软糖配方。二级后每天帮忙照料一次花圃。',
+    reward: '赠送风干果片配方。二级后每天帮忙照料一次花圃。',
     thanks: '新叶在它头顶展开，露出一张带果香的食谱。',
   },
   pearl: {
@@ -288,10 +289,19 @@ export const spirits: Record<
 }
 export const legacyNames = ['从零出发', '漂流补给', '潮团的虹贝', '航行者背架']
 export const extras: Record<string, string> = {
-  hut: '樱桃奶冻屋',
+  ...marks,
+  tarn: '记录筒',
+  pine: '风松',
+  ashTree: '焦木',
+  reed: '盐芦',
+  column: '节理岩',
+  ice: '浮冰',
+  skeleton: '残船肋骨',
+  kelp: '海带',
+  hut: '防雨棚',
   dock: '海边栈道',
-  boat: '果冻帆船',
-  rock: '圆糖石',
+  boat: '远洋帆船',
+  rock: '海蚀岩',
   geode: '洞窟岩柱',
   coral: '红珊瑚',
   flowers: '海盐小花',
@@ -304,7 +314,7 @@ export const extras: Record<string, string> = {
   bridge: '漂木桥',
   broken: '断桥桩',
   lift: '缆绳架',
-  ruan: '软软',
+  ruan: '潮生体',
   tuan: '潮团',
   sprig: '绒芽',
   pearl: '铃珠',

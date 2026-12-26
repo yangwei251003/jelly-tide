@@ -1,5 +1,17 @@
 import { clamp, step, dist, point, FixedClock, type Point } from '../core/math'
-import { type Placed, type World, log, near, learn, atCamp, findBy } from './state'
+import { hazardAt } from './climate'
+import { investigate, claim } from './voyage'
+import {
+  exploring,
+  activeFriends,
+  type Placed,
+  type World,
+  log,
+  near,
+  learn,
+  atCamp,
+  findBy,
+} from './state'
 import { regions, regionAt, home, postcards } from '../data/regions'
 import { assetName, nodes, tune, spirits } from '../data/world'
 import { type Event, type Send, type Result, no, yes } from './events'
@@ -24,6 +36,8 @@ import {
 } from './actions'
 
 export type Command =
+  | { cmd: 'survey'; id: string; answer?: number }
+  | { cmd: 'claim' }
   | {
       cmd:
         | 'collect'
@@ -96,7 +110,7 @@ export class Game {
   }
   act(c: Command): Result {
     const { w, send } = this
-    if (w.mode !== 'survival' || (w.ending && c.cmd !== 'continue')) return no('现在不能这样做')
+    if (!exploring(w) || (w.ending && c.cmd !== 'continue')) return no('现在不能这样做')
     const o = 'id' in c ? findBy(w, c.id) : null
     const enemyNearby = threat(w)
     if (
@@ -119,7 +133,21 @@ export class Game {
       ].includes(c.cmd)
     )
       return no('先脱离战斗，再安心行动')
+    if (
+      w.atlas.current &&
+      ['gate', 'ship', 'signal', 'read', 'ring', 'build', 'review', 'sleep', 'watch'].includes(c.cmd)
+    )
+      return no('先回到泊舟岛')
+    if (
+      w.mode === 'creative' &&
+      ['build', 'upgrade', 'salvage', 'watch', 'review', 'sleep', 'service'].includes(c.cmd)
+    )
+      return no('切到造岛工具即可布置营地')
     switch (c.cmd) {
+      case 'survey':
+        return investigate(w, c.id, c.answer, send)
+      case 'claim':
+        return claim(w)
       case 'attack':
         return attack(w, send, c.target)
       case 'dodge':
@@ -199,7 +227,7 @@ export class Game {
   }
   walkTo(target: Point, id = ''): Result {
     this.cancelPath()
-    if (this.w.mode !== 'survival') return no('')
+    if (!exploring(this.w)) return no('')
     const range = id ? 1.78 : 0.38
     if (dist(target, this.w.player) <= range) {
       this.arrived = id
@@ -213,28 +241,31 @@ export class Game {
   }
   private scan() {
     const { w } = this
-    if (w.mode !== 'survival') return
+    if (!exploring(w)) return
     const area = regionAt(w.player)
-    const note = postcards[area]
-    if (!w.scenes.includes(note.id)) {
-      learn(w.scenes, note.id)
-      log(w, `拾到一页手记 · ${note.title}。${note.text}`)
-    }
-    if (!w.book.areas.includes(area)) {
-      learn(w.book.areas, area)
-      log(w, `新发现 · ${regions[area].name}。${regions[area].summary}`)
-      this.send({ type: 'notice', text: `${regions[area].name} · 手记里多了一页拾遗`, cue: 'bubble' })
-    }
-    if (this.lastArea !== area) {
-      this.lastArea = area
-      this.send({ type: 'change', what: 'hud' })
+    if (!w.atlas.current) {
+      learn(w.atlas.homeZones, area)
+      const note = postcards[area]
+      if (!w.scenes.includes(note.id)) {
+        learn(w.scenes, note.id)
+        log(w, `拾到一页手记 · ${note.title}。${note.text}`)
+      }
+      if (!w.book.areas.includes(area)) {
+        learn(w.book.areas, area)
+        log(w, `新发现 · ${regions[area].name}。${regions[area].summary}`)
+        this.send({ type: 'notice', text: `${regions[area].name} · 手记里多了一页拾遗`, cue: 'bubble' })
+      }
+      if (this.lastArea !== area) {
+        this.lastArea = area
+        this.send({ type: 'change', what: 'hud' })
+      }
     }
     for (const o of this.options)
       if (near(w, o, w.weather === 3 ? 3.54 : 5.28)) {
         learn(w.known, o.id)
         if (nodes[o.kind]) learn(w.book.nodes, o.kind)
       }
-    for (const f of w.friends)
+    for (const f of activeFriends(w))
       if (near(w, f, 3.81)) {
         f.met = true
         learn(w.book.creatures, f.id)
@@ -316,7 +347,8 @@ export class Game {
       (p.attack > 0 ? 0.44 : 1) *
       (1 - clamp((s.tired - 66) / 90, 0, 0.385)) *
       (s.water < 17 ? 0.75 : 1) *
-      (w.weather === 3 ? 0.91 : 1)
+      (w.weather === 3 ? 0.91 : 1) *
+      (w.mode === 'survival' && hazardAt(w) === '泥沼' ? 0.61 : 1)
     if (this.path.length) speed = Math.min(speed, dist(p, this.path[0]) / step)
     if (stepTo(w, p, v.x * speed * step, v.z * speed * step) && dist(p, this.prev) > 0.00012) {
       if (w.lesson === 0 && dist(p, home) > 0.355) this.lesson(1)
@@ -334,7 +366,7 @@ export class Game {
   }
   tick() {
     const { w } = this
-    if (w.mode !== 'survival' || w.ending || this.rescues !== w.rescueCount) return
+    if (!exploring(w) || w.ending || this.rescues !== w.rescueCount) return
     this.prev.x = w.player.x
     this.prev.z = w.player.z
     this.move()
@@ -352,6 +384,6 @@ export class Game {
     this.tickClock.rest = 0
   }
   update(dt: number, active = true) {
-    return this.tickClock.update(dt, active && this.w.mode === 'survival', () => this.tick())
+    return this.tickClock.update(dt, active && exploring(this.w), () => this.tick())
   }
 }

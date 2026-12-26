@@ -1,9 +1,19 @@
-import { zlibSync, unzlibSync, strToU8, strFromU8 } from 'fflate'
+import { expand, maxFile, maxSamples, retrieve, stageSnapshot, snapshotKeys, type Store } from './snapshots'
 import { items, vitals, weaponStats, type Bag } from '../data/catalog'
 import { builds, library, tune, nodes, enemies, spirits } from '../data/world'
 import { pass } from './navigation'
-import { N, extent } from './terrain'
-import { type Archive, type World, type Placed, type Book, newArchive, makeWorld, learn } from './state'
+import { charts, cacheId, goalId } from '../data/charts'
+import { N, extent, soils } from './terrain'
+import {
+  type Archive,
+  type World,
+  type Placed,
+  type Book,
+  blankAtlas,
+  newArchive,
+  makeWorld,
+  learn,
+} from './state'
 import { clamp } from '../core/math'
 export const prefix = 'jelly.tide.v2.'
 export const slots = 6
@@ -112,6 +122,17 @@ export function migrate(value: unknown) {
     if (plain(value.editor)) value.editor.redo ??= []
     value.saveVersion = 2
   }
+  if (value.saveVersion === 2) {
+    if (!value.atlas) {
+      const a = blankAtlas(value.mode === 'survival')
+      if (value.mode === 'survival' && plain(value.book) && Array.isArray(value.book.areas))
+        a.homeZones = [...value.book.areas]
+      a.baseWeather = Number(value.weather)
+      value.atlas = a
+    }
+    if (plain(value.editor)) value.editor.exploring ??= false
+    value.saveVersion = 3
+  }
   if (Array.isArray(value.objects)) {
     // The first island plans marked broken piers with a single bell.
     for (const o of value.objects) {
@@ -131,7 +152,93 @@ export function migrate(value: unknown) {
   )
   return value as unknown as World
 }
+function validAtlas(w: World) {
+  const a = w.atlas
+  const available = (id: number) => integer(id, 0, charts.length - 1)
+  const unique = (s: number[]) => Array.isArray(s) && s.length === new Set(s).size
+  ensure(
+    available(a.current) && integer(a.baseWeather, 0, 3) && integer(a.carryUntil) && inventory(a.supplies),
+    '航线参数无效',
+  )
+  ensure(
+    list(a.visited, charts.length, available) && a.visited.includes(a.current) && unique(a.visited),
+    '到访记录无效',
+  )
+  ensure(list(a.homeZones, 6, (i) => integer(i, 0, 5)) && unique(a.homeZones), '营地探索记录无效')
+  ensure(
+    list(a.found, charts.length, (i) => available(i) && i > 0 && a.visited.includes(i)) && unique(a.found),
+    '遗物记录无效',
+  )
+  ensure(
+    Array.isArray(a.steps) &&
+      a.steps.length === charts.length &&
+      a.steps.every((n, i) => integer(n, 0, charts[i].jobs.length) && (!n || a.visited.includes(i))),
+    '航行任务无效',
+  )
+  const ids = a.maps.map((m) => m.id)
+  let samples = 0
+  for (const island of [w.editor, ...a.maps]) {
+    for (const edits of [island.undo, island.redo]) {
+      ensure(Array.isArray(edits) && edits.length <= tune.history, '编辑记录无效')
+      for (const edit of edits) samples += edit.cells?.length ?? 0
+    }
+  }
+  ensure(samples <= maxSamples, '地图的编辑历史过长，请先导出备份')
+  ensure(
+    unique(ids) &&
+      !ids.includes(a.current) &&
+      ids.every(available) &&
+      a.visited.every((i) => i === a.current || ids.includes(i)),
+    '分岛缓存和当前位置冲突',
+  )
+  if (w.mode === 'survival') {
+    ensure(
+      !w.editor.exploring &&
+        a.visited.every((i) => {
+          const f = charts[i].from
+          return !f || a.steps[f] === charts[f].jobs.length
+        }),
+      '航线前置记录无效',
+    )
+  }
+  for (const m of a.maps) {
+    if (m.sky !== undefined)
+      ensure(
+        w.mode === 'creative' &&
+          m.sky &&
+          integer(m.sky.weather, 0, 3) &&
+          bounded(m.sky.time, 0, 1439) &&
+          integer(m.sky.sky, 0, 3) &&
+          typeof m.sky.active === 'boolean',
+        '分岛天气参数无效',
+      )
+    ensure(
+      Array.isArray(m.undo) &&
+        Array.isArray(m.redo) &&
+        Array.isArray(m.known) &&
+        (!m.ground || typeof m.ground === 'object'),
+      '分岛缓存无效',
+    )
+    // The actor and global story are shared. Validate each island's own ID space,
+    // geometry and command history; an unedited grid is deterministic on landing.
+    validateWorld(
+      {
+        ...w,
+        objects: m.objects,
+        enemies: m.enemies,
+        known: m.known,
+        ground: m.ground ?? w.ground,
+        atlas: { ...a, maps: [], current: m.id },
+        editor: { ...w.editor, undo: m.undo, redo: m.redo },
+      },
+      true,
+    )
+  }
+}
 export function validate(w: World) {
+  return validateWorld(w, false)
+}
+function validateWorld(w: World, parked: boolean) {
   example ??= makeWorld('survival', 562)
   ensure(shape(w, example), '存档缺少必要的世界或角色字段')
   ensure(
@@ -151,6 +258,7 @@ export function validate(w: World) {
       integer(w.lesson, 0, 5),
     '时间或天气无效',
   )
+  if (!parked) validAtlas(w)
   const p = w.player
   ensure(
     coordinate(p) &&
@@ -186,7 +294,7 @@ export function validate(w: World) {
   ensure(
     g.paint.length === N * N &&
       g.height.length === N * N &&
-      g.paint.every((v) => integer(v, 0, 5)) &&
+      g.paint.every((v) => integer(v, 0, soils.length - 1)) &&
       g.height.every((v) => bounded(v, -4, 7)) &&
       bounded(g.sea, -2, 3) &&
       integer(g.revision),
@@ -283,20 +391,35 @@ export function validate(w: World) {
   }
   if (w.mode === 'survival') {
     const map = new Map(w.objects.map((o) => [o.id, o.kind]))
-    for (const o of example.objects) {
-      if (o.id.startsWith('reef') || o.id.startsWith('flora')) continue
-      ensure(map.get(o.id) === o.kind, '关键地标或资源点缺失')
+    if (w.atlas.current) {
+      const c = charts[w.atlas.current]
+      ensure(
+        map.get('landing') === 'post' &&
+          map.get(cacheId) === 'tarn' &&
+          c.jobs.every((j, n) => map.get(goalId(n)) === j.kind),
+        '外岛地标缺失',
+      )
+      ensure(
+        c.creatures.every(([, k], n) => w.enemies.some((e) => e.kind === k && e.id === `sentry-${n}`)) &&
+          w.friends.length === 3,
+        '外岛生物缺失',
+      )
+    } else {
+      for (const o of example.objects) {
+        if (o.id.startsWith('reef') || o.id.startsWith('flora')) continue
+        ensure(map.get(o.id) === o.kind, '关键地标或资源点缺失')
+      }
+      ensure(
+        w.friends.length === 3 &&
+          example.enemies.every((a) => w.enemies.some((e) => e.id === a.id && e.kind === a.kind)),
+        '缺少关键生物',
+      )
     }
-    ensure(
-      w.friends.length === 3 &&
-        example.enemies.every((a) => w.enemies.some((e) => e.id === a.id && e.kind === a.kind)),
-      '缺少关键生物',
-    )
     ensure(
       w.objects.every((o) => !nodes[o.kind] || o.stock > 0 || o.next > 0),
       '有资源点缺少再生时间',
     )
-    ensure(pass(w, w.player) && p.stats.hp > 0, '角色位置不可达或生命数据无效')
+    ensure((parked || pass(w, w.player)) && p.stats.hp > 0, '角色位置不可达或生命数据无效')
     ensure(!w.ending || w.book.endings.includes(w.ending), '结局记录不一致')
     ensure(!w.gates[2] || (w.gates[1] && w.read), '高地的解锁记录不完整')
     ensure(!w.gates[1] || w.gates[0], '洞窟的解锁记录不完整')
@@ -304,7 +427,9 @@ export function validate(w: World) {
     ensure(e.undo.length + e.redo.length === 0, '生存档不能包含地形编辑历史')
   } else
     ensure(
-      w.enemies.length === 0 && w.friends.length === 0 && !w.ending && !w.follower,
+      (!w.ending || w.book.endings.includes(w.ending)) &&
+        w.enemies.every((e) => !e.raid) &&
+        [0, 3].includes(w.friends.length),
       '创造模式的生物或结局记录异常',
     )
   ensure(
@@ -329,8 +454,8 @@ export function validate(w: World) {
             integer(c.i, 0, N * N - 1) &&
             bounded(c.before, -4, 7) &&
             bounded(c.after, -4, 7) &&
-            integer(c.soil, 0, 5) &&
-            integer(c.newSoil, 0, 5),
+            integer(c.soil, 0, soils.length - 1) &&
+            integer(c.newSoil, 0, soils.length - 1),
         ),
       )
     if (h.sea) ensure(h.sea.length === 2 && list(h.sea, 2, (n) => bounded(n, -2, 3)))
@@ -353,27 +478,31 @@ export function validate(w: World) {
   return w
 }
 export function decode(json: string) {
-  ensure(json.length < 16000000, '地图文件过大')
+  ensure(json.length < maxFile, '地图文件过大')
   let data: unknown
   try {
     data = JSON.parse(json)
   } catch {
     throw new Error('无法读取 JSON，文件可能已损坏')
   }
+  expand(data as World)
   checkNumbers(data)
   return validate(migrate(data))
 }
-const pack = (s: string) => {
-  const data = zlibSync(strToU8(s), { level: 3 })
-  let b = ''
-  for (let i = 0; i < data.length; i += 8192) b += String.fromCharCode(...data.subarray(i, i + 8192))
-  return `z${btoa(b)}`
-}
-const unpack = (s: string) =>
-  s.startsWith('z') ? strFromU8(unzlibSync(Uint8Array.from(atob(s.slice(1)), (c) => c.charCodeAt(0)))) : s
-type StorageAPI = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
 export class Shelf {
-  constructor(private db: StorageAPI) {}
+  private latest?: { id: string; raw: string; pieces: [string, string | null][] }
+  constructor(private db: Store) {}
+  private remember(id: string, raw: string) {
+    this.latest = { id, raw, pieces: snapshotKeys(id, raw).map((k) => [k, this.db.getItem(k)]) }
+  }
+  private matches(id: string, raw: string) {
+    const saved = this.latest
+    return (
+      saved?.id === id &&
+      saved.raw === raw &&
+      saved.pieces.every(([k, v]) => v != null && this.db.getItem(k) === v)
+    )
+  }
   read(slot: number) {
     const id = prefix + slot
     let issue = ''
@@ -381,7 +510,8 @@ export class Shelf {
       try {
         const raw = this.db.getItem(id + suffix)
         if (!raw) continue
-        const world = decode(unpack(raw))
+        const world = decode(retrieve(this.db, id, raw))
+        if (!suffix) this.remember(id, raw)
         return { world, issue: suffix ? '主存档异常，已从最近有效副本恢复。' : '' }
       } catch (e) {
         issue = errorText(e)
@@ -394,24 +524,36 @@ export class Shelf {
     validate(w)
     const id = prefix + slot,
       pending = `${id}.pending`,
-      raw = pack(JSON.stringify(w))
-    const old = this.db.getItem(id)
+      copy = `${id}.bak`
+    const old = this.db.getItem(id),
+      backup = this.db.getItem(copy)
+    let staged: ReturnType<typeof stageSnapshot> | undefined
+    let committed = false
     try {
+      staged = stageSnapshot(this.db, id, w, old, backup)
+      const { raw } = staged
       this.db.setItem(pending, raw)
       ensure(this.db.getItem(pending) === raw, '临时写入失败')
       let good = false
-      if (old)
+      if (old && old !== raw)
         try {
-          decode(unpack(old))
+          if (!this.matches(id, old)) decode(retrieve(this.db, id, old))
           good = true
         } catch {
           good = false
         }
-      if (good && old !== raw) this.db.setItem(`${id}.bak`, old!)
-      else if (this.db.getItem(`${id}.bak`) === null) this.db.setItem(`${id}.bak`, raw)
+      if (good) this.db.setItem(copy, old!)
+      else if (!backup) this.db.setItem(copy, raw)
       this.db.setItem(id, raw)
+      committed = true
+      this.remember(id, raw)
+      staged.clean(raw, this.db.getItem(copy))
       this.db.setItem(`${prefix}last`, String(slot))
     } catch {
+      if (!committed) {
+        if (!backup && staged && this.db.getItem(copy) === staged.raw) this.db.removeItem(copy)
+        staged?.rollback()
+      }
       throw new Error('本机空间不足或浏览器禁止保存，请导出 JSON 备份')
     } finally {
       this.db.removeItem(pending)

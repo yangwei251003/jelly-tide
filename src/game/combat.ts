@@ -1,8 +1,8 @@
 import { type Point, point, dist, step, clamp, nextRandom } from '../core/math'
 import { enemies, tune } from '../data/world'
 import { weaponStats, add, bagText } from '../data/catalog'
-import { home, regionAt } from '../data/regions'
-import { type World, type Enemy, atCamp, log, learn } from './state'
+import { regionAt } from '../data/regions'
+import { type World, type Enemy, protectedAt, log, learn } from './state'
 import { stepTo, segment } from './navigation'
 import { room } from './actions'
 import { applyState, rescue, wear, dark } from './time'
@@ -23,7 +23,7 @@ export function attack(w: World, send: Send, aim?: Point) {
   if (p.weapon !== 'hand' && !p.tools[p.weapon]) p.weapon = 'hand'
   const k = p.weapon,
     g = weaponStats[k]
-  if (k === 'bow' && !p.bag.ammo) return no('没有凝胶弹，制作弹药或切换武器')
+  if (k === 'bow' && !p.bag.ammo) return no('没有石箭，制作弹药或切换武器')
   let target: Point | undefined = aim
   if (!target) {
     const closest = w.enemies
@@ -32,7 +32,7 @@ export function attack(w: World, send: Send, aim?: Point) {
     if (closest) target = closest
   }
   const dir = target && dist(target, p) > 0.01 ? unit(p, target) : forward(p.facing)
-  if (k === 'bow') add(p.bag, { ammo: 1 }, -1)
+  if (k === 'bow' && w.mode === 'survival') add(p.bag, { ammo: 1 }, -1)
   p.facing = facing(dir)
   p.target = point(dir.x, dir.z)
   p.attack = g.windup
@@ -68,7 +68,7 @@ function strike(w: World, e: Enemy, damage: number, dir: Point, k: number, send:
   log(
     w,
     w.player.armed === 'bow'
-      ? `凝胶弹击中${name} · −${damage}`
+      ? `石箭击中${name} · −${damage}`
       : `${weaponStats[w.player.armed].name}击中${name} · −${damage}`,
     '战斗',
   )
@@ -82,12 +82,12 @@ function strike(w: World, e: Enemy, damage: number, dir: Point, k: number, send:
     const text = `击退${name}${ok ? ` · ${bagText(goods)}` : ' · 背包已满'}`
     log(w, text, '战斗')
     send({ type: 'notice', text, cue: 'guard' })
-    if (e.kind === 'warden') send({ type: 'auto', why: '铃塔安静下来' })
+    if (e.kind === 'warden') send({ type: 'auto', why: w.atlas.current ? '击败海岛守卫' : '铃塔安静下来' })
   }
 }
 function damage(w: World, e: Enemy, amount: number, send: Send) {
   const p = w.player
-  if (p.invuln > 0 || p.dodge > 0 || (!e.raid && atCamp(w))) return
+  if (w.mode === 'creative' || p.invuln > 0 || p.dodge > 0 || (!e.raid && protectedAt(w, p))) return
   const direction = unit(e, p)
   applyState(
     w,
@@ -139,7 +139,7 @@ function resolveAttack(w: World, send: Send) {
   } else {
     const inCone = w.enemies
       .filter((e) => {
-        if (e.hp <= 0 || dist(p, e) > g.range || (!e.raid && atCamp(w))) return false
+        if (e.hp <= 0 || dist(p, e) > g.range || (!e.raid && protectedAt(w, p))) return false
         const d = unit(p, e)
         return d.x * dir.x + d.z * dir.z > (k === 'spear' ? 0.75 : 0.28)
       })
@@ -175,7 +175,7 @@ function fly(w: World, send: Send) {
   }
 }
 function walk(w: World, e: Enemy, v: Point, s: number) {
-  if (!e.raid && dist(around(e, v, s * step), home) < tune.safe) return false
+  if (!e.raid && protectedAt(w, around(e, v, s * step))) return false
   e.facing = facing(v)
   return stepTo(w, e, v.x * s * step, v.z * s * step)
 }
@@ -193,9 +193,9 @@ function brain(w: World, e: Enemy, send: Send) {
   const notice = data.sight * (dark(w) ? 1.12 : 1) * wind
   const safe =
     !e.raid &&
-    (atCamp(w) ||
+    (protectedAt(w, p) ||
       dist(e, e.nest) > 7.75 ||
-      (regionAt(p) !== regionAt(e.nest) && Math.abs(p.z - e.nest.z) > 5))
+      (!w.atlas.current && regionAt(p) !== regionAt(e.nest) && Math.abs(p.z - e.nest.z) > 5))
   e.timer = Math.max(0, e.timer - step)
   if (e.intent === 'idle') {
     if (d > notice || safe) return

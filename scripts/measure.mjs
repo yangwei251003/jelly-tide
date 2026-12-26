@@ -70,11 +70,16 @@ try {
         const raf = () => new Promise((r) => requestAnimationFrame(r))
         for (let i = 0; i < 55; i++) await raf()
         const values = []
+        const canvas = document.querySelector('#sea')
+        let minWidth = canvas.width,
+          maxWidth = canvas.width
         const start = await raf()
         let last = start
         for (let i = 0; i < count; i++) {
           const now = await raf()
           values.push(now - last)
+          minWidth = Math.min(minWidth, canvas.width)
+          maxWidth = Math.max(maxWidth, canvas.width)
           last = now
         }
         const ms = last - start
@@ -82,6 +87,8 @@ try {
         return {
           frames: count,
           duration: Math.round(ms),
+          minWidth,
+          maxWidth,
           fps: Number(((1000 * count) / ms).toFixed(2)),
           median: Number(values[Math.floor(count * 0.5)].toFixed(2)),
           p95: Number(values[Math.floor(count * 0.95)].toFixed(2)),
@@ -92,7 +99,8 @@ try {
       results.push(entry)
       console.log(entry)
     }
-    const click = async (a) => page.locator(`[data-act="${a}"]`).first().click()
+    const click = async (a) =>
+      page.locator(`[data-act="${a}"]:not([inert] *)`).first().click({ timeout: 10000 })
     const start = async (mode) => {
       await click(`new:${mode}`)
       await page.locator('[data-field=seed]').fill('842719')
@@ -122,6 +130,35 @@ try {
       await click('weather:3')
       await click('back')
       await sample('entire island, storm')
+      await click('tool:raise')
+      await page.mouse.move(viewport.width * 0.31, viewport.height * 0.45)
+      await page.mouse.down()
+      const strokes = sample('terrain stroke, storm', Math.min(240, length))
+      for (let i = 0; i < 130; i++)
+        await page.mouse.move(
+          viewport.width * (0.445 + 0.17 * Math.sin(i * 0.07)),
+          viewport.height * (0.465 + 0.075 * Math.sin(i * 0.17)),
+          { steps: 2 },
+        )
+      await page.mouse.up()
+      await strokes
+      if (!(await page.locator('[data-act=undo]').first().isEnabled())) throw Error('missing brush edit')
+      await click('toggleWalk')
+      await click('map')
+      await click('atlas')
+      await click('inspect:9')
+      await click('sail:9')
+      await page.locator('.cloud-pass').waitFor({ state: 'detached' })
+      await page.waitForFunction(() => document.getElementById('clock')?.textContent.includes('逆浪风槽'))
+      await sample('on foot, offshore storm')
+      await click('map')
+      await click('atlas')
+      await click('inspect:13')
+      await click('sail:13')
+      await page.locator('.cloud-pass').waitFor({ state: 'detached' })
+      await page.waitForFunction(() => document.getElementById('clock')?.textContent.includes('雪线驿道'))
+      await click('toggleWalk')
+      await sample('snow ridge, entire island')
     }
     scenarios.push({ viewport, mobile, platform, firstScreen, results, requested: Array.from(requested) })
     await page.close()

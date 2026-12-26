@@ -1,8 +1,9 @@
 import { clamp, dist, lerp, point, type Point } from '../core/math'
 import { builds, nodes, radius, tune } from '../data/world'
+import { deckHeight } from './structures'
 import { home } from '../data/regions'
-import type { World, Placed } from './state'
-import { groundY, slope, extent } from './terrain'
+import { activeFriends, type World, type Placed } from './state'
+import { groundY, slope, extent, spacing } from './terrain'
 export const crossings = [
   [point(-11.5, 2.953), point(-11.5, -2.35)],
   [point(11, 2.938), point(11, -2.376)],
@@ -15,8 +16,9 @@ export function segment(p: Point, a: Point, b: Point) {
   return { off: Math.hypot(a.x + dx * along - p.x, a.z + dz * along - p.z), along }
 }
 export function floorAt(w: World, p: Point) {
-  const y = groundY(w.ground, p.x, p.z)
-  if (w.mode === 'creative') return y
+  const h = groundY(w.ground, p.x, p.z)
+  const y = w.mode === 'creative' ? deckHeight(w, p, Math.max(w.ground.sea + 0.087, h)) : h
+  if (w.atlas.current) return y
   for (let i = 0; i < 3; i++) {
     if (!w.gates[i]) continue
     const [a, b] = crossings[i],
@@ -41,23 +43,77 @@ function solidSize(o: Placed) {
   if (builds[o.kind]) return (builds[o.kind].radius * 0.74 + 0.113) * o.scale
   return 0
 }
+const walkLevel = 0.073
 export function pass(w: World, p: Point, objects = w.objects, margin = 0) {
-  if (floorAt(w, p) < w.ground.sea + 0.073) return false
+  if (Math.abs(p.x) > 27.4 || Math.abs(p.z) > 27.4) return false
+  if (w.mode === 'survival') {
+    const limit = w.ground.sea + walkLevel
+    if (floorAt(w, p) < limit) return false
+    // A dry grid vertex can straddle a submerged triangle between two samples.
+    // Route the centreline inland, retaining the ordinary threshold for manual steps.
+    if (margin > 0 && w.atlas.current) {
+      const pad = margin * 2.67
+      if (
+        floorAt(w, { x: p.x + pad, z: p.z }) < limit ||
+        floorAt(w, { x: p.x - pad, z: p.z }) < limit ||
+        floorAt(w, { x: p.x, z: p.z + pad }) < limit ||
+        floorAt(w, { x: p.x, z: p.z - pad }) < limit
+      )
+        return false
+      const r = 0.74 * pad
+      if (
+        floorAt(w, { x: p.x + r, z: p.z + r }) < limit ||
+        floorAt(w, { x: p.x + r, z: p.z - r }) < limit ||
+        floorAt(w, { x: p.x - r, z: p.z + r }) < limit ||
+        floorAt(w, { x: p.x - r, z: p.z - r }) < limit
+      )
+        return false
+    }
+  }
   for (const o of objects) {
-    if (Math.abs(o.x - p.x) > 1.85 || Math.abs(o.z - p.z) > 1.85) continue
+    const broad = Math.max(1.85, 1.45 * o.scale + margin)
+    if (Math.abs(o.x - p.x) > broad || Math.abs(o.z - p.z) > broad) continue
     const r = solidSize(o)
     if (r && dist(p, o) < r + margin) return false
   }
   return true
 }
+// Within a triangle the walkable height is linear. Test all breakpoints
+// along the segment, including the diagonal x+z edges used by terrain.sample.
+function crossesWater(w: World, a: Point, b: Point, first: number, last: number) {
+  const lo = Math.min(first, last)
+  const hi = Math.max(first, last)
+  for (let line = Math.floor(lo / spacing) + 1; line * spacing < hi; line++) {
+    const t = (line * spacing - first) / (last - first)
+    if (
+      t > 0 &&
+      t < 1 &&
+      groundY(w.ground, lerp(a.x, b.x, t), lerp(a.z, b.z, t)) < w.ground.sea + walkLevel
+    )
+      return true
+  }
+  return false
+}
+function clearShore(w: World, a: Point, b: Point) {
+  // The home island uses raised bridge decks. Creative mode allows water travel.
+  if (!w.atlas.current || w.mode !== 'survival') return true
+  return (
+    !crossesWater(w, a, b, a.x, b.x) &&
+    !crossesWater(w, a, b, a.z, b.z) &&
+    !crossesWater(w, a, b, a.x + a.z, b.x + b.z)
+  )
+}
+function canStep(w: World, p: Point, to: Point) {
+  return pass(w, to) && clearShore(w, p, to)
+}
 export function stepTo(w: World, p: Point, dx: number, dz: number) {
   const x = p.x,
     z = p.z
-  if (pass(w, { x: x + dx, z: z + dz })) {
+  if (canStep(w, p, { x: x + dx, z: z + dz })) {
     p.x += dx
     p.z += dz
-  } else if (pass(w, { x: x + dx, z })) p.x += dx
-  else if (pass(w, { x, z: z + dz })) p.z += dz
+  } else if (canStep(w, p, { x: x + dx, z })) p.x += dx
+  else if (canStep(w, p, { x, z: z + dz })) p.z += dz
   return x !== p.x || z !== p.z
 }
 export function siteError(w: World, o: Placed, ignore = '', checkAccess = true) {
@@ -160,6 +216,12 @@ export function pathTo(w: World, target: Point, range = 0.285, from: Point = w.p
         const dz = Math.sign(dir) * side
         if (!ok(i + dz) || !ok(j - dz)) continue
       }
+      if (w.atlas.current && w.mode === 'survival') {
+        const a = i === start ? from : pos(i),
+          b = pos(j)
+        if (!pass(w, point((a.x + b.x) * 0.5, (a.z + b.z) * 0.5), blocks, 0.032) || !clearShore(w, a, b))
+          continue
+      }
       visited[j] = i
       queue[tail++] = j
     }
@@ -171,6 +233,9 @@ export function pathTo(w: World, target: Point, range = 0.285, from: Point = w.p
 export function interactable(w: World) {
   return w.objects.filter(
     (o) =>
+      o.id.startsWith('target-') ||
+      o.id === 'field-note' ||
+      o.id === 'landing' ||
       !!nodes[o.kind] ||
       !!builds[o.kind] ||
       ['wreck', 'camp-hut', 'tower', 'obelisk', 'camp-bell'].includes(o.id) ||
@@ -179,7 +244,7 @@ export function interactable(w: World) {
   )
 }
 export function nearest(w: World, range = tune.reach) {
-  return [...interactable(w), ...w.friends]
+  return [...interactable(w), ...activeFriends(w)]
     .filter((o) => dist(o, w.player) <= range)
     .sort((a, b) => dist(a, w.player) - dist(b, w.player))
 }

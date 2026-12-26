@@ -1,34 +1,50 @@
 {
   "browser": "161.0.8219.4",
-  "date": "2026-12-26T11:03:43.547Z",
+  "date": "2026-12-26T20:07:40.294Z",
   "files": {
     "index.html": {
-      "bytes": 1113,
-      "gzip": 780
+      "bytes": 1127,
+      "gzip": 798
     },
     "mark.svg": {
-      "bytes": 849,
-      "gzip": 405
+      "bytes": 572,
+      "gzip": 345
     },
     "NOTICE.txt": {
       "bytes": 3445,
       "gzip": 914
     },
-    "index-Bh1bCTuH.js": {
-      "bytes": 252031,
-      "gzip": 106212
+    "bay-BE8T09EK.webp": {
+      "bytes": 408326,
+      "gzip": 408469
     },
-    "index-jO3CYXsw.css": {
-      "bytes": 37614,
-      "gzip": 10442
+    "index-BqR-_rIT.css": {
+      "bytes": 124778,
+      "gzip": 69064
     },
-    "three-core-DiHVwsXp.js": {
-      "bytes": 223241,
-      "gzip": 59441
+    "index-DgxClN8A.js": {
+      "bytes": 359538,
+      "gzip": 151596
     },
-    "three-renderer-Dgq77Pa5.js": {
-      "bytes": 361020,
-      "gzip": 85737
+    "inventory-COcJp3SW.webp": {
+      "bytes": 697356,
+      "gzip": 697549
+    },
+    "models-Cdn8rE18.webp": {
+      "bytes": 437456,
+      "gzip": 436996
+    },
+    "terrain-rsLrC4u8.webp": {
+      "bytes": 508516,
+      "gzip": 508694
+    },
+    "three-core-NATRwppB.js": {
+      "bytes": 228793,
+      "gzip": 61353
+    },
+    "three-renderer-D5c7cvbF.js": {
+      "bytes": 361002,
+      "gzip": 85774
     }
   },
   "issues": [],
@@ -45,33 +61,38 @@
           1920,
           1080
         ],
-        "start": 2346,
-        "resourceBytes": 263317,
+        "start": 2883,
+        "resourceBytes": 877591,
         "qa": false
       },
       "firstScreen": [
         "/",
         "/mark.svg",
-        "/assets/index-jO3CYXsw.css",
-        "/assets/index-Bh1bCTuH.js",
-        "/assets/three-core-DiHVwsXp.js",
-        "/assets/three-renderer-Dgq77Pa5.js"
+        "/assets/index-BqR-_rIT.css",
+        "/assets/index-DgxClN8A.js",
+        "/assets/three-core-NATRwppB.js",
+        "/assets/three-renderer-D5c7cvbF.js",
+        "/assets/terrain-rsLrC4u8.webp"
       ],
       "results": [
         {
           "scene": "title",
           "frames": 180,
-          "duration": 3000,
-          "fps": 60,
+          "duration": 3267,
+          "minWidth": 1920,
+          "maxWidth": 1920,
+          "fps": 55.1,
           "median": 16.7,
-          "p95": 16.8,
+          "p95": 33.3,
           "over50ms": 0
         },
         {
           "scene": "camp",
           "frames": 300,
-          "duration": 5000,
-          "fps": 60,
+          "duration": 5017,
+          "minWidth": 1920,
+          "maxWidth": 1920,
+          "fps": 59.8,
           "median": 16.7,
           "p95": 16.7,
           "over50ms": 0
@@ -79,29 +100,70 @@
         {
           "scene": "orbit",
           "frames": 300,
-          "duration": 5000,
-          "fps": 60,
+          "duration": 5033,
+          "minWidth": 1920,
+          "maxWidth": 1920,
+          "fps": 59.6,
           "median": 16.7,
-          "p95": 16.8,
+          "p95": 16.7,
           "over50ms": 0
         },
         {
           "scene": "entire island, storm",
           "frames": 300,
           "duration": 5000,
+          "minWidth": 1920,
+          "maxWidth": 1920,
+          "fps": 60,
+          "median": 16.7,
+          "p95": 16.7,
+          "over50ms": 0
+        },
+        {
+          "scene": "terrain stroke, storm",
+          "frames": 240,
+          "duration": 4000,
+          "minWidth": 1920,
+          "maxWidth": 1920,
           "fps": 60,
           "median": 16.7,
           "p95": 16.8,
+          "over50ms": 0
+        },
+        {
+          "scene": "on foot, offshore storm",
+          "frames": 300,
+          "duration": 5000,
+          "minWidth": 1920,
+          "maxWidth": 1920,
+          "fps": 60,
+          "median": 16.7,
+          "p95": 16.7,
+          "over50ms": 0
+        },
+        {
+          "scene": "snow ridge, entire island",
+          "frames": 300,
+          "duration": 5000,
+          "minWidth": 1920,
+          "maxWidth": 1920,
+          "fps": 60,
+          "median": 16.7,
+          "p95": 16.7,
           "over50ms": 0
         }
       ],
       "requested": [
         "/",
         "/mark.svg",
-        "/assets/index-jO3CYXsw.css",
-        "/assets/index-Bh1bCTuH.js",
-        "/assets/three-core-DiHVwsXp.js",
-        "/assets/three-renderer-Dgq77Pa5.js"
+        "/assets/index-BqR-_rIT.css",
+        "/assets/index-DgxClN8A.js",
+        "/assets/three-core-NATRwppB.js",
+        "/assets/three-renderer-D5c7cvbF.js",
+        "/assets/terrain-rsLrC4u8.webp",
+        "/assets/bay-BE8T09EK.webp",
+        "/assets/inventory-COcJp3SW.webp",
+        "/assets/models-Cdn8rE18.webp"
       ]
     },
     {
@@ -116,32 +178,37 @@
           475,
           1029
         ],
-        "start": 402,
-        "resourceBytes": 263317,
+        "start": 527,
+        "resourceBytes": 877591,
         "qa": false
       },
       "firstScreen": [
         "/",
         "/mark.svg",
-        "/assets/index-jO3CYXsw.css",
-        "/assets/index-Bh1bCTuH.js",
-        "/assets/three-core-DiHVwsXp.js",
-        "/assets/three-renderer-Dgq77Pa5.js"
+        "/assets/index-BqR-_rIT.css",
+        "/assets/index-DgxClN8A.js",
+        "/assets/three-core-NATRwppB.js",
+        "/assets/three-renderer-D5c7cvbF.js",
+        "/assets/terrain-rsLrC4u8.webp"
       ],
       "results": [
         {
           "scene": "title",
           "frames": 180,
           "duration": 3000,
+          "minWidth": 475,
+          "maxWidth": 475,
           "fps": 60,
           "median": 16.7,
-          "p95": 16.8,
+          "p95": 16.7,
           "over50ms": 0
         },
         {
           "scene": "camp",
           "frames": 300,
           "duration": 5000,
+          "minWidth": 475,
+          "maxWidth": 475,
           "fps": 60,
           "median": 16.7,
           "p95": 16.8,
@@ -151,28 +218,69 @@
           "scene": "orbit",
           "frames": 300,
           "duration": 5000,
+          "minWidth": 475,
+          "maxWidth": 475,
           "fps": 60,
           "median": 16.7,
-          "p95": 16.7,
+          "p95": 16.8,
           "over50ms": 0
         },
         {
           "scene": "entire island, storm",
           "frames": 300,
           "duration": 5000,
+          "minWidth": 475,
+          "maxWidth": 475,
           "fps": 60,
           "median": 16.7,
-          "p95": 16.7,
+          "p95": 16.8,
+          "over50ms": 0
+        },
+        {
+          "scene": "terrain stroke, storm",
+          "frames": 240,
+          "duration": 4000,
+          "minWidth": 475,
+          "maxWidth": 475,
+          "fps": 60,
+          "median": 16.7,
+          "p95": 16.8,
+          "over50ms": 0
+        },
+        {
+          "scene": "on foot, offshore storm",
+          "frames": 300,
+          "duration": 5000,
+          "minWidth": 475,
+          "maxWidth": 475,
+          "fps": 60,
+          "median": 16.7,
+          "p95": 16.8,
+          "over50ms": 0
+        },
+        {
+          "scene": "snow ridge, entire island",
+          "frames": 300,
+          "duration": 5000,
+          "minWidth": 475,
+          "maxWidth": 475,
+          "fps": 60,
+          "median": 16.7,
+          "p95": 16.8,
           "over50ms": 0
         }
       ],
       "requested": [
         "/",
         "/mark.svg",
-        "/assets/index-jO3CYXsw.css",
-        "/assets/index-Bh1bCTuH.js",
-        "/assets/three-core-DiHVwsXp.js",
-        "/assets/three-renderer-Dgq77Pa5.js"
+        "/assets/index-BqR-_rIT.css",
+        "/assets/index-DgxClN8A.js",
+        "/assets/three-core-NATRwppB.js",
+        "/assets/three-renderer-D5c7cvbF.js",
+        "/assets/terrain-rsLrC4u8.webp",
+        "/assets/bay-BE8T09EK.webp",
+        "/assets/inventory-COcJp3SW.webp",
+        "/assets/models-Cdn8rE18.webp"
       ]
     }
   ]

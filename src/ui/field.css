@@ -1,0 +1,837 @@
+/* The scene alone receives the injury shade. Text and bearings stay fully lit. */
+#danger {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.46s ease;
+  background: radial-gradient(
+    ellipse closest-side,
+    #11000000 39%,
+    #59130635 82%,
+    #38060480 119%,
+    #0b0604ca 150%
+  );
+}
+#base {
+  --gold: #e9c786;
+  --mist: #9ed6cd;
+  --gauge: 320px;
+  --map-w: 149px;
+  --bar-h: 73px;
+  --belt-w: 530px;
+}
+.top-stats {
+  width: var(--gauge);
+  display: grid;
+  gap: 7px;
+}
+.vitals {
+  padding: 11px 14px;
+  width: 100%;
+  text-align: left;
+}
+.meters {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px 17px;
+}
+.meter {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--tone);
+  line-height: 1;
+  font-size: 0.8rem;
+}
+.meter svg {
+  flex: none;
+  color: inherit;
+  stroke-width: 2;
+  fill: color-mix(in srgb, currentColor 22%, transparent);
+}
+.meter span {
+  font-size: 0.76rem;
+  color: var(--fog);
+}
+.meter strong {
+  min-width: 31px;
+  text-align: right;
+  color: #fffaee;
+  font-size: 0.84rem;
+  letter-spacing: 0.03em;
+}
+.meter i,
+.enemy-bar i {
+  position: relative;
+  display: block;
+  flex: 1;
+  height: 6px;
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: 0 1px 0 #ffffff21;
+  background: #0005;
+}
+.meter :where(i) b,
+.enemy-bar :where(i) b {
+  display: block;
+  height: 100%;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--tone) 74%, white), var(--tone));
+  border-radius: 2px;
+}
+.hp {
+  --tone: #e16b51;
+}
+.food {
+  --tone: #e7be73;
+}
+.water {
+  --tone: #74b7d1;
+}
+.mind {
+  --tone: #b3a6d5;
+}
+.tired {
+  --tone: #c2ca8d;
+}
+.temp {
+  --tone: #7fc4aa;
+}
+.enemy-bar i {
+  height: 5px;
+  flex: none;
+}
+.enemy-bar :where(i) b {
+  background: #df7755;
+}
+.enemy-bar,
+.heart-bub,
+.guide,
+.world-hint {
+  background: #16292be6;
+  border: 1px solid #e5cd925f;
+  color: #fff2d6;
+  border-radius: 4px;
+}
+.heart-bub {
+  color: #f3907e;
+}
+.guide {
+  border-radius: 50%;
+  background: #7c542aeb;
+  color: #fff6d3;
+  box-shadow: 0 0 9px #ffdf7870;
+}
+.field-flag {
+  border: 1.5px solid #f6d787;
+  background: var(--coal);
+  color: #ffda82;
+}
+.lesson,
+.task {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  max-width: 100%;
+  width: fit-content;
+  padding: 9px 12px;
+  font-size: 0.88rem;
+  letter-spacing: 0.03em;
+}
+.lesson {
+  padding: 8px 7px 8px 10px;
+  gap: 5px;
+}
+.learn {
+  display: grid;
+  gap: 4px;
+  padding: 0;
+  text-align: left;
+  white-space: normal;
+  line-height: 1.35;
+}
+.learn b {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.learn em,
+.world-name em {
+  color: var(--mist);
+  font-size: 12px;
+  font-style: normal;
+  letter-spacing: 0.035em;
+}
+.learn span {
+  font-size: 0.82rem;
+  color: #e5e0ce;
+}
+.learn svg,
+.task svg,
+.hint-chip svg,
+.world-name svg,
+.cam-tools .btn svg {
+  color: var(--gold);
+}
+.lesson .btn {
+  font-size: 0.78rem;
+  padding: 4px;
+  min-height: 40px;
+  color: var(--mist);
+  border-left: 1px solid #97d0c831;
+  border-radius: 0;
+}
+.clock {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 55px;
+  padding: 9px 15px;
+}
+.clock > div {
+  display: grid;
+  gap: 3px;
+}
+.clock b {
+  font-size: 0.89rem;
+  line-height: 1.25;
+  color: #ffefd5;
+}
+.clock small {
+  font-size: 0.8rem;
+  white-space: nowrap;
+  color: #d1ddd4;
+}
+.climate {
+  color: var(--mist);
+}
+.climate.sunny {
+  color: #f7cd7b;
+}
+.minimap {
+  position: absolute;
+  right: var(--right);
+  top: calc(var(--top) + 65px);
+  display: block;
+  padding: 4px;
+  width: var(--map-w);
+  aspect-ratio: 1;
+  z-index: 3;
+  overflow: hidden;
+}
+.minimap canvas {
+  width: 100%;
+  display: block;
+  aspect-ratio: 1;
+  border: 1px solid #bca87873;
+  border-radius: 3px;
+}
+.minimap i {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  font:
+    700 12px Georgia,
+    serif;
+  color: #f0d9a1;
+  text-shadow: 0 1px 3px #000;
+}
+.minimap i:before {
+  content: "";
+  display: block;
+  border-inline: 4px solid transparent;
+  border-bottom: 10px solid #f0d9a1;
+  margin-bottom: 2px;
+}
+#weather-note {
+  top: var(--top);
+  left: 50%;
+  translate: -50% 0;
+}
+.top-stats > div:empty,
+#weather-note:empty {
+  display: none;
+}
+.btn.forecast,
+.btn.injury,
+.btn.hint-chip,
+.btn.weapon {
+  background: linear-gradient(145deg, #2a4241ec, #112225ef);
+  color: #ebebdc;
+  border: 1px solid #f8e5b577;
+  font-size: 0.85rem;
+  min-height: 41px;
+  padding: 8px 13px;
+  box-shadow:
+    0 3px 11px #0d252547,
+    inset 0 1px #ffffff19;
+}
+.btn.forecast.risky,
+.btn.injury {
+  background: #472519e8;
+  color: #fff2d8;
+  border-color: #e9aa67b8;
+}
+.btn.injury .i,
+.btn.forecast.risky .i {
+  color: #ffba74;
+}
+.btn.injury,
+.btn.forecast {
+  white-space: normal;
+  text-align: left;
+  max-width: 100%;
+}
+.belt,
+.edit-tools {
+  display: flex;
+  gap: 1px;
+  bottom: var(--bottom);
+  left: 50%;
+  translate: -50% 0;
+  width: var(--belt-w);
+  padding: 4px;
+  min-height: var(--bar-h);
+}
+.belt .btn,
+.edit-tools .tool {
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  padding: 5px 6px 4px;
+  gap: 5px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  box-shadow: none;
+  font-size: 0.81rem;
+  color: #f3edd8;
+  font-weight: 500;
+}
+.belt .btn:not(:last-child):after,
+.pencils .btn:not(:last-child):after {
+  content: "";
+  width: 1px;
+  height: 68%;
+  background: #e4d6af22;
+  position: absolute;
+  right: -1px;
+  top: 16%;
+}
+.btn.tool svg,
+.belt .btn > svg {
+  color: var(--gold);
+  width: 26px;
+  height: 26px;
+  filter: drop-shadow(0 2px 2px #0b1719);
+}
+.belt .btn:hover,
+.tool.btn:hover {
+  background: #baa46c28;
+}
+kbd {
+  font-family: ui-monospace, Consolas, monospace;
+}
+.belt kbd,
+.weapon kbd,
+.hint-chip kbd,
+.keys kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding-inline: 3px;
+  font:
+    600 11px ui-monospace,
+    Consolas,
+    monospace;
+  color: #ebdfc2;
+  background: linear-gradient(#415251, #203334);
+  border-radius: 3px;
+  border: 1px solid #cebc8d73;
+  box-shadow:
+    0 1.5px 0 #0e2020,
+    inset 1px 1px 1px #fff2;
+}
+.belt kbd {
+  position: absolute;
+  top: 2px;
+  right: 0;
+}
+.touch kbd:not(.keys kbd) {
+  display: none;
+}
+#context {
+  bottom: calc(var(--bottom) + var(--bar-h) + 15px);
+  left: 50%;
+  translate: -50% 0;
+}
+.combat-ui {
+  display: grid;
+  justify-items: end;
+  gap: 10px;
+  right: var(--right);
+  bottom: var(--bottom);
+}
+.actions {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+}
+.btn.action.circle {
+  width: 58px;
+  height: 58px;
+  border: 1px solid #e9d9acbf;
+  color: #f6e5be;
+  box-shadow:
+    inset 0 0 0 4px #0b1a1e5c,
+    0 2px 11px #17141045;
+}
+.btn.action.circle:before,
+.joystick:before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  border: 1px solid #e8d19846;
+  pointer-events: none;
+}
+.btn.weapon svg {
+  color: var(--gold);
+  width: 19px;
+  height: 19px;
+}
+.btn.action.circle svg {
+  width: 26px;
+  height: 26px;
+}
+.btn.action.swing {
+  width: 75px;
+  height: 75px;
+  background: linear-gradient(150deg, #a65a3beb, #572615f0);
+  border-color: #ffd294e8;
+  color: #ffefce;
+}
+.btn.action.swing svg {
+  width: 34px;
+  height: 34px;
+}
+.btn.weapon {
+  min-height: 39px;
+  font-size: 0.81rem;
+}
+.joystick {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  width: 127px;
+  height: 127px;
+  border-radius: 50%;
+  left: calc(var(--left) + 12px);
+  bottom: calc(var(--bottom) + 11px);
+  border: 1px solid #f9ebc698;
+  box-shadow:
+    inset 0 2px 18px #0b262984,
+    0 1px 6px #14292352;
+  background: radial-gradient(circle, #29403a5e 0 32%, #142b2c61 33% 60%, #10222395 61%);
+  touch-action: none;
+}
+.touch .joystick {
+  display: flex;
+}
+.joystick i {
+  width: 45%;
+  height: 45%;
+  pointer-events: none;
+  border-radius: 50%;
+  border: 1px solid #ffefc9d1;
+  box-shadow:
+    inset 0 0 0 3px #9b926745,
+    0 3px 12px #19180577;
+  background: radial-gradient(ellipse at 35% 20%, #9eb2a5, #264941 72%);
+}
+.joystick:after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  pointer-events: none;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#f1dfad9c 0 1deg, transparent 1deg 15deg);
+  mask-image: radial-gradient(transparent 62%, black 63%);
+}
+.builder h3,
+.builder small,
+#site {
+  color: var(--fog);
+}
+#site.wrong {
+  color: #ffe8bd;
+  background: #7d3b29;
+}
+@media (max-width: 1160px) {
+  #base {
+    --gauge: 285px;
+    --map-w: 124px;
+    --belt-w: min(450px, 51vw);
+    --bar-h: 64px;
+  }
+  .vitals {
+    padding: 8px 11px;
+  }
+  .meter span {
+    display: none;
+  }
+  .btn.action.circle {
+    width: 51px;
+    height: 51px;
+  }
+  .btn.action.swing {
+    width: 61px;
+    height: 61px;
+  }
+  .actions {
+    gap: 7px;
+  }
+  .belt .btn,
+  .edit-tools .tool {
+    padding: 4px 2px;
+  }
+  .belt kbd {
+    right: -2px;
+    top: -1px;
+    font-size: 10px;
+    min-width: 15px;
+    height: 16px;
+  }
+  #weather-note {
+    left: var(--left);
+    translate: none;
+    top: calc(var(--top) + 180px);
+    max-width: var(--gauge);
+  }
+}
+@media (max-width: 900px), (max-height: 530px) {
+  #base {
+    --gauge: 249px;
+    --map-w: 102px;
+    --bar-h: 59px;
+    --belt-w: min(405px, 50vw);
+  }
+  .meters {
+    gap: 4px 11px;
+  }
+  .meter {
+    gap: 4px;
+  }
+  .meter strong {
+    font-size: 0.77rem;
+  }
+  .top-world {
+    gap: 6px;
+  }
+  .top-world .btn.circle {
+    width: 43px;
+    height: 43px;
+    min-height: 43px;
+  }
+  .clock {
+    min-height: 46px;
+    gap: 7px;
+    padding: 6px 9px;
+  }
+  .clock b {
+    font-size: 0.79rem;
+  }
+  .clock small {
+    font-size: 0.71rem;
+  }
+  .minimap {
+    top: calc(var(--top) + 54px);
+    padding: 3px;
+  }
+  .minimap i {
+    right: 7px;
+    top: 6px;
+    font-size: 10px;
+  }
+  .lesson,
+  .task {
+    font-size: 0.8rem;
+    padding: 6px 9px;
+  }
+  .learn span {
+    font-size: 0.75rem;
+  }
+  .belt kbd {
+    display: none;
+  }
+  .belt .btn {
+    font-size: 0.76rem;
+  }
+  .belt .btn svg {
+    width: 23px;
+    height: 23px;
+  }
+  .joystick {
+    width: 100px;
+    height: 100px;
+    left: var(--left);
+  }
+  .btn.forecast,
+  .btn.injury,
+  .btn.hint-chip,
+  .btn.weapon {
+    font-size: 0.76rem;
+    gap: 5px;
+    padding: 5px 9px;
+    min-height: 36px;
+  }
+  .btn.forecast svg,
+  .btn.hint-chip svg,
+  .btn.injury svg {
+    width: 17px;
+    height: 17px;
+    flex: none;
+  }
+  #weather-note {
+    top: calc(var(--top) + 171px);
+  }
+}
+@media (max-width: 760px) and (min-height: 531px) {
+  #base {
+    --belt-w: min(480px, calc(100% - var(--left) - var(--right)));
+  }
+  .combat-ui,
+  .joystick {
+    bottom: calc(var(--bottom) + var(--bar-h) + 16px);
+  }
+  #context {
+    bottom: calc(var(--bottom) + var(--bar-h) + 142px);
+  }
+  .btn.action.circle {
+    width: 55px;
+    height: 55px;
+  }
+  .btn.action.swing {
+    width: 67px;
+    height: 67px;
+  }
+}
+@media (max-width: 540px) {
+  #base {
+    --gauge: calc(100vw - var(--left) - var(--right) - 157px);
+    --map-w: 106px;
+  }
+  .clock {
+    width: 104px;
+    justify-content: center;
+    padding: 6px 4px;
+    gap: 2px;
+  }
+  .clock small {
+    max-width: 98px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .climate {
+    display: none;
+  }
+  .vitals {
+    padding: 7px;
+  }
+  .meters {
+    gap: 5px 8px;
+  }
+  .meter i {
+    height: 5px;
+  }
+  .meter svg {
+    width: 15px;
+    height: 16px;
+  }
+  .meter strong {
+    min-width: 26px;
+    letter-spacing: 0;
+    font-size: 0.75rem;
+  }
+  .lesson,
+  .task {
+    width: 100%;
+  }
+  .learn b {
+    font-size: 0.8rem;
+  }
+  .task strong {
+    flex: 1;
+    white-space: normal;
+    text-align: left;
+  }
+  .btn.return {
+    font-size: clamp(11.5px, 3.35vw, 13px);
+    white-space: nowrap;
+    gap: 5px;
+    padding: 6px 7px;
+    width: 100%;
+  }
+  .btn.return svg {
+    width: 18px;
+  }
+  .minimap {
+    top: calc(var(--top) + 57px);
+    width: min(31vw, var(--map-w));
+  }
+  .btn.hint-chip,
+  .btn.weapon {
+    min-height: 42px;
+  }
+  .btn.injury {
+    white-space: normal;
+  }
+  #weather-note {
+    max-width: calc(100vw - var(--left) - var(--right));
+    top: calc(var(--top) + 196px);
+  }
+  .builder {
+    width: 94vw;
+    padding: 10px;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .builder .row-actions {
+    width: 100%;
+    justify-content: center;
+  }
+}
+@media (max-width: 368px) {
+  #base {
+    --gauge: calc(100vw - var(--left) - var(--right) - 138px);
+  }
+  .clock {
+    width: 88px;
+  }
+  .clock b,
+  .clock small {
+    font-size: 10.8px;
+  }
+  .clock small {
+    max-width: 83px;
+  }
+  .meters {
+    gap: 5px;
+  }
+  .meter {
+    gap: 2px;
+  }
+  .meter i {
+    min-width: 7px;
+  }
+  .btn.action.circle {
+    width: 47px;
+    height: 47px;
+  }
+  .btn.action.swing {
+    width: 56px;
+    height: 56px;
+  }
+  .joystick {
+    width: 91px;
+    height: 91px;
+  }
+  .learn span {
+    font-size: 11px;
+  }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  #base {
+    --gauge: 230px;
+    --map-w: 90px;
+    --belt-w: min(44vw, 416px);
+  }
+  .top-world {
+    gap: 5px;
+  }
+  .clock {
+    min-height: 42px;
+  }
+  .minimap {
+    top: calc(var(--top) + 48px);
+  }
+  .vitals {
+    padding: 6px 9px;
+  }
+  .meters {
+    gap: 3px 9px;
+  }
+  .meter svg {
+    height: 13px;
+  }
+  .btn.action.circle {
+    width: 47px;
+    height: 47px;
+  }
+  .actions {
+    gap: 5px;
+  }
+  .btn.action.swing {
+    width: 55px;
+    height: 55px;
+  }
+  .joystick {
+    height: 93px;
+    width: 93px;
+    bottom: var(--bottom);
+  }
+  .combat-ui {
+    gap: 6px;
+  }
+  .belt {
+    padding: 3px;
+    left: 46%;
+  }
+  #context {
+    left: 46%;
+    bottom: calc(var(--bottom) + 67px);
+  }
+  #weather-note {
+    left: 51%;
+    translate: -50% 0;
+    top: var(--top);
+    max-width: calc(100vw - 477px);
+  }
+  .btn.forecast {
+    white-space: normal;
+    text-align: left;
+    line-height: 1.35;
+  }
+  .lesson {
+    max-width: var(--gauge);
+  }
+}
+@media (max-width: 715px) and (orientation: landscape) {
+  .belt {
+    width: calc(100% - 256px);
+    left: calc(var(--left) + 108px);
+    translate: 0;
+  }
+  .combat-ui {
+    bottom: calc(var(--bottom) + 48px);
+  }
+  .actions {
+    display: grid;
+    grid-template-columns: 44px 49px;
+  }
+  .btn.action.circle {
+    width: 44px;
+    height: 44px;
+  }
+  .btn.action.use {
+    position: absolute;
+    bottom: -48px;
+    right: 3px;
+  }
+  .minimap {
+    width: 75px;
+  }
+}

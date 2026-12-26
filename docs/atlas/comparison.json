@@ -1,0 +1,126 @@
+{
+  "seed": 842719,
+  "viewport": [
+    504,
+    504
+  ],
+  "dpr": 1.5,
+  "browser": "161.0.8219.4",
+  "visits": "任选一岛 · 无敌探索与塑形\n到访 19/19 · 探索 1%",
+  "results": [
+    {
+      "id": "01",
+      "name": "泊舟岛",
+      "markers": 0,
+      "coastDisagreement": 0.03778
+    },
+    {
+      "id": "02",
+      "name": "白沫浅湾",
+      "markers": 3,
+      "coastDisagreement": 0.01624
+    },
+    {
+      "id": "03",
+      "name": "芦汊三角洲",
+      "markers": 3,
+      "coastDisagreement": 0.01744
+    },
+    {
+      "id": "04",
+      "name": "伏松断垣",
+      "markers": 4,
+      "coastDisagreement": 0.05183
+    },
+    {
+      "id": "05",
+      "name": "残阳盐田",
+      "markers": 4,
+      "coastDisagreement": 0.02352
+    },
+    {
+      "id": "06",
+      "name": "双岬分水岭",
+      "markers": 4,
+      "coastDisagreement": 0.02514
+    },
+    {
+      "id": "07",
+      "name": "钉船墓场",
+      "markers": 4,
+      "coastDisagreement": 0.02069
+    },
+    {
+      "id": "08",
+      "name": "回鲨环礁",
+      "markers": 4,
+      "coastDisagreement": 0.025
+    },
+    {
+      "id": "09",
+      "name": "赤松炭谷",
+      "markers": 4,
+      "coastDisagreement": 0.03227
+    },
+    {
+      "id": "10",
+      "name": "逆浪风槽",
+      "markers": 4,
+      "coastDisagreement": 0.03022
+    },
+    {
+      "id": "11",
+      "name": "鲸骨海门",
+      "markers": 4,
+      "coastDisagreement": 0.01956
+    },
+    {
+      "id": "12",
+      "name": "石耳采坑",
+      "markers": 4,
+      "coastDisagreement": 0.03227
+    },
+    {
+      "id": "13",
+      "name": "折光石林",
+      "markers": 4,
+      "coastDisagreement": 0.02987
+    },
+    {
+      "id": "14",
+      "name": "雪线驿道",
+      "markers": 4,
+      "coastDisagreement": 0.02436
+    },
+    {
+      "id": "15",
+      "name": "黑沙缆场",
+      "markers": 4,
+      "coastDisagreement": 0.03411
+    },
+    {
+      "id": "16",
+      "name": "静默天台",
+      "markers": 4,
+      "coastDisagreement": 0.0209
+    },
+    {
+      "id": "17",
+      "name": "潮间药圃",
+      "markers": 3,
+      "coastDisagreement": 0.01928
+    },
+    {
+      "id": "18",
+      "name": "落星灯船",
+      "markers": 4,
+      "coastDisagreement": 0.02147
+    },
+    {
+      "id": "19",
+      "name": "旧气象所",
+      "markers": 4,
+      "coastDisagreement": 0.04647
+    }
+  ]
+}

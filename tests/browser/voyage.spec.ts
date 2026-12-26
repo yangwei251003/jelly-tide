@@ -1,13 +1,16 @@
 import { test, expect, type Pilot } from './pilot'
+import { PhonePilot } from './phone-pilot'
 import { amount, recipes, weaponStats, type Bag } from '../../src/data/catalog'
 import { beaconCost, boatSteps, builds, chargeCost, gateCosts, nodes, tune } from '../../src/data/world'
 import { type Route, day, findBy, minute, atCamp } from '../../src/game/state'
 import { dist } from '../../src/core/math'
 import { home } from '../../src/data/regions'
 import { pathTo } from '../../src/game/navigation'
-import { threat, load } from '../../src/game/actions'
+import { threat, load, repairCost } from '../../src/game/actions'
+import { charts, goalId, cacheId } from '../../src/data/charts'
+import { cleared, unlocked, packingList, explored } from '../../src/game/voyage'
 
-// A route guide using only clicks and keyboard events. The QA reader locates the
+// A route guide using the desktop controls or touch HUD. The QA reader locates the
 // desired materials and inspects progress. Simulation speed and save data are untouched.
 async function voyage(p: Pilot, route: Route) {
   const { page } = p
@@ -59,6 +62,7 @@ async function voyage(p: Pilot, route: Route) {
     await p.clear()
     const held = new Set<string>()
     const setMove = async (want: string[]) => {
+      if (p instanceof PhonePilot) return p.direction(want)
       for (const k of held)
         if (!want.includes(k)) {
           await page.keyboard.up(k)
@@ -167,6 +171,10 @@ async function voyage(p: Pilot, route: Route) {
         await p.walk()
       }
       if ((await p.state()).screen === 'interact') {
+        if (id.startsWith('target-') || id === cacheId) {
+          if (await page.locator(`#dialogs [data-act^="survey:${id}"]:enabled`).count()) return
+          throw new Error(`无法调查 ${id} · ${await page.locator('#dialogs').innerText()}`)
+        }
         const act = nodes[where.kind]
           ? `gather:${id}`
           : id === 'wreck'
@@ -274,22 +282,123 @@ async function voyage(p: Pilot, route: Route) {
     expect((await world()).gates[i]).toBe(true)
     await report(`门 ${i}`)
   }
-  async function shed() {
+  async function shed(voyage = false) {
     await camp()
     const w = await world()
     for (const [id, n] of Object.entries(w.player.bag)) {
-      if (!nodes[id] || n <= 4) continue
+      const keep = voyage
+        ? id === 'ammo'
+          ? 24
+          : ['plank', 'piece', 'lens', 'ration'].includes(id)
+            ? 4
+            : 3
+        : 3
+      if (voyage ? n <= keep : !nodes[id] || n <= 4) continue
       await p.press('Tab')
       await click(`choose:${id}`)
-      for (let i = 3; i < n; i++) {
+      for (let i = keep; i < n; i++) {
         await click(`drop:${id}`)
         await click('accept')
       }
       await p.clear()
     }
   }
+  async function sail(id: number) {
+    await p.clear()
+    await fight()
+    await p.press('g')
+    if (id) await click(`inspect:${id}`)
+    await click(`sail:${id}`)
+    await page.waitForFunction(
+      (to) => {
+        const state = window.tide.expedition()
+        return state.chart === to && !state.crossing && window.tide.state().playing
+      },
+      id,
+      { timeout: 11000 },
+    )
+    count++
+  }
+  async function prepare(id: string, limit = 1) {
+    const w = await world()
+    if (!w.player.tools[id]) {
+      await craft(id)
+      return
+    }
+    if (w.player.tools[id] < limit) {
+      await need(repairCost(id))
+      await camp()
+      // Collecting repair materials can trigger another fight or an hourly wear tick.
+      if (!(await world()).player.tools[id]) {
+        await craft(id)
+        return
+      }
+      await bagUse('repair', id)
+    }
+  }
+  async function expeditions() {
+    const path = charts.filter(
+      (c) =>
+        c.sector === '探路' ||
+        c.sector === (route === 'boat' ? '远航' : '呼救') ||
+        (c.sector === '支线' && (c.id !== 18 ? route === 'boat' : route === 'signal')),
+    )
+    for (const c of path) {
+      expect(unlocked(await world(), c.id)).toBe(true)
+      await shed(true)
+      await prepare('axe')
+      await prepare('bow', 19)
+      const pack = packingList(await world(), c)
+      for (const id of pack.gear) await prepare(id)
+      const tools = (await world()).player.tools
+      for (const k of ['coat', 'lamp']) if (tools[k]) await prepare(k, 6)
+      await need({ roast: 3, water: 2, wrap: 2, ammo: 16 })
+      await need(pack.goods)
+      if (!(await world()).player.tools.bow) await prepare('bow')
+      await need(pack.goods)
+      const stats = (await world()).player.stats
+      if (stats.tired > 38 || stats.hp < 84) await rest(8)
+      await care()
+      const player = (await world()).player
+      if ((player.stats.food < 66 || player.stats.temp < 36) && player.bag.roast) await eat('roast')
+      await camp()
+      await report(`起航 ${c.name}`)
+      await sail(c.id)
+      for (const [j, job] of c.jobs.entries()) {
+        await fight()
+        await care()
+        const a = (await world()).player
+        if (a.stats.temp < 35.8 && a.bag.roast) await eat('roast')
+        const id = goalId(j)
+        await visit(id)
+        await click(`survey:${id}${job.test ? `:${job.test.answer}` : ''}`)
+        count++
+        expect((await world()).atlas.steps[c.id]).toBe(j + 1)
+      }
+      await p.menu('landfall')
+      expect(cleared(await world(), c.id)).toBe(true)
+      if (c.id === 1 && route === 'boat') await p.snap('31-first-isle')
+      await visit(cacheId)
+      await click(`survey:${cacheId}`)
+      count++
+      expect(explored(await world(), c.id)).toBe(100)
+      await report(`完成 ${c.name}`)
+      await sail(0)
+      if ((await world()).player.stats.hp < 80) await rest()
+      await care()
+    }
+    const w = await world()
+    expect(path.every((c) => explored(w, c.id) === 100)).toBe(true)
+  }
   try {
     const seed = route === 'boat' ? 842719 : 472046
+    // Use the exposed reduced-motion setting for the repeated scouting loops.
+    await click('settings')
+    await page.locator('select[data-field=quality]').selectOption('medium')
+    const reduced = page.locator('label:has(input[data-toggle=reduced])')
+    if (p instanceof PhonePilot) await reduced.tap()
+    else await reduced.click()
+    await p.clear()
     await p.newGame('survival', seed)
     await p.tutorial()
     await p.press('j')
@@ -305,6 +414,7 @@ async function voyage(p: Pilot, route: Route) {
     await craft('water')
     await craft('wrap')
     if (route === 'boat') {
+      await expeditions()
       await construct('slip')
       for (const [i, task] of boatSteps.entries()) {
         await shed()
@@ -337,10 +447,20 @@ async function voyage(p: Pilot, route: Route) {
       await click('read:obelisk')
       await p.snap('17-cave')
       await craft('coat')
+      await expeditions()
+      // The last journey can exhaust arrows and the bow. Prepare for both the
+      // stingers in the cave and the keeper, including after the ore run.
+      await prepare('bow', 21)
+      await need({ ammo: 20, wrap: 3, water: 2, roast: 2 })
+      if ((await world()).player.stats.hp < 85) await rest(8)
       await gate(2)
       await need(beaconCost)
       await need(chargeCost)
-      if ((await world()).player.stats.tired > 62) await rest()
+      await prepare('bow', 14)
+      await need({ ammo: 12, wrap: 2 })
+      const beforeSummit = (await world()).player.stats
+      if (beforeSummit.tired > 52 || beforeSummit.hp < 80) await rest(8)
+      await care()
       await visit('tower')
       await click('signal')
       for (const id of ['chime2', 'chime3', 'chime1']) {
@@ -389,12 +509,22 @@ async function voyage(p: Pilot, route: Route) {
     throw error
   }
 }
-test.use({ trace: 'off' })
+const touch = process.env.TIDE_PHONE === '1'
+test.use({
+  trace: 'off',
+  ...(touch
+    ? { viewport: { width: 393, height: 681 }, deviceScaleFactor: 2.75, hasTouch: true, isMobile: true }
+    : {}),
+})
 test.describe('从零开始的远航', () => {
   for (const route of ['boat', 'signal'] as const) {
     test(`只用页面操作达成 ${route}`, async ({ pilot }) => {
-      test.setTimeout(1200000)
-      await voyage(pilot, route)
+      test.setTimeout(touch ? 3300000 : 2200000)
+      if (!touch) return voyage(pilot, route)
+      const phone = new PhonePilot(pilot.page)
+      const verifyInput = await phone.instrument()
+      await voyage(phone, route)
+      await verifyInput()
     })
   }
 })

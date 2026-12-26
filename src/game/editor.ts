@@ -1,10 +1,25 @@
 import { clamp, dist, lerp, round3, smooth, type Point } from '../core/math'
 import { library, tune, assetName, builds, radius } from '../data/world'
 import { findBy, object, type Edit, type PainterChange, type World, type Placed } from './state'
-import { N, half, spacing, groundY, slope, soils } from './terrain'
+import { ElasticBed, surfaceY } from './elastic'
+import { chartTerrain } from './islands'
+import { N, half, spacing, groundY, rootRadius, slope, soils, type Ground } from './terrain'
 import { siteError } from './navigation'
 import { no, yes, type Result } from './events'
-export type Brush = 'raise' | 'lower' | 'flatten' | 'smooth' | 'paint'
+export const brushes = [
+  'raise',
+  'lower',
+  'smooth',
+  'flatten',
+  'paint',
+  'drag',
+  'channel',
+  'ridge',
+  'terrace',
+  'stamp',
+  'restore',
+] as const
+export type Brush = (typeof brushes)[number]
 export type Tool = Brush | 'select' | 'place' | 'move' | 'orbit'
 export const toolNames: Record<Tool, string> = {
   raise: '抬高',
@@ -12,29 +27,23 @@ export const toolNames: Record<Tool, string> = {
   flatten: '整平',
   smooth: '平滑',
   paint: '绘制',
+  drag: '推土',
+  channel: '开渠',
+  ridge: '筑堤',
+  terrace: '梯田',
+  stamp: '拓印',
+  restore: '还原',
   select: '选择',
   place: '摆放',
   move: '移动',
   orbit: '镜头',
 }
-export const isBrush = (t: Tool): t is Brush => ['raise', 'lower', 'flatten', 'smooth', 'paint'].includes(t)
+export const isBrush = (t: Tool): t is Brush => (brushes as readonly Tool[]).includes(t)
 const floatKinds = ['boat', 'bridge', 'dock', 'shoal']
-// A plank spans both banks. Re-sample both end points after terraforming.
-export function bridgePose(w: World, o: Placed) {
-  const span = 5.06 * o.scale
-  const dx = 0.5 * span * Math.sin(o.angle),
-    dz = 0.5 * span * Math.cos(o.angle)
-  const water = w.ground.sea
-  const a = Math.max(water, groundY(w.ground, o.x - dx, o.z - dz))
-  const b = Math.max(water, groundY(w.ground, o.x + dx, o.z + dz))
-  return {
-    fixedY: (a + b) / 2 + 0.137,
-    pitch: -Math.atan2(b - a, span),
-    stretch: Math.hypot(span, b - a) / span,
-  }
-}
+import { bridgePose } from './structures'
+export { bridgePose } from './structures'
 export function baseY(w: World, o: Placed) {
-  const y = groundY(w.ground, o.x, o.z)
+  const y = surfaceY(w.ground, o.x, o.z)
   if (w.mode === 'survival') return o.fixedY ?? y
   if (o.kind === 'bridge') return bridgePose(w, o).fixedY
   if (floatKinds.includes(o.kind)) return Math.max(y, w.ground.sea + 0.027)
@@ -57,7 +66,7 @@ export function adjustment(w: World, o: Placed) {
   if (floatKinds.includes(o.kind) || o.kind === 'coral' || o.id.startsWith('reef')) return ''
   // Shore arches have pilings, and shrubs anchor with a narrow root, unlike a floor slab.
   const broad = builds[o.kind] || o.kind === 'hut' || o.kind === 'signal'
-  const footprint = broad ? radius(o.kind) * 0.74 : 0.127
+  const footprint = broad ? radius(o.kind) * 0.74 : rootRadius
   const f = slope(w.ground, o.x, o.z, o.scale * footprint)
   if (f.lo < w.ground.sea - 0.013) return '被海水覆盖'
   if (f.range > (broad ? 0.53 : 0.43)) return '地面过陡'
@@ -65,6 +74,7 @@ export function adjustment(w: World, o: Placed) {
 }
 export class Editor {
   tool: Tool = 'orbit'
+  folded = false
   size = 2.2
   strength = 0.45
   soil = 2
@@ -74,10 +84,24 @@ export class Editor {
   scale = 1
   selected = ''
   changes = new Map<number, PainterChange>()
+  readonly bed: ElasticBed
+  hardness = 0.22
+  terrace = 0.66
+  stamp?: { p: Point; ground: Ground }
+  private natural?: Ground
+  private sampling = false
+  private wait = 0
+  private dose = 0
+  // Keep sub-millimetre contributions while holding. Persistent samples still
+  // use three decimals, independent of touch sampling and presentation rate.
+  private remainder = new Map<number, number>()
+  private anchor: Point | null = null
+  private onset = true
   private flattenLevel = 0
   private last: Point | null = null
   private seaStart: number | null = null
   constructor(public w: World) {
+    this.bed = new ElasticBed(w.ground)
     if (w.mode !== 'creative') throw new Error('只有创造地图可以编辑')
   }
   get current() {
@@ -99,35 +123,78 @@ export class Editor {
     this.tool = tool
     if (tool !== 'move' && tool !== 'select') this.selected = ''
   }
-  begin(p: Point) {
-    if (!isBrush(this.tool)) return
+  begin(p: Point, pressure = 0.5) {
+    if (!isBrush(this.tool) || !Number.isFinite(p.x + p.z)) return
     this.end()
+    this.wait = this.tool === 'raise' || this.tool === 'lower' ? 0.216 : 0.24
+    this.dose = 0
+    this.remainder.clear()
+    this.onset = true
+    this.anchor = this.last = { ...p }
     this.flattenLevel = groundY(this.w.ground, p.x, p.z)
-    this.last = { ...p }
-    this.paint(p)
+    this.sampling = this.tool === 'stamp' && !this.stamp
+    if (this.sampling) this.stamp = { p: { ...p }, ground: structuredClone(this.w.ground) }
+    if (this.tool === 'restore') this.natural ??= chartTerrain(this.w.seed, this.w.atlas.current)
+    this.bed.press(p, this.size, pressure)
   }
-  drag(p: Point) {
-    if (!this.last || !isBrush(this.tool)) return
-    const d = dist(this.last, p)
-    if (d < 0.109) return
-    const n = Math.min(65, Math.ceil(d / Math.max(this.size * 0.29, 0.23)))
-    for (let k = 1; k <= n; k++)
-      this.paint({ x: lerp(this.last.x, p.x, k / n), z: lerp(this.last.z, p.z, k / n) })
-    this.last = { ...p }
+  advance(seconds: number, reduced = false) {
+    if (this.last && !this.sampling && this.tool !== 'drag' && this.tool !== 'stamp') {
+      const dt = clamp(seconds, 0, 0.11)
+      this.wait -= dt
+      if (this.tool === 'raise' || this.tool === 'lower') {
+        const elapsed = Math.min(dt, -this.wait)
+        if (elapsed > 1e-9) {
+          this.dose += elapsed / 0.108
+          this.paint(this.last, 0, 0, elapsed / 0.108)
+          this.onset = false
+        }
+      } else {
+        while (this.wait <= 0) {
+          this.paint(this.last)
+          this.onset = false
+          this.wait += 0.108
+        }
+      }
+    }
+    return this.bed.update(seconds, reduced)
   }
-  private paint(p: Point) {
+  drag(p: Point, pressure = 0.5) {
+    if (!this.last || !this.anchor || !isBrush(this.tool) || !Number.isFinite(p.x + p.z)) return
+    if (dist(this.last, p) < 0.048) return
+    this.bed.press(p, this.size, pressure)
+    this.last = { ...p }
+    if (this.sampling) return
+    this.wait = 0.22
+    this.dose = 0
+    const interval = clamp(this.size * 0.245, 0.195, 0.89)
+    const d = dist(this.anchor, p)
+    if (d < interval) return
+    const from = this.anchor
+    if (this.onset && this.tool !== 'drag') this.paint(from)
+    this.onset = false
+    const n = Math.min(450, Math.floor(d / interval))
+    for (let k = 1; k <= n; k++) {
+      const t = (k * interval) / d,
+        q = { x: lerp(from.x, p.x, t), z: lerp(from.z, p.z, t) }
+      this.paint(q, q.x - this.anchor.x, q.z - this.anchor.z)
+      this.anchor = q
+    }
+  }
+  private paint(p: Point, dx = 0, dz = 0, dose = 1) {
     const g = this.w.ground
     const u = p.x / spacing + half,
       v = p.z / spacing + half
-    const r = clamp(this.size, 0.67, 6) / spacing,
+    const r = clamp(this.size, 0.72, 11) / spacing,
       b = clamp(this.strength, 0.05, 1)
-    const h = this.tool === 'smooth' ? g.height.slice() : g.height
+    const h = this.tool === 'smooth' || this.tool === 'drag' ? g.height.slice() : g.height
+    const beforePaint = this.tool === 'drag' ? g.paint.slice() : g.paint
+    const hard = clamp(this.hardness, 0, 0.9)
     for (let j = Math.max(1, Math.floor(v - r)); j <= Math.min(N - 2, Math.ceil(v + r)); j++) {
       for (let i = Math.max(1, Math.floor(u - r)); i <= Math.min(N - 2, Math.ceil(u + r)); i++) {
         const t = Math.hypot(i - u, j - v) / r
         if (t > 1) continue
         const k = j * N + i,
-          weight = (1 - smooth(0.02, 1, t)) * b
+          weight = (1 - smooth(hard, 1, t)) * b
         const change = this.changes.get(k) ?? {
           i: k,
           before: h[k],
@@ -136,7 +203,40 @@ export class Editor {
           newSoil: g.paint[k],
         }
         let result = h[k]
-        if (this.tool === 'paint') {
+        if (this.tool === 'drag') {
+          const x = (i - half) * spacing,
+            z = (j - half) * spacing
+          const a = clamp(i - Math.round((dx * 1.9) / spacing), 1, N - 2),
+            q = clamp(j - Math.round((dz * 1.9) / spacing), 1, N - 2)
+          const nx = clamp(x - dx * 1.9, (1 - half) * spacing, (half - 1) * spacing)
+          const nz = clamp(z - dz * 1.9, (1 - half) * spacing, (half - 1) * spacing)
+          result = lerp(h[k], groundY({ ...g, height: h }, nx, nz), clamp(weight * 1.7))
+          if (weight > 0.32) change.newSoil = beforePaint[a + q * N]
+        } else if (this.tool === 'channel') {
+          const level = g.sea - 0.56 + 1.64 * smooth(0.26, 0.76, t)
+          const bed = t < 0.66 ? Math.min(level, h[k]) : Math.max(level, h[k])
+          result = lerp(h[k], bed, clamp(weight * 1.95))
+          if (t < 0.37) change.newSoil = 11
+        } else if (this.tool === 'ridge') {
+          const level = Math.max(g.sea + 0.63, this.flattenLevel) + 1.36 * (1 - smooth(0.2, 1, t))
+          result = lerp(h[k], Math.max(level, h[k]), clamp(weight * 1.93))
+          if (t < 0.26) change.newSoil = 9
+        } else if (this.tool === 'terrace') {
+          const rise = clamp(this.terrace, 0.25, 1.4)
+          result = lerp(h[k], Math.round(h[k] / rise) * rise, clamp(weight * 2.25))
+        } else if (this.tool === 'stamp' && this.stamp) {
+          const src = this.stamp,
+            x = src.p.x + (i - u) * spacing,
+            z = src.p.z + (j - v) * spacing
+          const a = Math.round(x / spacing + half),
+            q = Math.round(z / spacing + half)
+          if (a < 1 || q < 1 || a > N - 2 || q > N - 2) continue
+          result = lerp(h[k], groundY(src.ground, x, z), clamp(weight * 2.35))
+          if (t < 0.85) change.newSoil = src.ground.paint[q * N + a]
+        } else if (this.tool === 'restore' && this.natural) {
+          result = lerp(h[k], this.natural.height[k], clamp(weight * 2.38))
+          if (t < 0.89) change.newSoil = this.natural.paint[k]
+        } else if (this.tool === 'paint') {
           if (t < 0.94) change.newSoil = clamp(Math.floor(this.soil), 0, soils.length - 1)
         } else if (this.tool === 'smooth') {
           const average =
@@ -149,8 +249,13 @@ export class Editor {
           result = lerp(h[k], average, weight)
         } else if (this.tool === 'flatten')
           result = lerp(h[k], this.flattenLevel, Math.min(1, weight * 1.79))
-        else result += (this.tool === 'raise' ? 1 : -1) * 0.62 * weight
-        const height = round3(clamp(result, -3.65, 5.9))
+        else {
+          result += (this.tool === 'raise' ? 1 : -1) * 0.62 * weight * dose + (this.remainder.get(k) ?? 0)
+        }
+        const capped = clamp(result, -3.65, 6.75)
+        const height = round3(capped)
+        if ((this.tool === 'raise' || this.tool === 'lower') && (dose !== 1 || this.remainder.size > 0))
+          this.remainder.set(k, capped - height)
         if (height === g.height[k] && change.newSoil === g.paint[k]) continue
         change.after = height
         g.height[k] = height
@@ -160,8 +265,32 @@ export class Editor {
     }
     g.revision++
   }
+  // The second fingertip can arrive after the first pointerdown. A pinch or a
+  // cancelled touch must not leave a single dot, or take an accidental stamp.
+  finishGesture() {
+    if (!this.last || this.changes.size) {
+      this.end()
+      return
+    }
+    if (this.sampling) this.stamp = undefined
+    this.sampling = false
+    this.bed.release()
+    this.anchor = null
+    this.last = null
+  }
   end() {
     if (this.last) {
+      const anchor = this.anchor ?? this.last
+      const d = dist(anchor, this.last)
+      if (this.dose > 0 && this.dose < 1 && d < 0.048) this.paint(this.last, 0, 0, 1 - this.dose)
+      if (
+        !this.sampling &&
+        ((this.onset && this.tool !== 'drag') || d > clamp(this.size * 0.095, 0.11, 0.45))
+      )
+        this.paint(this.last, this.last.x - anchor.x, this.last.z - anchor.z)
+      this.sampling = false
+      this.bed.release()
+      this.anchor = null
       const cells = Array.from(this.changes.values()).filter(
         (c) => c.before !== c.after || c.soil !== c.newSoil,
       )
@@ -169,6 +298,7 @@ export class Editor {
       this.changes.clear()
       this.last = null
     }
+    this.remainder.clear()
     const s = this.seaStart
     if (s !== null && s !== this.w.ground.sea) this.record({ label: '潮位', sea: [s, this.w.ground.sea] })
     this.seaStart = null
@@ -250,6 +380,7 @@ export class Editor {
   duplicate() {
     const o = this.current
     if (!o) return no('先选择物体')
+    if (!library.includes(o.kind)) return no('航标只可移动，不能复制调查事件')
     this.choose(o.kind)
     this.variant = o.level
     this.scale = o.scale
@@ -259,13 +390,18 @@ export class Editor {
   delete() {
     const o = this.current
     if (!o) return no('先选择物体')
+    if (!this.w.atlas.current && (['tower', 'wreck', 'obelisk'].includes(o.id) || o.id.startsWith('chime')))
+      return no('此处保留着离岛事件，可以移动到别处')
     this.record({ label: '删除', index: this.w.objects.indexOf(o), old: { ...o } })
     this.w.objects.splice(this.w.objects.indexOf(o), 1)
     this.select('')
+    if (o.id.startsWith('target-') || o.id === 'field-note' || o.id === 'landing')
+      return yes('已移除地标外观，仍可从本岛地图前往原址')
     return yes('已删除，可撤销')
   }
   back(redo = false): Result {
     this.end()
+    this.bed.clear()
     const from = redo ? this.history.redo : this.history.undo,
       to = redo ? this.history.undo : this.history.redo
     const h = from.pop()

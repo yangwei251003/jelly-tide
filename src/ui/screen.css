@@ -1,6 +1,9 @@
 @import "./theme.css" layer(island);
 @import "./panels.css" layer(island);
 @import "./hud.css" layer(island);
+@import "./shore.css" layer(island);
+@import "./field.css" layer(island);
+@import "./nautical.css" layer(island);
 
 /* Accessibility takes precedence over every component animation. */
 @media (prefers-reduced-motion: reduce) {

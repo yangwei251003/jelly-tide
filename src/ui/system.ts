@@ -4,7 +4,11 @@ import { type Shelf, type Options, slots } from '../game/save'
 import { icon, weatherIcon, escapeHtml } from './icons'
 import { btn, heading, toggle, range, notes, keycap, badge } from './parts'
 import { threat } from '../game/actions'
+import { charts } from '../data/charts'
 export type Screen =
+  | 'atlas'
+  | 'landfall'
+  | 'departure'
   | 'new'
   | 'slots'
   | 'pause'
@@ -42,6 +46,7 @@ export interface Draft {
   mode: Mode
   name: string
   seed: number
+  chart: number
   legacy: number
   slot: number
 }
@@ -49,7 +54,8 @@ export function newDraft(mode: Mode, db: Shelf): Draft {
   const slot = Array.from({ length: slots }, (_, i) => i + 1).find((n) => !db.read(n).world) ?? 1
   return {
     mode,
-    name: mode === 'creative' ? '糖霜小岛' : '初晴海湾',
+    chart: 0,
+    name: mode === 'creative' ? '无人群岛' : '初醒海湾',
     seed: Math.floor(Math.random() * 899999) + 100000,
     legacy: 0,
     slot,
@@ -63,8 +69,8 @@ export function slotLabel(n: number, w: World | null, issue: string) {
 export function createScreen(d: Draft, db: Shelf, archive: Archive) {
   const survive = d.mode === 'survival'
   const info = survive
-    ? '从破船边醒来。和潮团收集材料、抵御寒潮，找到离开岛屿的方法。'
-    : '塑造海岸、种下棕榈，给喜欢的岛灵造一个新家。随时可以撤销修改。'
+    ? '风暴过后，只剩一艘破船。生火、备粮，赶在下一场寒潮前穿过群岛。'
+    : '全部 19 岛开放。可切换无敌探索与地形塑造，独立保存到访和探索度。'
   const options = []
   for (let i = 1; i <= slots; i++) {
     const { world, issue } = db.read(i)
@@ -80,7 +86,8 @@ export function createScreen(d: Draft, db: Shelf, archive: Archive) {
     labels[d.mode],
     survive ? 'compass' : 'brush',
     `<div class="stack">
-    <div class="intro ${survive ? 'apricot' : 'seafoam'}">${icon(survive ? 'boat' : 'island', 42)}<p>${info}</p></div>
+    <div class="intro cove"><p>${info}</p></div>
+    ${survive ? '' : `<div class="field"><span>出发岛屿</span><div class="flex"><select aria-label="出发岛屿" data-field="chart">${charts.map((c) => `<option value="${c.id}" ${d.chart === c.id ? 'selected' : ''}>${String(c.id + 1).padStart(2, '0')} · ${c.name}</option>`).join('')}</select>${btn('atlas', '浏览航图', 'map', 'soft small')}</div></div>`}
     <label class="field"><span>岛屿名称</span><input data-field="name" maxlength="20" value="${escapeHtml(d.name)}" autocomplete="off"></label>
     <label class="field"><span>世界种子</span><div class="flex"><input data-field="seed" type="number" min="1" max="4294967295" step="1" inputmode="numeric" value="${d.seed}">${btn('shuffle', '换一个', 'rotate', 'soft small')}</div></label>
     <label class="field"><span>存档位置</span><select data-field="slot">${options.join('')}</select></label>
@@ -159,7 +166,7 @@ export function settings(o: Options) {
   ${toggle('减少动态效果', 'reduced', o.reduced)}
   ${toggle('放大界面文字', 'large', o.large)}
   ${toggle('始终显示触屏控件', 'touch', o.touch)}
-  ${notes('设置自动保存在此浏览器，画质不会减少玩法和可互动模型。')}
+  ${notes('设置自动保存。触屏设备中画质会随流畅度调节分辨率，各档玩法和互动相同。')}
   ${btn('back', '完成', 'check', 'wide primary')}
  </div>`,
     'compact',
@@ -176,7 +183,8 @@ const controls = [
     ['Tab', '背包与装备'],
     ['C', '制作与烹饪'],
     ['B / R', '建造 / 旋转预览'],
-    ['M', '地图与已知采集点'],
+    ['M', '本岛地图与已知采集点'],
+    ['G', '群岛航图、行前准备与返航'],
     ['J / L', '手记目标 / 行动日志'],
     ['H', '休息，需在营地'],
     ['P', '拍照和返回，Enter 拍下照片'],
@@ -184,6 +192,8 @@ const controls = [
     ['Esc', '关闭当前界面或暂停'],
   ],
   [
+    ['G / M', '群岛航图 / 本岛地图'],
+    ['V', '无敌探索与自由塑形切换'],
     ['WASD', '平移镜头'],
     ['Q / E', '降低 / 升高镜头'],
     ['左键', '使用工具或选择物体'],
@@ -198,21 +208,22 @@ const controls = [
     ['Esc', '取消当前工具或暂停'],
   ],
 ]
-export function helpScreen(mode: Mode | null, tab: number) {
+export function helpScreen(mode: Mode | null, tab: number, offshore = false) {
   const current = tab === 0 ? 0 : 1
   const tip =
     tab === 0
-      ? '点击资源会自动靠近。按住软软或岛灵可以拖动果冻。睡眠和制作会按显示的分钟数结算。'
-      : '在镜头工具下拖动画面。选择笔刷后拖动雕刻，两指仍可移动或缩放视野。用“整理”定位海水漫过的物体。'
+      ? '点击资源会自动靠近。按住潮团等水母可以拉动胶质伞面。睡眠和制作会按显示的分钟数结算。'
+      : '点岛名任选目的地。用“无敌探索”徒步调查，用“返回塑形”继续编辑。底栏左右滑动或点箭头换页，收起参数后仍能雕刻。双指移动或缩放视野。'
   return heading(
     '操作帮助',
     'help',
     `<div class="stack">
   <div class="tabs">${btn('tab:0', '生存探险', 'compass', tab === 0 ? 'selected' : '')}${btn('tab:1', '自由创造', 'brush', tab === 1 ? 'selected' : '')}</div>
   ${notes(tip)}
+  ${current === 1 ? `<p>抬高、降低和平滑可调强度。整平取落笔处的高度，绘制可换地表材质。推土能搬移土层，开渠挖出水道，筑堤垒起长脊，梯田按阶高分层。</p><p>用拓印先点取一块地貌，再到别处拖印。还原只恢复笔刷内的初始地貌。“整理”可检查被淹或悬空的物体。</p>` : ''}
   <div class="keys">${controls[current].map(([k, s]) => `<div>${keycap(k)}<span>${s}</span></div>`).join('')}</div>
   ${notes('拖动空地旋转视角，滚轮或双指捏合缩放。手机上用左侧摇杆移动，右侧按钮互动、攻击和闪避。阅读面板和切到后台时，生存时间会停下。')}
-  ${mode === 'survival' && tab === 0 ? btn('review', '重看五步引导', 'rotate', 'soft') : ''}
+  ${mode === 'survival' && !offshore && tab === 0 ? btn('review', '重看五步引导', 'rotate', 'soft') : ''}
  </div>`,
   )
 }

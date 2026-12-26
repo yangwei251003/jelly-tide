@@ -1,7 +1,9 @@
+import { preparePictures } from './pictures'
 import { items } from '../data/catalog'
-import { builds, nodes } from '../data/world'
+import { builds, nodes, library, enemies } from '../data/world'
 
 const icons: Record<string, string> = {
+  arrows: '<path d="m2 19 15-15m-5 1 7-3-2 7M4 17l-2-1 3-4 3 1m12-2L9 22m6-12 7-3-2 7m-6 4-4 1-1-4"/>',
   play: '<path fill="currentColor" d="M7 5q0-2 2-1l11 7q1.4 1 0 2L9 20q-2 1-2-1Z"/>',
   compass:
     '<circle cx="12" cy="12" r="9"/><path d="m16.9 7.1-3.1 6.7-6.7 3.1 3.1-6.7Z" fill="currentColor"/><path d="M12 1v2M12 21v2M1 12h2m18 0h2"/>',
@@ -106,6 +108,46 @@ Object.assign(icons, {
   coat: '<path d="m7 4 2-1q3 4 6 0l2 1 5 6-4 3-1-2v10H7V11l-1 2-4-3ZM12 7v13"/>',
   lamp: '<path d="M9 6V5a3 3 0 1 1 6 0v1M6 7h12M5 21h14M7 8 6 20m11-12 1 12m-6-9q-6 7 0 7t0-7Z"/>',
 })
+// Brass linework with filled faces, readable on light paper and dark glass.
+Object.assign(icons, {
+  drag: '<path d="M2 11h20m-5-5 5 5-5 5M7 6l-5 5 5 5M5 20c5 0 6-3 9-2s4 2 7 2"/>',
+  channel:
+    '<path d="M2 5h5l3 11h4l3-11h5M3 20h18"/><path d="M9 10q2-2 4 0l3-.5-2 6H10Z" fill="currentColor" opacity=".75"/>',
+  ridge:
+    '<path d="M1 19 10 4l3 6 3-4 7 13ZM10 4l2 9-4 1-2 5M13 10l4 9"/><path d="M10 5 2 18h4l2-4 4-1Z" fill="currentColor" opacity=".42"/>',
+  terrace: '<path d="M2 19h20M2 16h6v-4h5V8h5V4h4m-5 9h5M4 5h6M7 2v6"/>',
+  stamp:
+    '<path d="M3 17v-3l3-2h3l-1-4c-2-8 10-8 8 0l-1 4h3l3 2v3ZM4 21h16"/><path d="M5 15h14" stroke-width="3"/>',
+  restore:
+    '<path d="M4 10a9 9 0 1 1 1 7m-1-7V4m0 6h6"/><path fill="currentColor" opacity=".65" d="m7 16 5-8 5 8Z"/>',
+  bag: '<path d="M9 5c0-4 6-4 6 0M5 20V8q0-3 3-3h8q3 0 3 3v12l-2 1H7Zm0-9H2v8h3m14-8h3v8h-3M5 8l3 3h8l3-3M8 20v-5h8v5"/><path d="M12 9v3" stroke-width="3"/>',
+  hammer:
+    '<path d="m2 21 11-12 3 3L5 22ZM9 4l4-2 7 7 1-1 1 1-4 4-1-1 1-1-6-6-4 2Z" fill="currentColor" fill-opacity=".24"/><path d="M2 8l5 5m8 3 5 5m0 0-2-5M2 8l5 1"/>',
+  build:
+    '<path d="M1 20h22M11 3 2 19h18L11 3l-2 16m2-16 3 16M3 8l-2 6m18-6 4 8"/><path d="M11 5 4 18h5Z" fill="currentColor" opacity=".5"/>',
+  book: '<path d="M6 3h14v14H6q-5 2 0 4h14M4 19V5l2-2m3 0v14m3-10h5m-5 4h3M18 20v-2"/>',
+  map: '<path d="m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3ZM9 3v15m6-12v15"/><path d="m4 12 12-3-1 4 5-2" stroke-dasharray="1 3"/>',
+  logbook:
+    '<path d="M6 3h13v18H6zM3 7h4m-4 5h4m-4 5h4m4-10h5m-5 4h5m-5 4h3"/><path d="M15 21v-4h4" fill="currentColor"/>',
+  attack:
+    '<path d="M3 21 9 15M5 12l7 7M8 15l4-7 10-6-4 10-8 5ZM12 13l9-10M3 18l3 3"/><path d="m12 8 9-5L9 15Z" fill="currentColor" opacity=".58"/>',
+  dash: '<circle cx="16" cy="4" r="1.9" fill="currentColor"/><path d="m5 8 5-2 4 2-3 5 5 2 2 6m-7-8-4 5H2m12-9 3 2 5-2M2 12h5M4 15h2"/><path d="m11 8 2 1-2 3-2-1Z" fill="currentColor"/>',
+  hand: '<path d="M4 15 3 9l2-1 3 4-1-8h2l2 6V2h2.5l.5 8 1.5-6 2.5 1-1 7 3-4 2 1-2 7-3 4v2H9v-2ZM9 18h8M4 10l3 2m4 2h3"/>',
+  health: '<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z" fill="currentColor" fill-opacity=".3"/>',
+  mind: '<path d="M2 12Q12-1 22 12 12 25 2 12ZM12 2v2M12 20v2"/><circle cx="12" cy="12" r="3.3" fill="currentColor"/>',
+  heart:
+    '<path d="M12 21 3 12C-2 4 8 0 12 7c5-7 14-3 9 5Z" fill="currentColor" fill-opacity=".38"/><path d="M3 12h5l2-3 3 7 2-4h6"/>',
+  fatigue:
+    '<path d="M6 3h12M6 21h12M7 4l1 5 4 3-4 3-1 5m10-16-1 5-4 3 4 3 1 5"/><path d="m12 16 3 3H9Z" fill="currentColor"/>',
+  food: '<path d="M7 12c2-5 8-8 13-6 4 5-3 13-10 11Zm0 0-4 3c-3 0-3 4 0 4 0 3 4 3 4 0l3-2m3-7 3-2m-5 6 4-3"/>',
+  orbit:
+    '<path d="M4 14c-9-8 29-8 16 1l-4 1m2-4-2 4 5 1"/><circle cx="12" cy="12" r="8" stroke-dasharray="10 5"/>',
+  raise: '<path d="M2 20h20M2 16l6-5 4 2 4-2 6 5M12 10V2m-4 4 4-4 4 4"/>',
+  lower: '<path d="M2 21h20M2 10l6 6 4 1 4-1 6-6M12 2v10m-4-4 4 4 4-4"/>',
+  smooth: '<path d="M2 16q7-10 11-5l9 4M2 20h20M2 9l6-6 4 3 5-3 5 6" stroke-linejoin="round"/>',
+  flatten: '<path d="M2 18h20M6 14h12M12 2v8M8 7l4 4 4-4M3 5v5m18-5v5"/>',
+  select: '<path d="M3 8V3h5m8 0h5v5M3 16v5h5M8 7l13 6-6 2-2 6Z"/>',
+})
 icons.paint = icons.brush
 icons.spark = icons.mind
 icons.boatEnd = icons.boat
@@ -138,9 +180,36 @@ export const iconFor = (k: string) =>
     } as Record<string, string>
   )[k] ??
   'paw'
-export function tile(k: string, size = 25) {
-  const hue = items[k]?.colour ?? (builds[k] ? '#c77e39' : nodes[k] ? '#139d8e' : '#b676bf')
-  return `<span class="tile" style="--ink:${hue}">${icon(iconFor(k), size)}</span>`
+const objects = [...library, ...Object.keys(enemies)]
+// Measured crop edges of our painted, transparent six-by-six sheet.
+const supplies =
+  'wood dew shell stone fish mint herb vine root hard resin fruit star ore piece water roast stew tea wrap broth snack cloth ammo lens plank ration axe pick spear bow coat lamp pack chart compass'.split(
+    ' ',
+  )
+const xEdges = [0, 219, 425, 630, 835, 1047, 1261],
+  yEdges = [0, 225, 423, 641, 837, 1038, 1247]
+export function tile(k: string, size = 25, model = false) {
+  const index = model ? -1 : supplies.indexOf(k)
+  const at = objects.indexOf(k),
+    css = `--dim:${size}px;`
+  if (k === 'ammo')
+    return `<span class="tile" data-picture="ammo" style="${css}" aria-hidden="true"><span class="supply arrows"></span></span>`
+  if (index !== -1) {
+    preparePictures('inventory')
+    const x = index % 6,
+      y = Math.floor(index / 6),
+      u = xEdges[x] + (k === 'pick' ? 4 : 0),
+      v = yEdges[y]
+    // Leave a sampling gutter beside the adjacent tile at small CSS sizes.
+    const a = xEdges[x + 1] - u - (['broth', 'bow', 'lamp', 'pack'].includes(k) ? 6 : 0),
+      b = yEdges[y + 1] - v
+    return `<span class="tile" data-picture="${k}" style="${css}" aria-hidden="true"><span class="supply" style="background-size:${126100 / a}% ${124700 / b}%;background-position:${(u * 100) / (1261 - a)}% ${(v * 100) / (1247 - b)}%"></span></span>`
+  }
+  if (at >= 0) {
+    preparePictures('models')
+    return `<span class="tile" data-picture="model-${k}" style="${css}" aria-hidden="true"><span class="model" style="background-position:${((at % 8) * 100) / 7}% ${(Math.floor(at / 8) * 100) / 8}%"></span></span>`
+  }
+  return `<span class="tile">${icon(iconFor(k), size)}</span>`
 }
 export function escapeHtml(v: unknown) {
   return String(v)

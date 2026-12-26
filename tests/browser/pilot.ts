@@ -75,7 +75,10 @@ export class Pilot {
     const map = this.page.locator('[data-chart]')
     await map.waitFor()
     const xy = await map.evaluate(
-      (el, v) => ({ x: ((v.x + 25) * el.clientWidth) / 50, y: ((v.z + 27) * el.clientHeight) / 50 }),
+      (el, v) => ({
+        x: el.clientLeft + ((v.x + 28.8) * el.clientWidth) / 57.6,
+        y: el.clientTop + ((v.z + 28.8) * el.clientHeight) / 57.6,
+      }),
       p,
     )
     await map.click({ position: xy })

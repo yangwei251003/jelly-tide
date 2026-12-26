@@ -1,0 +1,70 @@
+{
+  "physicalDevice": false,
+  "url": "http://127.0.0.1:4321/",
+  "phases": [
+    {
+      "phase": 1,
+      "browser": "27.2",
+      "engine": "WebKit",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "slot": 1,
+      "entry": "index-DgxClN8A.js",
+      "seed": 842719,
+      "visited": [
+        18
+      ],
+      "steps": 1,
+      "undo": 1,
+      "weather": 2,
+      "time": 630,
+      "cells": 9409,
+      "bytes": 232000
+    },
+    {
+      "phase": 2,
+      "browser": "161.0.8219.4",
+      "engine": "Chromium",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "slot": 2,
+      "entry": "index-DgxClN8A.js",
+      "seed": 842719,
+      "visited": [
+        18
+      ],
+      "steps": 1,
+      "undo": 1,
+      "weather": 3,
+      "time": 1320,
+      "cells": 9409,
+      "bytes": 232001
+    },
+    {
+      "phase": 3,
+      "browser": "27.2",
+      "engine": "WebKit",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "slot": 3,
+      "entry": "index-DgxClN8A.js",
+      "seed": 842719,
+      "visited": [
+        18
+      ],
+      "steps": 1,
+      "undo": 1,
+      "weather": 3,
+      "time": 1320,
+      "cells": 9409,
+      "bytes": 232001
+    }
+  ],
+  "issues": []
+}

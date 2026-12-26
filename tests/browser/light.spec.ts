@@ -35,7 +35,7 @@ async function light(page: Page, id: string) {
   }, png.toString('base64'))
 }
 
-test('旋转到软软和潮团相叠的角度，三档画质都保留形变和材质', async ({ page, pilot: p }) => {
+test('旋转到求生者和潮团相叠的角度，三档画质都保留形变和材质', async ({ page, pilot: p }) => {
   await p.newGame()
   await p.click('skip')
   await page.mouse.move(860, 368)

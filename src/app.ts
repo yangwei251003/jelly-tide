@@ -24,14 +24,28 @@ import type { Stage } from './render/scene'
 import { WorldView } from './render/world'
 import { Hud, hud } from './ui/hud'
 import { type Screen, type MenuState, newDraft } from './ui/system'
+import { preparePictures } from './ui/pictures'
 import { Panels } from './ui/panels'
 import { homeScreen } from './ui/home'
 import { cameraMode, editorHud, builder, labels } from './ui/workshop'
 import { localShelf, exportFile, importFile, download } from './ui/files'
 import { objectName } from './ui/parts'
 import { Inputs } from './input'
+import { charts, goalId, cacheId } from './data/charts'
+import { exploring } from './game/state'
+import {
+  travel as voyage,
+  travelError,
+  startAt,
+  setExploring,
+  missionAt,
+  currentChart,
+  cleared,
+} from './game/voyage'
+import { pointOnChart } from './ui/cartography'
+import { throughClouds } from './ui/crossing'
 
-const coarse = () => matchMedia('(pointer:coarse)').matches
+import { touchDevice as coarse } from './core/device'
 const eById = (id: string) => document.getElementById(id)!
 const saveName = (n: number) => `${n} 号存档`
 const short = (v: string) => v.trim().slice(0, 20)
@@ -54,6 +68,7 @@ export class App {
   slot = 0
   site?: Placed
   photo = false
+  crossing = false
   private capture = false
   private hidePhoto = 0
   private toastTimer = 0
@@ -92,9 +107,9 @@ export class App {
       if (chart && this.overlays.screen === 'map') {
         const rect = chart.getBoundingClientRect()
         this.chart(
-          point(
-            ((e.clientX - rect.left - chart.clientLeft) * 50) / chart.clientWidth - 25,
-            ((e.clientY - rect.top - chart.clientTop) * 50) / chart.clientHeight - 27,
+          pointOnChart(
+            (e.clientX - rect.left - chart.clientLeft) / chart.clientWidth,
+            (e.clientY - rect.top - chart.clientTop) / chart.clientHeight,
           ),
         )
         return
@@ -118,6 +133,7 @@ export class App {
     if (this.storage.volatile) this.toast('浏览器禁止本地存储。关闭前请到“我的存档”导出 JSON。', 7000)
     window.addEventListener('resize', () => {
       stage.resize()
+      this.view.reframeIfCentered()
       this.hud.dirty = true
     })
     document.addEventListener('visibilitychange', () => this.background(document.hidden))
@@ -144,7 +160,9 @@ export class App {
     stage.renderer.setAnimationLoop(this.frame)
   }
   get playing() {
-    return !this.hidden && !this.lost && !this.overlays.active && !this.photo && !this.site
+    return (
+      !this.crossing && !this.hidden && !this.lost && !this.overlays.active && !this.photo && !this.site
+    )
   }
   private background(hide: boolean) {
     this.last = 0
@@ -180,7 +198,8 @@ export class App {
       r = data.range,
       t = data.toggle
     if (name === 'name') d.name = el.value
-    if (name === 'seed' || name === 'legacy' || name === 'slot') d[name] = Number(el.value)
+    if (name === 'chart' || name === 'seed' || name === 'legacy' || name === 'slot')
+      d[name] = Number(el.value)
     if (name === 'quality') {
       this.options.quality = el.value as Options['quality']
       this.applySettings()
@@ -209,7 +228,7 @@ export class App {
         }
       const e = this.editor
       if (e) {
-        if (r === 'size' || r === 'strength') e[r] = n
+        if (r === 'size' || r === 'strength' || r === 'hardness' || r === 'terrace') e[r] = n
         if (r === 'sea') {
           this.changed()
           e.sea(n)
@@ -276,8 +295,19 @@ export class App {
     if (this.photo) this.screen.innerHTML = cameraMode()
     else if (!g)
       this.screen.innerHTML = homeScreen(this.options.muted, !!slot && !!this.db.read(slot).world)
-    else if (this.editor) this.screen.innerHTML = editorHud(this.editor)
-    else if (this.site) this.updateSite()
+    else if (this.editor) {
+      const pos = this.screen.querySelector('.pencils')?.scrollLeft || 0
+      this.screen.innerHTML = editorHud(this.editor)
+      const shelf = this.screen.querySelector<HTMLElement>('.pencils')!
+      const target = shelf.querySelector<HTMLElement>('.selected')
+      shelf.scrollLeft = pos
+      if (target) {
+        const r = target.getBoundingClientRect(),
+          parent = shelf.getBoundingClientRect()
+        if (r.right > parent.right || r.left < parent.left)
+          shelf.scrollLeft += r.left - parent.left - parent.width * 0.5 + r.width * 0.5
+      }
+    } else if (this.site) this.updateSite()
     else if (g.w.ending) this.screen.replaceChildren()
     else if (survival) {
       this.screen.innerHTML = hud(g.w)
@@ -342,13 +372,14 @@ export class App {
     this.toast('')
   }
   private start(w: World, slot: number) {
+    preparePictures(w.mode === 'creative' ? 'models' : 'inventory')
     this.input.clear()
     this.slot = slot
     this.hud = new Hud()
     this.site = undefined
     this.photo = false
     this.game = new Game(w)
-    this.editor = w.mode === 'creative' ? new Editor(w) : undefined
+    this.editor = !exploring(w) ? new Editor(w) : undefined
     this.view.preview = null
     this.view.brushPoint = null
     this.view.start(this.game)
@@ -528,10 +559,56 @@ export class App {
     return r.ok
   }
 
+  private finishStroke() {
+    this.input.clear()
+    this.editor?.end()
+    this.editor?.bed.clear()
+    this.game?.stop()
+  }
+  private async sail(id: number) {
+    const g = this.game
+    if (!g || this.crossing) return
+    const w = g.w,
+      reason = travelError(w, id)
+    if (reason) return this.toast(reason)
+    this.crossing = true
+    this.finishStroke()
+    this.close()
+    this.sound.play('wake')
+    try {
+      await throughClouds(charts[id], this.options.reduced, () => {
+        const r = voyage(w, id, g.send)
+        if (!r.ok) {
+          this.events()
+          this.result(r)
+          return false
+        }
+        this.start(w, this.slot)
+        this.save(false)
+        return true
+      })
+    } finally {
+      this.crossing = false
+      this.last = 0
+    }
+  }
+  private locate(p: Point) {
+    this.close()
+    this.stage.focus.x = p.x
+    this.stage.focus.z = p.z
+    this.stage.zoom = Math.min(this.stage.zoom, 19)
+    this.view.highlight(p, 1.09, true)
+  }
   private chart(p: Point) {
     const g = this.game
     if (!g) return
     const w = g.w
+    if (this.editor) return this.locate(p)
+    if (w.atlas.current) {
+      const candidates = ['landing', cacheId, ...currentChart(w).jobs.map((_, i) => goalId(i))]
+      const closest = candidates.map((id) => missionAt(w, id)!).sort((a, b) => dist(a, p) - dist(b, p))[0]
+      if (dist(closest, p) < 2.52) return this.travel(closest.id)
+    }
     const items = interactable(w).filter((o) => w.known.includes(o.id) && dist(o, p) < 0.91)
     const close = items.sort((a, b) => dist(a, p) - dist(b, p))[0]
     if (close) return this.travel(close.id)
@@ -542,11 +619,15 @@ export class App {
   travel(id: string, target?: Point) {
     const g = this.game
     if (!g) return
-    const obj = target ?? findBy(g.w, id) ?? g.w.friends.find((o) => o.id === id)
+    if (g.w.atlas.current && g.w.friends.some((f) => f.id === id) && g.w.follower !== id)
+      return this.open('departure', { id: '0' })
+    if (id === 'atlas') return this.open('atlas')
+    const obj = target ?? missionAt(g.w, id) ?? findBy(g.w, id) ?? g.w.friends.find((o) => o.id === id)
     if (!obj) {
       this.toast('暂时找不到这个位置')
       return
     }
+    if (this.editor) return this.locate(obj)
     if (this.overlays.active) this.close()
     this.input.clear()
     if (id && near(g.w, obj)) {
@@ -559,7 +640,7 @@ export class App {
     const g = this.game
     if (!g) return
     const w = g.w
-    const item = findBy(w, id) ?? w.friends.find((f) => f.id === id)
+    const item = missionAt(w, id) ?? findBy(w, id) ?? w.friends.find((f) => f.id === id)
     if (!item) return
     if (!near(w, item)) {
       this.travel(id)
@@ -570,13 +651,14 @@ export class App {
       return
     }
     if (this.overlays.screen === 'near') this.overlays.pop()
+    if (id === 'landing') return this.open('atlas')
     this.open('interact', { id })
   }
   tap(x: number, y: number, body = '') {
     const g = this.game,
       s = this.stage,
       e = this.editor
-    if (!g || this.overlays.active || this.photo) return
+    if (this.crossing || !g || this.overlays.active || this.photo) return
     const p = s.world(x, y)
     if (this.site) {
       if (p) this.updateSite(p)
@@ -679,8 +761,26 @@ export class App {
         return this.open('catalog')
       case 'fix':
         return this.open('fix')
+      case 'foldBrush':
+        e.folded = !e.folded
+        this.paintBase()
+        return
+      case 'brushMore': {
+        const shelf = this.screen.querySelector<HTMLElement>('.pencils')
+        if (shelf) {
+          const next =
+            shelf.scrollLeft + shelf.clientWidth >= shelf.scrollWidth - 5
+              ? 0
+              : shelf.scrollLeft + shelf.clientWidth - 42
+          shelf.scrollTo({ left: next, behavior: this.options.reduced ? 'instant' : 'smooth' })
+        }
+        return
+      }
       case 'cancelTool':
         e.setTool('orbit')
+        break
+      case 'resample':
+        e.stamp = undefined
         break
       case 'tool':
         e.setTool(id as Tool)
@@ -736,11 +836,7 @@ export class App {
         this.drawMenu(true)
         return
       case 'center':
-        s.focus.set(0, 0.81, -1.07)
-        s.fly = 0
-        s.yaw = 0.163
-        s.pitch = 0.894
-        s.zoom = Math.max(47.5, (50 * s.height) / s.width)
+        this.view.fitIsland()
         return
       case 'in':
         this.view.zoomBy(0.76)
@@ -760,6 +856,7 @@ export class App {
     if (cursor && ['rotate', 'grow', 'shrink'].includes(action)) this.preview(point(cursor.x, cursor.z))
   }
   run(action: string) {
+    if (this.crossing) return
     const [a, id = '', extra = '', count = ''] = action.split(':')
     const menu = this.overlays,
       m = menu.active,
@@ -787,6 +884,15 @@ export class App {
       case 'slots':
       case 'album':
         return open(a)
+      case 'atlas':
+        return open('atlas', { selected: m?.screen === 'new' ? 'new' : '' })
+      case 'inspect':
+        return open('departure', { id, selected: m?.selected })
+      case 'chooseStart':
+        if (m?.selected !== 'new' || d.mode !== 'creative' || !charts[Number(id)]) return
+        d.chart = Number(id)
+        this.run('create')
+        return
       case 'new':
         return this.newWorld(id as Mode)
       case 'mode':
@@ -805,14 +911,22 @@ export class App {
           return this.toast('请输入 1 到 4294967295 之间的整数种子')
         return this.put(
           d.slot,
-          makeWorld(d.mode, d.seed, d.mode === 'creative' ? 0 : d.legacy, short(d.name)),
+          startAt(
+            makeWorld(d.mode, d.seed, d.mode === 'creative' ? 0 : d.legacy, short(d.name)),
+            d.mode === 'creative' ? d.chart : 0,
+          ),
         )
       case 'load':
       case 'resume':
         return this.load(id ? Number(id) : this.db.last())
       case 'export': {
         const world = Number(id) === this.slot && w && !threat(w) ? w : this.db.read(Number(id)).world
-        if (world) exportFile(world)
+        if (world)
+          try {
+            exportFile(world)
+          } catch (err) {
+            this.toast(errorText(err), 5300)
+          }
         else this.toast('这份存档无法导出')
         return
       }
@@ -860,6 +974,22 @@ export class App {
     }
     if (!g || !w) return
     switch (a) {
+      case 'sail':
+        void this.sail(Number(id))
+        return
+      case 'map':
+        return open('map')
+      case 'toggleWalk':
+        if (w.mode !== 'creative') return
+        this.finishStroke()
+        setExploring(w, !exploring(w))
+        this.start(w, this.slot)
+        this.save(false)
+        return
+      case 'travel':
+        return travel(id)
+      case 'zone':
+        return this.travel('', regions[Number(id)])
       case 'pause':
         return open('pause')
       case 'home':
@@ -922,7 +1052,6 @@ export class App {
         this.paintBase()
         return
       case 'log':
-      case 'map':
       case 'status':
       case 'rest':
       case 'bag':
@@ -946,11 +1075,19 @@ export class App {
       case 'track':
         return cmd({ cmd: a, route: id as 'signal' | 'boat' }, 'refresh')
       case 'camp':
-        return this.travel('', home)
-      case 'zone':
-        return this.travel('', regions[Number(id)])
-      case 'travel':
-        return travel(id)
+        return w.atlas.current ? open('departure', { id: '0' }) : this.travel('', home)
+      case 'claim':
+        return cmd({ cmd: 'claim' }, 'refresh')
+      case 'survey': {
+        const wasClear = cleared(w, w.atlas.current)
+        if (
+          this.command({ cmd: 'survey', id, answer: extra === '' ? undefined : Number(extra) }, 'close')
+        ) {
+          if (!wasClear && cleared(w, w.atlas.current)) return open('landfall')
+          if (id === cacheId) return open('interact', { id })
+        }
+        return
+      }
       case 'showMove':
         return this.travel('', point(-0.93, 10.04))
       case 'axeHelp':
@@ -1064,7 +1201,7 @@ export class App {
       this.capture = false
       const name = g?.w.name ?? '果冻屿'
       this.stage.canvas.toBlob((blob) => {
-        if (blob) download(blob, `${name}-潮汐手记.png`)
+        if (blob) download(blob, `${name}-孤岛求生.png`)
         else this.toast('暂时无法保存照片')
       }, 'image/png')
     }

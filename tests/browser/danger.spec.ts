@@ -47,7 +47,7 @@ test('武器射程、攻击冷却、战斗中禁止保存、受伤、闪避、�
     range,
     '受击后生命',
     before.player.stats.hp,
-    '反击后泡钳蟹生命',
+    '反击后礁岸蟹生命',
     hit.enemies.find((e) => e.id === 'red1')!.hp,
   )
   await page.keyboard.down('d')

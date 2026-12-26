@@ -182,3 +182,50 @@ test('无 WebGL 2 时有提示和重新加载入口，恢复支持后能回到�
   await p.home()
   await expect(p.button('new:survival')).toBeVisible()
 })
+
+test('图形精度暂不可读时有界重试，恢复或停止后原存档保持不变', async ({ page, pilot: p }) => {
+  await p.newGame()
+  await p.press('Escape')
+  await p.click('save')
+  await p.home()
+  const save = () => page.evaluate((key) => localStorage.getItem(key), prefix + 1)
+  const original = await save()
+  expect(original).toBeTruthy()
+  await page.addInitScript(() => {
+    if (!location.search.includes('no-limits')) return
+    const proto = WebGL2RenderingContext.prototype
+    const real = proto.getShaderPrecisionFormat
+    let failures = 0
+    proto.getShaderPrecisionFormat = function (shader: GLenum, precision: GLenum) {
+      if (
+        this.canvas instanceof HTMLCanvasElement &&
+        this.canvas.id === 'sea' &&
+        shader === this.VERTEX_SHADER &&
+        precision === this.HIGH_FLOAT &&
+        (location.search.includes('permanent') || failures < 1)
+      ) {
+        document.body.dataset.probeFailures = String(++failures)
+        return null
+      }
+      return real.call(this, shader, precision)
+    }
+  })
+  await page.goto('/?qa&no-limits')
+  await p.ready()
+  await expect(page.locator('body')).toHaveAttribute('data-probe-failures', '1')
+  await expect(page.locator('canvas#sea')).toHaveCount(1)
+  await expect(p.button('resume')).toBeVisible()
+  expect(await save()).toBe(original)
+  await page.goto('/?qa&no-limits&permanent')
+  await expect(page.locator('#boot p')).toContainText('暂时无法启动', { timeout: 9500 })
+  await expect(page.getByRole('button', { name: '重新加载' })).toBeVisible()
+  await expect(page.locator('body')).toHaveAttribute('data-probe-failures', '3')
+  expect(await save()).toBe(original)
+  await page.evaluate(() => window.history.replaceState(null, '', '/?qa'))
+  await page.getByRole('button', { name: '重新加载' }).click()
+  await p.ready()
+  await expect(p.button('resume')).toBeVisible()
+  expect(await save()).toBe(original)
+  await p.click('resume')
+  expect((await p.state()).mode).toBe('survival')
+})

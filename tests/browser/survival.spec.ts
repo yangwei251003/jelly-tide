@@ -6,8 +6,8 @@ test('首屏、软体触感和完整营地循环，保存后连续刷新', async
   await p.newGame()
   await p.snap('02-camp')
   expect((await p.state()).audio).toBe(true)
-  const a = await p.id('player', 0.67)
-  const pull = () => page.evaluate(() => window.tide.deformation('player')!)
+  const a = await p.id('tuan', 0.48)
+  const pull = () => page.evaluate(() => window.tide.deformation('tuan')!)
   await page.mouse.move(a.x, a.y)
   await page.mouse.down()
   await p.frames(10)
@@ -22,7 +22,7 @@ test('首屏、软体触感和完整营地循环，保存后连续刷新', async
     const samples: number[] = []
     for (let i = 0; i < 65; i++) {
       await new Promise((r) => requestAnimationFrame(r))
-      samples.push(window.tide.deformation('player')!.pull[0])
+      samples.push(window.tide.deformation('tuan')!.pull[0])
     }
     return samples
   })

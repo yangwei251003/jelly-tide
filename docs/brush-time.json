@@ -1,0 +1,16 @@
+{
+  "runtime": "v24.15.0",
+  "measurement": "CPU time for Landscape.update only",
+  "moving": {
+    "count": 1080,
+    "meanMs": 1.0769508333333317,
+    "medianMs": 1.050499999999829,
+    "p95Ms": 1.3708999999998923
+  },
+  "released": {
+    "count": 1080,
+    "meanMs": 1.0985246296296274,
+    "medianMs": 1.0513999999998305,
+    "p95Ms": 1.3421000000007552
+  }
+}

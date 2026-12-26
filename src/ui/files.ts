@@ -1,3 +1,4 @@
+import { fileJSON, maxFile } from '../game/snapshots'
 import { Shelf, decode } from '../game/save'
 import type { World } from '../game/state'
 export function localShelf() {
@@ -30,7 +31,7 @@ export function download(blob: Blob, name: string) {
   window.setTimeout(() => URL.revokeObjectURL(url), 60000)
 }
 export function exportFile(w: World) {
-  download(new Blob([JSON.stringify(w)], { type: 'application/json' }), `${w.name}-${w.seed}.json`)
+  download(new Blob([fileJSON(w)], { type: 'application/json' }), `${w.name}-${w.seed}.json`)
 }
 export function importFile(done: (world: World) => void, fail: (error: unknown) => void) {
   const input = document.createElement('input')
@@ -40,7 +41,7 @@ export function importFile(done: (world: World) => void, fail: (error: unknown) 
     const file = input.files?.[0]
     if (!file) return
     try {
-      if (file.size > 16000000) throw new Error('地图文件过大')
+      if (file.size >= maxFile) throw new Error('地图文件过大')
       const w = decode(await file.text())
       done(w)
     } catch (e) {

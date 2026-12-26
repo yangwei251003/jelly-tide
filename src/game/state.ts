@@ -1,4 +1,5 @@
 import { crossings } from './navigation'
+import { charts } from '../data/charts'
 import { point, dist, stream, type Point } from '../core/math'
 import { type Bag, type Vitals, items } from '../data/catalog'
 import { home, gates, regionAt } from '../data/regions'
@@ -74,7 +75,31 @@ export type Book = {
 }
 export type Archive = { book: Book; tokens: number; legacy: number[]; stamps: string[] }
 export type LogEntry = { at: number; text: string; category: '行程' | '状态' | '营地' | '战斗' | '岛灵' }
+export interface IslandSave {
+  id: number
+  sky?: { weather: number; time: number; sky: number; active: boolean }
+  ground?: Ground
+  objects: Placed[]
+  enemies: Enemy[]
+  known: string[]
+  undo: Edit[]
+  redo: Edit[]
+}
+export const blankAtlas = (legacy = false) => ({
+  current: 0,
+  visited: [0],
+  homeZones: [] as number[],
+  steps: charts.map(() => 0),
+  found: [] as number[],
+  maps: [] as IslandSave[],
+  baseWeather: 0,
+  legacy,
+  carryUntil: 0,
+  supplies: {} as Bag,
+})
+export type Atlas = ReturnType<typeof blankAtlas>
 export interface World {
+  atlas: Atlas
   saveVersion: number
   mode: Mode
   seed: number
@@ -125,7 +150,7 @@ export interface World {
   legacy: number
   lesson: number
   scenes: string[]
-  editor: { time: number; sky: number; active: boolean; undo: Edit[]; redo: Edit[] }
+  editor: { exploring: boolean; time: number; sky: number; active: boolean; undo: Edit[]; redo: Edit[] }
 }
 export function emptyBook(): Book {
   return { areas: [], nodes: [], creatures: [], recipes: [], endings: [] }
@@ -371,11 +396,12 @@ export function makeWorld(mode: Mode, seed: number, legacy = 0, name = ''): Worl
   }
   if (legacy === 3) tools.pack = items.pack.life ?? 1
   const w: World = {
+    atlas: blankAtlas(),
     saveVersion: tune.saveVersion,
     mode,
     seed,
     rng: seed,
-    name: name.trim().slice(0, 20) || (mode === 'survival' ? '初晴海湾' : '糖霜小岛'),
+    name: name.trim().slice(0, 20) || (mode === 'survival' ? '初醒海湾' : '无人群岛'),
     clock: tune.start,
     fraction: 0,
     weather: 0,
@@ -432,7 +458,7 @@ export function makeWorld(mode: Mode, seed: number, legacy = 0, name = ''): Worl
     legacy,
     lesson: 0,
     scenes: [],
-    editor: { time: 630, sky: 0, active: true, undo: [], redo: [] },
+    editor: { exploring: false, time: 630, sky: 0, active: true, undo: [], redo: [] },
   }
   log(w, '浪把你送到岛上，潮团留下了半张湿漉漉的海图。先找找身旁的漂流木吧。')
   if (mode === 'creative') return toCreative(w, w.name)
@@ -441,8 +467,17 @@ export function makeWorld(mode: Mode, seed: number, legacy = 0, name = ''): Worl
 export function toCreative(source: World, name: string): World {
   const w = structuredClone(source)
   w.mode = 'creative'
-  w.name = name.trim().slice(0, 20) || '云朵小岛'
+  w.name = name.trim().slice(0, 20) || '我的群岛'
+  const { current, maps } = w.atlas
+  w.atlas = { ...blankAtlas(), current, maps, visited: [current] }
+  for (const map of maps) {
+    map.enemies = []
+    map.known = []
+    map.undo = []
+    map.redo = []
+  }
   w.editor = {
+    exploring: false,
     active: true,
     sky: 0,
     time: source.mode === 'survival' ? source.clock % 1440 : source.editor.time,
@@ -455,29 +490,34 @@ export function toCreative(source: World, name: string): World {
   w.raid = 0
   w.lesson = 5
   w.follower = ''
-  for (const f of w.friends) w.objects.push(object(f.id, `spirit-${f.id}`, f.x, f.z, 0.878, f.facing))
-  w.friends = []
-  // Turn repaired crossings into ordinary independent pieces in the copy.
-  for (let i = 0; i < 3; i++)
-    if (w.gates[i]) {
-      const [a, b] = crossings[i],
-        lock = `lock${i}`
-      if (i === 1) {
-        const gate = w.objects.find((o) => o.id === lock)
-        if (gate) gate.level = 2
-      } else w.objects = w.objects.filter((o) => o.id !== lock)
-      w.objects.push(
-        object(
-          'bridge',
-          `span${i}`,
-          (a.x + b.x) / 2,
-          (a.z + b.z) / 2,
-          dist(a, b) / 5.06,
-          Math.atan2(b.x - a.x, b.z - a.z),
-        ),
-      )
-      w.gates[i] = false
-    }
+  w.known = []
+  w.player.stats = { hp: 100, water: 100, food: 100, mind: 100, tired: 0, temp: 36.6, wound: 0, injury: 0 }
+  w.player.weapon = 'spear'
+  for (const [id, info] of Object.entries(items)) if (info.life) w.player.tools[id] = info.life
+  w.player.bag.ammo = 32
+  // The copy owns each rebuilt span, even when the player copied from offshore.
+  const base = current ? maps.find((m) => m.id === 0)?.objects : w.objects
+  if (base)
+    for (let i = 0; i < 3; i++)
+      if (w.gates[i]) {
+        const [a, b] = crossings[i],
+          lock = base.findIndex((o) => o.id === `lock${i}`)
+        if (lock >= 0) {
+          if (i === 1) base[lock].level = 2
+          else base.splice(lock, 1)
+        }
+        base.push(
+          object(
+            'bridge',
+            `span${i}`,
+            (a.x + b.x) / 2,
+            (a.z + b.z) / 2,
+            dist(a, b) / 5.06,
+            Math.atan2(b.x - a.x, b.z - a.z),
+          ),
+        )
+        w.gates[i] = false
+      }
   for (const o of w.objects) if (o.id.startsWith('chime')) o.level = Number(o.id.at(-1))
   for (const o of w.objects) {
     if (nodes[o.kind]) o.stock = nodes[o.kind].stock
@@ -486,7 +526,16 @@ export function toCreative(source: World, name: string): World {
 }
 export const day = (w: World) => 1 + Math.floor(w.clock / 1440)
 export const minute = (w: World) => (w.mode === 'creative' ? w.editor.time : w.clock % 1440)
-export const atCamp = (w: World) => dist(home, w.player) <= tune.safe
+export const exploring = (w: World) => w.mode === 'survival' || w.editor.exploring
+export const origin = (w: World) => {
+  const [x, z] = charts[w.atlas.current].shore[0]
+  return point(x, z)
+}
+export const shelterRadius = (w: World) => (w.atlas.current ? 2.8 : tune.safe)
+export const atCamp = (w: World) => !w.atlas.current && dist(home, w.player) <= tune.safe
+export const protectedAt = (w: World, p: Point) => dist(origin(w), p) <= shelterRadius(w)
+export const activeFriends = (w: World) =>
+  w.atlas.current ? w.friends.filter((f) => f.id === w.follower) : w.friends
 export const near = (w: World, o: Point, r = tune.reach) => dist(w.player, o) <= r
 export const findBy = (w: World, id: string) => w.objects.find((o) => o.id === id)
 export const located = (w: World, kind: string) => w.objects.filter((o) => o.kind === kind)

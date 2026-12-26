@@ -1,4 +1,6 @@
+import { mkdirSync, writeFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
+import { fileJSON } from '../../src/game/snapshots'
 import { dist, type Point } from '../../src/core/math'
 import { type Bag, amount, bagText, recipes, weaponStats } from '../../src/data/catalog'
 import { tune, nodes, gateCosts, beaconCost, chargeCost, builds, boatSteps } from '../../src/data/world'
@@ -7,13 +9,15 @@ import { makeWorld, day, minute, findBy, atCamp, type Route } from '../../src/ga
 import { Game, type Command } from '../../src/game/game'
 import { findSite } from '../../src/game/navigation'
 import { threat, load } from '../../src/game/actions'
+import { charts, goalId } from '../../src/data/charts'
+import { travel, cleared, unlocked, explored, packingList } from '../../src/game/voyage'
 import { validate } from '../../src/game/save'
 
 // A headless player. Only movement, attacks and normal player commands change the world.
 function journey(route: Route, seed: number) {
   const w = makeWorld('survival', seed)
-  const g = new Game(w),
-    p = w.player
+  let g = new Game(w)
+  const p = w.player
   const history: string[] = []
   const summary = () =>
     JSON.stringify({
@@ -148,6 +152,75 @@ function journey(route: Route, seed: number) {
     for (const [id, n] of Object.entries(p.bag))
       if (nodes[id] && n > 3) act({ cmd: 'transfer', to: 'drop', id, n: n - 3 })
   }
+  function embark(id: number) {
+    if (threat(w)) fight()
+    const res = travel(w, id)
+    if (!res.ok) throw new Error(`${res.message} ${summary()}`)
+    g = new Game(w)
+    validate(w)
+    history.push(res.message)
+  }
+  function expeditions() {
+    const path = charts.filter(
+      (c) =>
+        c.sector === '探路' ||
+        c.sector === (route === 'boat' ? '远航' : '呼救') ||
+        (c.sector === '支线' && (c.id !== 18 ? route === 'boat' : route === 'signal')),
+    )
+    for (const c of path) {
+      expect(unlocked(w, c.id)).toBe(true)
+      shed()
+      for (const [id, n] of Object.entries(p.bag)) {
+        const max = id === 'ammo' ? 24 : ['plank', 'piece', 'lens', 'ration'].includes(id) ? 4 : 3
+        if (n > max) act({ cmd: 'transfer', to: 'drop', id, n: n - max })
+      }
+      if (!p.tools.axe) craft('axe')
+      if (!p.tools.bow) craft('bow')
+      if ((p.tools.bow ?? 0) < 14) {
+        need({ hard: 1, vine: 1 })
+        camp()
+        act({ cmd: 'repair', id: 'bow' })
+      }
+      for (const id of packingList(w, c).gear) {
+        if (!p.tools[id]) craft(id)
+      }
+      if (p.tools.coat && p.tools.coat < 6) {
+        need({ cloth: 1, herb: 1 })
+        camp()
+        act({ cmd: 'repair', id: 'coat' })
+      }
+      if (p.tools.lamp && p.tools.lamp < 6) {
+        need({ shell: 1, resin: 1 })
+        camp()
+        act({ cmd: 'repair', id: 'lamp' })
+      }
+      need({ roast: 3, water: 2, wrap: 2, ammo: 16 })
+      need(packingList(w, c).goods)
+      if (p.stats.tired > 38 || p.stats.hp < 84) rest(8)
+      care()
+      if (p.stats.food < 66 || p.stats.temp < 36) eat('roast')
+      camp()
+      embark(c.id)
+      for (const [j, job] of c.jobs.entries()) {
+        care()
+        if (p.stats.temp < 35.8 && p.bag.roast) eat('roast')
+        const id = goalId(j)
+        visit(id)
+        fight()
+        visit(id)
+        act({ cmd: 'survey', id, answer: job.test?.answer })
+      }
+      expect(cleared(w, c.id)).toBe(true)
+      visit('field-note')
+      fight()
+      visit('field-note')
+      act({ cmd: 'survey', id: 'field-note' })
+      expect(explored(w, c.id)).toBe(100)
+      embark(0)
+      if (p.stats.hp < 80) rest()
+      care()
+    }
+  }
   craft('axe')
   if (w.lesson !== 3) throw new Error(`教学没有推进 ${w.lesson}`)
   craft('roast')
@@ -163,6 +236,7 @@ function journey(route: Route, seed: number) {
   craft('water')
   craft('wrap')
   if (route === 'boat') {
+    expeditions()
     construct('slip')
     for (const task of boatSteps) {
       shed()
@@ -187,6 +261,7 @@ function journey(route: Route, seed: number) {
     visit('obelisk')
     act({ cmd: 'read', id: 'obelisk' })
     craft('coat')
+    expeditions()
     gate(2)
     need(beaconCost)
     need(chargeCost)
@@ -204,11 +279,16 @@ function journey(route: Route, seed: number) {
   }
   expect(w.ending).toBe(route)
   expect(w.book.endings).toEqual([route])
+  // Optional portable checkpoints for the independent production UI reload test.
+  if (process.env.TIDE_CHECKPOINTS === '1') {
+    mkdirSync('.local/endings', { recursive: true })
+    writeFileSync(`.local/endings/${route}.json`, fileJSON(w))
+  }
   act({ cmd: 'continue' })
   expect(w.ending).toBe(null)
   expect(g.act({ cmd: route === 'boat' ? 'ship' : 'signal' }).ok).toBe(false)
   expect(w.book.endings).toEqual([route])
   console.log(route, seed, '第', day(w), '天，行动', history.length, '，剩余', bagText(p.bag))
 }
-it('从漂流新档一步步重建帆船并驶离', () => journey('boat', 842719), 30000)
-it('从漂流新档逐步进入洞窟、高地，点亮信标', () => journey('signal', 472046), 30000)
+it('从漂流新档一步步重建帆船并驶离', () => journey('boat', 842719), 120000)
+it('从漂流新档逐步进入洞窟、高地，点亮信标', () => journey('signal', 472046), 120000)

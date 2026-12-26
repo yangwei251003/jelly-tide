@@ -94,7 +94,7 @@ export function bagScreen(w: World, m: MenuState, crafting = false) {
     ${material && useFor.length ? notes(`可用于 ${useFor.join('、')}`) : ''}
     ${t ? line('耐久', `${t} / ${item.life}`) : line('负重', `${quantity(item.weight * amount(p.bag, k))} 点`)}
     ${item.use ? btn(`eat:${k}`, `使用${item.name}`, 'check', 'primary wide') : ''}
-    ${wp ? btn(`equip:${equipped ? 'hand' : k}`, equipped ? '切回弹拳' : `装备${item.name}`, 'attack', 'primary wide') : ''}
+    ${wp ? btn(`equip:${equipped ? 'hand' : k}`, equipped ? '切回徒手' : `装备${item.name}`, 'attack', 'primary wide') : ''}
     ${t && item.life && t < item.life ? `<div>${notes('在工作台修理 · 12 分钟')}${costs(p.bag, repairCost(k))}</div>${btn(`repair:${k}`, '修复耐久', 'hammer', 'soft')}` : ''}
     ${!t && storeCapacity(w) && atCamp(w) ? btn(`storePut:${k}`, '存入储物箱', 'box', 'soft') : ''}
     ${!t ? btn(`drop:${k}`, '丢弃一份', 'trash', 'plain small') : ''}`
@@ -206,7 +206,7 @@ export function restScreen(w: World) {
 }
 const care: Record<Stat, string> = {
   hp: '脱离战斗，吃热菜或安心入睡。归零后潮团会带你回营。',
-  food: '烤椰露、星蜜果或炖菜。饥饿影响精神，过久会引起内伤。',
+  food: '烤椰露、红浆果或炖菜。饥饿影响精神，过久会引起内伤。',
   water: '喝淡水或椰露。炎热天气与奔跑会增加消耗。',
   mind: '摸摸岛灵，喝薄荷饮，或在吃饱后睡一觉。过低容易失手。',
   tired: '越高越累。回营入睡，奔跑和工作会增加疲劳。',
@@ -214,14 +214,18 @@ const care: Record<Stat, string> = {
   wound: '绷带可以包扎。超过 22 点，伤口会持续恶化。',
   injury: '受寒、挨饿或外伤过重都会造成内伤。用药汤调理。',
 }
+import { currentName } from '../game/voyage'
+import { riskStatus } from '../game/climate'
 export function statusScreen(w: World) {
   const { why, rate, env } = condition(w)
   const s = w.player.stats
   return heading(
-    '软软的状态',
+    '生存体征',
     'heart',
     `<div class="stack">
-  <p>${regions[regionAt(w.player)].name} · 气温 ${quantity(env.outside)}℃，体感 ${quantity(env.felt)}℃</p>
+  <p>${currentName(w)} · 气温 ${quantity(env.outside)}℃，体感 ${quantity(env.felt)}℃</p>
+  ${riskStatus(w) ? notes(riskStatus(w)) : ''}
+  ${w.atlas.current ? btn('atlas', '选择航线或免费回营', 'compass', 'soft wide') : ''}
   ${notes(`${why.join('、') || '状态平稳'}。当前工作耗时为平时的 ${Math.round(efficiency(w) * 100)}%。以下为静止时的每小时变化。`)}
   ${(Object.keys(vitals) as Stat[])
     .map(
@@ -269,7 +273,7 @@ export function sourceScreen(w: World, id: string, needed: number) {
   const stops = known
     .slice(0, 4)
     .map((o) => {
-      const where = regions[regionAt(o)].name
+      const where = w.atlas.current ? currentName(w) : regions[regionAt(o)].name
       const label = o.stock
         ? `${where} · ${assetName(o.kind)} ×${o.stock}`
         : `${where} · 约 ${Math.max(0, o.next - w.clock)} 分钟后恢复`

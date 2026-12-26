@@ -1,0 +1,207 @@
+{
+  "url": "http://127.0.0.1:4320/",
+  "physicalDevice": false,
+  "browser": "161.0.8219.4",
+  "network": {
+    "offline": false,
+    "latency": 150,
+    "downloadThroughput": 200000,
+    "uploadThroughput": 93750
+  },
+  "viewport": [
+    390,
+    844
+  ],
+  "issues": [],
+  "events": [
+    {
+      "event": "loader",
+      "ms": 201
+    },
+    {
+      "event": "buttons",
+      "ms": 3591
+    },
+    {
+      "event": "terrainDownloaded",
+      "ms": 5361
+    },
+    {
+      "event": "camp",
+      "ms": 6639
+    },
+    {
+      "event": "beforeWorkshop",
+      "ms": 7155
+    },
+    {
+      "event": "workshop",
+      "ms": 7297
+    },
+    {
+      "event": "previewReady",
+      "ms": 7486
+    },
+    {
+      "event": "inventoryReady",
+      "ms": 11927
+    }
+  ],
+  "initial": {
+    "picture": "axe",
+    "format": "inline",
+    "pixels": [
+      278,
+      274
+    ],
+    "sizeCSS": [
+      46,
+      46
+    ]
+  },
+  "full": {
+    "picture": "axe",
+    "format": "file",
+    "pixels": [
+      1261,
+      1247
+    ],
+    "sizeCSS": [
+      46,
+      46
+    ]
+  },
+  "requests": [
+    {
+      "file": "/",
+      "start": 0,
+      "end": 193,
+      "bytes": 798,
+      "raw": 1127
+    },
+    {
+      "file": "/assets/index-DgxClN8A.js",
+      "start": 199,
+      "end": 1507,
+      "bytes": 151714,
+      "raw": 359538
+    },
+    {
+      "file": "/assets/index-BqR-_rIT.css",
+      "start": 199,
+      "end": 1101,
+      "bytes": 69134,
+      "raw": 124778
+    },
+    {
+      "file": "/mark.svg",
+      "start": 199,
+      "end": 379,
+      "bytes": 572,
+      "raw": 572
+    },
+    {
+      "file": "/assets/three-core-NATRwppB.js",
+      "start": 1512,
+      "end": 2287,
+      "bytes": 61690,
+      "raw": 228793
+    },
+    {
+      "file": "/assets/three-renderer-D5c7cvbF.js",
+      "start": 1512,
+      "end": 2413,
+      "bytes": 85965,
+      "raw": 361002
+    },
+    {
+      "file": "/assets/terrain-rsLrC4u8.webp",
+      "start": 2544,
+      "end": 5274,
+      "bytes": 508516,
+      "raw": 508516
+    },
+    {
+      "file": "/assets/bay-BE8T09EK.webp",
+      "start": 6099,
+      "end": 9907,
+      "bytes": 408326,
+      "raw": 408326
+    },
+    {
+      "file": "/assets/inventory-COcJp3SW.webp",
+      "start": 6571,
+      "end": 11840,
+      "bytes": 697356,
+      "raw": 697356
+    }
+  ],
+  "blocked": {
+    "faults": [
+      "/assets/inventory-COcJp3SW.webp",
+      "/assets/models-Cdn8rE18.webp"
+    ],
+    "failed": [
+      [
+        "/assets/inventory-COcJp3SW.webp",
+        "net::ERR_FAILED"
+      ],
+      [
+        "/assets/models-Cdn8rE18.webp",
+        "net::ERR_FAILED"
+      ]
+    ],
+    "issues": [],
+    "inventory": {
+      "picture": "axe",
+      "format": "inline",
+      "pixels": [
+        278,
+        274
+      ],
+      "sizeCSS": [
+        46,
+        46
+      ]
+    },
+    "models": {
+      "picture": "model-bed",
+      "format": "inline",
+      "pixels": [
+        384,
+        432
+      ],
+      "sizeCSS": [
+        54,
+        54
+      ]
+    },
+    "afterReconnect": {
+      "models": {
+        "picture": "model-bed",
+        "format": "file",
+        "pixels": [
+          1536,
+          1728
+        ],
+        "sizeCSS": [
+          54,
+          54
+        ]
+      },
+      "inventory": {
+        "picture": "axe",
+        "format": "file",
+        "pixels": [
+          1261,
+          1247
+        ],
+        "sizeCSS": [
+          46,
+          46
+        ]
+      },
+      "elapsedMs": 32612
+    }
+  }
+}

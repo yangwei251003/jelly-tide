@@ -1,9 +1,10 @@
 import { type Bag, amount, itemName, vitals, type Stat, type Use } from '../data/catalog'
-import { icon, escapeHtml } from './icons'
+import { icon, escapeHtml, tile } from './icons'
 import type { World } from '../game/state'
 import { collectPlan } from '../game/actions'
 import { assetName, nodes, spirits } from '../data/world'
 
+import { missionAt, missionTitle } from '../game/voyage'
 export const statIcons: Record<Stat, string> = {
   hp: 'heart',
   food: 'food',
@@ -27,7 +28,7 @@ export function costs(have: Bag, cost: Bag) {
   return `<div class="cost">${Object.entries(cost)
     .map(([k, n]) => {
       const count = amount(have, k)
-      const text = `${itemName(k)} <b>${count}</b>/${n}`
+      const text = `${tile(k, 17)}${itemName(k)} <b>${count}</b>/${n}`
       return count >= n
         ? `<span class="enough">${text}</span>`
         : `<button type="button" class="lack" data-act="source:${k}:${n}" aria-label="${itemName(k)}已有 ${count}，需要 ${n}，查看来源" title="查看来源">${text}${icon('next', 13)}</button>`
@@ -65,11 +66,12 @@ export function toggle(label: string, key: string, value: boolean) {
   return `<label class="toggle"><span>${label}</span><input type="checkbox" data-toggle="${key}" ${value ? 'checked' : ''}><b aria-hidden="true"></b></label>`
 }
 export function objectName(w: World, id: string) {
+  if (missionAt(w, id)) return missionTitle(w, id)
   const obj = w.objects.find((o) => o.id === id)
   if (!obj) return spirits[id]?.name ?? ''
   const lock = id.startsWith('lock')
   if (lock) return ['漂木断桥', '雾锁岩门', '悬铃索桥'][Number(id.at(-1))]
-  if (id === 'wreck') return w.boat === 4 ? '果冻帆船' : '修复帆船'
+  if (id === 'wreck') return w.boat === 4 ? '远洋帆船' : '修复帆船'
   if (id === 'camp-hut') return '休息小屋'
   if (id === 'camp-bell') return '营地风铃'
   if (id.startsWith('chime')) return ['新叶风铃', '浪花风铃', '星星风铃'][Number(id.at(-1)) - 1]

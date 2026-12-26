@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112">
+  <title>石箭 · 三支捆扎的石制羽箭</title>
+  <defs>
+    <linearGradient id="shaft">
+      <stop stop-color="#3b2619"/>
+      <stop offset=".23" stop-color="#c69355"/>
+      <stop offset=".48" stop-color="#916131"/>
+      <stop offset=".79" stop-color="#704528"/>
+      <stop offset="1" stop-color="#442a1e"/>
+    </linearGradient>
+    <linearGradient id="shale" x2="1" y2="1">
+      <stop stop-color="#9b998b"/>
+      <stop offset=".44" stop-color="#5c5950"/>
+      <stop offset="1" stop-color="#302e2c"/>
+    </linearGradient>
+    <linearGradient id="thread">
+      <stop stop-color="#4c2e1a"/>
+      <stop offset=".27" stop-color="#e5c88e"/>
+      <stop offset=".68" stop-color="#946840"/>
+      <stop offset="1" stop-color="#51301d"/>
+    </linearGradient>
+    <g id="arrow" stroke-linejoin="round">
+      <path d="M-2 56L-6 60L-4 67L-7 63L-8 74L-1 82L0 79L9 74L8 66L5 69L7 62L3 55Z" fill="#6c3623" stroke="#36261e" stroke-width="1.8"/>
+      <path d="M0 61L-6 65L-7 72L0 79L7 73L7 68L1 74Z" fill="#c97841"/>
+      <path d="M-6 69l6 6 6-6M-5 65l5 6 6-6M-6 72l6 6 6-6" stroke="#efbf75" stroke-width="1.1" fill="none"/>
+      <path d="M-2.4-27H2.4L2.2 81L.3 86L-2.4 83Z" fill="url(#shaft)" stroke="#3d291b" stroke-width="1"/>
+      <path d="M-1-5L-1 53M-1 57L-1 79" stroke="#f8d49f" opacity=".65"/>
+      <path d="M-3.2-21H3.2V-11H-3.2Z" fill="url(#thread)" stroke="#573219" stroke-width="1"/>
+      <path d="M-3-14l6-1M-3-17l6-1" stroke="#62432c" stroke-width="1.3"/>
+      <path d="M0-45L4-36L4-34L9-26L8-24L10-18L3-20L1-17L-3-18L-4-21L-10-19L-9-25L-6-28L-7-30Z" fill="url(#shale)" stroke="#292521" stroke-width="1.9"/>
+      <path d="M0-44L-3-29L-9-21L-7-29Z" fill="#a9aa9d"/>
+      <path d="M0-43L2-30L9-21L3-21L0-18L-3-29Z" fill="#323739"/>
+      <path d="M-1-39l-2 10 3 7M-9-23l6-6M2-34l5 8" fill="none" stroke="#c0c5b9" stroke-width="1.1"/>
+    </g>
+  </defs>
+  <g transform="translate(56 56) rotate(45)">
+    <use href="#arrow" transform="translate(-7 -17) rotate(-9)"/>
+    <use href="#arrow" transform="translate(8 -16) rotate(9)"/>
+    <use href="#arrow" transform="translate(.5 -24)"/>
+    <path d="M-6-2Q-2-4 7-2L7 7Q3 11-7 8Z" fill="url(#thread)" stroke="#4d301c" stroke-width="2"/>
+    <path d="M-7 0L7 2M-7 3L7 5M-7 6L6 7" stroke="#573721"/>
+    <path d="M5-1L-4 8L-11 15M-5 1L6 9L10 5" fill="none" stroke="#b9945b" stroke-width="2"/>
+  </g>
+</svg>

@@ -35,9 +35,10 @@ import { advance, applyState, duration, cropMinutes, wear } from './time'
 export const load = (w: World) => mass(w.player.bag)
 export function threat(w: World) {
   return (
-    w.enemies.some((e) => !['dead', 'idle', 'return'].includes(e.intent) && dist(e, w.player) < 9) ||
-    w.player.attack > 0 ||
-    w.bolts.some((b) => b.foe)
+    w.mode === 'survival' &&
+    (w.enemies.some((e) => !['dead', 'idle', 'return'].includes(e.intent) && dist(e, w.player) < 9) ||
+      w.player.attack > 0 ||
+      w.bolts.some((b) => b.foe))
   )
 }
 export function room(w: World, goods: Bag, paid: Bag = {}) {
@@ -54,13 +55,15 @@ export function collectPlan(w: World, o: Placed) {
   if (w.weather === 1 && ['herb', 'mint', 'palm'].includes(o.kind)) goods[first]++
   const error = !near(w, o)
     ? '再靠近一些'
-    : o.stock <= 0
-      ? `尚未再生，约需 ${Math.max(1, o.next - w.clock)} 分钟`
-      : tool && !w.player.tools[tool]
-        ? `需要${itemName(tool)}`
-        : !room(w, goods)
-          ? '背包满了，先整理或存入储物箱'
-          : ''
+    : w.mode === 'creative'
+      ? ''
+      : o.stock <= 0
+        ? `尚未再生，约需 ${Math.max(1, o.next - w.clock)} 分钟`
+        : tool && !w.player.tools[tool]
+          ? `需要${itemName(tool)}`
+          : !room(w, goods)
+            ? '背包满了，先整理或存入储物箱'
+            : ''
   return { goods, tool, time, error }
 }
 export function collect(w: World, o: Placed, send: Send) {
@@ -68,6 +71,12 @@ export function collect(w: World, o: Placed, send: Send) {
   const { error, goods, tool, time } = collectPlan(w, o)
   if (error) return no(error)
   const p = w.player
+  if (w.mode === 'creative') {
+    if (room(w, goods)) add(p.bag, goods)
+    learn(w.book.nodes, o.kind)
+    send({ type: 'effect', at: o, cue: 'pickup', id: o.id, text: bagText(goods) })
+    return yes(`已观察 · ${assetName(o.kind)}`)
+  }
   o.stock--
   if (!o.next) o.next = w.clock + nodes[o.kind].regen
   if (tool) wear(w, tool, send)

@@ -12,11 +12,12 @@ import {
   settings,
   helpScreen,
 } from './system'
-import { bookScreen, mapScreen, album, logScreen, rescueScreen, endScreen } from './journal'
+import { bookScreen, album, logScreen, rescueScreen, endScreen } from './journal'
 import { sourceScreen, statusScreen, restScreen, bagScreen, buildScreen, storeScreen } from './inventory'
 import { interactScreen, nearbyScreen } from './interaction'
 import { lightingScreen, fixScreen, catalogScreen } from './workshop'
 
+import { landfall, mapScreen, atlasScreen, departureScreen, paintCharts } from './cartography'
 export class Panels {
   private frames: MenuState[] = []
   private confirm = { title: '', message: '', label: '', accept: () => {} }
@@ -74,13 +75,19 @@ export class Panels {
       case 'pause':
         return pauseScreen(w, slot)
       case 'help':
-        return helpScreen(w?.mode ?? null, m.tab)
+        return helpScreen(w?.mode ?? null, m.tab, !!w?.atlas.current)
       case 'album':
         return album(this.db.archive(), m)
       case 'book':
         return bookScreen(w, m)
       case 'log':
         return logScreen(w, m)
+      case 'landfall':
+        return landfall(w)
+      case 'atlas':
+        return atlasScreen(m.selected === 'new' ? undefined : w)
+      case 'departure':
+        return departureScreen(Number(m.id), m.selected === 'new' ? undefined : w)
       case 'map':
         return mapScreen(w, m)
       case 'status':
@@ -105,7 +112,7 @@ export class Panels {
       case 'end':
         return endScreen(w)
       case 'catalog':
-        return catalogScreen(m)
+        return catalogScreen(m, w)
       case 'fix':
         return fixScreen(w)
       case 'world':
@@ -123,6 +130,8 @@ export class Panels {
       preserve && document.activeElement instanceof HTMLElement ? document.activeElement.dataset.act : ''
     node.classList.toggle('refresh', preserve)
     node.innerHTML = this.html(world, slot)
+    const w = this.active?.selected === 'new' ? undefined : world
+    paintCharts(node, w, w?.seed ?? this.draft.seed)
     const body = node.querySelector<HTMLElement>('[role="dialog"]')
     if (!body) return
     body.tabIndex = -1

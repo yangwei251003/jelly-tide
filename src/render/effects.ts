@@ -39,14 +39,39 @@ class Motes {
   tint = white
   size = 0
 }
+// Each frame writes a dense prefix. Empty or unused rain and spray slots
+// need no upload, including the large pool kept in reserve during snowfall.
+function activeRange(data: T.InstancedBufferAttribute | null, count: number) {
+  if (!data || !count) return
+  data.clearUpdateRanges()
+  data.addUpdateRange(0, count * data.itemSize)
+  data.needsUpdate = true
+}
 export class Effects {
   group = new T.Group()
   glow = new Halos(this.group)
   disks: T.Mesh<T.BufferGeometry, T.MeshBasicMaterial>[] = []
   count = 0
   beads = new T.InstancedMesh(dotGeo, new T.MeshBasicMaterial(), 256)
+  impacts = 0
+  rings = new T.InstancedMesh(
+    new T.RingGeometry(0.86, 1, 16).rotateX(-pi / 2),
+    new T.MeshBasicMaterial({
+      color: '#e0eef2',
+      transparent: true,
+      depthWrite: false,
+      opacity: 0.235,
+      side: T.FrontSide,
+    }),
+    556,
+  )
+  sparks = new T.InstancedMesh(
+    new T.OctahedronGeometry(1),
+    new T.MeshBasicMaterial({ color: '#daebef', transparent: true, depthWrite: false, opacity: 0.62 }),
+    1112,
+  )
   drops = new T.InstancedMesh(
-    dotGeo,
+    new T.OctahedronGeometry(1),
     new T.MeshBasicMaterial({ transparent: true, depthWrite: false, opacity: 0.55 }),
     556,
   )
@@ -57,7 +82,13 @@ export class Effects {
   fraction = 0
   weather = Array.from({ length: 556 }, () => [this.rand(), this.rand(), this.rand()])
   constructor(public view: Stage) {
-    this.group.add(this.beads, this.drops)
+    this.group.add(this.beads, this.drops, this.rings, this.sparks)
+    for (const set of [this.drops, this.rings, this.sparks]) {
+      set.layers.set(1)
+      set.frustumCulled = false
+      set.count = 0
+      set.instanceMatrix.setUsage(T.DynamicDrawUsage)
+    }
     this.beads.frustumCulled = this.drops.frustumCulled = false
     this.beads.count = this.drops.count = 0
     view.scene.add(this.group)
@@ -218,7 +249,7 @@ export class Effects {
         )
       }
     }
-    this.drops.count = 0
+    this.drops.count = this.rings.count = this.sparks.count = 0
     if (w) {
       for (const b of w.bolts) {
         const h = Math.max(0.33, floorAt(w, b)) + 0.84
@@ -300,27 +331,76 @@ export class Effects {
           (view.quality === 'high' ? 515 : view.quality === 'medium' ? 314 : 175) * (reduced ? 0.35 : 1),
         )
         const storm = w.weather === 3
-        const spread = Math.max(20, view.zoom * 1.92),
-          v = storm ? 1.16 : 1
-        const drift = storm ? 6.33 + Math.sin(time * 1.35) * 0.89 : rain ? 2.13 : 1.735
+        const spread = Math.max(18, view.zoom * 1.83)
+        const velocity = storm ? 1.21 : 1
+        const drift = storm ? 4.47 + Math.sin(time * 1.35) * 0.31 : rain ? 1.77 : 1.035
+        const pitch = view.pitch,
+          scale = clamp(view.scaleScreen, 0.008, 0.16)
+        const height = 10.5
+        // A sample spends its last fifth at the point of impact, spreading a ring and
+        // breaking into two short ballistic arcs. All samples share three draw calls.
         for (let i = 0; i < count; i++) {
           const [a, b, c] = this.weather[i],
-            life = (c + time * (rain ? 0.957 : 0.167) * v) % 1
-          const x = view.focus.x + (a - 0.5) * spread + (life - 0.5) * drift
-          const z = view.focus.z + (b - 0.5) * spread
-          coord.position.set(x, 11 - 11 * life, z)
-          const r = rain ? Math.min(0.049, 0.016 + view.scaleScreen * 0.36) : 0.043 * (c + 0.4)
-          coord.scale.set(r, rain ? (storm ? 0.36 : 0.23) + view.scaleScreen * 2.4 : r, r)
-          coord.rotation.set(0, 0, rain ? Math.atan(drift / 11) : 0)
-          coord.updateMatrix()
-          this.drops.setMatrixAt(i, coord.matrix)
+            life = (c + time * (rain ? 0.96 : 0.166) * velocity) % 1
+          const rainTime = rain ? 0.795 : 1
+          const endX = view.focus.x + (a - 0.5) * spread + 0.45 * drift
+          const z = view.focus.z + ((b - 0.5) * spread) / Math.max(0.69, Math.sin(pitch))
+          const wet = view.ground.at(endX, z),
+            level = Math.max(w.ground.sea, wet)
+          if (life < rainTime) {
+            const f = life / rainTime
+            const x = endX - drift * (1 - f) + (frost ? 0.26 * Math.sin(time * 2.6 + i) : 0)
+            const y = level + (1 - f) * height
+            if (y < view.ground.at(x, z)) continue
+            coord.position.set(x, y, z)
+            const r = rain
+              ? Math.min(0.044, 0.006 + scale * 0.36) * (0.75 + a * 0.6)
+              : Math.min(0.085, 0.029 + scale * 0.46) * (0.68 + c * 0.8)
+            coord.scale.set(
+              r,
+              rain ? Math.min(0.44, (storm ? 0.217 : 0.138) + scale * 1.47) * (0.84 + c * 0.34) : r,
+              r,
+            )
+            coord.rotation.set(0, 0, rain ? Math.atan(drift / height) : 0)
+            coord.updateMatrix()
+            this.drops.setMatrixAt(this.drops.count++, coord.matrix)
+          } else if (rain && view.zoom < 62) {
+            const f = (life - rainTime) / (1 - rainTime),
+              water = level > wet
+            const radius = (0.018 + 0.147 * f) * (storm ? 1.13 : 1) * (water ? 1.32 : 0.83)
+            coord.position.set(endX, level + 0.026, z)
+            coord.scale.setScalar(radius)
+            const dx = water ? 0 : view.ground.at(endX + 0.11, z) - view.ground.at(endX - 0.11, z)
+            const dz = water ? 0 : view.ground.at(endX, z + 0.11) - view.ground.at(endX, z - 0.11)
+            coord.rotation.set(-Math.atan(dz / 0.22), 0, Math.atan(dx / 0.22), 'ZXY')
+            coord.updateMatrix()
+            this.rings.setMatrixAt(this.rings.count++, coord.matrix)
+            if (!reduced && f < 0.9) {
+              const size = Math.min(0.037, 0.013 + scale * 0.425) * (1 - f * f)
+              const theta = c * 19
+              coord.scale.set(size, size * 1.7, size)
+              for (let j = 0; j < 2; j++) {
+                const arc = j ? 1 : -1,
+                  d = arc * f * 0.21
+                coord.position.set(
+                  endX + d * Math.sin(theta),
+                  level + 0.022 + f * (1 - f) * (0.36 + 0.31 * b) * (j ? 0.84 : 1),
+                  z + d * Math.cos(theta),
+                )
+                coord.rotation.set(0.2, theta, -arc * 0.55)
+                coord.updateMatrix()
+                this.sparks.setMatrixAt(this.sparks.count++, coord.matrix)
+              }
+            }
+          }
         }
-        this.drops.count = count
-        this.drops.material.opacity = storm ? 0.73 : 0.55
-        this.drops.material.color.set(rain ? '#cdf3ff' : '#ffffff')
-        this.drops.instanceMatrix.needsUpdate = true
+        this.impacts += this.rings.count
+        this.drops.material.opacity = storm ? 0.6 : 0.49
+        this.drops.material.color.set(rain ? '#d0e7ef' : '#f6fdff')
+        for (const layer of [this.drops, this.rings, this.sparks])
+          activeRange(layer.instanceMatrix, layer.count)
       }
-      if (dark(w) && !reduced) {
+      if (dark(w) && !reduced && !rain && !frost) {
         for (let i = 0; i < 28; i++) {
           const [a, b, c] = this.weather[i]
           const x = (a - 0.5) * 32 + Math.cos(time * 0.36 + i),
@@ -335,8 +415,8 @@ export class Effects {
         }
       }
     }
-    this.beads.instanceMatrix.needsUpdate = true
-    if (this.beads.instanceColor) this.beads.instanceColor.needsUpdate = true
+    activeRange(this.beads.instanceMatrix, this.beads.count)
+    activeRange(this.beads.instanceColor, this.beads.count)
   }
 }
 const lightDir = new T.Vector3()

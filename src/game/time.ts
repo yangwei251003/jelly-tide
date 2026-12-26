@@ -1,11 +1,23 @@
 import { clamp, dist, nextRandom, point } from '../core/math'
-import { vitals, itemName, add, bagText, type Bag, type Vitals, type Stat, type Use } from '../data/catalog'
+import {
+  vitals,
+  items,
+  itemName,
+  add,
+  bagText,
+  type Bag,
+  type Vitals,
+  type Stat,
+  type Use,
+} from '../data/catalog'
+import { charts } from '../data/charts'
+import { hazardAt } from './climate'
 import { home, regions, regionAt } from '../data/regions'
 import { tune, weatherNames, weatherOffset, nodes } from '../data/world'
-import { atCamp, minute, day, enemy, level, log, type World, type Placed } from './state'
+import { origin, atCamp, minute, day, enemy, level, log, type World, type Placed } from './state'
 import { noop, type Send } from './events'
 export type Activity =
-  '静息' | '走动' | '奔跑' | '休息' | '采集' | '建造' | '制作' | '航行' | '修复' | '守夜' | '照料'
+  '调查' | '静息' | '走动' | '奔跑' | '休息' | '采集' | '建造' | '制作' | '航行' | '修复' | '守夜' | '照料'
 export function deltaText(before: Vitals, after: Vitals) {
   const result: string[] = []
   for (const s of Object.keys(vitals) as Stat[]) {
@@ -15,6 +27,7 @@ export function deltaText(before: Vitals, after: Vitals) {
   return result.join('，')
 }
 export function applyState(w: World, use: Use, why: string) {
+  if (w.mode === 'creative') return
   const now = w.player.stats,
     old = { ...now }
   for (const s of Object.keys(use) as Stat[]) {
@@ -25,7 +38,7 @@ export function applyState(w: World, use: Use, why: string) {
 }
 export function wear(w: World, id: string, send: Send, amount = 1) {
   const p = w.player
-  if (!p.tools[id]) return
+  if (w.mode === 'creative' || !p.tools[id]) return
   p.tools[id] -= amount
   if (p.tools[id] <= 0) {
     delete p.tools[id]
@@ -33,6 +46,14 @@ export function wear(w: World, id: string, send: Send, amount = 1) {
     const text = `${itemName(id)}用坏了，可重新制作`
     log(w, text)
     send({ type: 'notice', text, cue: 'warn' })
+  } else {
+    const remaining = p.tools[id]
+    const warnAt = Math.max(3, Math.ceil((items[id].life ?? 0) * 0.2))
+    if ([warnAt, 2].some((n) => remaining <= n && remaining + amount > n)) {
+      const text = `${itemName(id)}耐久仅剩 ${remaining} · 回营后在背包修理`
+      log(w, text)
+      send({ type: 'notice', text, cue: 'warn' })
+    }
   }
 }
 export function dark(w: World) {
@@ -40,12 +61,27 @@ export function dark(w: World) {
   return t < 345 || t >= 1160
 }
 export function biome(w: World) {
+  if (w.atlas.current) {
+    const t = charts[w.atlas.current].coast
+    return t === '矿脊' || hazardAt(w) === '黑潮'
+      ? 4
+      : t === '冰川'
+        ? 5
+        : t === '山林'
+          ? 3
+          : t === '盐泽'
+            ? 2
+            : 1
+  }
   return regionAt(w.player)
 }
 export function thermals(w: World, sleeping = false) {
   const area = biome(w),
     heat = weatherOffset[w.weather]
-  const mood = regions[area].climate
+  const h = hazardAt(w)
+  const mood =
+    (w.atlas.current ? charts[w.atlas.current].temp : regions[area].climate) +
+    (h === '寒风' ? -6 : h === '湍流' ? -4 : h === '晒滩' && !dark(w) ? 5 : 0)
   const outside = 20 + 8 * Math.cos(((minute(w) - 810) * Math.PI) / 720) + mood + heat
   const protection = w.player.tools.coat ? 8 : 0
   let fire = 0
@@ -92,7 +128,15 @@ export function condition(w: World, sleeping = false, running = false) {
     injury: critical,
     temp: (env.target - s.temp) * 1.41,
   }
+  const h = hazardAt(w)
+  if (h === '割礁' && !p.tools.coat) rate.wound += 12
+  if (h === '泥沼') rate.tired += 12
+  if (h === '湍流') rate.tired += 8
+  if (h === '黑潮' && !p.tools.lamp) rate.mind -= 18
+  if (h === '硫雾') rate.injury += 9
+  if (h === '晒滩' && !dark(w)) rate.water -= 5
   const why = [
+    h ?? '',
     env.outside > 23 ? '暑热耗水' : '',
     s.tired > 81 ? '疲劳过度' : '',
     s.food < 5 ? '饥饿伤身' : '',
@@ -124,7 +168,7 @@ export function rescue(w: World, send: Send) {
     if (Object.keys(lost).length >= 3) break
   }
   add(p.bag, lost, -1)
-  Object.assign(p, { x: 0, z: 10, cool: 0, dodge: 0, attack: 0, evadeCd: 0, invuln: 6, facing: 0 })
+  Object.assign(p, { ...origin(w), cool: 0, dodge: 0, attack: 0, evadeCd: 0, invuln: 6, facing: 0 })
   const previous = p.stats
   p.stats = { hp: 65, water: 59, food: 58, tired: 37, mind: 63, temp: 36.3, wound: 4, injury: 4 }
   w.bolts = []
@@ -138,11 +182,15 @@ export function rescue(w: World, send: Send) {
     }
   for (const f of w.friends)
     if (f.id === w.follower) {
-      f.x = 1.08
-      f.z = 11.03
+      f.x = p.x + 1.08
+      f.z = p.z + 1.03
     }
   const text = Object.keys(lost).length ? `浪带走了 ${bagText(lost)}。` : '行囊里的东西都还在。'
-  log(w, `潮团把你背回火堆旁。${text} ${deltaText(previous, p.stats)}`, '营地')
+  log(
+    w,
+    `潮团把你背回${w.atlas.current ? '靠岸点' : '火堆旁'}。${text} ${deltaText(previous, p.stats)}`,
+    '营地',
+  )
   send({ type: 'rescue', text })
   send({ type: 'auto', why: '回营休养' })
   return true
@@ -153,7 +201,7 @@ export const raidDay = (w: World) => day(w) >= 2 && (day(w) % 3 === 2 || w.weath
 function raidCheck(w: World, send: Send) {
   const m = minute(w)
   if (raidDay(w) && m === tune.warning) {
-    const text = '脚印通向营地。今晚 21 时有夜袭，围栏、守夜或击退泡钳蟹都能保护物资。'
+    const text = '脚印通向营地。今晚 21 时有夜袭，围栏、守夜或击退礁岸蟹都能保护物资。'
     log(w, text, '营地')
     send({ type: 'notice', text, cue: 'warn' })
   }
@@ -162,8 +210,8 @@ function raidCheck(w: World, send: Send) {
     w.raidWon = false
     w.enemies.push(enemy('crab', `raid${day(w)}`, -4.34, 12.317, true))
     send({ type: 'change', what: 'world' })
-    log(w, '夜袭开始，营火挡不住馋嘴的泡钳蟹。', '战斗')
-    send({ type: 'notice', text: '泡钳蟹闯入营地，守住它或在屋里安排守夜。', cue: 'warn' })
+    log(w, '夜袭开始，营火挡不住馋嘴的礁岸蟹。', '战斗')
+    send({ type: 'notice', text: '礁岸蟹闯入营地，守住它或在屋里安排守夜。', cue: 'warn' })
   }
   if (w.raid > 0 && m === tune.raidEnd) {
     const shield = w.objects.filter((o) => o.kind === 'fence').length
@@ -199,15 +247,16 @@ function hour(w: World, send: Send) {
   const p = w.player,
     m = minute(w)
   if (m === 0) {
-    w.weather = w.forecast
+    w.atlas.baseWeather = w.forecast
+    w.weather = w.atlas.current ? charts[w.atlas.current].weather : w.forecast
     w.forecast = rollWeather(w)
-    const text = `第 ${day(w)} 天 · ${weatherNames[w.weather]}，明日${weatherNames[w.forecast]}${w.forecast === 2 ? '。请备好热食、外衣和营火。' : '。'}`
+    const text = `第 ${day(w)} 天 · ${weatherNames[w.weather]}，${w.atlas.current ? '泊舟岛' : ''}明日${weatherNames[w.forecast]}${w.forecast === 2 ? '。请备好热食、外衣和营火。' : '。'}`
     log(w, text)
     send({ type: 'notice', text, cue: w.forecast === 2 ? 'warn' : 'bubble' })
   }
   if (p.tools.coat && thermals(w).outside < 12) wear(w, 'coat', send)
   if (p.tools.lamp && (dark(w) || biome(w) === 4)) wear(w, 'lamp', send)
-  raidCheck(w, send)
+  if (!w.atlas.current) raidCheck(w, send)
   if (m === 360 && w.friends.some((s) => s.id === 'sprig' && s.bond >= 4)) {
     for (const o of w.objects) if (o.kind === 'planter') o.stock = Math.min(3, o.stock + 1)
     log(w, '绒芽在清晨照料了种植盆。', '岛灵')
@@ -243,7 +292,7 @@ const ongoing = new WeakMap<
 >()
 function recordNatural(w: World, action: Activity, why: string[], start: Vitals, rate: Vitals) {
   const conditions = why.length ? ` · ${why.join('、')}` : ''
-  const reason = `${action} · ${regions[biome(w)].name} · ${weatherNames[w.weather]}${conditions}`
+  const reason = `${action} · ${w.atlas.current ? charts[w.atlas.current].name : regions[biome(w)].name} · ${weatherNames[w.weather]}${conditions}`
   let last = ongoing.get(w)
   if (!last || w.journal[0] !== last.entry || w.clock - last.from > 30 || last.reason !== reason) {
     log(w, reason, '状态')

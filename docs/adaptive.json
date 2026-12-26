@@ -1,0 +1,107 @@
+{
+  "browser": "161.0.8219.4",
+  "physicalDevice": false,
+  "ratio": 2,
+  "requestAnimationFrameDelayMs": 50,
+  "steps": [
+    {
+      "name": "medium",
+      "pixels": [
+        475,
+        1029
+      ],
+      "css": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "island": "白沫浅湾0%"
+    },
+    {
+      "name": "moderate pressure",
+      "pixels": [
+        390,
+        844
+      ],
+      "css": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "island": "白沫浅湾0%"
+    },
+    {
+      "name": "sustained pressure",
+      "pixels": [
+        335,
+        725
+      ],
+      "css": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "island": "白沫浅湾0%"
+    },
+    {
+      "name": "initial recovery",
+      "pixels": [
+        390,
+        844
+      ],
+      "css": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "island": "白沫浅湾0%"
+    },
+    {
+      "name": "stable recovery",
+      "pixels": [
+        475,
+        1029
+      ],
+      "css": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "island": "白沫浅湾0%"
+    },
+    {
+      "name": "low",
+      "pixels": [
+        312,
+        675
+      ],
+      "css": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "island": "白沫浅湾0%"
+    },
+    {
+      "name": "high",
+      "pixels": [
+        643,
+        1392
+      ],
+      "css": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "island": "白沫浅湾0%"
+    }
+  ],
+  "issues": []
+}

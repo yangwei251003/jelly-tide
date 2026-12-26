@@ -1,0 +1,58 @@
+{
+  "physicalDevice": false,
+  "starts": [
+    {
+      "browser": "27.2",
+      "width": 390,
+      "height": 844,
+      "title": true,
+      "landfall": true,
+      "build": "index-DgxClN8A.js"
+    },
+    {
+      "browser": "27.2",
+      "width": 320,
+      "height": 568,
+      "title": true,
+      "landfall": true,
+      "build": "index-DgxClN8A.js"
+    },
+    {
+      "browser": "27.2",
+      "width": 844,
+      "height": 390,
+      "title": true,
+      "landfall": true,
+      "build": "index-DgxClN8A.js"
+    },
+    {
+      "browser": "27.2",
+      "width": 393,
+      "height": 681,
+      "title": true,
+      "landfall": true,
+      "build": "index-DgxClN8A.js"
+    },
+    {
+      "browser": "27.2",
+      "width": 390,
+      "height": 844,
+      "title": true,
+      "landfall": true,
+      "build": "index-DgxClN8A.js"
+    }
+  ],
+  "issues": [],
+  "injected": [
+    {
+      "faults": 1,
+      "permanent": false,
+      "result": "title"
+    },
+    {
+      "faults": 3,
+      "permanent": true,
+      "result": "reload prompt"
+    }
+  ]
+}

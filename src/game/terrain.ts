@@ -3,7 +3,20 @@ export const N = 97,
   half = (N - 1) / 2,
   spacing = 0.6,
   extent = half * spacing
-export const soils = ['沙地', '草地', '薄荷地', '晶胶地', '樱糖地', '苔藓地'] as const
+export const soils = [
+  '滩沙',
+  '草甸',
+  '蒿草',
+  '板岩',
+  '赤土',
+  '松苔',
+  '盐壳',
+  '积雪',
+  '玄武岩',
+  '土径',
+  '湿泥',
+  '砂砾',
+] as const
 export type Ground = { height: number[]; paint: number[]; sea: number; revision: number }
 const { cos, sin, hypot, max } = Math
 const oval = (x: number, z: number, rx: number, rz: number) =>
@@ -25,15 +38,34 @@ export function terrain(seed: number, title = false): Ground {
         base = 0,
         soil = 1
       if (title) {
+        // A broken headland with a sheltered sandy inlet and an open channel.
         coast =
           max(
-            oval(x + 0.2, z + 0.15, 6.25, 4.66),
-            oval(x - 3.5, z - 1.8, 2.6, 2),
-            oval(x + 3.45, z - 2, 2.5, 1.65),
+            oval(x + 0.7, z + 5.4, 11, 8.19),
+            oval(x + 5.63, z - 0.31, 3.43, 5.45),
+            oval(x - 7.17, z + 2.55, 4.41, 5.96),
+            oval(x + 1.57, z - 1.07, 3.57, 2.82),
+            oval(x - 11.2, z - 7.2, 3.97, 2.49),
+            oval(x + 5.78, z - 8.44, 3.44, 1.57),
           ) +
-          0.36 * ripple
-        base = 0.61 + 0.45 * mound(x - 0.45, z + 1.48, 5.5, 3.42) + 0.18 * mound(x + 1.4, z + 2, 3.5, 2.2)
-        soil = coast < 0.75 || z > 1.55 + 0.42 * cos(x + 0.3) || x < -4.4 ? 0 : 1
+          0.51 * ripple
+        base =
+          0.524 +
+          0.11 * ripple +
+          1.26 * mound(x - 1.69, z + 6.12, 9.41, 3.68) +
+          0.96 * mound(x + 6, z, 2.76, 3.83)
+        base += 1.56 * mound(x + 4.75, z + 5.91, 5.91, 4.73) + 0.61 * mound(x - 6.86, z + 1.86, 3.8, 4.6)
+        base = lerp(base, 0.663, smooth(4.3, 2.67, hypot(x + 0.87, z - 0.13)))
+        soil =
+          coast < 0.47
+            ? 11
+            : z > 2.7 + ripple * 0.61
+              ? 0
+              : hypot(x + 0.17, z + 0.38) < 4.35 + ripple * 0.66 || Math.abs(x + sin(z * 1.19)) < 0.93
+                ? 9
+                : z < -2
+                  ? 5
+                  : 2
       } else {
         const camp = max(
           oval(x, z - 10, 8.8, 7.7),
@@ -46,6 +78,14 @@ export function terrain(seed: number, title = false): Ground {
         const peak = oval(x, z + 18.45, 7.15, 6.7)
         coast = max(camp, forest, cave, peak) + ripple * 0.52
         soil = peak > 0 ? 4 : forest > 0 ? 5 : cave > 0 ? 3 : x > 6 ? 2 : x < -6 ? 0 : 1
+        if (
+          z > 3 &&
+          z < 15 &&
+          (hypot(x, z - 9.21) < 3.27 + 0.48 * ripple ||
+            Math.abs(z - 9.9 + 0.59 * sin(x * 0.82)) < 0.67 + 0.24 * ripple ||
+            Math.abs(x - 0.47 * sin(z * 1.24)) < 0.81)
+        )
+          soil = 9
         if (coast < 0.88 || z > 13.6 + 0.52 * cos(x)) soil = 0
         base = 0.6 + 0.07 * ripple + 0.24 * mound(x, z - 8.75, 7, 5)
         base = lerp(base, 0.83, smooth(7.25, 6.346, hypot(x, z - 10)))
@@ -59,26 +99,33 @@ export function terrain(seed: number, title = false): Ground {
             1.85 * mound(x, z + 18, 7, 5.8) +
             0.74 * mound(x, z + 20, 4.7, 3)
       }
-      height.push(round3(lerp(-0.66, base, smooth(-0.85, 1, coast)) - clamp(-coast * 0.18, 0, 1.75)))
+      const tide = title
+        ? lerp(-0.44, base, smooth(-1.14, 1.23, coast)) - clamp(-coast * 0.297, 0, 2.48)
+        : lerp(-0.66, base, smooth(-0.85, 1, coast)) - clamp(-coast * 0.18, 0, 1.75)
+      height.push(round3(tide + (title ? 0.09 : 0.041) * ripple * smooth(0, -0.67, coast)))
       paint.push(soil)
     }
   return { height, paint, sea: 0, revision: 0 }
 }
 export function groundY(g: Ground, x: number, z: number) {
-  if (Math.abs(x) >= extent || Math.abs(z) >= extent) return -2.41
+  return sample(g.height, x, z)
+}
+export function sample(h: ArrayLike<number>, x: number, z: number, outside = -2.41) {
+  if (Math.abs(x) >= extent || Math.abs(z) >= extent) return outside
   const u = x / spacing + half,
     v = z / spacing + half,
     i = Math.floor(u),
     j = Math.floor(v),
     a = u - i,
     b = v - j
-  const k = i + j * N,
-    h = g.height
+  const k = i + j * N
   // Match the two actual triangles of the render grid.
   return a + b <= 1
     ? h[k] + (h[k + 1] - h[k]) * a + (h[k + N] - h[k]) * b
     : h[k + N + 1] + (h[k + N] - h[k + N + 1]) * (1 - a) + (h[k + 1] - h[k + N + 1]) * (1 - b)
 }
+// Natural props and the terrain editor must agree on where a root is supported.
+export const rootRadius = 0.127
 export function slope(g: Ground, x: number, z: number, r: number) {
   const y = groundY(g, x, z)
   let lo = y,
