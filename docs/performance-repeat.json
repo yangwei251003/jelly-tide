@@ -1,0 +1,179 @@
+{
+  "browser": "161.0.8219.4",
+  "date": "2026-12-26T11:03:43.547Z",
+  "files": {
+    "index.html": {
+      "bytes": 1113,
+      "gzip": 780
+    },
+    "mark.svg": {
+      "bytes": 849,
+      "gzip": 405
+    },
+    "NOTICE.txt": {
+      "bytes": 3445,
+      "gzip": 914
+    },
+    "index-Bh1bCTuH.js": {
+      "bytes": 252031,
+      "gzip": 106212
+    },
+    "index-jO3CYXsw.css": {
+      "bytes": 37614,
+      "gzip": 10442
+    },
+    "three-core-DiHVwsXp.js": {
+      "bytes": 223241,
+      "gzip": 59441
+    },
+    "three-renderer-Dgq77Pa5.js": {
+      "bytes": 361020,
+      "gzip": 85737
+    }
+  },
+  "issues": [],
+  "scenarios": [
+    {
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "mobile": false,
+      "platform": {
+        "renderer": "ANGLE (AMD, AMD Radeon (TM) Graphics (0x000015E7) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "size": [
+          1920,
+          1080
+        ],
+        "start": 2346,
+        "resourceBytes": 263317,
+        "qa": false
+      },
+      "firstScreen": [
+        "/",
+        "/mark.svg",
+        "/assets/index-jO3CYXsw.css",
+        "/assets/index-Bh1bCTuH.js",
+        "/assets/three-core-DiHVwsXp.js",
+        "/assets/three-renderer-Dgq77Pa5.js"
+      ],
+      "results": [
+        {
+          "scene": "title",
+          "frames": 180,
+          "duration": 3000,
+          "fps": 60,
+          "median": 16.7,
+          "p95": 16.8,
+          "over50ms": 0
+        },
+        {
+          "scene": "camp",
+          "frames": 300,
+          "duration": 5000,
+          "fps": 60,
+          "median": 16.7,
+          "p95": 16.7,
+          "over50ms": 0
+        },
+        {
+          "scene": "orbit",
+          "frames": 300,
+          "duration": 5000,
+          "fps": 60,
+          "median": 16.7,
+          "p95": 16.8,
+          "over50ms": 0
+        },
+        {
+          "scene": "entire island, storm",
+          "frames": 300,
+          "duration": 5000,
+          "fps": 60,
+          "median": 16.7,
+          "p95": 16.8,
+          "over50ms": 0
+        }
+      ],
+      "requested": [
+        "/",
+        "/mark.svg",
+        "/assets/index-jO3CYXsw.css",
+        "/assets/index-Bh1bCTuH.js",
+        "/assets/three-core-DiHVwsXp.js",
+        "/assets/three-renderer-Dgq77Pa5.js"
+      ]
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "mobile": true,
+      "platform": {
+        "renderer": "ANGLE (AMD, AMD Radeon (TM) Graphics (0x000015E7) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "size": [
+          475,
+          1029
+        ],
+        "start": 402,
+        "resourceBytes": 263317,
+        "qa": false
+      },
+      "firstScreen": [
+        "/",
+        "/mark.svg",
+        "/assets/index-jO3CYXsw.css",
+        "/assets/index-Bh1bCTuH.js",
+        "/assets/three-core-DiHVwsXp.js",
+        "/assets/three-renderer-Dgq77Pa5.js"
+      ],
+      "results": [
+        {
+          "scene": "title",
+          "frames": 180,
+          "duration": 3000,
+          "fps": 60,
+          "median": 16.7,
+          "p95": 16.8,
+          "over50ms": 0
+        },
+        {
+          "scene": "camp",
+          "frames": 300,
+          "duration": 5000,
+          "fps": 60,
+          "median": 16.7,
+          "p95": 16.8,
+          "over50ms": 0
+        },
+        {
+          "scene": "orbit",
+          "frames": 300,
+          "duration": 5000,
+          "fps": 60,
+          "median": 16.7,
+          "p95": 16.7,
+          "over50ms": 0
+        },
+        {
+          "scene": "entire island, storm",
+          "frames": 300,
+          "duration": 5000,
+          "fps": 60,
+          "median": 16.7,
+          "p95": 16.7,
+          "over50ms": 0
+        }
+      ],
+      "requested": [
+        "/",
+        "/mark.svg",
+        "/assets/index-jO3CYXsw.css",
+        "/assets/index-Bh1bCTuH.js",
+        "/assets/three-core-DiHVwsXp.js",
+        "/assets/three-renderer-Dgq77Pa5.js"
+      ]
+    }
+  ]
+}

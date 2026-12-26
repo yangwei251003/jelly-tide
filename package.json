@@ -1,0 +1,33 @@
+{
+  "name": "jelly-tide",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "果冻屿：潮汐手记 | A small tactile survival and island building game.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "lint": "biome lint src tests scripts vite.config.ts playwright.config.ts && tsc --noEmit",
+    "format": "biome format --write src tests scripts vite.config.ts playwright.config.ts",
+    "test": "vitest run tests/unit",
+    "e2e": "playwright test",
+    "measure": "node scripts/measure.mjs",
+    "portable": "node scripts/portable.mjs",
+    "verify:release": "node scripts/check-release.mjs"
+  },
+  "dependencies": {
+    "fflate": "0.8.2",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@playwright/test": "1.66.1",
+    "@types/node": "^24.0.0",
+    "@types/three": "0.188.0",
+    "typescript": "6.0.3",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}

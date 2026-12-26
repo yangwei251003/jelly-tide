@@ -1,0 +1,64 @@
+import type { App } from './app'
+import type { Point } from './core/math'
+import { threat } from './game/actions'
+
+// Local acceptance readers. No setters, transport, save editing or skipped game time.
+export function attachProbe(app: App) {
+  const s = app.stage
+  const qa = {
+    world: () => structuredClone(app.game?.w),
+    state: () => {
+      const g = app.game,
+        e = app.editor
+      return {
+        screen: app.overlays.screen ?? '',
+        playing: app.playing,
+        slot: app.slot,
+        clock: g?.w.clock,
+        lesson: g?.w.lesson,
+        mode: g?.w.mode,
+        fraction: g?.w.fraction,
+        player: g && structuredClone(g.w.player),
+        path: g?.path.length,
+        threat: g && threat(g.w),
+        destination: g?.destination,
+        photo: app.photo,
+        tool: e?.tool,
+        undo: e?.history.undo.length,
+        redo: e?.history.redo.length,
+        selected: e?.selected,
+        yaw: s.yaw,
+        pitch: s.pitch,
+        zoom: s.zoom,
+        audio: app.sound.running,
+        quality: s.quality,
+        preview: app.view.preview ? structuredClone(app.view.preview) : null,
+      }
+    },
+    project: (p: Point, h = 0) => s.project(p, h),
+    pick: (x: number, y: number) => s.pick(x, y)?.id,
+    point: (x: number, y: number) => s.world(x, y),
+    id: (id: string, h = 0.51) => {
+      const b = s.bodies.get(id)?.root.position ?? app.game?.w.objects.find((o) => o.id === id)
+      if (!b) return null
+      return s.project(b, h)
+    },
+    deformation: (id: string) => {
+      const b = s.bodies.get(id)
+      return b ? { dent: b.dent.value, pull: b.pull.map((v) => v.value), squish: b.squish.value } : null
+    },
+    perf: () => ({
+      calls: s.renderer.info.render.calls,
+      triangles: s.renderer.info.render.triangles,
+      geometries: s.renderer.info.memory.geometries,
+      textures: s.renderer.info.memory.textures,
+    }),
+  }
+  Object.defineProperty(window, 'tide', { value: qa, configurable: true })
+  return qa
+}
+declare global {
+  interface Window {
+    tide: ReturnType<typeof attachProbe>
+  }
+}

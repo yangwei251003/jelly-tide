@@ -1,0 +1,20 @@
+@import "./theme.css" layer(island);
+@import "./panels.css" layer(island);
+@import "./hud.css" layer(island);
+
+/* Accessibility takes precedence over every component animation. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
+  }
+}
+.reduced *,
+.reduced *::before,
+.reduced *::after {
+  animation: none;
+  transition-duration: 0.01ms;
+}

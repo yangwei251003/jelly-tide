@@ -1,0 +1,1074 @@
+import { clamp, point, dist, type Point } from './core/math'
+import { builds } from './data/world'
+import { regions, home } from './data/regions'
+import { bagText, canPay, missing, itemName, weaponStats } from './data/catalog'
+import {
+  type World,
+  type Mode,
+  type Placed,
+  makeWorld,
+  toCreative,
+  near,
+  findBy,
+  object,
+  formatTime,
+} from './game/state'
+import { type Options, errorText, prefix } from './game/save'
+import type { Result, Cue } from './game/events'
+import { Game, type Command } from './game/game'
+import { threat } from './game/actions'
+import { findSite, interactable, nearest, siteError } from './game/navigation'
+import { Editor, type Tool, isBrush } from './game/editor'
+import { Sound } from './assets/audio'
+import type { Stage } from './render/scene'
+import { WorldView } from './render/world'
+import { Hud, hud } from './ui/hud'
+import { type Screen, type MenuState, newDraft } from './ui/system'
+import { Panels } from './ui/panels'
+import { homeScreen } from './ui/home'
+import { cameraMode, editorHud, builder, labels } from './ui/workshop'
+import { localShelf, exportFile, importFile, download } from './ui/files'
+import { objectName } from './ui/parts'
+import { Inputs } from './input'
+
+const coarse = () => matchMedia('(pointer:coarse)').matches
+const eById = (id: string) => document.getElementById(id)!
+const saveName = (n: number) => `${n} 号存档`
+const short = (v: string) => v.trim().slice(0, 20)
+const flags = ['muted', 'large', 'touch', 'reduced'] as const
+const ranges = ['volume', 'music', 'effects'] as const
+type Flow = 'close' | 'refresh' | 'none'
+export class App {
+  storage = localShelf()
+  db = this.storage.db
+  options = this.db.options()
+  sound = new Sound(this.options)
+  root = eById('ui')
+  screen!: HTMLElement
+  overlays!: Panels
+  hud = new Hud()
+  view: WorldView
+  game?: Game
+  editor?: Editor
+  input: Inputs
+  slot = 0
+  site?: Placed
+  photo = false
+  private capture = false
+  private hidePhoto = 0
+  private toastTimer = 0
+  private last = 0
+  private hidden = false
+  private lost = false
+  private elapsed = 0
+  private nextAuto = 0
+  private uiHint = ''
+  private hintPos = point(0, 0)
+  private previousZoom = 0
+  private recentWrite = false
+  changed() {
+    this.recentWrite = false
+  }
+  constructor(public stage: Stage) {
+    this.root.innerHTML =
+      '<div id="tags"></div><div id="base"></div><div id="flashes"></div><div id="hover" class="world-hint"></div><div id="dialogs"></div>'
+    this.screen = eById('base')
+    this.overlays = new Panels(eById('dialogs'), this.db, this.options)
+    this.view = new WorldView(stage)
+    if (coarse() || matchMedia('(prefers-reduced-motion:reduce)').matches) {
+      try {
+        if (!localStorage.getItem(`${prefix}settings`)) {
+          if (coarse()) this.options.quality = 'medium'
+          this.options.reduced = matchMedia('(prefers-reduced-motion:reduce)').matches
+        }
+      } catch {
+        this.options.quality = 'medium'
+      }
+    }
+    this.applySettings(false)
+    this.input = new Inputs(this)
+    this.root.addEventListener('click', (e) => {
+      const chart = (e.target as Element).closest<HTMLElement>('[data-chart]')
+      if (chart && this.overlays.screen === 'map') {
+        const rect = chart.getBoundingClientRect()
+        this.chart(
+          point(
+            ((e.clientX - rect.left - chart.clientLeft) * 50) / chart.clientWidth - 25,
+            ((e.clientY - rect.top - chart.clientTop) * 50) / chart.clientHeight - 27,
+          ),
+        )
+        return
+      }
+      const target = (e.target as Element).closest<HTMLElement>('[data-act]')
+      if (!target || target.matches(':disabled') || !target.isConnected || !target.dataset.act) return
+      if (this.overlays.active && !this.overlays.root.contains(target)) return
+      this.sound.play('tap')
+      this.run(target.dataset.act)
+    })
+    this.root.addEventListener('input', (e) => this.field(e.target as HTMLInputElement))
+    this.root.addEventListener('change', (e) => {
+      const el = e.target as HTMLInputElement
+      if (el.dataset.range === 'sea') {
+        this.editor?.end()
+        if (!this.overlays.active) this.paintBase()
+      }
+      if (el.dataset.field && el instanceof HTMLSelectElement) this.field(el)
+    })
+    this.paintBase()
+    if (this.storage.volatile) this.toast('浏览器禁止本地存储。关闭前请到“我的存档”导出 JSON。', 7000)
+    window.addEventListener('resize', () => {
+      stage.resize()
+      this.hud.dirty = true
+    })
+    document.addEventListener('visibilitychange', () => this.background(document.hidden))
+    window.addEventListener('blur', () => {
+      this.input.clear()
+      this.game?.stop()
+    })
+    window.addEventListener('pagehide', () => this.background(true))
+    window.addEventListener('pageshow', () => this.background(document.hidden))
+    stage.canvas.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault()
+      this.lost = true
+      this.background(true)
+      this.toast('画面连接中断，游戏已暂停。正在等图形设备恢复…', 0)
+    })
+    stage.canvas.addEventListener('webglcontextrestored', () => {
+      this.lost = false
+      stage.resize()
+      stage.shadowDirty = true
+      if (this.game) this.view.sync()
+      this.background(document.hidden)
+      this.toast('画面已恢复，可以继续游戏')
+    })
+    stage.renderer.setAnimationLoop(this.frame)
+  }
+  get playing() {
+    return !this.hidden && !this.lost && !this.overlays.active && !this.photo && !this.site
+  }
+  private background(hide: boolean) {
+    this.last = 0
+    if (hide && !this.hidden) {
+      this.sound.hide()
+      this.input.clear()
+      this.game?.stop()
+      if (this.game && !this.overlays.active && !this.site && !this.photo) this.open('pause')
+      if (this.game && !threat(this.game.w) && !this.recentWrite) this.save(false)
+    }
+    this.hidden = hide
+  }
+  private applySettings(write = true) {
+    const o = this.options,
+      s = this.stage,
+      root = document.documentElement
+    s.reduced = o.reduced
+    if (o.quality !== s.quality) s.setQuality(o.quality)
+    for (const k of ['large', 'reduced', 'touch'] as const)
+      root.classList.toggle(k, o[k] || (k === 'touch' && coarse()))
+    this.sound.apply()
+    if (write)
+      try {
+        this.db.settings(o)
+      } catch {
+        this.toast('无法写入设置，当前页面仍将生效')
+      }
+  }
+  private field(el: HTMLInputElement) {
+    const data = el.dataset,
+      name = data.field,
+      d = this.overlays.draft,
+      r = data.range,
+      t = data.toggle
+    if (name === 'name') d.name = el.value
+    if (name === 'seed' || name === 'legacy' || name === 'slot') d[name] = Number(el.value)
+    if (name === 'quality') {
+      this.options.quality = el.value as Options['quality']
+      this.applySettings()
+    }
+    if (t) {
+      if (t === 'active') {
+        this.editor?.lighting(t, Number(el.checked))
+        this.changed()
+      } else
+        for (const k of flags)
+          if (t === k) {
+            this.options[k] = el.checked
+            this.applySettings()
+            if (k === 'muted' && !el.checked) this.sound.unlock()
+          }
+    }
+    if (r) {
+      const n = Number(el.value),
+        out = el.nextElementSibling as HTMLOutputElement | null
+      if (out)
+        out.value = Number((n * Number(out.dataset.factor ?? 1)).toFixed(2)) + (out.dataset.unit ?? '')
+      for (const k of ranges)
+        if (k === r) {
+          this.options[k] = n
+          this.applySettings()
+        }
+      const e = this.editor
+      if (e) {
+        if (r === 'size' || r === 'strength') e[r] = n
+        if (r === 'sea') {
+          this.changed()
+          e.sea(n)
+        }
+        if (r === 'time') {
+          this.changed()
+          e.lighting('time', n)
+          eById('edit-time').textContent = formatTime(n)
+        }
+      }
+    }
+  }
+  toast(message: string, ms = 2260) {
+    const el = eById('notice')
+    window.clearTimeout(this.toastTimer)
+    el.textContent = message
+    if (ms > 0)
+      this.toastTimer = window.setTimeout(() => {
+        el.textContent = ''
+      }, ms)
+  }
+  private result(r: Result) {
+    if (!r.ok && r.message) this.sound.play('error')
+    if (r.message) this.toast(r.message, r.ok ? 2100 : 3000)
+    return r.ok
+  }
+  hint(id = '', x = 0, y = 0) {
+    const node = eById('hover'),
+      w = this.game?.w
+    if (!id || !w || this.photo || this.site || this.overlays.active || coarse()) {
+      if (this.uiHint) {
+        this.uiHint = ''
+        node.style.display = 'none'
+      }
+      return
+    }
+    if (this.uiHint !== id) {
+      this.uiHint = id
+      node.textContent = objectName(w, id)
+      node.style.display = node.textContent ? 'block' : 'none'
+    }
+    this.hintPos.x = x
+    this.hintPos.z = y
+    node.style.left = `${clamp(x + 16, 6, innerWidth - node.offsetWidth - 10)}px`
+    node.style.top = `${Math.max(6, y - 43)}px`
+  }
+  private flash(text: string, p: Point, cue: Cue) {
+    if (this.photo || this.overlays.active) return
+    const a = this.stage.project(p, 1.37)
+    const el = document.createElement('div')
+    el.className = `pop-text ${cue}`
+    el.textContent = text
+    el.style.left = `${clamp(a.x, 75, innerWidth - 75)}px`
+    el.style.top = `${a.y}px`
+    eById('flashes').append(el)
+    window.setTimeout(() => el.remove(), 980)
+  }
+  paintBase() {
+    const g = this.game,
+      slot = this.db.last()
+    const play = g && !this.photo && !g.w.ending && !this.site
+    if (!play) eById('tags').replaceChildren()
+    const survival = g && !this.editor
+    if (this.photo) this.screen.innerHTML = cameraMode()
+    else if (!g)
+      this.screen.innerHTML = homeScreen(this.options.muted, !!slot && !!this.db.read(slot).world)
+    else if (this.editor) this.screen.innerHTML = editorHud(this.editor)
+    else if (this.site) this.updateSite()
+    else if (g.w.ending) this.screen.replaceChildren()
+    else if (survival) {
+      this.screen.innerHTML = hud(g.w)
+      this.hud.update(g, this.stage, performance.now(), true)
+    }
+  }
+  drawMenu(preserve = false) {
+    this.screen.inert = !!this.overlays.active
+    this.hint()
+    this.overlays.draw(this.game?.w, this.slot, preserve)
+  }
+  open(screen: Screen, props: Partial<MenuState> = {}) {
+    this.input.clear()
+    this.game?.stop()
+    this.toast('')
+    this.overlays.push(screen, props)
+    this.drawMenu()
+  }
+  private ask(title: string, message: string, label: string, callback: () => void) {
+    this.overlays.ask(title, message, label, callback)
+    this.drawMenu()
+  }
+  private back(): void {
+    const m = this.overlays
+    if (m.screen === 'end') return
+    if (m.screen === 'rescue') {
+      this.run('revive')
+      return
+    }
+    if (m.screen === 'confirm' || m.active) {
+      if (m.screen === 'settings' || m.screen === 'world') this.paintBase()
+      m.pop()
+      this.drawMenu()
+      this.hud.dirty = true
+    } else if (this.photo) this.run('exitPhoto')
+    else if (this.site) this.run('cancelBuild')
+    else if (this.editor?.tool && this.editor.tool !== 'orbit') this.run('cancelTool')
+    else if (this.game) this.open('pause')
+  }
+  close() {
+    this.overlays.clear()
+    this.drawMenu()
+    this.hud.dirty = true
+  }
+  revealPhoto() {
+    const box = this.screen.querySelector<HTMLElement>('.photo-ui')
+    if (!box || !this.photo) return
+    box.classList.add('show')
+    window.clearTimeout(this.hidePhoto)
+    this.hidePhoto = window.setTimeout(() => box.classList.remove('show'), 3300)
+  }
+  private home() {
+    this.input.clear()
+    this.game = undefined
+    this.editor = undefined
+    this.slot = 0
+    this.site = undefined
+    this.photo = false
+    this.view.menu()
+    this.close()
+    this.paintBase()
+    this.toast('')
+  }
+  private start(w: World, slot: number) {
+    this.input.clear()
+    this.slot = slot
+    this.hud = new Hud()
+    this.site = undefined
+    this.photo = false
+    this.game = new Game(w)
+    this.editor = w.mode === 'creative' ? new Editor(w) : undefined
+    this.view.preview = null
+    this.view.brushPoint = null
+    this.view.start(this.game)
+    this.close()
+    this.paintBase()
+    this.elapsed = 0
+    this.nextAuto = 45
+    this.last = 0
+    this.changed()
+    this.toast('')
+    if (w.ending) this.showEnding()
+    if (this.storage.volatile) this.toast('当前为临时模式，关闭页面前请先导出存档。', 5800)
+  }
+  save(show = true) {
+    const w = this.game?.w
+    if (!w || !this.slot) return false
+    if (threat(w)) {
+      if (show) this.toast('脱战后才能保存')
+      return false
+    }
+    this.editor?.end()
+    try {
+      this.db.write(this.slot, w)
+      this.db.register(w)
+      this.nextAuto = this.elapsed + 45
+      this.recentWrite = true
+      if (show) {
+        this.sound.play('save')
+        this.toast(
+          this.storage.volatile ? '已暂存到内存，关闭前请导出文件。' : `已保存至 ${saveName(this.slot)}`,
+        )
+      }
+      return true
+    } catch (e) {
+      this.toast(errorText(e), 5100)
+      return false
+    }
+  }
+  private put(slot: number, w: World) {
+    const write = () => {
+      try {
+        this.db.write(slot, w)
+        this.db.register(w)
+        this.start(w, slot)
+      } catch (e) {
+        this.toast(errorText(e), 5400)
+        this.drawMenu()
+      }
+    }
+    const old = this.db.read(slot)
+    if (old.world || old.issue)
+      this.ask(
+        `确认替换${saveName(slot)}`,
+        `这里已有${old.world ? `「${old.world.name}」` : '一个无法读取的存档'}。替换后原进度会被覆盖，请确认已经导出需要保留的地图。`,
+        '确认替换',
+        write,
+      )
+    else write()
+  }
+  private load(slot: number) {
+    const read = () => {
+      const { world, issue } = this.db.read(slot)
+      if (world) {
+        this.start(world, slot)
+        try {
+          localStorage.setItem(`${prefix}last`, String(slot))
+        } catch {
+          /* In-memory mode. */
+        }
+      }
+      if (issue || !world) this.toast(issue || '这个存档还是空的', 5000)
+    }
+    if (this.game)
+      this.ask(`读取${saveName(slot)}`, '读取将放下当前世界，未保存的修改不会保留。', '读取', read)
+    else read()
+  }
+  private newWorld(mode: Mode, slot?: number) {
+    const d = newDraft(mode, this.db)
+    if (slot) d.slot = slot
+    this.overlays.draft = d
+    this.open('new')
+  }
+  private showEnding() {
+    this.stage.zoom = innerWidth < 600 ? 18.66 : 12.79
+    this.stage.pitch = 0.604
+    this.stage.yaw = 0.165
+    this.open('end')
+  }
+  private events() {
+    const game = this.game
+    if (!game?.events.length) return
+    const w = game.w
+    let save = false
+    for (const ev of game.flush()) {
+      switch (ev.type) {
+        case 'notice':
+          this.toast(ev.text, 3350)
+          if (ev.cue) this.sound.play(ev.cue)
+          break
+        case 'effect': {
+          this.view.fx.effect(ev.cue, ev.at, ev.id, ev.from)
+          if (ev.cue === 'hurt' && ev.from && !w.ending && !this.overlays.active && !this.photo) {
+            const at = this.stage.project(ev.at, 0.58),
+              from = this.stage.project(ev.from, 0.58)
+            const arc = document.createElement('div')
+            arc.className = 'hit-arc'
+            arc.style.left = `${at.x}px`
+            arc.style.top = `${at.y}px`
+            arc.style.rotate = `${Math.atan2(from.y - at.y, from.x - at.x)}rad`
+            arc.style.width = `${clamp(2.23 / this.stage.scaleScreen, 82, 216)}px`
+            eById('flashes').append(arc)
+            window.setTimeout(() => arc.remove(), 450)
+          }
+          const o = ev.id ? findBy(w, ev.id) : null
+          const firm = ev.id?.startsWith('chime')
+            ? Number(ev.id.at(-1)) * 0.3
+            : o && ['crystal', 'stone', 'ore'].includes(o.kind)
+              ? 0.94
+              : 0.46
+          this.sound.play(ev.cue, o?.scale ?? 1, firm)
+          if (ev.text && ev.text.length <= 18 && ev.text !== eById('notice').textContent)
+            this.flash(ev.text, ev.at, ev.cue)
+          break
+        }
+        case 'auto':
+          save = true
+          break
+        case 'change':
+          if (ev.what === 'world') this.view.sync()
+          break
+        case 'rescue':
+          this.site = undefined
+          this.view.preview = null
+          this.close()
+          this.paintBase()
+          this.game?.stop()
+          game.prev = point(w.player.x, w.player.z)
+          this.stage.focus.set(w.player.x, 1.2, w.player.z)
+          this.open('rescue', { id: ev.text })
+          this.sound.play('sleep')
+          break
+        case 'finish':
+          this.close()
+          this.paintBase()
+          this.showEnding()
+          this.sound.play('chime', 1, 0.84)
+          break
+      }
+    }
+    this.hud.dirty = true
+    if (save) {
+      if (threat(w)) {
+        this.nextAuto = this.elapsed
+        this.recentWrite = false
+      } else this.save(false)
+    }
+  }
+  command(c: Command, flow: Flow = 'none') {
+    const game = this.game
+    if (!game) return
+    const r = game.act(c)
+    this.recentWrite = false
+    if (r.ok) {
+      if (c.cmd === 'sleep') game.prev = point(game.w.player.x, game.w.player.z)
+      if (flow === 'close') this.close()
+      this.hud.dirty = true
+    }
+    this.result(r)
+    this.events()
+    if (
+      r.ok &&
+      flow === 'refresh' &&
+      this.overlays.active &&
+      !['rescue', 'end'].includes(this.overlays.active.screen)
+    )
+      this.drawMenu(true)
+    return r.ok
+  }
+
+  private chart(p: Point) {
+    const g = this.game
+    if (!g) return
+    const w = g.w
+    const items = interactable(w).filter((o) => w.known.includes(o.id) && dist(o, p) < 0.91)
+    const close = items.sort((a, b) => dist(a, p) - dist(b, p))[0]
+    if (close) return this.travel(close.id)
+    const out = g.walkTo(p)
+    if (out.ok) this.close()
+    else this.toast('这里还没有通路，试试附近的陆地。')
+  }
+  travel(id: string, target?: Point) {
+    const g = this.game
+    if (!g) return
+    const obj = target ?? findBy(g.w, id) ?? g.w.friends.find((o) => o.id === id)
+    if (!obj) {
+      this.toast('暂时找不到这个位置')
+      return
+    }
+    if (this.overlays.active) this.close()
+    this.input.clear()
+    if (id && near(g.w, obj)) {
+      this.interact(id)
+      return
+    }
+    this.result(g.walkTo(obj, id))
+  }
+  interact(id: string) {
+    const g = this.game
+    if (!g) return
+    const w = g.w
+    const item = findBy(w, id) ?? w.friends.find((f) => f.id === id)
+    if (!item) return
+    if (!near(w, item)) {
+      this.travel(id)
+      return
+    }
+    if (threat(w)) {
+      this.toast('敌人追来了，先闪避或反击', 1480)
+      return
+    }
+    if (this.overlays.screen === 'near') this.overlays.pop()
+    this.open('interact', { id })
+  }
+  tap(x: number, y: number, body = '') {
+    const g = this.game,
+      s = this.stage,
+      e = this.editor
+    if (!g || this.overlays.active || this.photo) return
+    const p = s.world(x, y)
+    if (this.site) {
+      if (p) this.updateSite(p)
+      return
+    }
+    if (e) {
+      if (e.tool === 'place' || e.tool === 'move') {
+        if (p) {
+          const r = e.place(p)
+          if (this.result(r)) {
+            this.afterEdit()
+            const o = e.current
+            if (o) this.view.fx.effect('build', o, o.id)
+            this.sound.play('build')
+          }
+        }
+      } else if (e.tool === 'select' || e.tool === 'orbit') {
+        const id = body || s.pick(x, y)?.id || ''
+        if (!id && e.tool === 'orbit') return
+        e.select(id)
+        this.afterEdit(false)
+      }
+      return
+    }
+    const w = g.w
+    if (body) {
+      if (w.friends.some((f) => f.id === body)) this.travel(body)
+      const enemy = w.enemies.find((b) => b.id === body)
+      if (enemy && enemy.hp > 0) this.command({ cmd: 'attack', target: point(enemy.x, enemy.z) })
+      return
+    }
+    const o = s.pick(x, y)
+    if (o) {
+      this.view.fx.effect('tap', o, o.id)
+      this.sound.play('bubble', o.scale, ['stone', 'ore', 'rock', 'crystal'].includes(o.kind) ? 0.87 : 0.28)
+      if (interactable(w).some((v) => v.id === o.id)) return this.travel(o.id)
+    }
+    if (p) this.travel('', p)
+  }
+  private beginBuild(kind: string) {
+    const w = this.game!.w
+    const p = findSite(w, kind) ?? home
+    this.site = object(kind, `b${w.serial}`, p.x, p.z)
+    this.previousZoom = this.stage.zoom
+    this.stage.zoom =
+      clamp(this.stage.zoom, 14, 17) * Math.max(1, (0.91 * this.stage.height) / this.stage.width)
+    this.view.overview = false
+    this.close()
+    this.paintBase()
+  }
+  private updateSite(at?: Point) {
+    const a = this.site,
+      w = this.game?.w
+    if (!a || !w) return
+    if (at) {
+      a.x = Math.round(at.x * 2) * 0.5
+      a.z = Math.round(at.z * 2) * 0.5
+    }
+    const cost = builds[a.kind].cost
+    const error =
+      siteError(w, a) || (!canPay(w.player.bag, cost) ? `缺少 ${missing(w.player.bag, cost)}` : '')
+    this.view.preview = { item: a, error }
+    this.screen.innerHTML = builder(a.kind, a.angle, error, bagText(cost))
+  }
+  private finishBuilding() {
+    this.site = undefined
+    this.view.preview = null
+    this.stage.zoom = this.previousZoom || 11.6
+    this.paintBase()
+  }
+  afterEdit(rebuild = true) {
+    this.recentWrite = false
+    this.view.preview = null
+    this.view.brushPoint = null
+    if (rebuild) this.view.sync()
+    this.paintBase()
+    this.hint()
+  }
+  preview(p: Point | null) {
+    const e = this.editor
+    if (!e || this.overlays.active || this.photo) return
+    if (isBrush(e.tool)) this.view.brushPoint = p
+    else if (e.tool === 'place' || e.tool === 'move') {
+      this.view.preview = p ? { item: e.preview(p), error: e.check(p) } : null
+      const location = document.getElementById('location')
+      if (location) location.textContent = this.view.preview?.error || labels[e.tool]
+    }
+  }
+  private creative(action: string, id: string) {
+    const e = this.editor
+    if (!e) return
+    const s = this.stage
+    let rebuild = false,
+      r: Result | undefined
+    const cursor = this.view.preview?.item
+    switch (action) {
+      case 'world':
+        return this.open('world')
+      case 'catalog':
+        return this.open('catalog')
+      case 'fix':
+        return this.open('fix')
+      case 'cancelTool':
+        e.setTool('orbit')
+        break
+      case 'tool':
+        e.setTool(id as Tool)
+        break
+      case 'asset':
+        e.choose(id)
+        this.close()
+        break
+      case 'rotate':
+      case 'grow':
+      case 'shrink':
+        if (e.tool !== 'place' && !e.current) return
+        r = e.transform(
+          e.angle + (action === 'rotate' ? Math.PI / 4 : 0),
+          e.scale + (action === 'grow' ? 0.1 : action === 'shrink' ? -0.1 : 0),
+        )
+        rebuild = e.tool === 'select'
+        break
+      case 'duplicate':
+        r = e.duplicate()
+        break
+      case 'moveObject':
+        if (e.current) e.setTool('move')
+        break
+      case 'deleteObject':
+        r = e.delete()
+        rebuild = true
+        break
+      case 'undo':
+      case 'redo':
+        r = e.back(action === 'redo')
+        rebuild = true
+        break
+      case 'soil':
+        e.soil = Number(id)
+        break
+      case 'locate': {
+        const a = findBy(e.w, id)
+        if (a) {
+          e.select(id)
+          s.focus.set(a.x, 1, a.z)
+          s.fly = 0
+          s.zoom = 12
+          this.close()
+        }
+        break
+      }
+      case 'time':
+      case 'weather':
+      case 'sky':
+        e.lighting(action, action === 'time' ? [382, 750, 1076, 1320][Number(id)] : Number(id))
+        this.recentWrite = false
+        this.drawMenu(true)
+        return
+      case 'center':
+        s.focus.set(0, 0.81, -1.07)
+        s.fly = 0
+        s.yaw = 0.163
+        s.pitch = 0.894
+        s.zoom = Math.max(47.5, (50 * s.height) / s.width)
+        return
+      case 'in':
+        this.view.zoomBy(0.76)
+        return
+      case 'out':
+        this.view.zoomBy(1.32)
+        return
+      case 'flightUp':
+      case 'flightDown':
+        this.view.pan(0, 0, action === 'flightUp' ? 1 : -1)
+        return
+      default:
+        return
+    }
+    if (r) this.result(r)
+    this.afterEdit(rebuild)
+    if (cursor && ['rotate', 'grow', 'shrink'].includes(action)) this.preview(point(cursor.x, cursor.z))
+  }
+  run(action: string) {
+    const [a, id = '', extra = '', count = ''] = action.split(':')
+    const menu = this.overlays,
+      m = menu.active,
+      d = menu.draft,
+      g = this.game,
+      w = g?.w
+    const open = (s: Screen, p?: Partial<MenuState>) => this.open(s, p)
+    const travel = (k: string) => this.travel(k)
+    switch (a) {
+      case 'back':
+        return this.back()
+      case 'accept':
+        menu.accept()
+        this.drawMenu()
+        return
+      case 'mute':
+        this.options.muted = !this.options.muted
+        this.applySettings()
+        this.sound.unlock()
+        this.paintBase()
+        return
+      case 'help':
+        return open('help', { tab: this.editor ? 1 : 0 })
+      case 'settings':
+      case 'slots':
+      case 'album':
+        return open(a)
+      case 'new':
+        return this.newWorld(id as Mode)
+      case 'mode':
+        d.mode = id as Mode
+        d.legacy = 0
+        this.drawMenu()
+        return
+      case 'startSlot':
+        return this.newWorld('survival', Number(id))
+      case 'shuffle':
+        d.seed = newDraft(d.mode, this.db).seed
+        this.drawMenu(true)
+        return
+      case 'create':
+        if (!Number.isInteger(d.seed) || d.seed < 1 || d.seed > 4294967295)
+          return this.toast('请输入 1 到 4294967295 之间的整数种子')
+        return this.put(
+          d.slot,
+          makeWorld(d.mode, d.seed, d.mode === 'creative' ? 0 : d.legacy, short(d.name)),
+        )
+      case 'load':
+      case 'resume':
+        return this.load(id ? Number(id) : this.db.last())
+      case 'export': {
+        const world = Number(id) === this.slot && w && !threat(w) ? w : this.db.read(Number(id)).world
+        if (world) exportFile(world)
+        else this.toast('这份存档无法导出')
+        return
+      }
+      case 'import': {
+        importFile(
+          (world) => {
+            if (menu.active !== m) return
+            menu.importing = world
+            open('slots', { task: 'import' })
+          },
+          (err) => this.toast(`导入失败，原存档已保留。${errorText(err)}`, 4900),
+        )
+        return
+      }
+      case 'copy': {
+        const source = Number(id)
+        const data = source === this.slot && w && !threat(w) ? w : this.db.read(source).world
+        if (data?.mode !== 'survival') return this.toast('需要选择生存存档')
+        menu.source = source
+        menu.importing = toCreative(data, `${data.name.slice(0, 15)} · 创造`)
+        return open('slots', { task: 'copy' })
+      }
+      case 'saveas':
+        if (w && !threat(w)) {
+          menu.importing = structuredClone(w)
+          return open('slots', { task: 'saveas' })
+        }
+        return this.toast('请先脱离战斗')
+      case 'to':
+        if (!menu.importing || (m?.task === 'copy' && Number(id) === menu.source)) return
+        return this.put(Number(id), menu.importing)
+      case 'tab':
+      case 'bookTab':
+      case 'choose':
+        if (!m) return
+        if (a === 'tab') {
+          m.tab = Number(id)
+          m.selected = ''
+        } else if (a === 'bookTab') {
+          m.id = id
+          m.tab = 0
+        } else m.selected = id
+        this.drawMenu(a !== 'bookTab')
+        return
+    }
+    if (!g || !w) return
+    switch (a) {
+      case 'pause':
+        return open('pause')
+      case 'home':
+        if (this.save(false)) this.home()
+        else
+          this.ask('离开这个世界', '当前进度无法保存。若离开，将回到最近一次保存的状态。', '仍然离开', () =>
+            this.home(),
+          )
+        return
+      case 'save':
+        this.save()
+        return
+      case 'photo':
+        this.input.clear()
+        g.stop()
+        this.close()
+        this.photo = true
+        this.view.brushPoint = null
+        this.view.preview = null
+        eById('flashes').replaceChildren()
+        this.toast('')
+        this.paintBase()
+        this.revealPhoto()
+        return
+      case 'exitPhoto':
+        this.photo = false
+        this.paintBase()
+        return
+      case 'capture':
+        this.capture = true
+        return
+      case 'rotate':
+        if (this.site) {
+          this.site.angle = (this.site.angle + Math.PI * 0.5) % (Math.PI * 2)
+          this.updateSite()
+          return
+        }
+        break
+    }
+    if (this.editor) return this.creative(a, id)
+    const cmd = (c: Command, flow: Flow = 'close') => {
+      this.command(c, flow)
+    }
+    const bag = w.player.bag
+    switch (a) {
+      case 'skip':
+      case 'review':
+      case 'watch':
+      case 'signal':
+      case 'ship':
+        return cmd({ cmd: a })
+      case 'revive':
+        g.resume()
+        this.close()
+        this.sound.play('wake')
+        return
+      case 'continue':
+        cmd({ cmd: 'continue' })
+        this.view.sync()
+        this.paintBase()
+        return
+      case 'log':
+      case 'map':
+      case 'status':
+      case 'rest':
+      case 'bag':
+      case 'store':
+        return open(a)
+      case 'book':
+        cmd({ cmd: 'journal' }, 'none')
+        return open('book')
+      case 'buildMenu':
+        return open('build', { selected: id })
+      case 'source':
+        return open('source', { id, selected: extra })
+      case 'recipe':
+        return open('craft', { selected: id })
+      case 'facility':
+      case 'interact':
+        return this.interact(id)
+      case 'stop':
+        g.stop()
+        return
+      case 'track':
+        return cmd({ cmd: a, route: id as 'signal' | 'boat' }, 'refresh')
+      case 'camp':
+        return this.travel('', home)
+      case 'zone':
+        return this.travel('', regions[Number(id)])
+      case 'travel':
+        return travel(id)
+      case 'showMove':
+        return this.travel('', point(-0.93, 10.04))
+      case 'axeHelp':
+        if (!bag.wood || bag.wood < 2) return travel('start-wood')
+        if (!bag.stone) return travel('start-stone')
+        return open('craft', { selected: 'axe' })
+      case 'use': {
+        const choices = nearest(w)
+        if (choices.length === 1) return this.interact(choices[0].id)
+        if (choices.length) return open('near')
+        return this.toast('再走近些，或直接点想去的物体')
+      }
+      case 'attack':
+        return cmd({ cmd: 'attack' }, 'none')
+      case 'cycle': {
+        const available = Object.keys(weaponStats).filter((k) => k === 'hand' || w.player.tools[k])
+        if (available.length < 2) return this.toast('还没有武器，可在制作里合成')
+        return cmd(
+          { cmd: 'equip', id: available[(available.indexOf(w.player.weapon) + 1) % available.length] },
+          'none',
+        )
+      }
+      case 'dodge':
+        return cmd({ cmd: a, dir: g.direction }, 'none')
+      case 'craft':
+        if (!id) return open('craft', { selected: w.lesson === 2 ? 'axe' : '' })
+        return cmd({ cmd: a, id }, 'refresh')
+      case 'cook':
+        return open('craft', { tab: 2 })
+      case 'toggleBag':
+        if (m) {
+          m.screen = m.screen === 'bag' ? 'craft' : 'bag'
+          m.tab = 0
+          this.drawMenu()
+        }
+        return
+      case 'drop':
+        return this.ask('丢弃物品', `是否丢弃一份${itemName(id)}？丢弃后不能再捡回。`, '丢弃', () =>
+          cmd({ cmd: 'transfer', id, n: 1, to: 'drop' }, 'refresh'),
+        )
+      case 'storePut':
+        return cmd({ cmd: 'transfer', id, to: 'store', n: 1 }, 'refresh')
+      case 'move':
+        return cmd({ cmd: 'transfer', id: extra, n: Number(count), to: id as 'bag' | 'store' }, 'refresh')
+      case 'eat':
+      case 'equip':
+      case 'repair':
+      case 'upgrade':
+      case 'service':
+        return cmd({ cmd: a, id }, 'refresh')
+      case 'salvage':
+        return this.ask(`拆回${objectName(w, id)}`, '耗时 10 分钟，全部建材会回到背包。', '拆回', () =>
+          cmd({ cmd: 'salvage', id }),
+        )
+      case 'sleep':
+        return cmd({ cmd: a, hours: Number(id) })
+      case 'build':
+        return this.beginBuild(id)
+      case 'cancelBuild':
+        return this.finishBuilding()
+      case 'confirmBuild': {
+        const site = this.site
+        if (
+          site &&
+          this.command({ cmd: 'build', x: site.x, z: site.z, kind: site.kind, angle: site.angle })
+        )
+          this.finishBuilding()
+        return
+      }
+      case 'gather':
+        return cmd({ cmd: 'collect', id })
+      case 'gate':
+        return cmd({ cmd: a, index: Number(id) })
+      case 'gesture':
+        return cmd({ cmd: a, id, action: extra as 'feed' | 'help' | 'follow' | 'pet' }, 'refresh')
+      case 'read':
+      case 'ring':
+        return cmd({ cmd: a, id })
+    }
+  }
+
+  private frame = () => {
+    const now = performance.now()
+    if (this.hidden || this.lost) return
+    const dt = this.last ? clamp((now - this.last) / 1000, 0, 0.1) : 0
+    this.last = now
+    const g = this.game,
+      active = this.playing
+    if (active) {
+      this.input.poll(dt)
+      this.elapsed += dt
+      if (g && !this.editor) this.recentWrite = false
+    }
+    const alpha = g?.update(dt, active) ?? 1
+    this.events()
+    if (g && active) {
+      if (g.arrived) {
+        const id = g.arrived
+        g.arrived = ''
+        this.interact(id)
+      }
+      if (this.elapsed >= this.nextAuto && !this.editor?.painting && !threat(g.w)) {
+        this.nextAuto = this.elapsed + 45
+        if (!this.recentWrite) this.save(false)
+      }
+    }
+    this.sound.update(g?.w, !!g && !this.editor && threat(g.w))
+    this.view.draw(dt, alpha, this.photo ? null : this.editor)
+    if (g && !this.editor && this.playing) this.hud.update(g, this.stage, now)
+    if (this.capture) {
+      this.capture = false
+      const name = g?.w.name ?? '果冻屿'
+      this.stage.canvas.toBlob((blob) => {
+        if (blob) download(blob, `${name}-潮汐手记.png`)
+        else this.toast('暂时无法保存照片')
+      }, 'image/png')
+    }
+    if (this.uiHint && this.game && dist(this.hintPos, this.input.hoverAt) > 34) this.hint()
+    document.getElementById('boot')?.remove()
+  }
+}
