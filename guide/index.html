@@ -1,0 +1,2122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#122d31">
+<meta name="description" content="果冻屿孤岛求生航行手册。翻看十九座岛的实景、地图、资源、装备和调查顺序，查看新版对照与测试记录。">
+<link rel="icon" href="images/mark.svg" type="image/svg+xml">
+<title>航行手册 · 果冻屿</title>
+<style>:root {
+  --ink: #152e32;
+  --blue: #18464a;
+  --dim: #536869;
+  --rust: #944220;
+  --gold: #ebc27d;
+  --line: rgba(69, 73, 58, 0.25);
+  --paper: #f4efe1;
+  --white: #fffdf4;
+  --song: "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", serif;
+  --digits: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  color-scheme: light;
+  font:
+    16px / 1.65 "PingFang SC",
+    "Microsoft YaHei",
+    "Noto Sans CJK SC",
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p,
+figure,
+dl,
+dd,
+ol {
+  margin: 0;
+}
+body {
+  background: radial-gradient(ellipse at 23% 1%, #fffbee 0%, transparent 41%);
+}
+.shell {
+  width: min(1170px, 91vw);
+  margin: auto;
+}
+header,
+footer,
+.dark {
+  background-color: #102b2e;
+  color: #f6efde;
+}
+header {
+  border-bottom: 1px solid #967341;
+}
+header .shell,
+.atlas-nav,
+nav,
+.stepper,
+.play,
+.flag,
+.catalog,
+.switch,
+.tabs,
+.row,
+.links,
+footer .shell {
+  display: flex;
+  align-items: center;
+}
+header .shell {
+  height: 77px;
+  justify-content: space-between;
+  gap: 1rem;
+}
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button,
+a.play,
+.flag,
+nav a {
+  touch-action: manipulation;
+  cursor: pointer;
+}
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+fieldset {
+  padding: 0;
+  margin: 0;
+  min-inline-size: 0;
+  border: 0;
+}
+.flag,
+.play,
+nav a,
+.more {
+  text-decoration: none;
+}
+.flag {
+  font: bold 1.42rem / 1 var(--song);
+  letter-spacing: 0.07em;
+  gap: 11px;
+}
+.flag span {
+  padding-left: 13px;
+  border-left: 1px solid #a99a77;
+  color: #e3c99e;
+  font: 500 0.95rem / 1.2 system-ui;
+}
+.play {
+  background: var(--gold);
+  border: 1px solid #f7d895;
+  justify-content: center;
+  gap: 7px;
+  color: #152d2f;
+  font-size: 0.94rem;
+  min-height: 44px;
+  padding: 0 20px;
+  font-weight: 700;
+  border-radius: 4px;
+  white-space: nowrap;
+  width: max-content;
+}
+nav {
+  gap: clamp(1rem, 3vw, 2.6rem);
+}
+nav a {
+  font-size: 0.93rem;
+  line-height: 44px;
+  color: #eee9dc;
+}
+nav a:where(:hover) {
+  color: var(--gold);
+}
+.atlas-nav {
+  height: 87px;
+  gap: 1.8rem;
+}
+.catalog {
+  gap: 10px;
+  font-weight: 700;
+  min-height: 44px;
+  letter-spacing: 0.04em;
+  color: var(--blue);
+}
+.catalog i,
+.islandList i {
+  font: 700 0.85rem / 1 var(--digits);
+  color: var(--rust);
+}
+.rule {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+  position: relative;
+}
+.rule::before,
+.rule::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  width: 5px;
+  height: 5px;
+  background: #aa946d;
+  transform: rotate(45deg);
+}
+.rule::after {
+  right: 0;
+}
+.stepper {
+  gap: 16px;
+}
+.stepper button,
+.close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #9e9a80;
+  border-radius: 50%;
+  font:
+    400 29px / 1 Georgia,
+    serif;
+  color: var(--blue);
+}
+.stepper span {
+  font: 600 0.96rem / 1 var(--digits);
+  letter-spacing: 0.08em;
+}
+.atlas {
+  display: grid;
+  grid-template-columns: 1.04fr 1fr;
+  align-items: start;
+  gap: clamp(30px, 5vw, 77px);
+}
+.plate {
+  align-self: start;
+  border: 1px solid #1a4249;
+  background: #123336;
+  position: relative;
+  color: #fff9eb;
+  box-shadow: 0 7px 23px #3628051c;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.photograph {
+  display: grid;
+  position: relative;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  cursor: zoom-in;
+  background-color: #15363a;
+  background-image:
+    linear-gradient(#fff1 1px, transparent 1px), linear-gradient(90deg, #fff1 1px, transparent 1px);
+  background-size: 12.5% 12.5%;
+  overflow: hidden;
+}
+.photograph::after {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid #fff5d143;
+  outline: 1px solid #122a2c29;
+  content: "";
+  pointer-events: none;
+}
+.photograph img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  position: absolute;
+}
+.photograph img.mini {
+  width: min(75%, 340px);
+  height: auto;
+  box-shadow: 0 0 0 1px #f0dda645;
+}
+.enlarge {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  background: #122d31c9;
+  color: white;
+  border-radius: 50%;
+}
+.plate .switch {
+  border-top: 1px solid #ae9d685e;
+}
+.switch button,
+.tabs button {
+  min-height: 49px;
+  color: inherit;
+  font-size: 0.94rem;
+  position: relative;
+}
+:where(.plate) .switch button {
+  width: 33.333%;
+  flex: 1;
+  color: #e9eee4;
+}
+:where(.plate) .switch button[aria-pressed="true"] {
+  background: #20484c;
+  color: #ffda9c;
+  box-shadow: inset 0 -3px var(--gold);
+}
+.entry {
+  padding-top: 9px;
+}
+.eyebrow,
+.kicker {
+  font-size: 0.82rem;
+  letter-spacing: 0.18em;
+  color: var(--rust);
+  font-weight: 700;
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.eyebrow::before {
+  content: "";
+  width: 21px;
+  height: 2px;
+  background: var(--rust);
+}
+h1,
+h2 {
+  font-family: var(--song);
+  line-height: 1.2;
+  letter-spacing: 0.032em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(2.6rem, 4vw, 3.65rem);
+  margin: 0.23em 0 0.3em;
+}
+#brief {
+  color: #364e4e;
+  font-size: 1rem;
+  line-height: 1.82;
+  min-height: 3.6em;
+}
+dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 16px 0;
+  margin: 21px 0 0;
+  border-top: 1px solid var(--line);
+}
+dl div + div {
+  border-left: 1px solid var(--line);
+  padding-left: 16%;
+}
+dt {
+  font-size: 0.79rem;
+  color: var(--dim);
+  letter-spacing: 0.08em;
+}
+dd {
+  font-weight: 650;
+  padding-top: 3px;
+}
+.hazard {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 13px 15px;
+  color: #783618;
+  background: #f1dec6;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  border-left: 3px solid #aa542c;
+}
+.hazard svg {
+  flex-shrink: 0;
+}
+.tabs {
+  margin-top: 15px;
+  border-bottom: 1px solid var(--line);
+  gap: 1.65em;
+}
+.tabs button {
+  font-weight: 650;
+  color: var(--dim);
+}
+.tabs button[aria-pressed="true"] {
+  box-shadow: inset 0 -3px var(--rust);
+  color: #803919;
+}
+#facts {
+  font-size: 0.9375rem;
+  padding-top: 17px;
+  min-height: 147px;
+}
+:where(#facts) p {
+  display: grid;
+  grid-template-columns: 4.5em 1fr;
+  line-height: 1.72;
+  margin-bottom: 0.52em;
+}
+:where(#facts) strong {
+  font-weight: 600;
+  color: var(--blue);
+}
+small,
+:where(#facts) small,
+figcaption {
+  font-size: 0.83rem;
+  color: var(--dim);
+}
+.tasks {
+  padding: 0 0 0.7rem 1.35rem;
+  list-style: decimal-leading-zero;
+}
+.tasks li {
+  margin: 0 0 0.44rem 0.5rem;
+  padding-left: 0.4rem;
+  font-weight: 600;
+}
+.tasks li::marker {
+  color: #a0502e;
+  font: 600 0.8rem var(--digits);
+}
+.tasks small {
+  padding-left: 1em;
+  font-weight: 400;
+}
+#crossings {
+  border-top: 1px solid var(--line);
+  margin-top: 1.1rem;
+  padding-top: 1.1rem;
+}
+:where(#crossings) strong {
+  font-size: 0.96rem;
+}
+:where(#crossings) p {
+  color: var(--dim);
+  font-size: 0.88rem;
+  margin: 0.3rem 0;
+}
+#sailLinks {
+  display: flex;
+  column-gap: 1.1rem;
+  flex-wrap: wrap;
+}
+:where(#sailLinks) a[href] {
+  touch-action: manipulation;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.92rem;
+  font-weight: 650;
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.map-note {
+  font-size: 0.85rem;
+  margin: 29px 0 59px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+  color: var(--dim);
+}
+.map-note a {
+  color: var(--rust);
+  white-space: nowrap;
+}
+.paper {
+  background: #e8e2d2;
+  border-block: 1px solid #bba77f70;
+}
+.section,
+.spread {
+  padding-block: clamp(54px, 7vw, 101px);
+}
+.spread {
+  display: grid;
+  align-items: center;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(36px, 7vw, 108px);
+}
+h2 {
+  font-size: clamp(2rem, 3vw, 2.9rem);
+  margin: 15px 0 22px;
+}
+h3 {
+  font-size: 1.05rem;
+  margin: 1.4rem 0 0.5em;
+}
+:where(.copy) > p:where(:not(.kicker)),
+:where(.section) > p:where(:not(.kicker)) {
+  margin: 1em 0;
+  line-height: 1.9;
+  max-width: 51em;
+}
+details {
+  border-top: 1px solid var(--line);
+}
+details:last-child {
+  border-bottom: 1px solid var(--line);
+}
+summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 55px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 650;
+}
+summary:after {
+  content: "＋";
+  font-weight: 400;
+  font-size: 1.25rem;
+  color: var(--rust);
+}
+details[open] summary:after {
+  content: "−";
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+details p {
+  margin-bottom: 18px;
+  color: #3c5555;
+  font-size: 0.92rem;
+  line-height: 1.85;
+}
+.screens {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-items: start;
+  gap: 18px;
+}
+.screens img,
+.single img {
+  width: 100%;
+  border-radius: 9px;
+  box-shadow: 0 10px 21px #48361621;
+}
+.screens img:where(:nth-child(2)) {
+  margin-top: 35px;
+}
+.screens figcaption {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+.single {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, #eae3ce, #c9b69170 73%, transparent 73.5%);
+  padding: 8px;
+}
+.single img {
+  max-width: 245px;
+  transform: rotate(-4deg);
+}
+#tools,
+#sectors {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.choices:where(#tools) button,
+.choices:where(#sectors) button,
+:where(.dark) .switch button {
+  border-radius: 4px;
+  min-height: 44px;
+  padding: 0 15px;
+  border: 1px solid #9f9e86;
+  font-weight: 550;
+  font-size: 0.91rem;
+}
+.choices:where(#tools) button[aria-pressed="true"],
+.choices:where(#sectors) button[aria-pressed="true"],
+.stepper button:where(:hover),
+.close:hover {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+}
+#method {
+  background: #e8dfcb;
+  padding: 14px 18px;
+  border-left: 3px solid #c3a164;
+  font-size: 0.94rem;
+}
+.more,
+.links a,
+.cuts a {
+  font-weight: 650;
+  color: #813b1d;
+  font-size: 0.92rem;
+}
+
+:where(.dark) .kicker,
+footer .kicker {
+  color: var(--gold);
+}
+.dark .section {
+  max-width: 1010px;
+}
+.dark .switch {
+  gap: 8px;
+  margin: 23px 0 17px;
+}
+:where(.dark) .switch button {
+  border-color: #607975;
+}
+:where(.dark) .switch button[aria-pressed="true"] {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink);
+}
+.comparison {
+  --cut: 50%;
+  aspect-ratio: 1.6;
+  position: relative;
+  overflow: hidden;
+  background: #0e2020;
+  border-radius: 4px;
+}
+.comparison img,
+.comparison input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: contain;
+}
+#oldImage {
+  clip-path: inset(0 calc(100% - var(--cut)) 0 0);
+}
+.comparison .left,
+.comparison .right {
+  position: absolute;
+  bottom: 15%;
+  padding: 4px 12px;
+  font-weight: 600;
+  font-size: 0.86rem;
+  background: #0a292cd9;
+  border-radius: 3px;
+  color: #fff7e4;
+}
+.comparison .left {
+  left: 14px;
+}
+.comparison .right {
+  right: 14px;
+}
+.comparison input {
+  opacity: 0;
+  cursor: ew-resize;
+  appearance: none;
+  touch-action: pan-y;
+}
+.comparison input::-webkit-slider-thumb {
+  appearance: none;
+  width: 2px;
+  height: 52px;
+}
+.comparison input::-moz-range-thumb {
+  width: 2px;
+  height: 52px;
+}
+.comparison:focus-within {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+.grip {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--cut);
+  width: 2px;
+  background: #f8f1dc;
+  transform: translateX(-50%);
+  box-shadow: 0 0 5px #03171896;
+}
+.grip b {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fffae8;
+  color: var(--ink);
+  box-shadow: 0 2px 12px #0a141a66;
+  font-size: 1.15rem;
+}
+.credit {
+  font-size: 0.85rem;
+  color: #cdcfbe;
+}
+.references figure {
+  max-width: 463px;
+  justify-self: center;
+}
+.references :where(figure) img {
+  border: 8px solid var(--white);
+  box-shadow: 0 6px 22px #22160924;
+}
+.references figcaption {
+  margin-top: 15px;
+}
+.cuts {
+  list-style: none;
+  font-size: 0.92rem;
+}
+.cuts li {
+  padding: 12px 0;
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  align-items: baseline;
+  border-top: 1px solid var(--line);
+}
+.cuts li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.cuts a {
+  font-family: var(--digits);
+}
+.records {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3.5em;
+  margin: 42px 0;
+}
+.records article {
+  border-top: 1px solid #a38457;
+  padding-top: 1.3rem;
+}
+.records strong {
+  font:
+    400 2.15rem Georgia,
+    serif;
+  color: var(--blue);
+}
+.records small {
+  font: 600 1rem var(--digits);
+}
+.records p {
+  color: #385151;
+  line-height: 1.82;
+  font-size: 0.94rem;
+}
+.links {
+  gap: 9px 24px;
+  flex-wrap: wrap;
+}
+.links a {
+  line-height: 44px;
+}
+footer .shell {
+  padding-block: 47px;
+  gap: 32px;
+}
+.endmatter img {
+  border: 1px solid #dfc787;
+}
+.endmatter p {
+  max-width: 32em;
+  font-size: 0.94rem;
+  margin-bottom: 12px;
+}
+footer .play {
+  display: inline-flex;
+}
+footer .play + a {
+  font-size: 0.91rem;
+}
+dialog {
+  border: none;
+  padding: 0;
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 16px 68px #0d1c2080;
+}
+dialog::backdrop {
+  background: #051b20b5;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+#drawer {
+  width: min(810px, 95vw);
+  max-width: none;
+  height: min(90dvh, 818px);
+  max-height: 90dvh;
+  overscroll-behavior: contain;
+}
+.drawerTop {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--paper);
+  padding: 18px 23px 11px;
+  box-shadow: 0 1px 0 var(--line);
+}
+.row {
+  justify-content: space-between;
+}
+.row h2 {
+  margin: 0;
+  font-size: 1.58rem;
+}
+#lookup {
+  width: 100%;
+  min-height: 46px;
+  appearance: none;
+  padding: 0 13px;
+  border-radius: 4px;
+  background: #fffcf4;
+  border: 1px solid #aca688;
+  margin: 13px 0;
+}
+.choices:where(#sectors) button {
+  font-size: 0.87rem;
+}
+.islandList {
+  padding: 12px 23px 22px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  min-height: 120px;
+  align-content: start;
+}
+.islandList button {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 9px;
+  display: grid;
+  grid-template-columns: 55px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  text-align: left;
+  background: #fffdf557;
+}
+.islandList img {
+  border-radius: 3px;
+}
+.islandList button:hover,
+.islandList button[aria-current] {
+  border-color: var(--rust);
+  background: #eddfbf;
+}
+.islandList strong {
+  font-size: 0.975rem;
+}
+.islandList small {
+  display: block;
+}
+.islandList i {
+  align-self: start;
+  line-height: 1.5;
+}
+#magnify {
+  background: #11363a;
+  overflow: hidden;
+}
+#magnify img {
+  max-width: min(94vw, 91vh);
+  max-height: 89dvh;
+  width: min(94vw, 91vh);
+  object-fit: contain;
+}
+#magnify .close {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  background: #102b2ed9;
+  border-color: #e9ece7af;
+  color: white;
+}
+@media (max-width: 970px) {
+  .atlas {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+  .entry {
+    padding: 0;
+  }
+  .tabs {
+    gap: 1.25rem;
+  }
+  .shell {
+    width: 93vw;
+  }
+  .spread {
+    gap: 38px;
+  }
+  .islandList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .shell {
+    width: min(91vw, 565px);
+  }
+  header .shell {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    height: auto;
+    gap: 0;
+    padding-top: 10px;
+  }
+  .play {
+    padding: 0 12px;
+    font-size: 0.9rem;
+  }
+  .flag {
+    font-size: 1.22rem;
+    gap: 7px;
+  }
+  .flag span {
+    font-size: 0.82rem;
+    padding-left: 8px;
+    letter-spacing: 0.04em;
+  }
+  :where(.flag) img {
+    width: 31px;
+  }
+  nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    gap: 0;
+    justify-content: space-between;
+    padding: 3px 0 0;
+  }
+  nav a {
+    text-align: center;
+    min-width: 44px;
+    font-size: 0.9rem;
+  }
+  .atlas-nav {
+    height: 65px;
+    gap: 18px;
+  }
+  .catalog {
+    gap: 7px;
+    font-size: 0.92rem;
+  }
+  .stepper {
+    gap: 9px;
+  }
+  .stepper span {
+    font-size: 0.8rem;
+    letter-spacing: 0;
+  }
+  .stepper button {
+    font-size: 26px;
+  }
+  .atlas,
+  .spread,
+  .records {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .atlas {
+    gap: 23px;
+  }
+  .plate {
+    width: min(100%, 54svh);
+    justify-self: center;
+  }
+  :where(.plate) .switch button {
+    font-size: 0.87rem;
+    min-height: 46px;
+  }
+  .photograph:after {
+    inset: 8px;
+  }
+  .enlarge {
+    bottom: 14px;
+    right: 14px;
+  }
+  .eyebrow {
+    font-size: 0.8rem;
+  }
+  h1 {
+    font-size: 2.32rem;
+  }
+  #brief {
+    font-size: 0.95rem;
+    min-height: auto;
+  }
+  dl {
+    margin-top: 16px;
+  }
+  dl div + div {
+    padding-left: 11%;
+  }
+  dd {
+    font-size: 0.95rem;
+  }
+  .tabs {
+    justify-content: space-around;
+    gap: 0;
+  }
+  .map-note {
+    margin: 21px 0 37px;
+    display: block;
+  }
+  .map-note a {
+    display: inline-block;
+    padding-top: 10px;
+  }
+  .section,
+  .spread {
+    padding-block: 42px;
+  }
+  .spread {
+    gap: 28px;
+  }
+  .screens {
+    gap: 11px;
+  }
+  .single {
+    grid-row: 2;
+  }
+  .single img {
+    max-width: 198px;
+  }
+  h2 {
+    font-size: 1.82rem;
+  }
+  .choices:where(#tools) button,
+  :where(.dark) .switch button {
+    font-size: 0.89rem;
+    padding: 0 11px;
+  }
+  :where(.dark) .switch button {
+    flex: 1;
+    padding: 0 3px;
+  }
+  .grip b {
+    font-size: 0.9rem;
+    width: 36px;
+    height: 36px;
+  }
+  .comparison .left,
+  .comparison .right {
+    font-size: 0.74rem;
+    padding: 2px 6px;
+  }
+  .records {
+    gap: 24px;
+    margin: 24px 0;
+  }
+  .records h3 {
+    margin: 0.45em 0;
+  }
+  .records strong {
+    font-size: 1.8rem;
+  }
+  .links {
+    gap: 0 15px;
+  }
+  footer .shell {
+    display: block;
+    padding-block: 38px;
+  }
+  .endmatter img {
+    display: none;
+  }
+  .drawerTop {
+    padding: 12px;
+  }
+  #sectors {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .choices:where(#sectors) button {
+    padding: 0 1px;
+    font-size: 0.82rem;
+  }
+  .islandList {
+    padding: 12px;
+    gap: 6px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .islandList button {
+    position: relative;
+    grid-template-columns: 43px minmax(0, 1fr);
+    gap: 7px;
+    padding: 7px;
+  }
+  .islandList small {
+    font-size: 0.73rem;
+  }
+  .islandList strong {
+    font-size: 0.89rem;
+  }
+  .islandList i {
+    display: none;
+  }
+}
+@media (max-width: 400px) {
+  .islandList {
+    grid-template-columns: 1fr;
+  }
+  .islandList i {
+    display: inline;
+  }
+  .islandList button {
+    grid-template-columns: 46px 1fr auto;
+    gap: 12px;
+  }
+  .tasks small {
+    display: block;
+    padding-left: 0;
+  }
+  .atlas-nav {
+    gap: 11px;
+  }
+}
+@media (max-width: 355px) {
+  .flag span {
+    display: none;
+  }
+  .atlas-nav .rule {
+    visibility: hidden;
+  }
+  .atlas-nav {
+    gap: 6px;
+  }
+  .catalog i {
+    display: none;
+  }
+  footer .play + a {
+    font-size: 0.82rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  button:active,
+  .play:active {
+    transform: none;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid #d17929;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(button, .play):active {
+    transform: translateY(1px);
+  }
+}
+
+.plot-box {
+  padding: 13px clamp(9px, 2vw, 21px) 0;
+  background: #fffcf2;
+  border: 1px solid #d2cab6;
+  border-radius: 5px;
+}
+.trace-head,
+#rates,
+#marks,
+.travel-time,
+#measure {
+  display: flex;
+  align-items: center;
+}
+.trace-head {
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.trace-head strong {
+  font-family: var(--song);
+  font-size: 1.05rem;
+}
+.plot-box .trace-head button,
+.plot-box .travel-time button,
+#marks button {
+  min-height: 44px;
+  padding: 0 9px;
+  border: 1px solid #a3aa94;
+  border-radius: 4px;
+  font-weight: 650;
+  font-size: 0.875rem;
+}
+#rates,
+#marks {
+  gap: 4px;
+}
+#rates button {
+  font-family: var(--digits);
+  font-size: 13px;
+  padding: 0 7px;
+}
+#rates button[aria-pressed="true"],
+#marks button[aria-pressed="true"],
+#replay {
+  color: var(--white);
+  background: var(--blue);
+  border-color: var(--blue);
+}
+#trace {
+  width: 100%;
+  display: block;
+  margin: 12px 0 0;
+}
+#trace text {
+  font-size: 13px;
+  fill: #435554;
+}
+.travel-time {
+  gap: 8px;
+  margin: 6px 0 12px;
+}
+#moment {
+  min-width: 0;
+  flex: 1;
+  width: 100%;
+  margin: 0;
+  min-height: 44px;
+  accent-color: #106565;
+  touch-action: pan-y;
+  cursor: ew-resize;
+}
+#stamp {
+  font: 600 14px / 1 var(--digits);
+  white-space: nowrap;
+}
+#measure {
+  margin-block: 10px 14px;
+  text-align: center;
+}
+#measure div {
+  flex: 1;
+}
+#measure div + div {
+  border-left: 1px solid var(--line);
+}
+#measure dt {
+  font-size: 0.85rem;
+}
+#measure dd {
+  font: 600 clamp(17px, 2.2vw, 21px) / 1.5 var(--digits);
+  font-variant-numeric: tabular-nums;
+}
+#measure div:first-child {
+  color: #09665f;
+}
+#measure div:nth-child(2) {
+  color: #91451f;
+}
+#marks button {
+  padding: 0;
+  flex: 1;
+  font-size: clamp(12px, 3.3vw, 14px);
+}
+#phase {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  margin: 14px 0 10px;
+  min-height: 3em;
+}
+.chart-link {
+  font-size: 0.83rem;
+  margin-top: 10px;
+}
+@media (max-width: 360px) {
+  .trace-head strong {
+    font-size: 0.89rem;
+  }
+  #rates button {
+    padding-inline: 4px;
+    font-size: 12px;
+  }
+  #measure dt {
+    font-size: 12px;
+  }
+}
+
+/* Measured journeys, in game minutes, on a common scale for the two routes. */
+#trips {
+  margin: 26px 0 0;
+  border-block: 1px solid var(--line);
+  scroll-margin-top: 16px;
+}
+#trips summary {
+  min-height: 68px;
+  font: 700 clamp(1rem, 2vw, 1.22rem) / 1.5 var(--song);
+}
+.crossing-board {
+  padding: clamp(13px, 2.7vw, 32px);
+  margin-bottom: 28px;
+  background: var(--white);
+  border: 1px solid #d2c7ae;
+  border-radius: 7px;
+}
+.log-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#tripModes {
+  gap: 5px;
+}
+#tripModes button {
+  padding: 0 15px;
+  min-height: 44px;
+  border: 1px solid #a3aa94;
+  border-radius: 4px;
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+#tripModes button[aria-pressed="true"] {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: white;
+}
+#sailSummary {
+  font-size: 0.89rem;
+  color: var(--dim);
+}
+.bar-caption {
+  margin: 20px 0 14px;
+}
+#tripBars {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 5px;
+}
+#tripBars button {
+  background: rgba(23, 75, 76, 0.043);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 125px;
+  font: 600 14px / 1.3 var(--digits);
+  padding: 10px 0 6px;
+}
+#tripBars span {
+  display: block;
+  width: 100%;
+  border-top: 1px solid #819b93;
+  padding-top: 4px;
+  color: var(--dim);
+}
+#tripBars i {
+  display: block;
+  width: min(58%, 31px);
+  background: #326666;
+  margin-top: 5px;
+  border-radius: 2px 2px 0 0;
+}
+#tripBars [aria-pressed="true"] {
+  background: #f3e0bf;
+  color: #773412;
+  box-shadow: 0 0 0 1px #ab5c2a inset;
+}
+#tripBars [aria-pressed="true"] i {
+  background: #ad5329;
+}
+#tripBars :where([aria-pressed="true"]) span {
+  color: #773412;
+  border-color: #ad5329;
+}
+.trip-detail {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  align-items: center;
+  gap: 1rem;
+  border-block: 1px solid var(--line);
+  padding: 21px 0;
+  margin: 22px 0 15px;
+}
+#tripIndex {
+  color: var(--rust);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+#tripName {
+  font: 700 clamp(1.36rem, 2.4vw, 1.72rem) / 1.35 var(--song);
+  margin: 0.3rem 0 0;
+}
+#tripGo {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  font-size: 0.93rem;
+  color: var(--blue);
+}
+#tripNumbers {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+#tripNumbers span {
+  color: var(--dim);
+  font-size: 0.85rem;
+}
+#tripNumbers b {
+  display: block;
+  font: 600 clamp(1rem, 1.55vw, 1.24rem) / 1.45 var(--digits);
+  color: var(--ink);
+}
+#tripSpan span {
+  white-space: nowrap;
+}
+#tripSpan {
+  color: var(--blue);
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+.trip-note {
+  margin: 0;
+  font-size: 0.88rem;
+  max-width: 62em;
+}
+@media (max-width: 920px) {
+  #tripBars {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .trip-detail {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .trip-place {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  #tripGo {
+    grid-row: 1 / 3;
+    grid-column: 2;
+  }
+  #tripSpan {
+    margin-top: 9px;
+  }
+}
+@media (max-width: 550px) {
+  #tripBars {
+    gap: 4px;
+  }
+  #tripBars button {
+    font-size: 12px;
+  }
+  #tripNumbers {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  #tripNumbers b {
+    font-size: 1.08rem;
+  }
+  #tripSpan {
+    font-size: 0.88rem;
+    line-height: 1.8;
+  }
+  .trip-place {
+    grid-template-columns: 1fr;
+  }
+  #tripGo {
+    grid-row: auto;
+    grid-column: auto;
+  }
+  #tripModes button {
+    padding: 0 13px;
+  }
+}
+@media (max-width: 370px) {
+  #tripBars {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="shell">
+    <a class="flag" href="#islands"><img src="images/mark.svg" width="40" height="40" alt="">果冻屿 <span>航行手册</span></a>
+    <nav aria-label="手册目录">
+      <a href="#islands">群岛</a><a href="#start">生存</a><a href="#sculpt">塑形</a><a href="#changes">改版</a><a href="#proof">实测</a>
+    </nav>
+    <a class="play" href="../index.html"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4 20 12 6 20Z" fill="currentColor"/></svg>进入游戏</a>
+  </div>
+</header>
+<main>
+  <section id="islands" class="shell">
+    <div class="atlas-nav">
+      <button type="button" id="showIndex" class="catalog" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg>全部岛屿 <i>19</i></button>
+      <span class="rule"></span>
+      <div class="stepper">
+        <button type="button" id="prev" aria-label="上一座岛">‹</button>
+        <span id="counter">01 / 19</span>
+        <button type="button" id="next" aria-label="下一座岛">›</button>
+      </div>
+    </div>
+    <div class="atlas">
+      <div class="plate">
+        <button class="photograph" type="button" id="enlarge" aria-label="放大当前地图或实景" aria-haspopup="dialog">
+          <img src="images/01.jpg" width="756" height="756" alt="泊舟岛实景" id="scene" fetchpriority="high">
+          <svg aria-hidden="true" class="enlarge" width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 17v-7h7m6 0h7v7m0 6v7h-7m-6 0h-7v-7"/></svg>
+        </button>
+        <fieldset id="medium" class="switch" aria-label="显示方式">
+          <button type="button" aria-pressed="true" data-m="0">全岛实景</button>
+          <button type="button" aria-pressed="false" data-m="1">大地图</button>
+          <button type="button" aria-pressed="false" data-m="2">小地图</button>
+        </fieldset>
+      </div>
+      <article class="entry" aria-live="polite" aria-atomic="true">
+        <div class="eyebrow" id="route"></div>
+        <h1 id="isle">泊舟岛</h1>
+        <p id="brief"></p>
+        <dl id="features"></dl>
+        <div class="hazard"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 20 12 4l9 16Zm9-10v5m0 2v1"/></svg><div id="risk"></div></div>
+        <fieldset class="tabs" aria-label="本岛提示">
+          <button type="button" aria-pressed="true" data-t="pack">出发准备</button>
+          <button type="button" aria-pressed="false" data-t="tasks">行动顺序</button>
+          <button type="button" aria-pressed="false" data-t="resources">当地资源</button>
+        </fieldset>
+        <div id="facts"></div>
+        <div id="crossings" hidden>
+          <strong>从出发到探索 100%</strong>
+          <p>点航线查补给变化。用时包括去程、调查和可选手记。</p>
+          <div id="sailLinks"></div>
+        </div>
+      </article>
+    </div>
+    <aside class="map-note"><span><b>读图</b>　地图正北朝上，金圈为当前目标，红圈为风险，问号为可选记录。图册采用种子 842719。</span><a href="#start">先看入门 ↓</a></aside>
+  </section>
+  <div class="paper">
+    <section class="shell spread" id="start">
+      <div class="copy">
+        <p class="kicker">01　/　生存探险</p>
+        <h2>从一把石刃斧出发</h2>
+        <p>左下摇杆走动，右手互动、闪避和攻击。直接点物资可以自动靠近。单指拖空地转视角，双指缩放。电脑用 WASD 移动，E 互动，F 攻击，空格闪避，M 开地图。</p>
+        <details open><summary>第一天先做什么</summary><p>找到漂流木和燧石，点制作，做一把石刃斧。休息后打开手记。下雨之前备好淡水和食物，做些绷带。要砍硬木，先修好营地西北侧的断桥。材料装不下时用储物箱。</p></details>
+        <details><summary>下雨、失温或受伤怎么办</summary><p>点左上查看生命、外伤、体温和提示。降温时穿防寒衣、吃热食或靠近营火。外伤用绷带，内伤用药汤。生命越低，画面边缘越暗。游戏内遇到风暴，野兽更易发现你。离开营地前修好武器。</p></details>
+        <details id="routeHelp"><summary>两条航线怎么选</summary><p>先完成海域 02 至 06。修船走 07 至 11，回港建修船坞，分四次修好帆船。呼救走 12 至 16，读石碑、修索桥，在高地装透镜、敲风铃。17 至 19 是支线。外岛每份可选记录只影响探索进度。旧生存档沿用原结局条件。<a href="#trips">看两局逐岛航行记录</a></p></details>
+        <details id="transfer">
+          <summary>怎么接着旧档玩，或换到另一部手机</summary>
+          <p><b>同一台设备</b>　用原来的浏览器打开游戏，点“我的存档”，找到自己的岛并选“读取”。想保留原进度又试试新航线，可以在空位另开生存档。要在原来的岛上造景，点“转创造”，把副本放进空位。</p>
+          <p><b>换设备或浏览器</b>　在原设备的“我的存档”中点“导出”。把 JSON 文件传到新设备，打开同一网址，在“我的存档”点“导入 JSON”，选择文件后在空白存档旁点“选这里”。载入核对岛名和进度后再收好备份。设置和图鉴记录留在原浏览器。</p>
+          <p>存档只保存在本机。清除网站数据、关闭隐私窗口或删除浏览器会有丢失进度的风险。新版保存的世界请用新版打开。</p>
+        </details>
+        <details>
+          <summary>图标模糊或游戏卡顿怎么办</summary>
+          <p>网速慢时先显示缩略图。若图片加载中断，恢复网络后等半分钟再打开工坊或物件目录。拖动不顺时，在设置里把画质改为“低 · 轻盈”，打开减少动态效果。游戏需要浏览器支持 WebGL 2。</p>
+        </details>
+      </div>
+      <figure class="screens"><img src="images/craft.webp" width="780" height="1688" alt="石刃斧制作材料" loading="lazy"><img src="images/storm.webp" width="780" height="1688" alt="风暴中生命 26 的危险提醒" loading="lazy"><figcaption>手机视口下的制作工坊与风暴夜间</figcaption></figure>
+    </section>
+  </div>
+  <section class="shell spread" id="sculpt">
+    <figure class="single"><img src="images/brush.webp" loading="lazy" alt="抬高地表和调整笔刷的实际界面" width="780" height="1688"></figure>
+    <div class="copy">
+      <p class="kicker">02　/　自由创造</p>
+      <h2>从任意一座岛开始</h2>
+      <p>新建创造档就能选全部海域。进入无敌探索，完成调查或寻找手记。到访和调查随创造档独立记录。点“塑形”回到编辑视角。</p>
+      <p>按下，地面暂时凹陷。沿地图拖动，松手等余振消退，留下新地形。双指可以调整视角。每次落笔算一次操作，每岛保留最近 80 步。</p>
+      <h3>点选笔刷看用途</h3>
+      <fieldset id="tools" class="choices" aria-label="笔刷用途"></fieldset>
+      <p id="method" aria-live="polite"></p>
+      <details id="contact">
+        <summary>松手后，山丘能留下多高？</summary>
+        <p>用抬高笔刷按住 1.2 秒。地面先被压下，随后一边受压一边抬高。松手后，标桩会跟着地表弹跳，最后停在新的高度。</p>
+        <div class="plot-box">
+          <div class="trace-head">
+            <strong>按压回放</strong>
+            <fieldset id="rates" aria-label="输入步频"></fieldset>
+          </div>
+          <svg id="trace" viewBox="0 0 332 178" role="img" aria-label="游戏物理仿真曲线，虚线代表留在地图里的高度，实线代表地表标桩的即时高度。浅色背景为按住阶段。">
+            <rect x="28" y="26" width="109.5" height="122" fill="#e8eadf"/>
+            <path d="M28 48H320 M28 86H320 M28 124H320" fill="none" stroke="#c9ccbe" stroke-width="1"/>
+            <g text-anchor="end"><text x="20" y="52">2</text><text x="20" y="90">1</text><text x="20" y="128">0</text></g>
+            <g text-anchor="middle"><text x="82" y="17">按住</text><text x="137.5" y="17">松手</text><text x="232" y="17">回弹与停稳</text></g>
+            <path d="M137.5 24V152" fill="none" stroke="#9e9877" stroke-dasharray="2 4"/>
+            <path id="surfacePath" fill="none" stroke="#087269" stroke-width="3.4" stroke-linejoin="round"/>
+            <path id="heightPath" fill="none" stroke="#a54b1d" stroke-width="1.9" stroke-dasharray="5 4"/>
+            <path id="readAt" stroke="#2a393d" stroke-width="1.25"/>
+            <circle id="heightDot" r="4.2" fill="#a54b1d" stroke="#fffef6" stroke-width="1.5"/>
+            <circle id="surfaceDot" r="4.2" fill="#087269" stroke="#fffef6" stroke-width="1.5"/>
+            <text x="25" y="170">0</text><text x="137.5" y="170" text-anchor="middle">1.2 秒</text><text x="320" y="170" text-anchor="end">3.2 秒</text>
+          </svg>
+          <div class="travel-time">
+            <button id="replay" type="button">播放</button>
+            <input id="moment" aria-label="按压回放时间" type="range" min="0" max="192" step="1" value="72">
+            <span id="stamp"></span>
+          </div>
+          <dl id="measure">
+            <div><dt>标桩高度差</dt><dd id="actual"></dd></div>
+            <div><dt>保留高度差</dt><dd id="stays"></dd></div>
+            <div><dt>弹性位移</dt><dd id="delta"></dd></div>
+          </dl>
+          <fieldset id="marks" aria-label="关键时刻"></fieldset>
+          <p id="phase"></p>
+        </div>
+        <p class="chart-link">以上是游戏物理仿真。高度相对落笔前，单位为场景长度。可选择步频并拖动时间轴。<a class="more" href="images/contact.svg" target="_blank" rel="noopener">查看 60 Hz 完整曲线 ↗</a></p>
+      </details>
+    </div>
+  </section>
+  <div class="dark">
+    <section class="shell section" id="changes">
+      <p class="kicker">03　/　从潮汐手记到孤岛求生</p>
+      <h2>同一片岸，两个版本</h2>
+      <p>拖动分界线对照两个版本的真实画面。旧版和新版保留同一座主岛的六片步行区域及三处关隘。新版另有 18 座外岛，每座独立成关。可停靠地图从 1 张增至 19 张。</p>
+      <fieldset id="viewButtons" class="switch" aria-label="改版对照场景"></fieldset>
+      <div class="comparison">
+        <img id="newImage" src="images/v2-0.webp" width="1440" height="900" alt="新版海岸营地" loading="lazy">
+        <img id="oldImage" src="images/v1-0.webp" width="1440" height="900" alt="原版海岸营地" loading="lazy">
+        <span class="left">原版 1.0</span><span class="right">新版 2.0</span>
+        <div class="grip" aria-hidden="true"><b>‹　›</b></div>
+        <input aria-label="原版画面占比" id="divider" type="range" min="0" max="100" value="50">
+      </div>
+      <p class="credit">按方向键也能调整分界。原始分辨率截图收录在<a href="https://github.com/yangwei251003/jelly-tide/blob/main/docs/research-v2.md">调研对照</a>中。</p>
+    </section>
+  </div>
+  <section class="shell spread references">
+    <div class="copy">
+      <p class="kicker">04　/　实机资料</p>
+      <h2>远行之前，先想怎样过冬</h2>
+      <p>对照《荒野日记：孤岛》多位玩家的实机片段，观察路上耗时、天气、背包、保暖和装备如何牵动决策。下面的时间可跳到视频对应位置。</p>
+      <ol class="cuts">
+        <li><a href="https://www.bilibili.com/video/BV1Bv411a7Wm/?t=290">04:50</a>逢小枫 · 过冬时检查燃料和取暖时间</li>
+        <li><a href="https://www.bilibili.com/video/BV1DA4m1L7bh/?t=2530">42:10</a>起个这破名 · 沼泽里的鳄鱼和推进次数</li>
+        <li><a href="https://www.bilibili.com/video/BV1dS4y1w7mW/?t=13">00:13</a>梨子酱-baby · 出发前的负重取舍</li>
+        <li><a href="https://www.bilibili.com/video/BV1fm411Q7f7/?t=47">00:47</a>米奇不妙咯 · 逃生路线的不同前置条件</li>
+      </ol>
+      <p>资料核对至 2026 年 12 月 26 日。平台记录分别为 <a href="https://www.taptap.cn/app/36716/all-info">Android 1.8.9.0</a> 和 <a href="https://apps.apple.com/cn/app/id1246083840">iOS 1.2.5</a>。抽看 47 处时间点，视频未能确认安装包号。</p>
+      <a class="more" href="https://github.com/yangwei251003/jelly-tide/blob/main/docs/research-v2.md">查看资料日期、观察和改版取舍 ↗</a>
+    </div>
+    <figure><img src="images/idea.webp" width="1122" height="1402" loading="lazy" alt="原创建模参考，清浅海床、帆布帐篷与求生者">
+      <figcaption>ImageGen 原创概念图，供海床透光、帆布、人物比例和色彩参考。游戏截图见上方对照。</figcaption>
+    </figure>
+  </section>
+  <div class="paper">
+    <section class="shell section" id="proof">
+      <p class="kicker">05　/　测试记录</p>
+      <h2>哪些情形已经测过</h2>
+      <div class="records">
+        <article><strong>19 / 19</strong><h3>首次自由选岛</h3><p>在空存档和生存关卡只开一部分时逐岛新建，均可直达 19 岛。刷新后独立记录到访和调查，原档与备份不变。</p></article>
+        <article><strong>30 · 60 · 120 <small>Hz</small></strong><h3>连压和回弹</h3><p>相同参数按住 1.2 秒，三档步频最终抬高量都为 2.542。另测试快速横划、100 轮反复拖动、撤销与重做。<a href="#contact">拖动回放</a></p></article>
+        <article><strong>57 <small>次</small></strong><h3>连续跨岛</h3><p>移动视口中沿全部岛屿航行三圈，每圈回到同一位置。纹理、缓冲对象和页面元素数量稳定。</p></article>
+      </div>
+      <details id="trips">
+        <summary>两次竖屏通关，逐岛看耗时和补给</summary>
+        <div class="crossing-board">
+          <div class="log-head">
+            <fieldset class="row" id="tripModes" aria-label="选择通关路线"></fieldset>
+            <span id="sailSummary"></span>
+          </div>
+          <p class="bar-caption">从泊舟岛起航至本岛探索 100% 的游戏分钟数。点选柱形查看首尾记录。</p>
+          <fieldset id="tripBars" aria-label="按海域查看一次航行"></fieldset>
+          <div class="trip-detail" aria-live="polite">
+            <div class="trip-place">
+              <span id="tripIndex"></span>
+              <h3 id="tripName">白沫浅湾</h3>
+              <a href="#islands" id="tripGo">查这座岛的路线 →</a>
+            </div>
+            <div>
+              <p id="tripSpan"></p>
+              <div id="tripNumbers"></div>
+            </div>
+          </div>
+          <p class="trip-note">两局均从新档出发，用 Chromium 竖屏触控模拟走完全程。海域按出航顺序排列。每段计入去程、调查和可选手记，回港与营地筹备另计。负重取整。两局出海前都做了藤编背架（负重上限 44 → 68），途中能拾取、进食和包扎，数值只反映首尾变化。</p>
+        </div>
+      </details>
+      <p>测试覆盖桌面浏览器、模拟触摸和 Android 14 虚拟设备。尚未在实体手机或原生 iOS Safari 上实测。实际帧率与设备、浏览器和温度有关。需要 WebGL 2。</p>
+      <div class="links"><a href="https://github.com/yangwei251003/jelly-tide/blob/main/docs/testing.md">验证方法和结果 ↗</a><a href="https://github.com/yangwei251003/jelly-tide/blob/main/docs/content.md">关卡与数值 ↗</a><a href="https://github.com/yangwei251003/jelly-tide/tree/main/docs/screenshots">原始截图 ↗</a></div>
+    </section>
+  </div>
+</main>
+<footer class="endmatter">
+  <div class="shell">
+    <img width="116" height="116" src="images/play.png" alt="扫描进入果冻屿" loading="lazy">
+    <div><p class="kicker">果冻屿 · 孤岛求生　2.0</p>
+      <p>扫码或直接进入游戏。手机与电脑使用同一网址，存档留在各自的浏览器中。<a href="#transfer">换设备时怎样带走进度</a></p>
+      <a class="play" href="../index.html">进入游戏 →</a>　<a href="https://github.com/yangwei251003/jelly-tide/releases/tag/v2.0.0">离线版与源码</a>
+    </div>
+  </div>
+</footer>
+<dialog id="drawer" aria-labelledby="indexTitle">
+  <div class="drawerTop">
+    <div class="row"><h2 id="indexTitle">选择岛屿</h2><button type="button" class="close" aria-label="关闭岛屿列表">×</button></div>
+    <input id="lookup" aria-label="查找岛名、资源或工具" type="search" placeholder="查找岛名、地貌、资源或工具">
+    <fieldset id="sectors" class="choices" aria-label="航线筛选"></fieldset>
+  </div>
+  <div class="islandList" id="links"></div>
+</dialog>
+<dialog id="magnify" aria-label="放大查看">
+  <button class="close" type="button" aria-label="关闭大图">×</button><img id="bigScene" alt="">
+</dialog>
+<script id="logbook" type="application/json">{"places":[{"n":"01","name":"泊舟岛","coast":"沙湾","brief":"回营补给，架桥入林。造船或修复塔顶信标，寻找离开这片海的办法。","sector":"归港","passage":0,"from":"","risk":"夜袭","danger":"第 2 天起留意傍晚预警。搭好围栏或留下守夜。","weather":"随日期变化","jobs":[],"gear":[],"goods":"","reward":"","note":"","locations":["漂流木","椰树","虹贝滩","燧石堆","浅滩鱼群","薄荷丛","银叶药草","垂丝藤","野薯苗","年轮古木","琥珀木","浆果丛","星晶簇","雾银脉","残缺刻盘"],"yields":["木料","椰露","虹贝","燧石","青花鱼","薄荷","药草","藤丝","野薯","硬木","琥珀树脂","红浆果","星晶","雾银矿","遗迹碎片"]},{"n":"02","name":"白沫浅湾","coast":"沙湾","brief":"潮水把船队冲散了。沿马蹄形的沙坝读水尺，找回第一枚引航浮标。","sector":"探路","passage":18,"from":"","risk":"晒滩","danger":"高温耗水，带淡水或薄荷饮，天黑会缓解","weather":"晴","jobs":[{"action":"辨认潮痕","site":"测潮木桩","detail":""},{"action":"捆好缆索","site":"打捞箱","detail":"木料 ×1"},{"action":"放回引航标","site":"引航浮标","detail":""}],"gear":[],"goods":"木料 ×1","reward":"淡水 ×2、绷带 ×1","note":"破口的油布","locations":["漂流木","椰树","虹贝滩","燧石堆","垂丝藤"],"yields":["木料","椰露","虹贝","燧石","藤丝"]},{"n":"03","name":"芦汊三角洲","coast":"盐泽","brief":"淡水倒灌进芦荡。先沿西汊辨认来水，再绕回东汊修好滤井。","sector":"探路","passage":24,"from":"白沫浅湾","risk":"泥沼","danger":"陷泥时减速并加重疲劳，沿干地绕行","weather":"雨","jobs":[{"action":"试取水样","site":"测量架","detail":""},{"action":"选择引水口","site":"测潮木桩","detail":"选择题"},{"action":"编滤网","site":"取水井","detail":"藤丝 ×2"}],"gear":[],"goods":"藤丝 ×2","reward":"淡水 ×3、药草 ×2","note":"陶缸下的信","locations":["垂丝藤","银叶药草","薄荷丛","野薯苗","椰树"],"yields":["藤丝","药草","薄荷","野薯","椰露"]},{"n":"04","name":"伏松断垣","coast":"山林","brief":"砍出林道，绕过风倒木场。老斧头还能用时，记得多带回些树脂。","sector":"探路","passage":29,"from":"芦汊三角洲","risk":"割礁","danger":"尖石划伤皮肤，绕开红褐地带或穿外衣","weather":"晴","jobs":[{"action":"查看伐木账","site":"巡护棚","detail":""},{"action":"劈开倒木","site":"绞盘","detail":"石刃斧"},{"action":"熬制封缝胶","site":"石炭炉","detail":"琥珀树脂 ×2"},{"action":"升起风向袋","site":"风向桅","detail":""}],"gear":["石刃斧"],"goods":"琥珀树脂 ×2","reward":"硬木 ×3、烤椰露 ×2","note":"树皮刻字","locations":["年轮古木","琥珀木","漂流木","浆果丛","燧石堆","银叶药草"],"yields":["硬木","琥珀树脂","木料","红浆果","燧石","药草"]},{"n":"05","name":"残阳盐田","coast":"盐泽","brief":"横穿废盐池。关错闸会让浓卤倒灌，滩面折光会加快脱水。","sector":"探路","passage":33,"from":"伏松断垣","risk":"晒滩","danger":"高温耗水，带淡水或薄荷饮，天黑会缓解","weather":"晴","jobs":[{"action":"量取卤水","site":"取水井","detail":""},{"action":"切断回流","site":"绞盘","detail":"选择题"},{"action":"修隔热层","site":"石炭炉","detail":"虹贝 ×2"},{"action":"取走铅封","site":"测潮木桩","detail":""}],"gear":[],"goods":"虹贝 ×2","reward":"薄荷饮 ×2、帆布 ×1","note":"油纸上的账目","locations":["虹贝滩","垂丝藤","燧石堆","椰树","漂流木"],"yields":["虹贝","藤丝","燧石","椰露","木料"]},{"n":"06","name":"双岬分水岭","coast":"峡谷","brief":"横风切过中央山脊。两处航迹分别指向远海和北部电台，先清掉守路的刺兽。","sector":"探路","passage":38,"from":"残阳盐田","risk":"湍流","danger":"浪涌消耗体力与热量，绕开冲刷区","weather":"雨","jobs":[{"action":"取西岬方位","site":"测量架","detail":""},{"action":"清出险道","site":"石隘","detail":"击退野猪"},{"action":"取东岬记录","site":"收发台","detail":""},{"action":"拼成外海图","site":"测潮木桩","detail":""}],"gear":["石尖长矛"],"goods":"","reward":"绷带 ×2、淡水 ×2","note":"折断的钢笔","locations":["浆果丛","燧石堆","银叶药草","垂丝藤","漂流木","薄荷丛"],"yields":["红浆果","燧石","药草","藤丝","木料","薄荷"]},{"n":"07","name":"钉船墓场","coast":"灯港","brief":"沉船的肋骨间还挂着船厂号。沿斜列的船坞寻找能承受外海风浪的龙骨图。","sector":"远航","passage":43,"from":"双岬分水岭","risk":"割礁","danger":"尖石划伤皮肤，绕开红褐地带或穿外衣","weather":"雨","jobs":[{"action":"擦亮船厂号","site":"风向桅","detail":""},{"action":"撬开压舱箱","site":"打捞箱","detail":"击退礁岸蟹"},{"action":"绷紧起重绳","site":"绞盘","detail":"藤丝 ×3"},{"action":"拓下龙骨图","site":"巡护棚","detail":""}],"gear":["石尖长矛"],"goods":"藤丝 ×3","reward":"防水船板 ×1、淡水 ×2","note":"船钟","locations":["漂流木","燧石堆","垂丝藤","虹贝滩","年轮古木","椰树"],"yields":["木料","燧石","藤丝","虹贝","硬木","椰露"]},{"n":"08","name":"回鲨环礁","coast":"礁群","brief":"两圈礁盘间只有两条退潮通道。循红白红的顺序校正浮标，抵御洄游群。","sector":"远航","passage":51,"from":"钉船墓场","risk":"湍流","danger":"浪涌消耗体力与热量，绕开冲刷区","weather":"晴","jobs":[{"action":"点亮西标","site":"引航浮标","detail":""},{"action":"选择中标颜色","site":"引航浮标","detail":"选择题"},{"action":"稳住东标","site":"引航浮标","detail":"木料 ×2"},{"action":"确认出水线","site":"测量架","detail":""}],"gear":[],"goods":"木料 ×2","reward":"青花鱼 ×2、烤椰露 ×2","note":"呼吸管","locations":["虹贝滩","椰树","燧石堆","薄荷丛","垂丝藤"],"yields":["虹贝","椰露","燧石","薄荷","藤丝"]},{"n":"09","name":"赤松炭谷","coast":"灰烬","brief":"焦木间的窑火还在烧。清出通路后再引火，把火种带到对岸，熬出防水焦油。","sector":"远航","passage":58,"from":"回鲨环礁","risk":"硫雾","danger":"烟尘累积内伤，迅速穿过，药汤可调养","weather":"晴","jobs":[{"action":"搜寻隔热布","site":"巡护棚","detail":""},{"action":"添柴并引火","site":"石炭炉","detail":"硬木 ×2"},{"action":"续上窑火","site":"石炭炉","detail":"限时接力"},{"action":"封装焦油","site":"打捞箱","detail":"琥珀树脂 ×1"}],"gear":["石刃斧"],"goods":"硬木 ×2、琥珀树脂 ×1","reward":"琥珀树脂 ×4、药汤 ×1","note":"空铁壶","locations":["年轮古木","漂流木","琥珀木","燧石堆","银叶药草","雾银脉"],"yields":["硬木","木料","琥珀树脂","燧石","药草","雾银矿"]},{"n":"10","name":"逆浪风槽","coast":"峡谷","brief":"两条狭长海沟把岸切成鱼骨。风暴里先测风向，再用帆布缝牢风袋。","sector":"远航","passage":64,"from":"赤松炭谷","risk":"寒风","danger":"低温加速失温，穿外衣并吃热食","weather":"风暴","jobs":[{"action":"识读风旗","site":"测潮木桩","detail":""},{"action":"缝补风袋","site":"风向桅","detail":"帆布 ×1"},{"action":"选择背风坡","site":"测量架","detail":"选择题"},{"action":"收下潮汛","site":"收发台","detail":""}],"gear":["防寒衣"],"goods":"帆布 ×1","reward":"帆布 ×2、航海粮 ×1","note":"裂帆","locations":["垂丝藤","银叶药草","薄荷丛","漂流木","浆果丛","燧石堆"],"yields":["藤丝","药草","薄荷","木料","红浆果","燧石"]},{"n":"11","name":"鲸骨海门","coast":"礁群","brief":"海门一开就再也关不上。扳下两侧闩锁，在潮头守卫的领地打通出口。","sector":"远航","passage":72,"from":"逆浪风槽","risk":"湍流","danger":"浪涌消耗体力与热量，绕开冲刷区","weather":"雨","jobs":[{"action":"卸下左闩","site":"绞盘","detail":"石刃斧"},{"action":"拉开右闩","site":"绞盘","detail":"藤丝 ×3"},{"action":"核对潮流","site":"测潮木桩","detail":""},{"action":"夺回海门","site":"石隘","detail":"击退铃塔守卫"}],"gear":["石刃斧","猎弓"],"goods":"藤丝 ×3","reward":"航海粮 ×2、淡水 ×4","note":"鲸须骨笛","locations":["虹贝滩","燧石堆","椰树","年轮古木","漂流木","垂丝藤"],"yields":["虹贝","燧石","椰露","硬木","木料","藤丝"]},{"n":"12","name":"石耳采坑","coast":"矿脊","brief":"沿螺旋矿道进入塌陷坑。带上镐和提灯回收线圈，确认旧电台的位置。","sector":"呼救","passage":42,"from":"双岬分水岭","risk":"黑潮","danger":"阴影消耗精神与视野，带一盏灯","weather":"晴","jobs":[{"action":"查找轮班表","site":"巡护棚","detail":""},{"action":"放下矿笼","site":"绞盘","detail":"煤油提灯"},{"action":"撬开废电机","site":"打捞箱","detail":"矿镐"},{"action":"重绕线圈","site":"收发台","detail":"雾银矿 ×3"}],"gear":["煤油提灯","矿镐"],"goods":"雾银矿 ×3","reward":"雾银矿 ×3、遗迹碎片 ×1","note":"压扁的帽灯","locations":["雾银脉","燧石堆","星晶簇","残缺刻盘","银叶药草","漂流木"],"yields":["雾银矿","燧石","星晶","遗迹碎片","药草","木料"]},{"n":"13","name":"折光石林","coast":"矿脊","brief":"棱镜分出了三条假路。一个方位只能对应一座镜台，把旧灯的光送到海峡那边。","sector":"呼救","passage":48,"from":"石耳采坑","risk":"割礁","danger":"尖石划伤皮肤，绕开红褐地带或穿外衣","weather":"雨","jobs":[{"action":"装上原石","site":"定向镜","detail":"星晶 ×2"},{"action":"记录标尺","site":"测量架","detail":""},{"action":"转动镜片","site":"定向镜","detail":"选择题"},{"action":"接收闪光","site":"收发台","detail":""}],"gear":["矿镐"],"goods":"星晶 ×2","reward":"星晶 ×3、绷带 ×2","note":"晒白的底片","locations":["星晶簇","残缺刻盘","雾银脉","薄荷丛","垂丝藤","椰树"],"yields":["星晶","遗迹碎片","雾银矿","薄荷","藤丝","椰露"]},{"n":"14","name":"雪线驿道","coast":"冰川","brief":"翻越冰川的三道折返坡。煮好热食，穿上外衣，用干柴恢复沿路的炉火。","sector":"呼救","passage":56,"from":"折光石林","risk":"寒风","danger":"低温加速失温，穿外衣并吃热食","weather":"寒潮","jobs":[{"action":"点燃山脚炉","site":"石炭炉","detail":"木料 ×2"},{"action":"检查防寒层","site":"巡护棚","detail":"防寒衣"},{"action":"点燃第二炉","site":"石炭炉","detail":"木料 ×2"},{"action":"抵达雪线站","site":"测潮木桩","detail":""}],"gear":["防寒衣"],"goods":"木料 ×4","reward":"鱼薯炖菜 ×2、烤椰露 ×2","note":"防寒手套","locations":["漂流木","年轮古木","燧石堆","薄荷丛","银叶药草","野薯苗"],"yields":["木料","硬木","燧石","薄荷","药草","野薯"]},{"n":"15","name":"黑沙缆场","coast":"灰烬","brief":"火山裂谷切断了电缆。接回断线，沿斜坡携带试灯跑到终端。","sector":"呼救","passage":62,"from":"雪线驿道","risk":"硫雾","danger":"烟尘累积内伤，迅速穿过，药汤可调养","weather":"风暴","jobs":[{"action":"拆下绝缘瓷","site":"风向桅","detail":""},{"action":"压紧断线","site":"绞盘","detail":"雾银矿 ×2、琥珀树脂 ×1"},{"action":"接通试灯","site":"收发台","detail":""},{"action":"测试终端","site":"收发台","detail":"限时接力"}],"gear":["矿镐","石刃斧"],"goods":"雾银矿 ×2、琥珀树脂 ×1","reward":"遗迹碎片 ×2、星晶 ×2","note":"螺帽串成的环","locations":["雾银脉","残缺刻盘","银叶药草","燧石堆","垂丝藤","琥珀木"],"yields":["雾银矿","遗迹碎片","药草","燧石","藤丝","琥珀树脂"]},{"n":"16","name":"静默天台","coast":"冰川","brief":"风雪中有三座发射台。先架起天线，再确认呼号，清理主台旁的守卫。","sector":"呼救","passage":73,"from":"黑沙缆场","risk":"黑潮","danger":"阴影消耗精神与视野，带一盏灯","weather":"寒潮","jobs":[{"action":"架起西天线","site":"风向桅","detail":"雾银矿 ×2"},{"action":"校准东天线","site":"风向桅","detail":""},{"action":"发送回执","site":"收发台","detail":"选择题"},{"action":"取得发射许可","site":"收发台","detail":"击退铃塔守卫"}],"gear":["矿镐","猎弓","防寒衣","煤油提灯"],"goods":"雾银矿 ×2","reward":"星晶 ×3、遗迹碎片 ×2、淡水 ×2","note":"台长的眼镜","locations":["雾银脉","星晶簇","漂流木","银叶药草","残缺刻盘","薄荷丛"],"yields":["雾银矿","星晶","木料","药草","遗迹碎片","薄荷"]},{"n":"17","name":"潮间药圃","coast":"盐泽","brief":"渔村的药圃要被水淹了。沿田埂拾回草药，修好山脚的排水泵。","sector":"支线","passage":23,"from":"芦汊三角洲","risk":"泥沼","danger":"陷泥时减速并加重疲劳，沿干地绕行","weather":"雨","jobs":[{"action":"读配药单","site":"巡护棚","detail":""},{"action":"冲洗药叶","site":"取水井","detail":"药草 ×3"},{"action":"清理排水泵","site":"绞盘","detail":""}],"gear":[],"goods":"药草 ×3","reward":"药汤 ×3、绷带 ×3","note":"药师的标本","locations":["银叶药草","野薯苗","薄荷丛","垂丝藤","椰树"],"yields":["药草","野薯","薄荷","藤丝","椰露"]},{"n":"18","name":"落星灯船","coast":"灯港","brief":"一艘无人灯船在外港漂了七天。找到三座锚机，给避风港留一盏灯。","sector":"支线","passage":44,"from":"双岬分水岭","risk":"湍流","danger":"浪涌消耗体力与热量，绕开冲刷区","weather":"风暴","jobs":[{"action":"绞起尾锚","site":"绞盘","detail":""},{"action":"松开左锚","site":"绞盘","detail":"硬木 ×1"},{"action":"放出右锚","site":"绞盘","detail":"击退刺水母"},{"action":"点燃锚灯","site":"定向镜","detail":"琥珀树脂 ×2"}],"gear":["石刃斧","石尖长矛"],"goods":"硬木 ×1、琥珀树脂 ×2","reward":"星晶透镜 ×1、防水船板 ×2","note":"带齿钥匙","locations":["垂丝藤","漂流木","年轮古木","虹贝滩","琥珀木","椰树"],"yields":["藤丝","木料","硬木","虹贝","琥珀树脂","椰露"]},{"n":"19","name":"旧气象所","coast":"山林","brief":"穿过气象观测站下方的峡湾。收回失散船员的最后一卷观测纸。","sector":"支线","passage":49,"from":"石耳采坑","risk":"寒风","danger":"低温加速失温，穿外衣并吃热食","weather":"寒潮","jobs":[{"action":"重置风速盘","site":"测量架","detail":""},{"action":"推算读数","site":"巡护棚","detail":"选择题"},{"action":"拿回纸轴","site":"打捞箱","detail":""},{"action":"复原最后一页","site":"收发台","detail":""}],"gear":["防寒衣"],"goods":"","reward":"航海粮 ×3、薄荷饮 ×2、药汤 ×1","note":"半页名册","locations":["浆果丛","年轮古木","银叶药草","漂流木","薄荷丛","燧石堆"],"yields":["红浆果","硬木","药草","木料","薄荷","燧石"]}],"tools":[{"name":"抬高","note":"按住堆起土丘，沿着路线拉出山脊。"},{"name":"降低","note":"把地表压向海面以下，引出潮池。"},{"name":"平滑","note":"沿陡坡拖动，揉开突兀的高差。"},{"name":"整平","note":"从目标高度落笔，向外推开一个平台。"},{"name":"绘制","note":"保留高度，用沙、盐壳、积雪等 12 种地表铺色。"},{"name":"推土","note":"沿拖动方向搬动土层和地表纹理。"},{"name":"开渠","note":"拖出下沉水道，在两侧同时堆岸。"},{"name":"筑堤","note":"沿笔迹连起堤脊，补出一段高岸。"},{"name":"梯田","note":"选择阶高，再把山坡切出逐级平台。"},{"name":"拓印","note":"先点一下取样，移到新位置按住或拖动。可重新取样。"},{"name":"还原","note":"只复原刷到的区域，保留岛上其他改动。"}],"shots":[{"name":"海岸营地","old":"images/v1-0.webp","now":"images/v2-0.webp"},{"name":"制作工坊","old":"images/v1-1.webp","now":"images/v2-1.webp"},{"name":"地形编辑","old":"images/v1-2.webp","now":"images/v2-2.webp"}],"samples":[{"hz":30,"values":[[0,0,0],[0,-0.0824641,-0.0824641],[0,-0.196273,-0.196273],[0,-0.302274,-0.302274],[0,-0.3756274,-0.3756274],[0,-0.4077397,-0.4077397],[0,-0.4033471,-0.4033471],[0.045,-0.3750621,-0.3300621],[0.131,-0.3376266,-0.2066266],[0.217,-0.3034619,-0.0864619],[0.303,-0.2802429,0.0227571],[0.389,-0.2704574,0.1185426],[0.475,-0.2724164,0.2025836],[0.561,-0.2819899,0.2790101],[0.648,-0.2944018,0.3535982],[0.734,-0.305624,0.428376],[0.82,-0.3131539,0.5068461],[0.906,-0.3161788,0.5898212],[0.992,-0.3152752,0.6767248],[1.078,-0.3118534,0.7661466],[1.164,-0.3075571,0.8564429],[1.25,-0.3037761,0.9462239],[1.336,-0.3013597,1.0346403],[1.423,-0.3005486,1.1224514],[1.509,-0.3010826,1.2079174],[1.595,-0.3024122,1.2925878],[1.681,-0.3039299,1.3770701],[1.767,-0.3051552,1.4618448],[1.853,-0.3058333,1.5471667],[1.939,-0.3059428,1.6330572],[2.025,-0.3056328,1.7193672],[2.111,-0.3051283,1.8058717],[2.198,-0.30464,1.89336],[2.284,-0.3043051,1.9796949],[2.37,-0.3041695,2.0658305],[2.456,-0.3042036,2.1517964],[2.542,-0.3043367,2.2376633],[2.542,-0.2534388,2.2885612],[2.542,-0.1532508,2.3887492],[2.542,-0.0450166,2.4969834],[2.542,0.0408678,2.5828678],[2.542,0.0893307,2.6313307],[2.542,0.099691,2.641691],[2.542,0.0812758,2.6232758],[2.542,0.0478427,2.5898427],[2.542,0.0126444,2.5546444],[2.542,-0.0147936,2.5272064],[2.542,-0.0299118,2.5120882],[2.542,-0.0327003,2.5092997],[2.542,-0.0262714,2.5157286],[2.542,-0.0151023,2.5268977],[2.542,-0.0034907,2.5385093],[2.542,0.0054654,2.5474654],[2.542,0.0102788,2.5522788],[2.542,0.0109621,2.5529621],[2.542,0.0085793,2.5505793],[2.542,0.004668,2.546668],[2.542,0.0007096,2.5427096],[2.542,-0.0022355,2.5397645],[2.542,-0.0036842,2.5383158],[2.542,-0.0036937,2.5383063],[2.542,-0.0026936,2.5393064],[2.542,-0.0012635,2.5407365],[2.542,0.0000687,2.5420687],[2.542,0.0009601,2.5429601],[2.542,0.0012961,2.5432961],[2.542,0.0011565,2.5431565],[2.542,0.0007343,2.5427343],[2.542,0.000244,2.542244],[2.542,-0.0001491,2.5418509],[2.542,-0.000363,2.541637],[2.542,-0.0003971,2.5416029],[2.542,-0.000305,2.541695],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542]]},{"hz":60,"values":[[0,0,0],[0,-0.0344889,-0.0344889],[0,-0.0824641,-0.0824641],[0,-0.1381685,-0.1381685],[0,-0.196273,-0.196273],[0,-0.2521888,-0.2521888],[0,-0.302274,-0.302274],[0,-0.3439337,-0.3439337],[0,-0.3756274,-0.3756274],[0,-0.3967976,-0.3967976],[0,-0.4077397,-0.4077397],[0,-0.4094321,-0.4094321],[0,-0.4033471,-0.4033471],[0.002,-0.3912585,-0.3892585],[0.045,-0.3750621,-0.3300621],[0.088,-0.3566185,-0.2686185],[0.131,-0.3376266,-0.2066266],[0.174,-0.3195305,-0.1455305],[0.217,-0.3034619,-0.0864619],[0.26,-0.2902136,-0.0302136],[0.303,-0.2802429,0.0227571],[0.346,-0.2736972,0.0723028],[0.389,-0.2704574,0.1185426],[0.432,-0.2701919,0.1618081],[0.475,-0.2724164,0.2025836],[0.518,-0.2765538,0.2414462],[0.561,-0.2819899,0.2790101],[0.605,-0.2881226,0.3168774],[0.648,-0.2944018,0.3535982],[0.691,-0.3003585,0.3906415],[0.734,-0.305624,0.428376],[0.777,-0.3099392,0.4670608],[0.82,-0.3131539,0.5068461],[0.863,-0.3152202,0.5477798],[0.906,-0.3161788,0.5898212],[0.949,-0.3161422,0.6328578],[0.992,-0.3152752,0.6767248],[1.035,-0.3137752,0.7212248],[1.078,-0.3118534,0.7661466],[1.121,-0.3097173,0.8112827],[1.164,-0.3075571,0.8564429],[1.207,-0.3055346,0.9014654],[1.25,-0.3037761,0.9462239],[1.293,-0.3023686,0.9906314],[1.336,-0.3013597,1.0346403],[1.38,-0.3007602,1.0792398],[1.423,-0.3005486,1.1224514],[1.466,-0.3006778,1.1653222],[1.509,-0.3010826,1.2079174],[1.552,-0.3016871,1.2503129],[1.595,-0.3024122,1.2925878],[1.638,-0.3031822,1.3348178],[1.681,-0.3039299,1.3770701],[1.724,-0.3046008,1.4193992],[1.767,-0.3051552,1.4618448],[1.81,-0.305569,1.504431],[1.853,-0.3058333,1.5471667],[1.896,-0.3059528,1.5900472],[1.939,-0.3059428,1.6330572],[1.982,-0.3058268,1.6761732],[2.025,-0.3056328,1.7193672],[2.068,-0.3053905,1.7626095],[2.111,-0.3051283,1.8058717],[2.155,-0.3048714,1.8501286],[2.198,-0.30464,1.89336],[2.241,-0.3044484,1.9365516],[2.284,-0.3043051,1.9796949],[2.327,-0.3042128,2.0227872],[2.37,-0.3041695,2.0658305],[2.413,-0.3041692,2.1088308],[2.456,-0.3042036,2.1517964],[2.499,-0.3042627,2.1947373],[2.542,-0.3043367,2.2376633],[2.542,-0.2877992,2.2542008],[2.542,-0.2534388,2.2885612],[2.542,-0.2067693,2.3352307],[2.542,-0.1532508,2.3887492],[2.542,-0.0979029,2.4440971],[2.542,-0.0450166,2.4969834],[2.542,0.0020319,2.5440319],[2.542,0.0408678,2.5828678],[2.542,0.0701166,2.6121166],[2.542,0.0893307,2.6313307],[2.542,0.0988606,2.6408606],[2.542,0.099691,2.641691],[2.542,0.0932598,2.6352598],[2.542,0.0812758,2.6232758],[2.542,0.0655488,2.6075488],[2.542,0.0478427,2.5898427],[2.542,0.0297576,2.5717576],[2.542,0.0126444,2.5546444],[2.542,-0.0024478,2.5395522],[2.542,-0.0147936,2.5272064],[2.542,-0.0239864,2.5180136],[2.542,-0.0299118,2.5120882],[2.542,-0.0327054,2.5092946],[2.542,-0.0327003,2.5092997],[2.542,-0.0303701,2.5116299],[2.542,-0.0262714,2.5157286],[2.542,-0.0209917,2.5210083],[2.542,-0.0151023,2.5268977],[2.542,-0.0091224,2.5328776],[2.542,-0.0034907,2.5385093],[2.542,0.0014508,2.5434508],[2.542,0.0054654,2.5474654],[2.542,0.0084202,2.5504202],[2.542,0.0102788,2.5522788],[2.542,0.0110882,2.5530882],[2.542,0.0109621,2.5529621],[2.542,0.0100621,2.5520621],[2.542,0.0085793,2.5505793],[2.542,0.0067155,2.5487155],[2.542,0.004668,2.546668],[2.542,0.0026157,2.5446157],[2.542,0.0007096,2.5427096],[2.542,-0.0009337,2.5410663],[2.542,-0.0022355,2.5397645],[2.542,-0.0031545,2.5388455],[2.542,-0.0036842,2.5383158],[2.542,-0.0038482,2.5381518],[2.542,-0.0036937,2.5383063],[2.542,-0.0032845,2.5387155],[2.542,-0.0026936,2.5393064],[2.542,-0.0019961,2.5400039],[2.542,-0.0012635,2.5407365],[2.542,-0.0005585,2.5414415],[2.542,0.0000687,2.5420687],[2.542,0.0005819,2.5425819],[2.542,0.0009601,2.5429601],[2.542,0.0011963,2.5431963],[2.542,0.0012961,2.5432961],[2.542,0.0012752,2.5432752],[2.542,0.0011565,2.5431565],[2.542,0.0009669,2.5429669],[2.542,0.0007343,2.5427343],[2.542,0.0004856,2.5424856],[2.542,0.000244,2.542244],[2.542,0.0000281,2.5420281],[2.542,-0.0001491,2.5418509],[2.542,-0.0002801,2.5417199],[2.542,-0.000363,2.541637],[2.542,-0.0004,2.5416],[2.542,-0.0003971,2.5416029],[2.542,-0.0003623,2.5416377],[2.542,-0.000305,2.541695],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542]]},{"hz":120,"values":[[0,0,0],[0,-0.0151929,-0.0151929],[0,-0.0344889,-0.0344889],[0,-0.0571561,-0.0571561],[0,-0.0824641,-0.0824641],[0,-0.1096974,-0.1096974],[0,-0.1381685,-0.1381685],[0,-0.1672278,-0.1672278],[0,-0.196273,-0.196273],[0,-0.2247559,-0.2247559],[0,-0.2521888,-0.2521888],[0,-0.2781475,-0.2781475],[0,-0.302274,-0.302274],[0,-0.3242775,-0.3242775],[0,-0.3439337,-0.3439337],[0,-0.3610829,-0.3610829],[0,-0.3756274,-0.3756274],[0,-0.3875276,-0.3875276],[0,-0.3967976,-0.3967976],[0,-0.4034998,-0.4034998],[0,-0.4077397,-0.4077397],[0,-0.4096594,-0.4096594],[0,-0.4094321,-0.4094321],[0,-0.4072558,-0.4072558],[0,-0.4033471,-0.4033471],[0,-0.3979356,-0.3979356],[0.002,-0.3912585,-0.3892585],[0.023,-0.383555,-0.360555],[0.045,-0.3750621,-0.3300621],[0.066,-0.36601,-0.30001],[0.088,-0.3566185,-0.2686185],[0.109,-0.347094,-0.238094],[0.131,-0.3376266,-0.2066266],[0.152,-0.3283881,-0.1763881],[0.174,-0.3195305,-0.1455305],[0.195,-0.3111852,-0.1161852],[0.217,-0.3034619,-0.0864619],[0.239,-0.296449,-0.057449],[0.26,-0.2902136,-0.0302136],[0.282,-0.2848025,-0.0028025],[0.303,-0.2802429,0.0227571],[0.325,-0.2765437,0.0484563],[0.346,-0.2736972,0.0723028],[0.368,-0.2716805,0.0963195],[0.389,-0.2704574,0.1185426],[0.411,-0.2699803,0.1410197],[0.432,-0.2701919,0.1618081],[0.454,-0.2710275,0.1829725],[0.475,-0.2724164,0.2025836],[0.497,-0.2742842,0.2227158],[0.518,-0.2765538,0.2414462],[0.54,-0.2791479,0.2608521],[0.561,-0.2819899,0.2790101],[0.583,-0.2850052,0.2979948],[0.605,-0.2881226,0.3168774],[0.626,-0.2912754,0.3347246],[0.648,-0.2944018,0.3535982],[0.669,-0.297446,0.371554],[0.691,-0.3003585,0.3906415],[0.712,-0.3030964,0.4089036],[0.734,-0.305624,0.428376],[0.755,-0.3079123,0.4470877],[0.777,-0.3099392,0.4670608],[0.798,-0.3116893,0.4863107],[0.82,-0.3131539,0.5068461],[0.841,-0.31433,0.52667],[0.863,-0.3152202,0.5477798],[0.884,-0.3158324,0.5681676],[0.906,-0.3161788,0.5898212],[0.927,-0.3162756,0.6107244],[0.949,-0.3161422,0.6328578],[0.97,-0.3158007,0.6541993],[0.992,-0.3152752,0.6767248],[1.014,-0.3145912,0.6994088],[1.035,-0.3137752,0.7212248],[1.057,-0.3128538,0.7441462],[1.078,-0.3118534,0.7661466],[1.1,-0.3107997,0.7892003],[1.121,-0.3097173,0.8112827],[1.143,-0.3086293,0.8343707],[1.164,-0.3075571,0.8564429],[1.186,-0.3065199,0.8794801],[1.207,-0.3055346,0.9014654],[1.229,-0.304616,0.924384],[1.25,-0.3037761,0.9462239],[1.272,-0.3030246,0.9689754],[1.293,-0.3023686,0.9906314],[1.315,-0.3018128,1.0131872],[1.336,-0.3013597,1.0346403],[1.358,-0.3010094,1.0569906],[1.38,-0.3007602,1.0792398],[1.401,-0.3006083,1.1003917],[1.423,-0.3005486,1.1224514],[1.444,-0.3005744,1.1434256],[1.466,-0.3006778,1.1653222],[1.487,-0.3008504,1.1861496],[1.509,-0.3010826,1.2079174],[1.53,-0.3013648,1.2286352],[1.552,-0.3016871,1.2503129],[1.573,-0.3020394,1.2709606],[1.595,-0.3024122,1.2925878],[1.616,-0.302796,1.313204],[1.638,-0.3031822,1.3348178],[1.659,-0.3035626,1.3554374],[1.681,-0.3039299,1.3770701],[1.702,-0.3042778,1.3977222],[1.724,-0.3046008,1.4193992],[1.745,-0.3048944,1.4401056],[1.767,-0.3051552,1.4618448],[1.789,-0.3053805,1.4836195],[1.81,-0.305569,1.504431],[1.832,-0.3057198,1.5262802],[1.853,-0.3058333,1.5471667],[1.875,-0.3059104,1.5690896],[1.896,-0.3059528,1.5900472],[1.918,-0.3059626,1.6120374],[1.939,-0.3059428,1.6330572],[1.961,-0.3058963,1.6551037],[1.982,-0.3058268,1.6761732],[2.004,-0.3057377,1.6982623],[2.025,-0.3056328,1.7193672],[2.047,-0.3055159,1.7414841],[2.068,-0.3053905,1.7626095],[2.09,-0.3052602,1.7847398],[2.111,-0.3051283,1.8058717],[2.133,-0.3049978,1.8280022],[2.154,-0.3048714,1.8491286],[2.176,-0.3047515,1.8712485],[2.198,-0.30464,1.89336],[2.219,-0.3045385,1.9144615],[2.241,-0.3044484,1.9365516],[2.262,-0.3043704,1.9576296],[2.284,-0.3043051,1.9796949],[2.305,-0.3042526,2.0007474],[2.327,-0.3042128,2.0227872],[2.348,-0.3041853,2.0438147],[2.37,-0.3041695,2.0658305],[2.391,-0.3041645,2.0868355],[2.413,-0.3041692,2.1088308],[2.434,-0.3041827,2.1298173],[2.456,-0.3042036,2.1517964],[2.477,-0.3042307,2.1727693],[2.499,-0.3042627,2.1947373],[2.52,-0.3042984,2.2157016],[2.542,-0.3043367,2.2376633],[2.542,-0.2986301,2.2433699],[2.542,-0.2877992,2.2542008],[2.542,-0.2725061,2.2694939],[2.542,-0.2534388,2.2885612],[2.542,-0.2312952,2.3107048],[2.542,-0.2067693,2.3352307],[2.542,-0.1805382,2.3614618],[2.542,-0.1532508,2.3887492],[2.542,-0.1255176,2.4164824],[2.542,-0.0979029,2.4440971],[2.542,-0.0709181,2.4710819],[2.542,-0.0450166,2.4969834],[2.542,-0.0205903,2.5214097],[2.542,0.0020319,2.5440319],[2.542,0.0225852,2.5645852],[2.542,0.0408678,2.5828678],[2.542,0.056739,2.598739],[2.542,0.0701166,2.6121166],[2.542,0.080973,2.622973],[2.542,0.0893307,2.6313307],[2.542,0.0952574,2.6372574],[2.542,0.0988606,2.6408606],[2.542,0.1002818,2.6422818],[2.542,0.099691,2.641691],[2.542,0.0972806,2.6392806],[2.542,0.0932598,2.6352598],[2.542,0.0878493,2.6298493],[2.542,0.0812758,2.6232758],[2.542,0.0737673,2.6157673],[2.542,0.0655488,2.6075488],[2.542,0.0568381,2.5988381],[2.542,0.0478427,2.5898427],[2.542,0.0387565,2.5807565],[2.542,0.0297576,2.5717576],[2.542,0.0210065,2.5630065],[2.542,0.0126444,2.5546444],[2.542,0.0047927,2.5467927],[2.542,-0.0024478,2.5395522],[2.542,-0.0089967,2.5330033],[2.542,-0.0147936,2.5272064],[2.542,-0.0197977,2.5222023],[2.542,-0.0239864,2.5180136],[2.542,-0.0273543,2.5146457],[2.542,-0.0299118,2.5120882],[2.542,-0.0316832,2.5103168],[2.542,-0.0327054,2.5092946],[2.542,-0.0330257,2.5089743],[2.542,-0.0327003,2.5092997],[2.542,-0.0317924,2.5102076],[2.542,-0.0303701,2.5116299],[2.542,-0.0285052,2.5134948],[2.542,-0.0262714,2.5157286],[2.542,-0.0237426,2.5182574],[2.542,-0.0209917,2.5210083],[2.542,-0.0180891,2.5239109],[2.542,-0.0151023,2.5268977],[2.542,-0.0120941,2.5299059],[2.542,-0.0091224,2.5328776],[2.542,-0.0062392,2.5357608],[2.542,-0.0034907,2.5385093],[2.542,-0.0009164,2.5410836],[2.542,0.0014508,2.5434508],[2.542,0.0035847,2.5455847],[2.542,0.0054654,2.5474654],[2.542,0.0070796,2.5490796],[2.542,0.0084202,2.5504202],[2.542,0.0094853,2.5514853],[2.542,0.0102788,2.5522788],[2.542,0.0108089,2.5528089],[2.542,0.0110882,2.5530882],[2.542,0.0111329,2.5531329],[2.542,0.0109621,2.5529621],[2.542,0.0105974,2.5525974],[2.542,0.0100621,2.5520621],[2.542,0.009381,2.551381],[2.542,0.0085793,2.5505793],[2.542,0.0076824,2.5496824],[2.542,0.0067155,2.5487155],[2.542,0.005703,2.547703],[2.542,0.004668,2.546668],[2.542,0.0036322,2.5456322],[2.542,0.0026157,2.5446157],[2.542,0.0016362,2.5436362],[2.542,0.0007096,2.5427096],[2.542,-0.0001507,2.5418493],[2.542,-0.0009337,2.5410663],[2.542,-0.0016308,2.5403692],[2.542,-0.0022355,2.5397645],[2.542,-0.002744,2.539256],[2.542,-0.0031545,2.5388455],[2.542,-0.0034672,2.5385328],[2.542,-0.0036842,2.5383158],[2.542,-0.0038095,2.5381905],[2.542,-0.0038482,2.5381518],[2.542,-0.0038071,2.5381929],[2.542,-0.0036937,2.5383063],[2.542,-0.0035165,2.5384835],[2.542,-0.0032845,2.5387155],[2.542,-0.003007,2.538993],[2.542,-0.0026936,2.5393064],[2.542,-0.0023535,2.5396465],[2.542,-0.0019961,2.5400039],[2.542,-0.0016301,2.5403699],[2.542,-0.0012635,2.5407365],[2.542,-0.0009041,2.5410959],[2.542,-0.0005585,2.5414415],[2.542,-0.0002325,2.5417675],[2.542,0.0000687,2.5420687],[2.542,0.0003412,2.5423412],[2.542,0.0005819,2.5425819],[2.542,0.0007887,2.5427887],[2.542,0.0009601,2.5429601],[2.542,0.0010958,2.5430958],[2.542,0.0011963,2.5431963],[2.542,0.0012625,2.5432625],[2.542,0.0012961,2.5432961],[2.542,0.0012995,2.5432995],[2.542,0.0012752,2.5432752],[2.542,0.0012265,2.5432265],[2.542,0.0011565,2.5431565],[2.542,0.0010688,2.5430688],[2.542,0.0009669,2.5429669],[2.542,0.0008542,2.5428542],[2.542,0.0007343,2.5427343],[2.542,0.0006104,2.5426104],[2.542,0.0004856,2.5424856],[2.542,0.0003626,2.5423626],[2.542,0.000244,2.542244],[2.542,0.0001319,2.5421319],[2.542,0.0000281,2.5420281],[2.542,-0.0000659,2.5419341],[2.542,-0.0001491,2.5418509],[2.542,-0.0002206,2.5417794],[2.542,-0.0002801,2.5417199],[2.542,-0.0003275,2.5416725],[2.542,-0.000363,2.541637],[2.542,-0.0003869,2.5416131],[2.542,-0.0004,2.5416],[2.542,-0.0004031,2.5415969],[2.542,-0.0003971,2.5416029],[2.542,-0.0003831,2.5416169],[2.542,-0.0003623,2.5416377],[2.542,-0.0003359,2.5416641],[2.542,-0.000305,2.541695],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542],[2.542,0,2.542]]}],"journeys":[{"path":[{"index":1,"minutes":118,"at":["第 2 天 01:55","第 2 天 03:53"],"from":[74,0,16,18],"to":[74,8,14,21]},{"index":2,"minutes":154,"at":["第 2 天 12:52","第 2 天 15:26"],"from":[100,7,22,26],"to":[100,19,20,30]},{"index":3,"minutes":174,"at":["第 2 天 16:39","第 2 天 19:33"],"from":[100,28,14,28],"to":[100,41,9,35]},{"index":4,"minutes":159,"at":["第 3 天 04:05","第 3 天 06:44"],"from":[100,0,17,28],"to":[100,11,15,32]},{"index":5,"minutes":177,"at":["第 3 天 07:19","第 3 天 10:16"],"from":[100,15,23,33],"to":[100,28,18,39]},{"index":6,"minutes":211,"at":["第 3 天 10:33","第 3 天 14:04"],"from":[100,29,18,34],"to":[100,45,12,38]},{"index":7,"minutes":206,"at":["第 3 天 23:08","第 4 天 02:34"],"from":[100,0,20,35],"to":[100,18,16,38]},{"index":8,"minutes":222,"at":["第 4 天 02:42","第 4 天 06:24"],"from":[100,18,16,32],"to":[100,35,8,35]},{"index":9,"minutes":245,"at":["第 4 天 16:31","第 4 天 20:36"],"from":[100,0,16,31],"to":[100,16,14,33]},{"index":10,"minutes":240,"at":["第 4 天 21:15","第 5 天 01:15"],"from":[100,20,22,33],"to":[100,41,9,41]},{"index":16,"minutes":135,"at":["第 5 天 12:42","第 5 天 14:57"],"from":[100,0,16,42],"to":[100,14,12,49]},{"index":17,"minutes":194,"at":["第 5 天 15:27","第 5 天 18:41"],"from":[100,16,20,36],"to":[100,33,13,39]}],"battles":38,"seed":842719},{"path":[{"index":1,"minutes":116,"at":["第 2 天 19:39","第 2 天 21:35"],"from":[100,0,21,25],"to":[100,8,19,28]},{"index":2,"minutes":154,"at":["第 2 天 21:49","第 3 天 00:23"],"from":[100,9,19,24],"to":[100,20,17,29]},{"index":3,"minutes":174,"at":["第 3 天 00:36","第 3 天 03:30"],"from":[100,21,17,25],"to":[100,34,12,32]},{"index":4,"minutes":159,"at":["第 3 天 03:55","第 3 天 06:34"],"from":[100,37,20,27],"to":[100,48,18,31]},{"index":5,"minutes":175,"at":["第 3 天 15:01","第 3 天 17:56"],"from":[100,0,18,33],"to":[100,13,13,39]},{"index":11,"minutes":239,"at":["第 3 天 19:41","第 3 天 23:40"],"from":[88,24,18,33],"to":[88,42,11,36]},{"index":12,"minutes":183,"at":["第 4 天 08:18","第 4 天 11:21"],"from":[100,0,19,36],"to":[100,14,12,42]},{"index":13,"minutes":198,"at":["第 4 天 11:56","第 4 天 15:14"],"from":[100,18,20,38],"to":[100,31,18,39]},{"index":14,"minutes":231,"at":["第 4 天 15:21","第 4 天 19:12"],"from":[100,32,18,34],"to":[100,49,11,35]},{"index":15,"minutes":243,"at":["第 5 天 05:38","第 5 天 09:41"],"from":[100,0,14,43],"to":[88,20,3,48]},{"index":18,"minutes":202,"at":["第 5 天 10:18","第 5 天 13:40"],"from":[88,22,19,35],"to":[76,37,14,43]}],"battles":47,"seed":472046}]}</script>
+<script>const get = (id) => document.getElementById(id)
+const { places, tools, shots, samples, journeys } = JSON.parse(get('logbook').textContent)
+let current = 0
+let media = 0
+let tab = 'pack'
+let sector = '全部'
+
+function mark(container, active) {
+  const row = typeof container === 'string' ? get(container) : container
+  for (const button of row.querySelectorAll('button')) {
+    button.setAttribute('aria-pressed', String(button === active))
+  }
+}
+function choices(container, labels, run) {
+  const box = get(container)
+  box.replaceChildren(
+    ...labels.map((title, index) => {
+      const button = document.createElement('button')
+      button.type = 'button'
+      button.textContent = title
+      button.setAttribute('aria-pressed', String(!index))
+      button.onclick = () => {
+        mark(box, button)
+        run(index)
+      }
+      return button
+    }),
+  )
+}
+
+const captions = ['实景', '大地图', '小地图']
+const photo = (isle, index) => `images/${isle.n}${['.jpg', '-chart.webp', '-mini.webp'][index]}`
+function showMedia() {
+  const c = places[current]
+  get('scene').src = photo(c, media)
+  get('scene').alt = `${c.name} · ${captions[media]}`
+  get('scene').classList.toggle('mini', media === 2)
+  get('enlarge').setAttribute('aria-label', `放大${get('scene').alt}`)
+  mark('medium', get('medium').children[media])
+}
+const note = (key, line) => `<p><strong>${key}</strong><span>${line}</span></p>`
+const task = (title, description) =>
+  `<li>${title}${description ? `<small>${description}</small>` : ''}</li>`
+function showNotes() {
+  const c = places[current]
+  let content
+  if (tab === 'pack') {
+    if (!current)
+      content =
+        note('落脚', '初始营地。休息、存放物资和修理工具后，再出发去外岛。') +
+        note('行囊', '带上石刃斧、食物、淡水和绷带。远行别忘了备用武器。')
+    else {
+      const gate = c.from ? `先完成${c.from}` : '可直接出发'
+      content =
+        note('生存', gate) +
+        note('装备', c.gear.join('、') || '此岛没有特定装备建议') +
+        note('交料', c.goods || '无需交付材料')
+    }
+    content += '<small>自由创造无需解锁或消耗材料。手册展示初访用量，游戏内会扣除已完成项。</small>'
+  }
+  if (tab === 'tasks') {
+    content = current
+      ? `<ol class="tasks">${c.jobs.map((j) => task(j.action, [j.site, j.detail].filter(Boolean).join(' · '))).join('')}</ol>` +
+        note('可选', `《${c.note}》只计入探索进度`) +
+        note('奖励', c.reward)
+      : `<ol class="tasks">${[
+          ['沿岸收集', '拾漂流木和燧石，做出石刃斧'],
+          ['安顿营地', '休息，打开手记，储备淡水和绷带'],
+          ['从群岛航图出发', '在白沫浅湾找回第一枚引航浮标'],
+          ['回港', '修桥入林，为修船或点亮信标准备材料'],
+        ]
+          .map((row) => task(...row))
+          .join('')}</ol>`
+  }
+  if (tab === 'resources') {
+    content =
+      note('采集点', c.locations.join('、')) +
+      note('可获得', c.yields.join('、')) +
+      '<small>留意采集所需的工具、可用次数和再生时间，背包满了可以回港整理。</small>'
+  }
+  get('facts').innerHTML = content
+}
+const routeKeys = ['boat', 'signal']
+const tripUrl = (index, num) => `#${routeKeys[index]}-${num}`
+function linkSailings(index) {
+  get('crossings').hidden = index === 0
+  const links = get('sailLinks')
+  links.replaceChildren()
+  for (const [key, journey] of journeys.entries()) {
+    const leg = journey.path.find((p) => p.index === index)
+    if (!leg) continue
+    const link = document.createElement('a')
+    link.href = tripUrl(key, places[index].n)
+    link.textContent = `${key ? '呼救' : '修船'} · ${leg.minutes} 游戏分钟 ↗`
+    link.onclick = () => {
+      if (location.hash === link.hash) readAnchor()
+    }
+    links.append(link)
+  }
+}
+function show(id, permalink = true) {
+  current = (id + places.length) % places.length
+  const c = places[current]
+  get('isle').textContent = c.name
+  get('counter').textContent = `${c.n} / ${places.length}`
+  get('route').textContent = `第 ${c.n} 海域　/　${c.sector}`
+  get('brief').textContent = c.brief
+  get('features').innerHTML = [
+    ['地貌', c.coast],
+    ['初始天气', c.weather],
+    ['航程', current ? `${c.passage} 分钟` : '免费返航'],
+  ]
+    .map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`)
+    .join('')
+  get('risk').innerHTML = `<b>${c.risk}</b>　${c.danger}`
+  showMedia()
+  showNotes()
+  linkSailings(current)
+  if (permalink && location.protocol !== 'file:') history.replaceState(null, '', `#sea-${c.n}`)
+}
+function readAnchor() {
+  const leg = /^#(boat|signal)-(\d\d)$/.exec(location.hash)
+  if (leg) {
+    const index = routeKeys.indexOf(leg[1])
+    const step = journeys[index].path.findIndex((p) => places[p.index].n === leg[2])
+    if (step >= 0) {
+      const panel = get('trips')
+      panel.open = true
+      show(journeys[index].path[step].index, false)
+      setJourney(index, step)
+      requestAnimationFrame(() => {
+        panel.scrollIntoView({ block: 'start' })
+        // Deep links should show the selected island's figures even on a short phone.
+        revealLeg(get('tripBars').children[step], true)
+      })
+      return
+    }
+  }
+  if (['#contact', '#transfer', '#trips'].includes(location.hash)) {
+    const panel = get(location.hash.slice(1))
+    panel.open = true
+    requestAnimationFrame(() => panel.scrollIntoView({ block: 'start' }))
+  }
+  const match = /^#sea-(\d\d)$/.exec(location.hash)
+  const id = match ? Number(match[1]) - 1 : current
+  show(places[id] ? id : 0, false)
+}
+get('next').onclick = () => show(current + 1)
+get('prev').onclick = () => show(current - 1)
+for (const button of get('medium').children)
+  button.onclick = () => {
+    media = Number(button.dataset.m)
+    showMedia()
+  }
+for (const button of document.querySelectorAll('[data-t]'))
+  button.onclick = () => {
+    mark(button.parentNode, button)
+    tab = button.dataset.t
+    showNotes()
+  }
+function catalog() {
+  const query = get('lookup').value.trim().toLowerCase()
+  const matches = places.filter(
+    (c) =>
+      (sector === '全部' || sector === c.sector) &&
+      [c.name, c.n, c.coast, c.sector, c.weather, c.risk, ...c.locations, ...c.yields, ...c.gear]
+        .join(' ')
+        .toLowerCase()
+        .includes(query),
+  )
+  const buttons = matches.map((c) => {
+    const b = document.createElement('button')
+    b.type = 'button'
+    b.innerHTML = `<img width="59" height="59" loading="lazy" src="${photo(c, 2)}" alt=""><div><strong>${c.name}</strong><small>${c.sector} · ${c.coast}</small></div><i>${c.n}</i>`
+    if (c === places[current]) b.setAttribute('aria-current', 'true')
+    b.onclick = () => {
+      get('drawer').close()
+      show(Number(c.n) - 1)
+      get('islands').scrollIntoView({ block: 'start' })
+    }
+    return b
+  })
+  get('links').replaceChildren(...buttons)
+  if (!matches.length) get('links').textContent = '没有找到合适的岛屿。试试木料或寒风。'
+  get('drawer').scrollTop = 0
+}
+const sectors = ['全部', ...new Set(places.map((c) => c.sector))]
+choices('sectors', sectors, (i) => {
+  sector = sectors[i]
+  catalog()
+})
+get('showIndex').onclick = () => {
+  get('lookup').value = ''
+  sector = '全部'
+  mark('sectors', get('sectors').firstElementChild)
+  catalog()
+  get('drawer').showModal()
+}
+get('lookup').oninput = catalog
+get('enlarge').onclick = () => {
+  get('bigScene').alt = get('scene').alt
+  get('bigScene').src = get('scene').src
+  get('magnify').showModal()
+}
+for (const d of document.querySelectorAll('dialog')) {
+  d.querySelector('.close').onclick = () => d.close()
+  d.addEventListener('click', (e) => {
+    if (e.target !== d) return
+    const r = d.getBoundingClientRect()
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close()
+  })
+}
+const method = (i) => {
+  get('method').textContent = tools[i].note
+}
+choices(
+  'tools',
+  tools.map((t) => t.name),
+  method,
+)
+choices(
+  'viewButtons',
+  shots.map((s) => s.name),
+  (i) => {
+    const s = shots[i]
+    get('oldImage').src = s.old
+    get('newImage').src = s.now
+    get('oldImage').alt = `原版${s.name}`
+    get('newImage').alt = `新版${s.name}`
+  },
+)
+get('divider').oninput = (e) => {
+  e.currentTarget.parentNode.style.setProperty('--cut', `${e.target.value}%`)
+}
+method(0)
+
+// Replay the game's sampled values; neither the plot nor the values below are fitted curves.
+function contactPlayer() {
+  const clock = get('moment'),
+    button = get('replay')
+  let batch = samples[1],
+    points = [],
+    live = 0
+  const Y = (h) => (124 - 38 * h).toFixed(2)
+  const X = (i) => (28 + (292 * i) / (batch.values.length - 1)).toFixed(2)
+  const formatFloat = (n) => (n.toFixed(3) === '-0.000' ? '0.000' : n.toFixed(3).replace('-', '−'))
+  const stop = () => {
+    if (live) cancelAnimationFrame(live)
+    live = 0
+    button.textContent = Number(clock.value) === batch.values.length - 1 ? '重播' : '播放'
+  }
+  const choose = (i) => {
+    const [height, dent, surface] = batch.values[i]
+    const x = X(i)
+    clock.value = String(i)
+    const stamp = `${(i / batch.hz).toFixed(2)} 秒`
+    get('stamp').textContent = stamp
+    for (const [label, v] of [
+      ['heightDot', height],
+      ['surfaceDot', surface],
+    ]) {
+      const dot = get(label)
+      dot.setAttribute('cx', x)
+      dot.setAttribute('cy', Y(v))
+    }
+    get('readAt').setAttribute('d', `M${x} 24V150`)
+    get('actual').textContent = formatFloat(surface)
+    get('stays').textContent = formatFloat(height)
+    get('delta').textContent = formatFloat(dent)
+    mark('marks', get('marks').children[points.indexOf(i)])
+    const row =
+      i < points[1]
+        ? '正在按住。标桩随受压的地面移动。'
+        : i === points[1]
+          ? '手指离开。保留高度从这一刻起固定。'
+          : i === points[3]
+            ? '地表停稳。标桩与山丘的新高度对齐。'
+            : dent > 0
+              ? '地表弹起，短暂超过留在地图里的高度。'
+              : '地表向新高度靠拢，振动逐渐减弱。'
+    if (get('phase').textContent !== row) get('phase').textContent = row
+    clock.setAttribute(
+      'aria-valuetext',
+      stamp +
+        '，标桩高度差 ' +
+        formatFloat(surface) +
+        '，保留高度差 ' +
+        formatFloat(height) +
+        '，弹性位移 ' +
+        formatFloat(dent),
+    )
+  }
+  const seek = (i) => {
+    choose(i)
+    stop()
+  }
+  const switchRate = (index) => {
+    const previous = points.indexOf(Number(clock.value))
+    const at = Number(clock.value) / batch.hz
+    batch = samples[index]
+    const { values, hz } = batch
+    const release = Math.round(1.2 * hz)
+    const max = values.reduce((p, v, i) => (i >= release && v[1] > values[p][1] ? i : p), release)
+    const min = values.reduce((p, v, i) => (v[1] < values[p][1] ? i : p), 0)
+    points = [min, release, max, values.length - 1]
+    for (const [key, axis] of [
+      ['heightPath', 0],
+      ['surfacePath', 2],
+    ]) {
+      get(key).setAttribute('d', values.map((v, i) => `${i ? 'L' : 'M'}${X(i)} ${Y(v[axis])}`).join(''))
+    }
+    clock.max = String(values.length - 1)
+    mark('rates', get('rates').children[index])
+    seek(previous < 0 ? Math.round(at * hz) : points[previous])
+  }
+  choices(
+    'rates',
+    samples.map((t) => `${t.hz} Hz`),
+    switchRate,
+  )
+  choices('marks', ['最深压陷', '松手', '回弹峰值', '停稳'], (i) => seek(points[i]))
+  clock.oninput = () => seek(Number(clock.value))
+  button.onclick = () => {
+    if (live) {
+      stop()
+      return
+    }
+    if (Number(clock.value) >= batch.values.length - 1) choose(0)
+    const start = performance.now() - (1000 * Number(clock.value)) / batch.hz
+    button.textContent = '暂停'
+    const tick = (now) => {
+      const frame = Math.max(0, Math.min(points[3], Math.floor(((now - start) * batch.hz) / 1000)))
+      choose(frame)
+      if (frame === points[3]) stop()
+      else live = requestAnimationFrame(tick)
+    }
+    live = requestAnimationFrame(tick)
+  }
+  get('contact').ontoggle = () => {
+    if (!get('contact').open) stop()
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stop()
+  })
+  switchRate(1)
+  seek(0)
+}
+contactPlayer()
+
+function revealLeg(button, direct) {
+  const top = button.getBoundingClientRect().top
+  const detail = get('tripIndex').getBoundingClientRect().top
+  const overflow = get('tripNumbers').getBoundingClientRect().bottom - window.innerHeight + 14
+  if (overflow > 0) window.scrollBy(0, Math.min(overflow, Math.max(0, (direct ? detail : top) - 14)))
+  if (direct) {
+    const focus = button.getBoundingClientRect().top >= 0 ? button : get('tripGo')
+    focus.focus({ preventScroll: true })
+  }
+}
+function showTrips() {
+  const longest = Math.max(...journeys.flatMap((j) => j.path.map((p) => p.minutes)))
+  const stats = ['生命', '疲劳', '石箭', '负重']
+  const jump = get('tripGo')
+  const select = (index, step, updateUrl = false) => {
+    const item = journeys[index].path[step]
+    const island = places[item.index]
+    if (updateUrl && location.protocol !== 'file:') {
+      history.replaceState(null, '', tripUrl(index, island.n))
+    }
+    const category = ['探路', '支线'].includes(island.sector) ? `${index ? '呼救' : '修船'}线　·　` : ''
+    get('tripIndex').textContent = `${category}海域 ${island.n}　·　${island.sector}`
+    get('tripName').textContent = island.name
+    const duration = document.createElement('span')
+    duration.textContent = `　·　${item.minutes} 分钟`
+    get('tripSpan').replaceChildren(item.at.join(' → '), duration)
+    get('tripNumbers').replaceChildren(
+      ...stats.map((label, i) => {
+        const entry = document.createElement('span'),
+          reading = document.createElement('b')
+        entry.textContent = label
+        reading.textContent = `${item.from[i]} → ${item.to[i]}`
+        entry.append(reading)
+        return entry
+      }),
+    )
+    jump.href = `#sea-${island.n}`
+    jump.onclick = (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      media = 1
+      tab = 'pack'
+      mark(document.querySelector('[data-t="pack"]').parentNode, document.querySelector('[data-t="pack"]'))
+      if (location.protocol !== 'file:') history.pushState(null, '', jump.hash)
+      show(item.index, false)
+      get('islands').scrollIntoView({ block: 'start' })
+      get('enlarge').focus({ preventScroll: true })
+    }
+  }
+  const mode = (index, step = 0, updateUrl = false) => {
+    mark('tripModes', get('tripModes').children[index])
+    const { seed, path, battles } = journeys[index]
+    get('sailSummary').textContent = `种子 ${seed}　·　${path.length} 座外岛　·　${battles} 次交战`
+    const bars = get('tripBars')
+    bars.replaceChildren(
+      ...path.map((p, i) => {
+        const button = document.createElement('button')
+        button.type = 'button'
+        const island = places[p.index]
+        button.setAttribute('aria-label', `海域 ${island.n} ${island.name}，${p.minutes} 游戏分钟`)
+        button.setAttribute('aria-pressed', String(i === step))
+        const extent = document.createElement('i'),
+          number = document.createElement('span')
+        extent.style.height = `${Math.max(2, Math.round((65 * p.minutes) / longest))}px`
+        number.textContent = island.n
+        button.append(String(p.minutes), extent, number)
+        button.onclick = () => {
+          mark(bars, button)
+          select(index, i, true)
+          revealLeg(button, false)
+        }
+        return button
+      }),
+    )
+    select(index, step, updateUrl)
+  }
+  choices('tripModes', ['修船离岛', '信标呼救'], (index) => mode(index, 0, true))
+  mode(0)
+  return mode
+}
+const setJourney = showTrips()
+readAnchor()
+window.addEventListener('hashchange', readAnchor)
+</script>
+</body>
+</html>
