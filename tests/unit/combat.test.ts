@@ -20,6 +20,51 @@ function run(g: Game, n: number) {
   for (let i = 0; i < n; i++) g.tick()
 }
 describe('实时战斗与暂停', () => {
+  it('猎弓起手时停止自动前进，未出手时不取消路线，手动输入仍可移动', () => {
+    const { g, w } = encounter()
+    g.act({ cmd: 'equip', id: 'bow' })
+    const goal = point(-10, 9.25)
+    expect(g.walkTo(goal).ok).toBe(true)
+    expect(g.path.length).toBeGreaterThan(0)
+    expect(g.act({ cmd: 'attack' }).ok).toBe(false)
+    expect(g.path.length).toBeGreaterThan(0)
+    w.player.bag.ammo = 2
+    const pos = point(w.player.x, w.player.z)
+    expect(g.act({ cmd: 'attack' }).ok).toBe(true)
+    expect(g.path).toHaveLength(0)
+    run(g, 8)
+    expect(dist(w.player, pos)).toBe(0)
+    g.direction = point(0, 1)
+    run(g, 7)
+    expect(dist(w.player, pos)).toBeGreaterThan(0.02)
+  })
+  it('洞口倒退半步不让刺水母回满血，修桥前不跨区开战，退回岸上可脱战', () => {
+    const w = makeWorld('survival', 472046)
+    w.lesson = 5
+    w.weather = 1
+    const p = w.player
+    Object.assign(p, { x: 11.63, z: 0.21 })
+    const g = new Game(w)
+    const e = w.enemies.find((e) => e.id === 'puff1')!
+    run(g, 50)
+    expect(e.intent).toBe('idle')
+    w.gates[1] = true
+    run(g, 50)
+    expect(e.intent).toBe('idle')
+    p.z = -0.03
+    g.tick()
+    expect(threat(w)).toBe(true)
+    e.hp = 23
+    p.z = 0.28
+    run(g, 20)
+    expect(threat(w)).toBe(true)
+    expect(e.hp).toBe(23)
+    p.z = 4.24
+    run(g, 300)
+    expect(threat(w)).toBe(false)
+    expect(e.hp).toBe(52)
+    expect(e.intent).toBe('idle')
+  })
   it('短拳打空，切矛在前摇结束后造成击退，不能连点绕开冷却', () => {
     const { w, g, e } = encounter()
     g.act({ cmd: 'attack', target: e })

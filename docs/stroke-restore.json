@@ -1,0 +1,216 @@
+{
+  "physicalDevice": false,
+  "engine": "Chromium",
+  "fault": "WEBGL_lose_context called before touchEnd",
+  "sample": "128 x 128 central area on CSS-scaled frames",
+  "browser": "161.0.8219.4",
+  "viewport": {
+    "width": 393,
+    "height": 681
+  },
+  "dpr": 2,
+  "seed": 842719,
+  "failures": [],
+  "events": [
+    {
+      "tool": "raise",
+      "requestedPoints": 17,
+      "notice": {
+        "left": 32.31407165527344,
+        "right": 32.31410217285156,
+        "centerError": 0.0000152587890625
+      },
+      "down": 1,
+      "move": 16,
+      "up": 0,
+      "cancel": 0,
+      "captured": true,
+      "restored": true
+    },
+    {
+      "tool": "paint",
+      "requestedPoints": 17,
+      "notice": {
+        "left": 32.31199645996094,
+        "right": 32.31202697753906,
+        "centerError": 0.0000152587890625
+      },
+      "down": 1,
+      "move": 16,
+      "up": 0,
+      "cancel": 0,
+      "captured": true,
+      "restored": true
+    }
+  ],
+  "saves": [
+    {
+      "label": "clear",
+      "world": 18,
+      "weather": 3,
+      "time": 1320,
+      "sea": 0,
+      "undo": 0,
+      "redo": 0,
+      "strokes": [],
+      "height": "a35759b0f584ac22bde10ea09bb2a781c025cec9a714397b2503afb1913aa8b8",
+      "paint": "664ca36f99fd4f8bf1c58c042b306af1d3b90eb75c88ad2bb7db6acef3c454ba"
+    },
+    {
+      "label": "raise-interrupted",
+      "world": 18,
+      "weather": 3,
+      "time": 1320,
+      "sea": 0,
+      "undo": 1,
+      "redo": 0,
+      "strokes": [
+        367
+      ],
+      "height": "0c0c818a64fdce53f21439cff43d692746bce7a29d7b45fafec6ecbe1fe029cd",
+      "paint": "664ca36f99fd4f8bf1c58c042b306af1d3b90eb75c88ad2bb7db6acef3c454ba"
+    },
+    {
+      "label": "raise-saved",
+      "world": 18,
+      "weather": 3,
+      "time": 1320,
+      "sea": 0,
+      "undo": 1,
+      "redo": 0,
+      "strokes": [
+        367
+      ],
+      "height": "0c0c818a64fdce53f21439cff43d692746bce7a29d7b45fafec6ecbe1fe029cd",
+      "paint": "664ca36f99fd4f8bf1c58c042b306af1d3b90eb75c88ad2bb7db6acef3c454ba"
+    },
+    {
+      "label": "raise-undone",
+      "world": 18,
+      "weather": 3,
+      "time": 1320,
+      "sea": 0,
+      "undo": 0,
+      "redo": 1,
+      "strokes": [],
+      "height": "a35759b0f584ac22bde10ea09bb2a781c025cec9a714397b2503afb1913aa8b8",
+      "paint": "664ca36f99fd4f8bf1c58c042b306af1d3b90eb75c88ad2bb7db6acef3c454ba"
+    },
+    {
+      "label": "raise-redone",
+      "world": 18,
+      "weather": 3,
+      "time": 1320,
+      "sea": 0,
+      "undo": 1,
+      "redo": 0,
+      "strokes": [
+        367
+      ],
+      "height": "0c0c818a64fdce53f21439cff43d692746bce7a29d7b45fafec6ecbe1fe029cd",
+      "paint": "664ca36f99fd4f8bf1c58c042b306af1d3b90eb75c88ad2bb7db6acef3c454ba"
+    },
+    {
+      "label": "paint-interrupted",
+      "world": 18,
+      "weather": 3,
+      "time": 1320,
+      "sea": 0,
+      "undo": 2,
+      "redo": 0,
+      "strokes": [
+        367,
+        335
+      ],
+      "height": "0c0c818a64fdce53f21439cff43d692746bce7a29d7b45fafec6ecbe1fe029cd",
+      "paint": "e40541426c7caa6656f9cb6e2afdcad1b6ff4b598a76275071c9790586ad4aa1"
+    },
+    {
+      "label": "paint-saved",
+      "world": 18,
+      "weather": 3,
+      "time": 1320,
+      "sea": 0,
+      "undo": 2,
+      "redo": 0,
+      "strokes": [
+        367,
+        335
+      ],
+      "height": "0c0c818a64fdce53f21439cff43d692746bce7a29d7b45fafec6ecbe1fe029cd",
+      "paint": "e40541426c7caa6656f9cb6e2afdcad1b6ff4b598a76275071c9790586ad4aa1"
+    },
+    {
+      "label": "paint-undone",
+      "world": 18,
+      "weather": 3,
+      "time": 1320,
+      "sea": 0,
+      "undo": 1,
+      "redo": 1,
+      "strokes": [
+        367
+      ],
+      "height": "0c0c818a64fdce53f21439cff43d692746bce7a29d7b45fafec6ecbe1fe029cd",
+      "paint": "664ca36f99fd4f8bf1c58c042b306af1d3b90eb75c88ad2bb7db6acef3c454ba"
+    },
+    {
+      "label": "paint-redone",
+      "world": 18,
+      "weather": 3,
+      "time": 1320,
+      "sea": 0,
+      "undo": 2,
+      "redo": 0,
+      "strokes": [
+        367,
+        335
+      ],
+      "height": "0c0c818a64fdce53f21439cff43d692746bce7a29d7b45fafec6ecbe1fe029cd",
+      "paint": "e40541426c7caa6656f9cb6e2afdcad1b6ff4b598a76275071c9790586ad4aa1"
+    }
+  ],
+  "frames": [
+    {
+      "label": "raise-held",
+      "size": 1033119,
+      "lost": false,
+      "dark": 0,
+      "mean": 56.25534205322258,
+      "stdev": 28.72407406333387
+    },
+    {
+      "label": "raise-paused",
+      "size": 732385
+    },
+    {
+      "label": "raise-recovered",
+      "size": 1029308,
+      "lost": false,
+      "dark": 0,
+      "mean": 57.06627711181642,
+      "stdev": 32.749975830882384
+    },
+    {
+      "label": "paint-held",
+      "size": 1036943,
+      "lost": false,
+      "dark": 0,
+      "mean": 53.36855467529255,
+      "stdev": 18.120958488423906
+    },
+    {
+      "label": "paint-paused",
+      "size": 744748
+    },
+    {
+      "label": "paint-recovered",
+      "size": 1023375,
+      "lost": false,
+      "dark": 0,
+      "mean": 57.01468400878907,
+      "stdev": 32.598161038004044
+    }
+  ],
+  "entry": "index-BTXskbo6.js"
+}

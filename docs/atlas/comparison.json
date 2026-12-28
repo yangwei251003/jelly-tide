@@ -12,115 +12,400 @@
       "id": "01",
       "name": "泊舟岛",
       "markers": 0,
-      "coastDisagreement": 0.03778
+      "coordinates": {
+        "paths": 3,
+        "vertices": 11,
+        "points": 6,
+        "dangers": 0,
+        "maxWorldError": 0
+      },
+      "samples": 14161,
+      "land": [
+        6513,
+        7422,
+        6617
+      ],
+      "coastDisagreement": 0.06843,
+      "chartVsTerrain": 0.06772,
+      "miniVsTerrain": 0.0178
     },
     {
       "id": "02",
       "name": "白沫浅湾",
       "markers": 3,
-      "coastDisagreement": 0.01624
+      "coordinates": {
+        "paths": 2,
+        "vertices": 10,
+        "points": 3,
+        "dangers": 1,
+        "maxWorldError": 0
+      },
+      "samples": 14161,
+      "land": [
+        4782,
+        5657,
+        4803
+      ],
+      "coastDisagreement": 0.06822,
+      "chartVsTerrain": 0.0656,
+      "miniVsTerrain": 0.01462
     },
     {
       "id": "03",
       "name": "芦汊三角洲",
       "markers": 3,
-      "coastDisagreement": 0.01744
+      "coordinates": {
+        "paths": 3,
+        "vertices": 15,
+        "points": 3,
+        "dangers": 2,
+        "maxWorldError": 0
+      },
+      "samples": 14161,
+      "land": [
+        5768,
+        6661,
+        5840
+      ],
+      "coastDisagreement": 0.06829,
+      "chartVsTerrain": 0.06645,
+      "miniVsTerrain": 0.01681
     },
     {
       "id": "04",
       "name": "伏松断垣",
       "markers": 4,
-      "coastDisagreement": 0.05183
+      "coordinates": {
+        "paths": 3,
+        "vertices": 14,
+        "points": 4,
+        "dangers": 2,
+        "maxWorldError": 0
+      },
+      "samples": 14161,
+      "land": [
+        6801,
+        7646,
+        6843
+      ],
+      "coastDisagreement": 0.06857,
+      "chartVsTerrain": 0.06532,
+      "miniVsTerrain": 0.0185
     },
     {
       "id": "05",
       "name": "残阳盐田",
       "markers": 4,
-      "coastDisagreement": 0.02352
+      "coordinates": {
+        "paths": 4,
+        "vertices": 20,
+        "points": 4,
+        "dangers": 3,
+        "maxWorldError": 0
+      },
+      "samples": 14161,
+      "land": [
+        6577,
+        7505,
+        6675
+      ],
+      "coastDisagreement": 0.07175,
+      "chartVsTerrain": 0.06864,
+      "miniVsTerrain": 0.02274
     },
     {
       "id": "06",
       "name": "双岬分水岭",
       "markers": 4,
-      "coastDisagreement": 0.02514
+      "coordinates": {
+        "paths": 4,
+        "vertices": 16,
+        "points": 4,
+        "dangers": 2,
+        "maxWorldError": 0
+      },
+      "samples": 14161,
+      "land": [
+        6607,
+        7502,
+        6632
+      ],
+      "coastDisagreement": 0.07175,
+      "chartVsTerrain": 0.06744,
+      "miniVsTerrain": 0.01928
     },
     {
       "id": "07",
       "name": "钉船墓场",
       "markers": 4,
-      "coastDisagreement": 0.02069
+      "coordinates": {
+        "paths": 5,
+        "vertices": 16,
+        "points": 4,
+        "dangers": 2,
+        "maxWorldError": 0
+      },
+      "samples": 14161,
+      "land": [
+        5851,
+        6735,
+        5898
+      ],
+      "coastDisagreement": 0.06956,
+      "chartVsTerrain": 0.06666,
+      "miniVsTerrain": 0.01758
     },
     {
       "id": "08",
       "name": "回鲨环礁",
       "markers": 4,
-      "coastDisagreement": 0.025
+      "coordinates": {
+        "paths": 4,
+        "vertices": 19,
+        "points": 4,
+        "dangers": 3,
+        "maxWorldError": 0
+      },
+      "samples": 14161,
+      "land": [
+        7034,
+        7944,
+        7126
+      ],
+      "coastDisagreement": 0.07062,
+      "chartVsTerrain": 0.06892,
+      "miniVsTerrain": 0.02217
     },
     {
       "id": "09",
       "name": "赤松炭谷",
       "markers": 4,
-      "coastDisagreement": 0.03227
+      "coordinates": {
+        "paths": 2,
+        "vertices": 13,
+        "points": 4,
+        "dangers": 3,
+        "maxWorldError": 0
+      },
+      "samples": 14161,
+      "land": [
+        6357,
+        7230,
+        6373
+      ],
+      "coastDisagreement": 0.06829,
+      "chartVsTerrain": 0.06518,
+      "miniVsTerrain": 0.01893
     },
     {
       "id": "10",
       "name": "逆浪风槽",
       "markers": 4,
-      "coastDisagreement": 0.03022
+      "coordinates": {
+        "paths": 7,
+        "vertices": 18,
+        "points": 4,
+        "dangers": 3,
+        "maxWorldError": 0
+      },
+      "samples": 14161,
+      "land": [
+        6790,
+        7681,
+        6859
+      ],
+      "coastDisagreement": 0.06779,
+      "chartVsTerrain": 0.06532,
+      "miniVsTerrain": 0.02069
     },
     {
       "id": "11",
       "name": "鲸骨海门",
       "markers": 4,
-      "coastDisagreement": 0.01956
+      "coordinates": {
+        "paths": 3,
+        "vertices": 17,
+        "points": 4,
+        "dangers": 3,
+        "maxWorldError": 0
+      },
+      "samples": 14161,
+      "land": [
+        7174,
+        7997,
+        7191
+      ],
+      "coastDisagreement": 0.06652,
+      "chartVsTerrain": 0.06151,
+      "miniVsTerrain": 0.01801
     },
     {
       "id": "12",
       "name": "石耳采坑",
       "markers": 4,
-      "coastDisagreement": 0.03227
+      "coordinates": {
+        "paths": 1,
+        "vertices": 12,
+        "points": 4,
+        "dangers": 3,
+        "maxWorldError": 0
+      },
+      "samples": 14161,
+      "land": [
+        7590,
+        8458,
+        7630
+      ],
+      "coastDisagreement": 0.06836,
+      "chartVsTerrain": 0.06511,
+      "miniVsTerrain": 0.01907
     },
     {
       "id": "13",
       "name": "折光石林",
       "markers": 4,
-      "coastDisagreement": 0.02987
+      "coordinates": {
+        "paths": 3,
+        "vertices": 18,
+        "points": 4,
+        "dangers": 3,
+        "maxWorldError": 0
+      },
+      "samples": 14161,
+      "land": [
+        7258,
+        8096,
+        7262
+      ],
+      "coastDisagreement": 0.06836,
+      "chartVsTerrain": 0.06214,
+      "miniVsTerrain": 0.01737
     },
     {
       "id": "14",
       "name": "雪线驿道",
       "markers": 4,
-      "coastDisagreement": 0.02436
+      "coordinates": {
+        "paths": 1,
+        "vertices": 12,
+        "points": 4,
+        "dangers": 3,
+        "maxWorldError": 0
+      },
+      "samples": 14161,
+      "land": [
+        7431,
+        8297,
+        7510
+      ],
+      "coastDisagreement": 0.07055,
+      "chartVsTerrain": 0.06581,
+      "miniVsTerrain": 0.02634
     },
     {
       "id": "15",
       "name": "黑沙缆场",
       "markers": 4,
-      "coastDisagreement": 0.03411
+      "coordinates": {
+        "paths": 4,
+        "vertices": 18,
+        "points": 4,
+        "dangers": 3,
+        "maxWorldError": 0
+      },
+      "samples": 14161,
+      "land": [
+        7000,
+        7869,
+        7043
+      ],
+      "coastDisagreement": 0.06751,
+      "chartVsTerrain": 0.06433,
+      "miniVsTerrain": 0.019
     },
     {
       "id": "16",
       "name": "静默天台",
       "markers": 4,
-      "coastDisagreement": 0.0209
+      "coordinates": {
+        "paths": 3,
+        "vertices": 17,
+        "points": 4,
+        "dangers": 3,
+        "maxWorldError": 0
+      },
+      "samples": 14161,
+      "land": [
+        7907,
+        8739,
+        7945
+      ],
+      "coastDisagreement": 0.0661,
+      "chartVsTerrain": 0.06327,
+      "miniVsTerrain": 0.01652
     },
     {
       "id": "17",
       "name": "潮间药圃",
       "markers": 3,
-      "coastDisagreement": 0.01928
+      "coordinates": {
+        "paths": 3,
+        "vertices": 15,
+        "points": 3,
+        "dangers": 2,
+        "maxWorldError": 0
+      },
+      "samples": 14161,
+      "land": [
+        6356,
+        7213,
+        6403
+      ],
+      "coastDisagreement": 0.06638,
+      "chartVsTerrain": 0.06391,
+      "miniVsTerrain": 0.01532
     },
     {
       "id": "18",
       "name": "落星灯船",
       "markers": 4,
-      "coastDisagreement": 0.02147
+      "coordinates": {
+        "paths": 3,
+        "vertices": 18,
+        "points": 4,
+        "dangers": 3,
+        "maxWorldError": 0
+      },
+      "samples": 14161,
+      "land": [
+        7013,
+        7854,
+        7039
+      ],
+      "coastDisagreement": 0.06603,
+      "chartVsTerrain": 0.06334,
+      "miniVsTerrain": 0.01624
     },
     {
       "id": "19",
       "name": "旧气象所",
       "markers": 4,
-      "coastDisagreement": 0.04647
+      "coordinates": {
+        "paths": 2,
+        "vertices": 15,
+        "points": 4,
+        "dangers": 3,
+        "maxWorldError": 0
+      },
+      "samples": 14161,
+      "land": [
+        6806,
+        7640,
+        6856
+      ],
+      "coastDisagreement": 0.0685,
+      "chartVsTerrain": 0.06483,
+      "miniVsTerrain": 0.01822
     }
   ]
 }

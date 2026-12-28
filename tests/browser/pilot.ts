@@ -51,7 +51,12 @@ export class Pilot {
     await this.page.locator('[data-field=seed]').fill(String(seed))
     await this.click('create')
     await this.page.waitForFunction((desired) => window.tide.state().mode === desired, mode)
+    await this.land()
     await this.frames(4)
+  }
+  async land() {
+    if (await this.page.locator('#ui[data-lens="intro"]').count()) await this.click('land')
+    await this.page.waitForFunction(() => !window.tide.expedition().lens)
   }
   async state() {
     return this.page.evaluate(() => window.tide.state())
@@ -129,13 +134,42 @@ export class Pilot {
     const problems = await this.page.evaluate(() => {
       const bad: string[] = []
       const targets = document.querySelectorAll<HTMLElement>(
-        '.panel,.scroll,.edit-tools,.top-world,.belt,.editor-panel,.builder,.photo-ui,.top-stats,.start-wrap',
+        '.panel,.scroll,.edit-tools,.top-world,.belt,.editor-panel,.builder,.photo-ui,.top-stats,.top-stats>div,.start-wrap',
       )
       for (const el of targets) {
         if (el.closest('[inert]') || el.offsetWidth === 0) continue
         const r = el.getBoundingClientRect()
+        // In landscape the warning is anchored to the vitals but drawn beside
+        // them. Check its own viewport bounds, text and hit area separately.
+        const note = el.querySelector<HTMLElement>(':scope > #weather-note')
+        const beside = note?.offsetWidth && getComputedStyle(note).position === 'absolute'
+        if (beside) {
+          const button = note.querySelector('button')
+          if (!button || note.getBoundingClientRect().left < r.right - 1) bad.push('weather position')
+          if (button) {
+            const b = button.getBoundingClientRect()
+            if (!button.contains(document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2)))
+              bad.push('weather hit')
+            const range = document.createRange()
+            range.selectNodeContents(button.querySelector('span') ?? button)
+            for (const line of range.getClientRects()) {
+              if (
+                line.left < b.left - 1 ||
+                line.right > b.right + 1 ||
+                line.top < b.top - 1 ||
+                line.bottom > b.bottom + 1
+              )
+                bad.push('weather text')
+            }
+          }
+          for (const cell of el.querySelectorAll<HTMLElement>(':scope > div:not(#weather-note)')) {
+            if (!cell.offsetWidth) continue
+            const c = cell.getBoundingClientRect()
+            if (c.left < r.left - 1 || c.right > r.right + 1) bad.push(`vitals column ${cell.id}`)
+          }
+        }
         if (
-          el.clientWidth + 3 < el.scrollWidth ||
+          (!beside && el.clientWidth + 3 < el.scrollWidth) ||
           r.x < -1 ||
           r.right > innerWidth + 2 ||
           r.top < -2 ||

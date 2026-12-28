@@ -1,16 +1,18 @@
 # 从冬日营地到群岛远航
 
+> 旧版归档。下文的测试数据和图片固定在 2.0.0，在线游戏与手册随正式版更新。查看 [3.0 变化](v3-notes.md)和[新版测试](testing-v3.md)。
+
 调研截至 2026-12-26。改版基线为[果冻屿 v1.0.0](https://github.com/yangwei251003/jelly-tide/tree/v1.0.0)。以下将平台信息、玩家经历与本作的原创取舍分开记录。
 
 ## 先看改了什么
 
 |原版程序运行画面|改版后程序运行画面|
 |---|---|
-|![原版初醒](before/02-camp.png)|![帐篷与营火](screenshots/02-camp.png)|
-|![原版制作](before/04-recipes.png)|![工具、装备和食物](screenshots/04-recipes.png)|
-|![原版单岛](before/08-editor.png)|![泊舟岛地貌与塑形工具](screenshots/08-editor.png)|
+|![原版初醒](https://raw.githubusercontent.com/yangwei251003/jelly-tide/v2.0.0/docs/before/02-camp.png)|![帐篷与营火](https://raw.githubusercontent.com/yangwei251003/jelly-tide/v2.0.0/docs/screenshots/02-camp.png)|
+|![原版制作](https://raw.githubusercontent.com/yangwei251003/jelly-tide/v2.0.0/docs/before/04-recipes.png)|![工具、装备和食物](https://raw.githubusercontent.com/yangwei251003/jelly-tide/v2.0.0/docs/screenshots/04-recipes.png)|
+|![原版单岛](https://raw.githubusercontent.com/yangwei251003/jelly-tide/v2.0.0/docs/before/08-editor.png)|![泊舟岛地貌与塑形工具](https://raw.githubusercontent.com/yangwei251003/jelly-tide/v2.0.0/docs/screenshots/08-editor.png)|
 
-原图取自[首版发布提交](https://github.com/yangwei251003/jelly-tide/tree/d98eaf19dc958f524fc80437c1f64c369dd5236e/docs/screenshots)。右栏是相同功能在新版网页上的效果。[美术概念图](reference/README.md)单列展示。可停靠地图由 1 张增至 19 张，新增的 18 张即为 18 个独立外岛关卡。原岛六片步行区域和三处修路关隘继续保留。[全部海域和任务](content.md)及[各岛实景、大地图与小地图](atlas/README.md)可逐岛对照。
+原图取自[首版发布提交](https://github.com/yangwei251003/jelly-tide/tree/d98eaf19dc958f524fc80437c1f64c369dd5236e/docs/screenshots)。右栏是相同功能在新版网页上的效果。[美术概念图](https://github.com/yangwei251003/jelly-tide/blob/v2.0.0/docs/reference/README.md)单列展示。可停靠地图由 1 张增至 19 张，新增的 18 张即为 18 个独立外岛关卡。原岛六片步行区域和三处修路关隘继续保留。[全部海域和任务](https://github.com/yangwei251003/jelly-tide/blob/v2.0.0/docs/content.md)及[各岛实景、大地图与小地图](https://github.com/yangwei251003/jelly-tide/blob/v2.0.0/docs/atlas/README.md)可逐岛对照。
 
 ## 究竟是哪一版
 
@@ -43,7 +45,7 @@
 
 ## 海水与胶质
 
-抽看[光照与海岛](https://www.bilibili.com/video/BV1TjywzjERS/) 00:02、00:21、00:45、01:11 的水边明暗和[软体](https://www.bilibili.com/video/BV1v3CVzsE2Y/) 00:03、00:05、00:09、00:15 的形变及高光。自然参照包括 [NASA 浅滩与海槽](https://science.nasa.gov/earth/earth-observatory/little-bahama-bank-89060/)、[美国国家公园潮间带](https://www.nps.gov/olym/learn/nature/tidal-life.htm)与[海月水母](https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/moon-jelly)。海水颜色同时受深度、底质、悬浮物和天光影响。本作把浅水透底、深水吸收、掠射反光拆开调节，让玩家一眼读出海床起伏。[原创概念图及生成提示](reference/README.md)记录了取景和用色。
+抽看[光照与海岛](https://www.bilibili.com/video/BV1TjywzjERS/) 00:02、00:21、00:45、01:11 的水边明暗和[软体](https://www.bilibili.com/video/BV1v3CVzsE2Y/) 00:03、00:05、00:09、00:15 的形变及高光。自然参照包括 [NASA 浅滩与海槽](https://science.nasa.gov/earth/earth-observatory/little-bahama-bank-89060/)、[美国国家公园潮间带](https://www.nps.gov/olym/learn/nature/tidal-life.htm)与[海月水母](https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/moon-jelly)。海水颜色同时受深度、底质、悬浮物和天光影响。本作把浅水透底、深水吸收、掠射反光拆开调节，让玩家一眼读出海床起伏。[原创概念图及生成提示](https://github.com/yangwei251003/jelly-tide/blob/v2.0.0/docs/reference/README.md)记录了取景和用色。
 
 ## 实现参考与许可
 
@@ -51,4 +53,4 @@
 
 * [PlanetDialog](https://github.com/Anuken/Mindustry/blob/26b66f9bdbd3a77b32f10f3cb350a9a737d5f012/core/src/mindustry/ui/dialogs/PlanetDialog.java) 在选择时判定资格，再向控制层提交区域。本作要求创造和生存的资格判定相互独立。
 * [Control](https://github.com/Anuken/Mindustry/blob/26b66f9bdbd3a77b32f10f3cb350a9a737d5f012/core/src/mindustry/core/Control.java) 的 playSector 先收好当前进度再加载旧区或生成新区。另查 [Saves](https://github.com/Anuken/Mindustry/blob/26b66f9bdbd3a77b32f10f3cb350a9a737d5f012/core/src/mindustry/game/Saves.java) 与 [Sector](https://github.com/Anuken/Mindustry/blob/26b66f9bdbd3a77b32f10f3cb350a9a737d5f012/core/src/mindustry/type/Sector.java) 对局部状态的保存。果冻屿将角色行囊与各岛地表分开管理。
-* [ApplicationTests](https://github.com/Anuken/Mindustry/blob/26b66f9bdbd3a77b32f10f3cb350a9a737d5f012/tests/src/test/java/ApplicationTests.java) 的 testSectorValidity 与存取用例启发逐岛检查出生点、路线与重入。沿用[制作与地形编辑的走查](research.md)。上述项目代码及素材权利独立，Mindustry 代码为 GPLv3，本作只借鉴设计方法。无代码、地图、文案、美术或音频移植。
+* [ApplicationTests](https://github.com/Anuken/Mindustry/blob/26b66f9bdbd3a77b32f10f3cb350a9a737d5f012/tests/src/test/java/ApplicationTests.java) 的 testSectorValidity 与存取用例启发逐岛检查出生点、路线与重入。沿用[制作与地形编辑的走查](https://github.com/yangwei251003/jelly-tide/blob/v2.0.0/docs/research.md)。上述项目代码及素材权利独立，Mindustry 代码为 GPLv3，本作只借鉴设计方法。无代码、地图、文案、美术或音频移植。

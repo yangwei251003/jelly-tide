@@ -1,0 +1,286 @@
+{
+  "url": "http://127.0.0.1:4320/",
+  "physicalDevice": false,
+  "browser": "161.0.8219.4",
+  "network": {
+    "offline": false,
+    "latency": 150,
+    "downloadThroughput": 90000,
+    "uploadThroughput": 93750
+  },
+  "viewport": [
+    390,
+    844
+  ],
+  "issues": [],
+  "events": [
+    {
+      "event": "loader",
+      "ms": 345
+    },
+    {
+      "event": "buttons",
+      "ms": 11614
+    },
+    {
+      "event": "terrainDownloaded",
+      "ms": 13526
+    },
+    {
+      "event": "camp",
+      "ms": 21536
+    },
+    {
+      "event": "beforeWorkshop",
+      "ms": 22724
+    },
+    {
+      "event": "workshop",
+      "ms": 23437
+    },
+    {
+      "event": "previewReady",
+      "ms": 24319
+    },
+    {
+      "event": "inventoryReady",
+      "ms": 34799
+    }
+  ],
+  "initial": {
+    "picture": "axe",
+    "format": "inline",
+    "pixels": [
+      278,
+      274
+    ],
+    "sizeCSS": [
+      26,
+      26
+    ]
+  },
+  "full": {
+    "picture": "axe",
+    "format": "file",
+    "pixels": [
+      1261,
+      1247
+    ],
+    "sizeCSS": [
+      26,
+      26
+    ]
+  },
+  "requests": [
+    {
+      "file": "/",
+      "start": 0,
+      "end": 252,
+      "bytes": 806,
+      "raw": 1142
+    },
+    {
+      "file": "/assets/index-BTXskbo6.js",
+      "start": 323,
+      "end": 4652,
+      "bytes": 217275,
+      "raw": 496449
+    },
+    {
+      "file": "/assets/index-B096GLvz.css",
+      "start": 325,
+      "end": 3920,
+      "bytes": 152536,
+      "raw": 282184
+    },
+    {
+      "file": "/mark.svg",
+      "start": 326,
+      "end": 551,
+      "bytes": 572,
+      "raw": 572
+    },
+    {
+      "file": "/assets/archipelago-Dv9NWJyE.js",
+      "start": 4694,
+      "end": 5781,
+      "bytes": 28000,
+      "raw": 56918
+    },
+    {
+      "file": "/assets/three-renderer-D5c7cvbF.js",
+      "start": 4694,
+      "end": 6844,
+      "bytes": 85965,
+      "raw": 361002
+    },
+    {
+      "file": "/assets/three-core-NATRwppB.js",
+      "start": 4694,
+      "end": 6580,
+      "bytes": 61690,
+      "raw": 228793
+    },
+    {
+      "file": "/assets/terrain-rsLrC4u8.webp",
+      "start": 7426,
+      "end": 13380,
+      "bytes": 508516,
+      "raw": 508516
+    },
+    {
+      "file": "/assets/vellum-2G4bhVf1.webp",
+      "start": 16216,
+      "end": 18337,
+      "bytes": 88318,
+      "raw": 88318
+    },
+    {
+      "file": "/assets/bay-BE8T09EK.webp",
+      "start": 16233,
+      "end": 23650,
+      "bytes": 408326,
+      "raw": 408326
+    },
+    {
+      "file": "/assets/inventory-DIKmUzxb.webp",
+      "start": 20284,
+      "end": 34459,
+      "bytes": 388018,
+      "raw": 388018
+    },
+    {
+      "file": "/assets/satchel-GyLpePhs.webp",
+      "start": 22991,
+      "end": 32852,
+      "bytes": 217514,
+      "raw": 217514
+    }
+  ],
+  "blocked": {
+    "faults": [
+      "/assets/inventory-DIKmUzxb.webp",
+      "/assets/galley-BOkyIlXG.webp",
+      "/assets/forage-CbyrobDz.webp",
+      "/assets/models-CDHcT08X.webp"
+    ],
+    "failed": [
+      [
+        "/assets/inventory-DIKmUzxb.webp",
+        "net::ERR_FAILED"
+      ],
+      [
+        "/assets/galley-BOkyIlXG.webp",
+        "net::ERR_FAILED"
+      ],
+      [
+        "/assets/forage-CbyrobDz.webp",
+        "net::ERR_FAILED"
+      ],
+      [
+        "/assets/models-CDHcT08X.webp",
+        "net::ERR_FAILED"
+      ]
+    ],
+    "issues": [],
+    "inventory": {
+      "picture": "axe",
+      "format": "inline",
+      "pixels": [
+        278,
+        274
+      ],
+      "sizeCSS": [
+        26,
+        26
+      ]
+    },
+    "forage": {
+      "picture": "buoybelt",
+      "format": "inline",
+      "pixels": [
+        300,
+        300
+      ],
+      "sizeCSS": [
+        43,
+        43
+      ]
+    },
+    "galley": {
+      "picture": "clamSoup",
+      "format": "inline",
+      "pixels": [
+        250,
+        250
+      ],
+      "sizeCSS": [
+        43,
+        43
+      ]
+    },
+    "models": {
+      "picture": "model-bed",
+      "format": "inline",
+      "pixels": [
+        384,
+        672
+      ],
+      "sizeCSS": [
+        54,
+        54
+      ]
+    },
+    "afterReconnect": {
+      "models": {
+        "picture": "model-bed",
+        "format": "file",
+        "pixels": [
+          1536,
+          2688
+        ],
+        "sizeCSS": [
+          54,
+          54
+        ]
+      },
+      "inventory": {
+        "picture": "axe",
+        "format": "file",
+        "pixels": [
+          1261,
+          1247
+        ],
+        "sizeCSS": [
+          26,
+          26
+        ]
+      },
+      "forage": {
+        "picture": "buoybelt",
+        "format": "file",
+        "pixels": [
+          1254,
+          1254
+        ],
+        "sizeCSS": [
+          43,
+          43
+        ]
+      },
+      "galley": {
+        "picture": "clamSoup",
+        "format": "file",
+        "pixels": [
+          1254,
+          1254
+        ],
+        "sizeCSS": [
+          43,
+          43
+        ]
+      },
+      "elapsedMs": 37860
+    }
+  }
+}

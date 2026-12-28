@@ -1,0 +1,72 @@
+[
+  {
+    "kind": "dev",
+    "vite": "8.4.6",
+    "browser": "161.0.8219.4",
+    "client": true,
+    "wsCount": 2,
+    "navigation": [
+      "/",
+      "/"
+    ],
+    "lost": 1,
+    "failures": [],
+    "entry": "/src/main.ts",
+    "readers": true,
+    "before": "75d3763d9a747ecd296a49a74966800439d06a9d60ad3d2e4423562681f5d8fa",
+    "after": {
+      "type": "reload",
+      "title": true,
+      "pause": false
+    },
+    "afterConnection": "75d3763d9a747ecd296a49a74966800439d06a9d60ad3d2e4423562681f5d8fa",
+    "gear": "石刃斧 · 26",
+    "afterContinue": "75d3763d9a747ecd296a49a74966800439d06a9d60ad3d2e4423562681f5d8fa"
+  },
+  {
+    "kind": "lab",
+    "vite": "8.4.6",
+    "browser": "161.0.8219.4",
+    "client": false,
+    "wsCount": 0,
+    "navigation": [
+      "/"
+    ],
+    "lost": 0,
+    "failures": [],
+    "entry": "./assets/index-NG4bQwqC.js",
+    "readers": true,
+    "before": "75d3763d9a747ecd296a49a74966800439d06a9d60ad3d2e4423562681f5d8fa",
+    "after": {
+      "type": "navigate",
+      "title": false,
+      "pause": true
+    },
+    "afterConnection": "75d3763d9a747ecd296a49a74966800439d06a9d60ad3d2e4423562681f5d8fa",
+    "gear": "石刃斧 · 26",
+    "afterContinue": "75d3763d9a747ecd296a49a74966800439d06a9d60ad3d2e4423562681f5d8fa"
+  },
+  {
+    "kind": "release",
+    "vite": "8.4.6",
+    "browser": "161.0.8219.4",
+    "client": false,
+    "wsCount": 0,
+    "navigation": [
+      "/"
+    ],
+    "lost": 0,
+    "failures": [],
+    "entry": "./assets/index-BTXskbo6.js",
+    "readers": false,
+    "before": "75d3763d9a747ecd296a49a74966800439d06a9d60ad3d2e4423562681f5d8fa",
+    "after": {
+      "type": "navigate",
+      "title": false,
+      "pause": true
+    },
+    "afterConnection": "75d3763d9a747ecd296a49a74966800439d06a9d60ad3d2e4423562681f5d8fa",
+    "gear": "石刃斧 · 26",
+    "afterContinue": "75d3763d9a747ecd296a49a74966800439d06a9d60ad3d2e4423562681f5d8fa"
+  }
+]

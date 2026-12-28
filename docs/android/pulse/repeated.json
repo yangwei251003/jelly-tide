@@ -1,0 +1,133 @@
+[
+  {
+    "build": 19,
+    "app": "io.jellytide.pressreview",
+    "day": "2026-12-27",
+    "physicalDevice": false,
+    "operation": "Four consecutive cycles of closing and reopening the inventory. Other graphics tests on the host.",
+    "recent": [
+      {
+        "created": "19:57:40.617",
+        "started": "19:57:40.621",
+        "ended": "19:57:40.636",
+        "elapsedMs": 19,
+        "status": "finished",
+        "patternMs": 12
+      },
+      {
+        "created": "19:57:40.964",
+        "started": "19:57:40.965",
+        "ended": "19:57:40.975",
+        "elapsedMs": 11,
+        "status": "finished",
+        "patternMs": 8
+      },
+      {
+        "created": "19:57:44.470",
+        "started": "19:57:44.471",
+        "ended": "19:57:44.485",
+        "elapsedMs": 15,
+        "status": "finished",
+        "patternMs": 12
+      },
+      {
+        "created": "19:57:44.768",
+        "started": "19:57:44.769",
+        "ended": "19:57:44.791",
+        "elapsedMs": 23,
+        "status": "finished",
+        "patternMs": 8
+      },
+      {
+        "created": "19:57:48.688",
+        "started": "19:57:48.691",
+        "ended": "19:57:48.706",
+        "elapsedMs": 19,
+        "status": "finished",
+        "patternMs": 12
+      },
+      {
+        "created": "19:57:48.941",
+        "started": "19:57:48.943",
+        "ended": "19:57:48.957",
+        "elapsedMs": 17,
+        "status": "finished",
+        "patternMs": 8
+      },
+      {
+        "created": "19:57:52.773",
+        "started": "19:57:52.774",
+        "ended": "19:57:52.792",
+        "elapsedMs": 19,
+        "status": "finished",
+        "patternMs": 12
+      },
+      {
+        "created": "19:57:53.063",
+        "started": "19:57:53.064",
+        "ended": "19:57:53.073",
+        "elapsedMs": 10,
+        "status": "finished",
+        "patternMs": 8
+      }
+    ]
+  },
+  {
+    "build": 20,
+    "app": "io.jellytide.echogate",
+    "day": "2026-12-27",
+    "physicalDevice": false,
+    "operation": "Four consecutive cycles of closing and reopening the inventory. Other graphics tests on the host.",
+    "recent": [
+      {
+        "created": "20:03:01.693",
+        "started": "20:03:01.694",
+        "ended": "20:03:01.707",
+        "elapsedMs": 14,
+        "status": "cancelled_by_user",
+        "patternMs": 12
+      },
+      {
+        "created": "20:03:05.430",
+        "started": "20:03:05.430",
+        "ended": "20:03:05.442",
+        "elapsedMs": 12,
+        "status": "cancelled_by_user",
+        "patternMs": 12
+      },
+      {
+        "created": "20:03:05.446",
+        "started": "20:03:05.446",
+        "ended": "20:03:05.456",
+        "elapsedMs": 10,
+        "status": "finished",
+        "patternMs": 8
+      },
+      {
+        "created": "20:03:09.240",
+        "started": "20:03:09.240",
+        "ended": "20:03:09.240",
+        "elapsedMs": 0,
+        "status": "cancelled_by_user",
+        "patternMs": 12
+      },
+      {
+        "created": "20:03:13.222",
+        "started": "20:03:13.222",
+        "ended": "20:03:13.223",
+        "elapsedMs": 1,
+        "status": "cancelled_by_user",
+        "patternMs": 12
+      }
+    ],
+    "frameContext": [
+      "Total frames rendered: 3428",
+      "Janky frames: 2411 (70.33%)",
+      "Janky frames (legacy): 3407 (99.39%)",
+      "50th percentile: 61ms",
+      "90th percentile: 93ms",
+      "95th percentile: 109ms",
+      "99th percentile: 200ms"
+    ]
+  }
+]

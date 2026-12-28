@@ -1,0 +1,104 @@
+#ui[data-lens] :is(#base, #tags, #hover, #flashes) {
+  visibility: hidden;
+  pointer-events: none;
+}
+.map-sight,
+.survey-actions > div {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+}
+.map-sight .btn {
+  white-space: nowrap;
+}
+.survey-actions,
+.survey-heading {
+  position: absolute;
+  left: 50%;
+  width: min(100% - 22px, 600px);
+  transform: translateX(-50%);
+  text-align: center;
+  color: #f8ebcc;
+  text-shadow:
+    0 2px 5px #142321,
+    0 0 8px #021b1c;
+}
+.survey-heading {
+  top: max(var(--top), 5vh);
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+.survey-heading small {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.19em;
+  padding-left: 0.19em;
+  color: #eed09d;
+}
+.survey-heading strong {
+  font:
+    700 clamp(1.4rem, 3.86vh, 2.16rem) / 1.3 "STKaiti",
+    "KaiTi",
+    "Songti SC",
+    serif;
+  letter-spacing: 0.19em;
+  padding-left: 0.19em;
+}
+.survey-heading::after {
+  content: "";
+  width: 186px;
+  height: 12px;
+  background: url("../art/rule.svg") no-repeat center / contain;
+}
+.survey-actions {
+  bottom: max(var(--bottom), 5vh);
+}
+.survey-actions p {
+  font-size: 0.79rem;
+  letter-spacing: 0.053em;
+  font-weight: 650;
+  margin: 0 0 11px;
+}
+.survey-actions .btn {
+  min-height: 44px;
+  min-width: 108px;
+  text-shadow: none;
+}
+.survey-actions .btn:not(.primary),
+.map-sight .btn:not(.primary) {
+  background: linear-gradient(#354e4a, #162c2e);
+  color: #f6e1bb;
+  border: 1px solid #997a4d;
+}
+@media (max-height: 510px) and (min-aspect-ratio: 13 / 10) {
+  .survey-heading {
+    left: var(--left);
+    top: var(--top);
+    transform: none;
+    width: auto;
+  }
+  .survey-heading::after {
+    width: 114px;
+  }
+  .survey-actions {
+    width: auto;
+    bottom: var(--bottom);
+    right: var(--right);
+    left: auto;
+    transform: none;
+  }
+  .survey-actions p {
+    display: none;
+  }
+}
+@media (max-width: 402px) {
+  .map-sight .btn {
+    padding-inline: 9px;
+    gap: 4px;
+  }
+  .map-sight .btn:first-child svg {
+    display: none;
+  }
+}

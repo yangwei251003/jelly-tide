@@ -15,7 +15,9 @@ const out = '.local/transfer'
 await mkdir(out, { recursive: true })
 function validate(data) {
   assert.equal(data.mode, 'creative')
-  assert.equal(data.saveVersion, 3)
+  assert.equal(data.saveVersion, 4)
+  assert.equal(data.passage.level, 1)
+  assert.deepEqual(data.passage.oldShores, [])
   assert.equal(data.seed, 842719)
   assert.equal(data.atlas.current, 18)
   assert.deepEqual(data.atlas.visited, [18])
@@ -33,6 +35,7 @@ function match(data, expected) {
   assert.deepEqual(data.atlas.steps, expected.atlas.steps)
   assert.equal(data.editor.time, expected.editor.time)
   assert.equal(data.weather, expected.weather)
+  assert.deepEqual(data.passage, expected.passage)
 }
 async function run(phase, source) {
   const mobile = phase !== 2

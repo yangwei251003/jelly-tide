@@ -1,0 +1,616 @@
+{
+  "physicalDevice": false,
+  "viewport": [
+    1920,
+    1080
+  ],
+  "method": "Isolated test copies. All use the high setting. Reduced sample lengths 144/198/198, 55 frame warm-up. Visual comparison uses reduced motion at controlled virtual times; small differences in the initial clock are possible. Only base shipped. Other variants are diagnostic.",
+  "trials": [
+    {
+      "name": "base",
+      "run": "d",
+      "index": 1,
+      "quality": "high",
+      "start": "2026-12-28T11:45:10.505Z",
+      "samples": [
+        {
+          "scene": "title",
+          "frames": 144,
+          "buffer": [
+            1920,
+            1080
+          ],
+          "fps": 22.92,
+          "median": 49.9,
+          "p95": 83.3,
+          "over50ms": 45,
+          "hostBusyPercent": 100
+        },
+        {
+          "scene": "camp",
+          "frames": 198,
+          "buffer": [
+            1920,
+            1080
+          ],
+          "fps": 24.1,
+          "median": 49.9,
+          "p95": 66.7,
+          "over50ms": 43,
+          "hostBusyPercent": 100
+        },
+        {
+          "scene": "orbit",
+          "frames": 198,
+          "buffer": [
+            1920,
+            1080
+          ],
+          "fps": 23.81,
+          "median": 49.9,
+          "p95": 83.3,
+          "over50ms": 42,
+          "hostBusyPercent": 100
+        }
+      ],
+      "build": "index-BTXskbo6.js",
+      "api": false,
+      "msaa": 4,
+      "antialias": true,
+      "renderer": "ANGLE (AMD, AMD Radeon (TM) Graphics (0x000015E7) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "base",
+      "run": "e",
+      "index": 1,
+      "quality": "high",
+      "start": "2026-12-28T11:46:28.667Z",
+      "samples": [
+        {
+          "scene": "title",
+          "frames": 144,
+          "buffer": [
+            1920,
+            1080
+          ],
+          "fps": 24.07,
+          "median": 33.4,
+          "p95": 66.7,
+          "over50ms": 37,
+          "hostBusyPercent": 94.3
+        },
+        {
+          "scene": "camp",
+          "frames": 198,
+          "buffer": [
+            1920,
+            1080
+          ],
+          "fps": 24.7,
+          "median": 33.4,
+          "p95": 66.7,
+          "over50ms": 46,
+          "hostBusyPercent": 94.4
+        },
+        {
+          "scene": "orbit",
+          "frames": 198,
+          "buffer": [
+            1920,
+            1080
+          ],
+          "fps": 23.76,
+          "median": 50,
+          "p95": 66.7,
+          "over50ms": 44,
+          "hostBusyPercent": 94.6
+        }
+      ],
+      "build": "index-BTXskbo6.js",
+      "api": false,
+      "msaa": 4,
+      "antialias": true,
+      "renderer": "ANGLE (AMD, AMD Radeon (TM) Graphics (0x000015E7) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "flat",
+      "run": "d",
+      "index": 1,
+      "quality": "high",
+      "start": "2026-12-28T11:44:08.920Z",
+      "samples": [
+        {
+          "scene": "title",
+          "frames": 144,
+          "buffer": [
+            1920,
+            1080
+          ],
+          "fps": 24.69,
+          "median": 33.4,
+          "p95": 66.7,
+          "over50ms": 39,
+          "hostBusyPercent": 99.9
+        },
+        {
+          "scene": "camp",
+          "frames": 198,
+          "buffer": [
+            1920,
+            1080
+          ],
+          "fps": 28.09,
+          "median": 33.4,
+          "p95": 50.1,
+          "over50ms": 14,
+          "hostBusyPercent": 99.9
+        },
+        {
+          "scene": "orbit",
+          "frames": 198,
+          "buffer": [
+            1920,
+            1080
+          ],
+          "fps": 27.89,
+          "median": 33.3,
+          "p95": 66.6,
+          "over50ms": 25,
+          "hostBusyPercent": 100
+        }
+      ],
+      "build": "index-Bvfas5_d.js",
+      "api": false,
+      "msaa": 0,
+      "antialias": false,
+      "renderer": "ANGLE (AMD, AMD Radeon (TM) Graphics (0x000015E7) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "flat",
+      "run": "e",
+      "index": 1,
+      "quality": "high",
+      "start": "2026-12-28T11:47:21.305Z",
+      "samples": [
+        {
+          "scene": "title",
+          "frames": 144,
+          "buffer": [
+            1920,
+            1080
+          ],
+          "fps": 26.83,
+          "median": 33.3,
+          "p95": 66.7,
+          "over50ms": 23,
+          "hostBusyPercent": 98.1
+        },
+        {
+          "scene": "camp",
+          "frames": 198,
+          "buffer": [
+            1920,
+            1080
+          ],
+          "fps": 29.41,
+          "median": 33.3,
+          "p95": 50.1,
+          "over50ms": 15,
+          "hostBusyPercent": 97.9
+        },
+        {
+          "scene": "orbit",
+          "frames": 198,
+          "buffer": [
+            1920,
+            1080
+          ],
+          "fps": 28.42,
+          "median": 33.3,
+          "p95": 50.1,
+          "over50ms": 11,
+          "hostBusyPercent": 98.1
+        }
+      ],
+      "build": "index-Bvfas5_d.js",
+      "api": false,
+      "msaa": 0,
+      "antialias": false,
+      "renderer": "ANGLE (AMD, AMD Radeon (TM) Graphics (0x000015E7) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "single",
+      "run": "c",
+      "index": 1,
+      "quality": "high",
+      "start": "2026-12-28T11:40:30.491Z",
+      "samples": [
+        {
+          "scene": "title",
+          "frames": 144,
+          "buffer": [
+            1920,
+            1080
+          ],
+          "fps": 25.26,
+          "median": 33.4,
+          "p95": 66.7,
+          "over50ms": 22,
+          "hostBusyPercent": 94.9
+        },
+        {
+          "scene": "camp",
+          "frames": 198,
+          "buffer": [
+            1920,
+            1080
+          ],
+          "fps": 28.49,
+          "median": 33.3,
+          "p95": 50.1,
+          "over50ms": 16,
+          "hostBusyPercent": 97
+        },
+        {
+          "scene": "orbit",
+          "frames": 198,
+          "buffer": [
+            1920,
+            1080
+          ],
+          "fps": 30.15,
+          "median": 33.3,
+          "p95": 50.1,
+          "over50ms": 12,
+          "hostBusyPercent": 93.5
+        }
+      ],
+      "build": "index-Nk7QW82I.js",
+      "api": false,
+      "msaa": 0,
+      "antialias": false,
+      "renderer": "ANGLE (AMD, AMD Radeon (TM) Graphics (0x000015E7) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "single",
+      "run": "d",
+      "index": 1,
+      "quality": "high",
+      "start": "2026-12-28T11:43:16.380Z",
+      "samples": [
+        {
+          "scene": "title",
+          "frames": 144,
+          "buffer": [
+            1920,
+            1080
+          ],
+          "fps": 27.26,
+          "median": 33.4,
+          "p95": 50.1,
+          "over50ms": 9,
+          "hostBusyPercent": 100
+        },
+        {
+          "scene": "camp",
+          "frames": 198,
+          "buffer": [
+            1920,
+            1080
+          ],
+          "fps": 28.84,
+          "median": 33.3,
+          "p95": 50,
+          "over50ms": 6,
+          "hostBusyPercent": 99.9
+        },
+        {
+          "scene": "orbit",
+          "frames": 198,
+          "buffer": [
+            1920,
+            1080
+          ],
+          "fps": 28.42,
+          "median": 33.3,
+          "p95": 50.1,
+          "over50ms": 14,
+          "hostBusyPercent": 99.9
+        }
+      ],
+      "build": "index-Nk7QW82I.js",
+      "api": false,
+      "msaa": 0,
+      "antialias": false,
+      "renderer": "ANGLE (AMD, AMD Radeon (TM) Graphics (0x000015E7) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "ms2",
+      "run": "c",
+      "index": 1,
+      "quality": "high",
+      "start": "2026-12-28T11:41:22.194Z",
+      "samples": [
+        {
+          "scene": "title",
+          "frames": 144,
+          "buffer": [
+            1920,
+            1080
+          ],
+          "fps": 23.54,
+          "median": 33.4,
+          "p95": 66.7,
+          "over50ms": 38,
+          "hostBusyPercent": 100
+        },
+        {
+          "scene": "camp",
+          "frames": 198,
+          "buffer": [
+            1920,
+            1080
+          ],
+          "fps": 24,
+          "median": 49.9,
+          "p95": 50.1,
+          "over50ms": 25,
+          "hostBusyPercent": 100
+        },
+        {
+          "scene": "orbit",
+          "frames": 198,
+          "buffer": [
+            1920,
+            1080
+          ],
+          "fps": 21.92,
+          "median": 50,
+          "p95": 66.7,
+          "over50ms": 41,
+          "hostBusyPercent": 100
+        }
+      ],
+      "build": "index-Ck3ya8kH.js",
+      "api": false,
+      "msaa": 0,
+      "antialias": false,
+      "renderer": "ANGLE (AMD, AMD Radeon (TM) Graphics (0x000015E7) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "ms2",
+      "run": "d",
+      "index": 1,
+      "quality": "high",
+      "start": "2026-12-28T11:42:18.192Z",
+      "samples": [
+        {
+          "scene": "title",
+          "frames": 144,
+          "buffer": [
+            1920,
+            1080
+          ],
+          "fps": 24.62,
+          "median": 33.4,
+          "p95": 66.7,
+          "over50ms": 24,
+          "hostBusyPercent": 99.9
+        },
+        {
+          "scene": "camp",
+          "frames": 198,
+          "buffer": [
+            1920,
+            1080
+          ],
+          "fps": 24.75,
+          "median": 33.4,
+          "p95": 50.1,
+          "over50ms": 22,
+          "hostBusyPercent": 100
+        },
+        {
+          "scene": "orbit",
+          "frames": 198,
+          "buffer": [
+            1920,
+            1080
+          ],
+          "fps": 25.72,
+          "median": 33.4,
+          "p95": 50.1,
+          "over50ms": 24,
+          "hostBusyPercent": 100
+        }
+      ],
+      "build": "index-Ck3ya8kH.js",
+      "api": false,
+      "msaa": 0,
+      "antialias": false,
+      "renderer": "ANGLE (AMD, AMD Radeon (TM) Graphics (0x000015E7) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    }
+  ],
+  "pix": [
+    {
+      "original": "base-desktop-high",
+      "name": "single-desktop-high",
+      "scene": "title",
+      "from": "9f453525ec4e34f2810a11bf4a4528fb3c22f5edc02033d31946658cfb567afc",
+      "to": "f509f0019a1a0d0712af41fc81203598cd5f3b341557aa052edd31804e461715",
+      "pixels": 2073600,
+      "different": 1023400,
+      "over3": 70493,
+      "over32": 3450,
+      "over90": 41,
+      "meanAbs": 0.557,
+      "rms": 2.366,
+      "meanSigned": 0.091
+    },
+    {
+      "original": "base-desktop-high",
+      "name": "flat-desktop-high",
+      "scene": "title",
+      "from": "9f453525ec4e34f2810a11bf4a4528fb3c22f5edc02033d31946658cfb567afc",
+      "to": "c49a30f3413f6e17bd1ddda402320a96c86fe0d14c312e3c5641ff6fd870fdde",
+      "pixels": 2073600,
+      "different": 95389,
+      "over3": 35974,
+      "over32": 2787,
+      "over90": 16,
+      "meanAbs": 0.205,
+      "rms": 1.952,
+      "meanSigned": -0.003
+    },
+    {
+      "original": "base-desktop-high",
+      "name": "ms2-desktop-high",
+      "scene": "title",
+      "from": "9f453525ec4e34f2810a11bf4a4528fb3c22f5edc02033d31946658cfb567afc",
+      "to": "07d2a9b0849ba2de60b2f2e5b5d75ca1adf9ab5a8f9e634613956638ab4e04d6",
+      "pixels": 2073600,
+      "different": 1021423,
+      "over3": 61172,
+      "over32": 2161,
+      "over90": 39,
+      "meanAbs": 0.496,
+      "rms": 2.014,
+      "meanSigned": 0.116
+    },
+    {
+      "original": "base-desktop-high",
+      "name": "single-desktop-high",
+      "scene": "camp",
+      "from": "72aa5326e6b6cf4b14a6809b31c6195a1436590716305ef5ec0509143c2b939d",
+      "to": "8898ff8c369587c1ce08a7cc35297d72acc83dd7151ce6dd8e1519b212064b9b",
+      "pixels": 2073600,
+      "different": 1449865,
+      "over3": 327756,
+      "over32": 34076,
+      "over90": 1458,
+      "meanAbs": 2.156,
+      "rms": 6.862,
+      "meanSigned": 0.609
+    },
+    {
+      "original": "base-desktop-high",
+      "name": "flat-desktop-high",
+      "scene": "camp",
+      "from": "72aa5326e6b6cf4b14a6809b31c6195a1436590716305ef5ec0509143c2b939d",
+      "to": "30d92bc2edcd22bd08a59efdef6210efe1050e61f5d8ba95951185202a9ee605",
+      "pixels": 2073600,
+      "different": 174507,
+      "over3": 120160,
+      "over32": 27886,
+      "over90": 1369,
+      "meanAbs": 1.059,
+      "rms": 5.907,
+      "meanSigned": -0.003
+    },
+    {
+      "original": "base-desktop-high",
+      "name": "ms2-desktop-high",
+      "scene": "camp",
+      "from": "72aa5326e6b6cf4b14a6809b31c6195a1436590716305ef5ec0509143c2b939d",
+      "to": "48a84c59d00320116c689176497c99fa89637d4f959ad55cfb0241faf2e6f1f9",
+      "pixels": 2073600,
+      "different": 1452306,
+      "over3": 312888,
+      "over32": 21161,
+      "over90": 419,
+      "meanAbs": 1.812,
+      "rms": 5.46,
+      "meanSigned": 0.803
+    },
+    {
+      "original": "base-desktop-high",
+      "name": "single-desktop-high",
+      "scene": "island",
+      "from": "2be8e709ff3c038e1841339203c62f9823cd878afa956ee9ff37a7eb432d820e",
+      "to": "6898973995f6abaa1b7f3978a34aaafba644c00c35a5dcd64cc25d89342b36cd",
+      "pixels": 2073600,
+      "different": 595477,
+      "over3": 127030,
+      "over32": 17358,
+      "over90": 1569,
+      "meanAbs": 0.925,
+      "rms": 5.029,
+      "meanSigned": 0.104
+    },
+    {
+      "original": "base-desktop-high",
+      "name": "flat-desktop-high",
+      "scene": "island",
+      "from": "2be8e709ff3c038e1841339203c62f9823cd878afa956ee9ff37a7eb432d820e",
+      "to": "1530214d3532b96f4849ebcc068aae13a292ad8de75a5c52e96115344e741aba",
+      "pixels": 2073600,
+      "different": 109141,
+      "over3": 65860,
+      "over32": 15464,
+      "over90": 1326,
+      "meanAbs": 0.598,
+      "rms": 4.656,
+      "meanSigned": 0.004
+    },
+    {
+      "original": "base-desktop-high",
+      "name": "ms2-desktop-high",
+      "scene": "island",
+      "from": "2be8e709ff3c038e1841339203c62f9823cd878afa956ee9ff37a7eb432d820e",
+      "to": "23528ef86091d4792b2137e8fcd539c5fcc90b3b916a100b33827e7398af5066",
+      "pixels": 2073600,
+      "different": 598210,
+      "over3": 122861,
+      "over32": 11171,
+      "over90": 718,
+      "meanAbs": 0.756,
+      "rms": 3.904,
+      "meanSigned": 0.168
+    },
+    {
+      "original": "base-desktop-high",
+      "name": "single-desktop-high",
+      "scene": "storm",
+      "from": "1757330966f206bb02dc710c30a07d588b1e6e2cfe4e57034e9d7839e12707dd",
+      "to": "57de9873abcd81b14f6b0be41953681f70dee33f8f1da2761054712a2445be25",
+      "pixels": 2073600,
+      "different": 667285,
+      "over3": 87499,
+      "over32": 7803,
+      "over90": 190,
+      "meanAbs": 0.624,
+      "rms": 3.22,
+      "meanSigned": -0.01
+    },
+    {
+      "original": "base-desktop-high",
+      "name": "flat-desktop-high",
+      "scene": "storm",
+      "from": "1757330966f206bb02dc710c30a07d588b1e6e2cfe4e57034e9d7839e12707dd",
+      "to": "c648420dec01274d8871863bae6bddceb9f97608a3f75b54ea2c403ab4ee52d6",
+      "pixels": 2073600,
+      "different": 104718,
+      "over3": 63572,
+      "over32": 7219,
+      "over90": 171,
+      "meanAbs": 0.393,
+      "rms": 3.06,
+      "meanSigned": -0.002
+    },
+    {
+      "original": "base-desktop-high",
+      "name": "ms2-desktop-high",
+      "scene": "storm",
+      "from": "1757330966f206bb02dc710c30a07d588b1e6e2cfe4e57034e9d7839e12707dd",
+      "to": "525b0b513519390eef42d1e40854b4590f7d2142e8bf7b774607fb697f83c2a9",
+      "pixels": 2073600,
+      "different": 670705,
+      "over3": 80379,
+      "over32": 4561,
+      "over90": 85,
+      "meanAbs": 0.519,
+      "rms": 2.541,
+      "meanSigned": 0.005
+    }
+  ]
+}

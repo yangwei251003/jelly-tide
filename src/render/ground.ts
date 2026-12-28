@@ -117,7 +117,7 @@ export class Landscape {
     this.field.magFilter = T.LinearFilter
     this.field.minFilter = T.LinearFilter
     this.land = new T.Mesh(this.geometry, palette.solid('land'))
-    this.sea = new T.Mesh(new T.PlaneGeometry(440, 440).rotateX(-Math.PI / 2), palette.water(this.field))
+    this.sea = new T.Mesh(new T.PlaneGeometry(1120, 1120).rotateX(-Math.PI / 2), palette.water(this.field))
     // The first pass is a true submerged view. Both glass and water use its
     // colour buffer; the shelf can include real pebbles, plants and hulls.
     this.sea.layers.set(1)

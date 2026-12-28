@@ -20,6 +20,9 @@
   --map-w: 149px;
   --bar-h: 73px;
   --belt-w: 530px;
+  /* The pace switch clears the full stick, including its bottom inset. */
+  --pace-rise: 147px;
+  --pace-left: 24px;
 }
 .top-stats {
   width: var(--gauge);
@@ -193,6 +196,7 @@
   gap: 3px;
 }
 .clock b {
+  white-space: nowrap;
   font-size: 0.89rem;
   line-height: 1.25;
   color: #ffefd5;
@@ -244,39 +248,54 @@
   margin-bottom: 2px;
 }
 #weather-note {
-  top: var(--top);
-  left: 50%;
+  top: 0;
+  left: calc(50vw - var(--left));
   translate: -50% 0;
+  width: max-content;
+  max-width: min(450px, calc(100vw - var(--left) - var(--right) - 660px));
 }
-.top-stats > div:empty,
-#weather-note:empty {
+#weather-note .btn.forecast span {
+  display: block;
+  text-align: left;
+  line-height: 1.38;
+  text-wrap: balance;
+}
+.forecast small {
+  display: block;
+  color: #ffcb98;
+  font-size: max(11.5px, 0.93em);
+  letter-spacing: 0.04em;
+  margin-top: 2px;
+}
+.top-stats > div:empty {
   display: none;
 }
+.task,
 .btn.forecast,
-.btn.injury,
+.btn.weapon,
+.btn.hint-chip {
+  min-height: 44px;
+}
+.btn.forecast,
 .btn.hint-chip,
 .btn.weapon {
   background: linear-gradient(145deg, #2a4241ec, #112225ef);
   color: #ebebdc;
   border: 1px solid #f8e5b577;
   font-size: 0.85rem;
-  min-height: 41px;
   padding: 8px 13px;
   box-shadow:
     0 3px 11px #0d252547,
     inset 0 1px #ffffff19;
 }
-.btn.forecast.risky,
-.btn.injury {
+.btn.forecast.risky {
   background: #472519e8;
   color: #fff2d8;
   border-color: #e9aa67b8;
 }
-.btn.injury .i,
 .btn.forecast.risky .i {
   color: #ffba74;
 }
-.btn.injury,
 .btn.forecast {
   white-space: normal;
   text-align: left;
@@ -418,7 +437,6 @@ kbd {
   height: 34px;
 }
 .btn.weapon {
-  min-height: 39px;
   font-size: 0.81rem;
 }
 .joystick {
@@ -506,10 +524,9 @@ kbd {
     height: 16px;
   }
   #weather-note {
-    left: var(--left);
-    translate: none;
-    top: calc(var(--top) + 180px);
+    position: static;
     max-width: var(--gauge);
+    translate: none;
   }
 }
 @media (max-width: 900px), (max-height: 530px) {
@@ -518,6 +535,8 @@ kbd {
     --map-w: 102px;
     --bar-h: 59px;
     --belt-w: min(405px, 50vw);
+    --pace-rise: 119px;
+    --pace-left: 4px;
   }
   .meters {
     gap: 4px 11px;
@@ -532,9 +551,9 @@ kbd {
     gap: 6px;
   }
   .top-world .btn.circle {
-    width: 43px;
-    height: 43px;
-    min-height: 43px;
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
   }
   .clock {
     min-height: 46px;
@@ -580,28 +599,24 @@ kbd {
     left: var(--left);
   }
   .btn.forecast,
-  .btn.injury,
   .btn.hint-chip,
   .btn.weapon {
     font-size: 0.76rem;
     gap: 5px;
     padding: 5px 9px;
-    min-height: 36px;
   }
   .btn.forecast svg,
-  .btn.hint-chip svg,
-  .btn.injury svg {
+  .btn.hint-chip svg {
     width: 17px;
     height: 17px;
     flex: none;
-  }
-  #weather-note {
-    top: calc(var(--top) + 171px);
   }
 }
 @media (max-width: 760px) and (min-height: 531px) {
   #base {
     --belt-w: min(480px, calc(100% - var(--left) - var(--right)));
+    --pace-rise: calc(var(--bar-h) + 122px);
+    --pace-left: 0px;
   }
   .combat-ui,
   .joystick {
@@ -623,6 +638,10 @@ kbd {
   #base {
     --gauge: calc(100vw - var(--left) - var(--right) - 157px);
     --map-w: 106px;
+  }
+  .clock b {
+    word-spacing: -0.16em;
+    font-size: 12px;
   }
   .clock {
     width: 104px;
@@ -682,17 +701,6 @@ kbd {
     top: calc(var(--top) + 57px);
     width: min(31vw, var(--map-w));
   }
-  .btn.hint-chip,
-  .btn.weapon {
-    min-height: 42px;
-  }
-  .btn.injury {
-    white-space: normal;
-  }
-  #weather-note {
-    max-width: calc(100vw - var(--left) - var(--right));
-    top: calc(var(--top) + 196px);
-  }
   .builder {
     width: 94vw;
     padding: 10px;
@@ -706,7 +714,7 @@ kbd {
 }
 @media (max-width: 368px) {
   #base {
-    --gauge: calc(100vw - var(--left) - var(--right) - 138px);
+    --gauge: calc(100vw - var(--left) - var(--right) - 141px);
   }
   .clock {
     width: 88px;
@@ -748,6 +756,8 @@ kbd {
     --gauge: 230px;
     --map-w: 90px;
     --belt-w: min(44vw, 416px);
+    --pace-rise: 96px;
+    --pace-left: 0px;
   }
   .top-world {
     gap: 5px;
@@ -756,7 +766,7 @@ kbd {
     min-height: 42px;
   }
   .minimap {
-    top: calc(var(--top) + 48px);
+    top: calc(var(--top) + 57px);
   }
   .vitals {
     padding: 6px 9px;
@@ -795,10 +805,11 @@ kbd {
     bottom: calc(var(--bottom) + 67px);
   }
   #weather-note {
-    left: 51%;
-    translate: -50% 0;
-    top: var(--top);
-    max-width: calc(100vw - 477px);
+    position: absolute;
+    left: calc(var(--gauge) + 7px);
+    translate: none;
+    top: 0;
+    max-width: min(330px, calc(100vw - var(--left) - var(--right) - var(--gauge) - 226px));
   }
   .btn.forecast {
     white-space: normal;
@@ -811,7 +822,7 @@ kbd {
 }
 @media (max-width: 715px) and (orientation: landscape) {
   .belt {
-    width: calc(100% - 256px);
+    width: calc(100% - var(--left) - var(--right) - 221px);
     left: calc(var(--left) + 108px);
     translate: 0;
   }
@@ -833,5 +844,169 @@ kbd {
   }
   .minimap {
     width: 75px;
+  }
+}
+
+.enemy-bar.warn {
+  background: #461e16ed;
+  border: 1px solid #f49c67;
+  padding: 3px 6px 4px;
+}
+.enemy-bar.warn i {
+  width: 100%;
+}
+.enemy-bar em {
+  color: #ffdb95;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.enemy-bar {
+  white-space: nowrap;
+  justify-items: center;
+}
+#base.in-combat #quest {
+  display: none;
+}
+#ui:not([data-lens]):has(#base.in-combat):not(:has(.veil)) ~ #notice {
+  top: 61%;
+  width: max-content;
+  max-width: min(84vw, 440px);
+  font-size: 0.796rem;
+  padding: 5px 11px;
+}
+@media (max-width: 540px) {
+  #weather-note .btn.forecast {
+    font-size: 0.76rem;
+    padding: 5px 7px;
+  }
+}
+@media (max-width: 695px) and (max-height: 530px) and (orientation: landscape) {
+  #base {
+    --gauge: min(206px, 35vw);
+  }
+  .clock .climate {
+    display: none;
+  }
+  .top-world .clock {
+    width: auto;
+    min-width: 104px;
+    justify-content: center;
+    padding: 4px 7px;
+  }
+  .clock b {
+    font-size: 12px;
+    word-spacing: -0.16em;
+  }
+  .clock small {
+    font-size: 11.5px;
+  }
+  #weather-note {
+    max-width: calc(100vw - var(--left) - var(--right) - var(--gauge) - 180px);
+  }
+  #weather-note .btn.forecast {
+    font-size: 0.74rem;
+    padding: 4px 6px;
+  }
+  #weather-note .btn.forecast .i {
+    display: none;
+  }
+}
+@media (max-height: 530px) {
+  #ui:not([data-lens]):has(#base.in-combat) ~ #notice:not(:empty) {
+    top: 58%;
+    max-width: 39vw;
+    font-size: 0.74rem;
+  }
+}
+
+/* Handsets with a short portrait viewport (including the browser's address bar). */
+@media (max-height: 530px) and (orientation: portrait) {
+  #base {
+    --belt-w: min(480px, calc(100% - var(--left) - var(--right)));
+    --bar-h: 54px;
+    --pace-rise: calc(var(--bar-h) + 102px);
+    --pace-left: 0px;
+  }
+  .belt {
+    padding: 2px;
+  }
+  .belt .btn {
+    gap: 2px;
+    padding: 2px;
+  }
+  .belt .btn svg {
+    width: 21px;
+    height: 21px;
+  }
+  .combat-ui,
+  .joystick {
+    bottom: calc(var(--bottom) + var(--bar-h) + 10px);
+  }
+  .combat-ui {
+    gap: 4px;
+  }
+  .actions {
+    gap: 7px;
+  }
+  .btn.action.circle {
+    width: 45px;
+    height: 45px;
+    min-height: 45px;
+  }
+  .btn.action.swing {
+    width: 51px;
+    height: 51px;
+  }
+  .joystick {
+    width: 86px;
+    height: 86px;
+  }
+  #context {
+    left: auto;
+    right: var(--right);
+    translate: none;
+    bottom: calc(var(--bottom) + var(--bar-h) + 114px);
+  }
+  .top-stats {
+    gap: 5px;
+  }
+  .vitals {
+    padding: 6px;
+  }
+  .meters {
+    gap: 3px 6px;
+  }
+}
+/* On a short landscape screen, keep seven usable action slots between the two thumbs. */
+@media (max-width: 644px) and (max-height: 530px) and (orientation: landscape) {
+  #base {
+    --rail: clamp(83px, calc((100vw - var(--left) - var(--right) - 292px) / 2), 108px);
+    --bar-h: 53px;
+    --pace-rise: min(96px, var(--rail));
+  }
+  .joystick {
+    width: min(93px, calc(var(--rail) - 6px));
+    height: min(93px, calc(var(--rail) - 6px));
+  }
+  .belt {
+    left: calc(var(--left) + var(--rail));
+    width: calc(100% - var(--left) - var(--right) - var(--rail) * 2);
+    padding: 2px;
+  }
+  .belt .btn {
+    gap: 2px;
+    padding: 2px;
+  }
+  .combat-ui {
+    bottom: calc(var(--bottom) + 57px);
+    gap: 4px;
+  }
+  .btn.action.use {
+    bottom: -54px;
+  }
+  .minimap {
+    width: 68px;
+    top: calc(var(--top) + 48px);
   }
 }

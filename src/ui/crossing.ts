@@ -10,36 +10,47 @@ function bank(seed: number, ratio: number) {
   canvas.width = Math.round(588 * Math.min(1, ratio))
   canvas.height = Math.round(588 * Math.min(1, 1 / ratio))
   const { width, height } = canvas
-  const p = canvas.getContext('2d', { willReadFrequently: true })!
-  const noise = document.createElement('canvas'),
-    brush = noise.getContext('2d')!
-  p.fillStyle = '#868686'
-  p.fillRect(0, 0, width, height)
-  p.imageSmoothingQuality = 'high'
+  const p = canvas.getContext('2d')!
+  // Build the noise field in ordinary memory. Reading a canvas that had just
+  // been resampled seven times forced the GPU to finish the whole scene.
+  const map = new Float32Array(width * height).fill(134)
+  const column = new Int16Array(width),
+    fraction = new Float32Array(width)
   for (let level = 6; level <= 384; level *= 2) {
-    noise.width = Math.max(3, Math.ceil((level * width) / 588))
-    noise.height = Math.max(3, Math.ceil((level * height) / 588))
-    const a = brush.createImageData(noise.width, noise.height)
-    for (let i = 0; i < a.data.length; i += 4) {
-      const v = random() * 255
-      a.data[i] = v
-      a.data[i + 1] = v
-      a.data[i + 2] = v
-      a.data[i + 3] = 255
+    const w = Math.max(3, Math.ceil((level * width) / 588))
+    const h = Math.max(3, Math.ceil((level * height) / 588))
+    const grain = new Uint8Array(w * h)
+    for (let i = 0; i < grain.length; i++) grain[i] = Math.round(random() * 255)
+    const opacity = 0.72 * (6 / level) ** 0.66
+    for (let x = 0; x < width; x++) {
+      const u = clamp(((x + 0.5) * w) / width - 0.5, 0, w - 1)
+      column[x] = Math.min(w - 2, Math.floor(u))
+      fraction[x] = smooth(0, 1, u - column[x])
     }
-    brush.putImageData(a, 0, 0)
-    p.globalAlpha = 0.72 * (6 / level) ** 0.66
-    p.drawImage(noise, 0, 0, width, height)
+    for (let y = 0, i = 0; y < height; y++) {
+      const v = clamp(((y + 0.5) * h) / height - 0.5, 0, h - 1)
+      const row = Math.min(h - 2, Math.floor(v)),
+        fy = smooth(0, 1, v - row)
+      for (let x = 0; x < width; x++, i++) {
+        const a = row * w + column[x],
+          b = a + w
+        const top = grain[a] + fraction[x] * (grain[a + 1] - grain[a])
+        const bottom = grain[b] + fraction[x] * (grain[b + 1] - grain[b])
+        map[i] += (top + fy * (bottom - top) - map[i]) * opacity
+      }
+    }
   }
-  const c = p.getImageData(0, 0, width, height)
-  const map = c.data.slice()
-  for (let y = 0; y < height; y++)
+  const c = p.createImageData(width, height)
+  for (let y = 0; y < height; y++) {
+    const curl = 0.041 * Math.sin(y / 34)
+    const upper = Math.max(0, y - 8) * width,
+      lower = Math.min(height - 1, y + 12) * width
     for (let x = 0; x < width; x++) {
       const i = (y * width + x) * 4,
-        d = map[i] / 255
-      const up = map[(Math.max(0, y - 8) * width + Math.max(0, x - 3)) * 4] / 255
-      const low = map[(Math.min(height - 1, y + 12) * width + Math.min(width - 1, x + 4)) * 4] / 255
-      const density = 1 - x / width + d * 0.91 + 0.041 * Math.sin(y / 34) - 0.46
+        d = map[y * width + x] / 255
+      const up = map[upper + Math.max(0, x - 3)] / 255
+      const low = map[lower + Math.min(width - 1, x + 4)] / 255
+      const density = 1 - x / width + d * 0.91 + curl - 0.46
       const alpha = smooth(0.028, 0.46, density)
       const base = clamp(206 + (d - 0.49) * 211 + (d - up) * 237 + (d - low) * 98, 114, 248)
       const cold = (255 - base) * 0.23
@@ -48,8 +59,33 @@ function bank(seed: number, ratio: number) {
       c.data[i + 2] = base + cold * 0.93
       c.data[i + 3] = alpha * 255
     }
+  }
   p.putImageData(c, 0, 0)
   return canvas
+}
+// Keep at most two textures. Prepare at most one per idle slice while the
+// sailor reads the chart, and finish synchronously on an immediate launch.
+const aspect = () => clamp((1.03 * innerWidth) / (1.43 * innerHeight), 0.22, 2.65)
+let queued = false
+function nextBank() {
+  const ratio = aspect()
+  if (!cloudBanks.length || Math.abs(lastRatio - ratio) > 0.08) {
+    lastRatio = ratio
+    cloudBanks = []
+  }
+  if (cloudBanks.length < 2) cloudBanks.push(bank(cloudBanks.length ? 774 : 513, lastRatio))
+}
+export function prepareClouds() {
+  if (queued || (cloudBanks.length === 2 && Math.abs(lastRatio - aspect()) <= 0.08)) return
+  queued = true
+  const step = () => {
+    queued = false
+    if (document.hidden || document.querySelector('.cloud-pass')) return
+    nextBank()
+    prepareClouds()
+  }
+  if (typeof requestIdleCallback === 'function') requestIdleCallback(step, { timeout: 420 })
+  else window.setTimeout(step, 80)
 }
 export async function throughClouds(chart: Chart, reduced: boolean, change: () => boolean) {
   const curtain = document.createElement('div')
@@ -62,11 +98,8 @@ export async function throughClouds(chart: Chart, reduced: boolean, change: () =
   const fog = document.createElement('div')
   curtain.append(fog)
   if (!reduced) {
-    const ratio = clamp((1.03 * innerWidth) / (1.43 * innerHeight), 0.22, 2.65)
-    if (!cloudBanks.length || Math.abs(lastRatio - ratio) > 0.08) {
-      lastRatio = ratio
-      cloudBanks = [bank(513, ratio), bank(774, ratio)]
-    }
+    nextBank()
+    nextBank()
     curtain.append(...cloudBanks)
   }
   curtain.append(caption)

@@ -1,0 +1,2909 @@
+{
+  "engine": "firefox",
+  "version": "162.0.1",
+  "physicalDevice": false,
+  "method": "Actual menu HTML and bundled CSS. No WebGL, synthetic survival conditions. Scroll each item into view before checking its target.",
+  "style": "assets/index-B096GLvz.css",
+  "sha256": "33315d0f17af7f5ad0320e56a0eb53ec1a43b5843970f173847fde9bd130121f",
+  "runs": [
+    {
+      "id": "320-480-normal-broth",
+      "targets": [
+        {
+          "action": "restPack:broth",
+          "hit": true,
+          "w": 116,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 128,
+          "h": 54,
+          "risk": false
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 128,
+          "h": 54,
+          "risk": false
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 128,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 128,
+          "h": 54,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "320-480-normal-missing",
+      "targets": [
+        {
+          "action": "recipe:broth",
+          "hit": true,
+          "w": 116,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:wrap",
+          "hit": true,
+          "w": 116,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:water",
+          "hit": true,
+          "w": 116,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:roast",
+          "hit": true,
+          "w": 131,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 128,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 128,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 128,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 128,
+          "h": 54,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "320-480-normal-mixed",
+      "targets": [
+        {
+          "action": "restPack:tonic",
+          "hit": true,
+          "w": 146,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "restPack:dressing",
+          "hit": true,
+          "w": 146,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "restPack:roast",
+          "hit": true,
+          "w": 131,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 128,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 128,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 128,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 128,
+          "h": 54,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "320-480-large-broth",
+      "targets": [
+        {
+          "action": "restPack:broth",
+          "hit": true,
+          "w": 123,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 128,
+          "h": 59,
+          "risk": false
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 128,
+          "h": 59,
+          "risk": false
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 128,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 128,
+          "h": 59,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "320-480-large-missing",
+      "targets": [
+        {
+          "action": "recipe:broth",
+          "hit": true,
+          "w": 123,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:wrap",
+          "hit": true,
+          "w": 123,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:water",
+          "hit": true,
+          "w": 123,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:roast",
+          "hit": true,
+          "w": 140,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 128,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 128,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 128,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 128,
+          "h": 59,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "320-480-large-mixed",
+      "targets": [
+        {
+          "action": "restPack:tonic",
+          "hit": true,
+          "w": 157,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "restPack:dressing",
+          "hit": true,
+          "w": 157,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "restPack:roast",
+          "hit": true,
+          "w": 140,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 128,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 128,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 128,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 128,
+          "h": 59,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "360-640-normal-broth",
+      "targets": [
+        {
+          "action": "restPack:broth",
+          "hit": true,
+          "w": 116,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 148,
+          "h": 54,
+          "risk": false
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 148,
+          "h": 54,
+          "risk": false
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 148,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 148,
+          "h": 54,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "360-640-normal-missing",
+      "targets": [
+        {
+          "action": "recipe:broth",
+          "hit": true,
+          "w": 116,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:wrap",
+          "hit": true,
+          "w": 116,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:water",
+          "hit": true,
+          "w": 116,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:roast",
+          "hit": true,
+          "w": 131,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 148,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 148,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 148,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 148,
+          "h": 54,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "360-640-normal-mixed",
+      "targets": [
+        {
+          "action": "restPack:tonic",
+          "hit": true,
+          "w": 146,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "restPack:dressing",
+          "hit": true,
+          "w": 146,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "restPack:roast",
+          "hit": true,
+          "w": 131,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 148,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 148,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 148,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 148,
+          "h": 54,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "360-640-large-broth",
+      "targets": [
+        {
+          "action": "restPack:broth",
+          "hit": true,
+          "w": 123,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 148,
+          "h": 59,
+          "risk": false
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 148,
+          "h": 59,
+          "risk": false
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 148,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 148,
+          "h": 59,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "360-640-large-missing",
+      "targets": [
+        {
+          "action": "recipe:broth",
+          "hit": true,
+          "w": 123,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:wrap",
+          "hit": true,
+          "w": 123,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:water",
+          "hit": true,
+          "w": 123,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:roast",
+          "hit": true,
+          "w": 140,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 148,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 148,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 148,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 148,
+          "h": 59,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "360-640-large-mixed",
+      "targets": [
+        {
+          "action": "restPack:tonic",
+          "hit": true,
+          "w": 157,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "restPack:dressing",
+          "hit": true,
+          "w": 157,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "restPack:roast",
+          "hit": true,
+          "w": 140,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 148,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 148,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 148,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 148,
+          "h": 59,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "393-681-normal-broth",
+      "targets": [
+        {
+          "action": "restPack:broth",
+          "hit": true,
+          "w": 128,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 165,
+          "h": 54,
+          "risk": false
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 165,
+          "h": 54,
+          "risk": false
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 165,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 165,
+          "h": 54,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "393-681-normal-missing",
+      "targets": [
+        {
+          "action": "recipe:broth",
+          "hit": true,
+          "w": 128,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:wrap",
+          "hit": true,
+          "w": 128,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:water",
+          "hit": true,
+          "w": 128,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:roast",
+          "hit": true,
+          "w": 143,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 165,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 165,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 165,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 165,
+          "h": 54,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "393-681-normal-mixed",
+      "targets": [
+        {
+          "action": "restPack:tonic",
+          "hit": true,
+          "w": 158,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "restPack:dressing",
+          "hit": true,
+          "w": 158,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "restPack:roast",
+          "hit": true,
+          "w": 143,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 165,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 165,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 165,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 165,
+          "h": 54,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "393-681-large-broth",
+      "targets": [
+        {
+          "action": "restPack:broth",
+          "hit": true,
+          "w": 135,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 165,
+          "h": 59,
+          "risk": false
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 165,
+          "h": 59,
+          "risk": false
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 165,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 165,
+          "h": 59,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "393-681-large-missing",
+      "targets": [
+        {
+          "action": "recipe:broth",
+          "hit": true,
+          "w": 135,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:wrap",
+          "hit": true,
+          "w": 135,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:water",
+          "hit": true,
+          "w": 135,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:roast",
+          "hit": true,
+          "w": 152,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 165,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 165,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 165,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 165,
+          "h": 59,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "393-681-large-mixed",
+      "targets": [
+        {
+          "action": "restPack:tonic",
+          "hit": true,
+          "w": 169,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "restPack:dressing",
+          "hit": true,
+          "w": 169,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "restPack:roast",
+          "hit": true,
+          "w": 152,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 165,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 165,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 165,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 165,
+          "h": 59,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "390-844-normal-broth",
+      "targets": [
+        {
+          "action": "restPack:broth",
+          "hit": true,
+          "w": 128,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 163,
+          "h": 54,
+          "risk": false
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 163,
+          "h": 54,
+          "risk": false
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 163,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 163,
+          "h": 54,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "390-844-normal-missing",
+      "targets": [
+        {
+          "action": "recipe:broth",
+          "hit": true,
+          "w": 128,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:wrap",
+          "hit": true,
+          "w": 128,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:water",
+          "hit": true,
+          "w": 128,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:roast",
+          "hit": true,
+          "w": 143,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 163,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 163,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 163,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 163,
+          "h": 54,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "390-844-normal-mixed",
+      "targets": [
+        {
+          "action": "restPack:tonic",
+          "hit": true,
+          "w": 158,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "restPack:dressing",
+          "hit": true,
+          "w": 158,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "restPack:roast",
+          "hit": true,
+          "w": 143,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 163,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 163,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 163,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 163,
+          "h": 54,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "390-844-large-broth",
+      "targets": [
+        {
+          "action": "restPack:broth",
+          "hit": true,
+          "w": 135,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 163,
+          "h": 59,
+          "risk": false
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 163,
+          "h": 59,
+          "risk": false
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 163,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 163,
+          "h": 59,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "390-844-large-missing",
+      "targets": [
+        {
+          "action": "recipe:broth",
+          "hit": true,
+          "w": 135,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:wrap",
+          "hit": true,
+          "w": 135,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:water",
+          "hit": true,
+          "w": 135,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:roast",
+          "hit": true,
+          "w": 152,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 163,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 163,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 163,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 163,
+          "h": 59,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "390-844-large-mixed",
+      "targets": [
+        {
+          "action": "restPack:tonic",
+          "hit": true,
+          "w": 169,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "restPack:dressing",
+          "hit": true,
+          "w": 169,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "restPack:roast",
+          "hit": true,
+          "w": 152,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 163,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 163,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 163,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 163,
+          "h": 59,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "480-320-normal-broth",
+      "targets": [
+        {
+          "action": "restPack:broth",
+          "hit": true,
+          "w": 116,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 208,
+          "h": 54,
+          "risk": false
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 208,
+          "h": 54,
+          "risk": false
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 208,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 208,
+          "h": 54,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "480-320-normal-missing",
+      "targets": [
+        {
+          "action": "recipe:broth",
+          "hit": true,
+          "w": 116,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:wrap",
+          "hit": true,
+          "w": 116,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:water",
+          "hit": true,
+          "w": 116,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:roast",
+          "hit": true,
+          "w": 131,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 208,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 208,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 208,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 208,
+          "h": 54,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "480-320-normal-mixed",
+      "targets": [
+        {
+          "action": "restPack:tonic",
+          "hit": true,
+          "w": 146,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "restPack:dressing",
+          "hit": true,
+          "w": 146,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "restPack:roast",
+          "hit": true,
+          "w": 131,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 208,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 208,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 208,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 208,
+          "h": 54,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "480-320-large-broth",
+      "targets": [
+        {
+          "action": "restPack:broth",
+          "hit": true,
+          "w": 123,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 208,
+          "h": 59,
+          "risk": false
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 208,
+          "h": 59,
+          "risk": false
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 208,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 208,
+          "h": 59,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "480-320-large-missing",
+      "targets": [
+        {
+          "action": "recipe:broth",
+          "hit": true,
+          "w": 123,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:wrap",
+          "hit": true,
+          "w": 123,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:water",
+          "hit": true,
+          "w": 123,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:roast",
+          "hit": true,
+          "w": 140,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 208,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 208,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 208,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 208,
+          "h": 59,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "480-320-large-mixed",
+      "targets": [
+        {
+          "action": "restPack:tonic",
+          "hit": true,
+          "w": 157,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "restPack:dressing",
+          "hit": true,
+          "w": 157,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "restPack:roast",
+          "hit": true,
+          "w": 140,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 208,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 208,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 208,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 208,
+          "h": 59,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "754-296-normal-broth",
+      "targets": [
+        {
+          "action": "restPack:broth",
+          "hit": true,
+          "w": 116,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 209,
+          "h": 54,
+          "risk": false
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 209,
+          "h": 54,
+          "risk": false
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 209,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 209,
+          "h": 54,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "754-296-normal-missing",
+      "targets": [
+        {
+          "action": "recipe:broth",
+          "hit": true,
+          "w": 116,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:wrap",
+          "hit": true,
+          "w": 116,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:water",
+          "hit": true,
+          "w": 116,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:roast",
+          "hit": true,
+          "w": 131,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 209,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 209,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 209,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 209,
+          "h": 54,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "754-296-normal-mixed",
+      "targets": [
+        {
+          "action": "restPack:tonic",
+          "hit": true,
+          "w": 146,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "restPack:dressing",
+          "hit": true,
+          "w": 146,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "restPack:roast",
+          "hit": true,
+          "w": 131,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 209,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 209,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 209,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 209,
+          "h": 54,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "754-296-large-broth",
+      "targets": [
+        {
+          "action": "restPack:broth",
+          "hit": true,
+          "w": 123,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 209,
+          "h": 59,
+          "risk": false
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 209,
+          "h": 59,
+          "risk": false
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 209,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 209,
+          "h": 59,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "754-296-large-missing",
+      "targets": [
+        {
+          "action": "recipe:broth",
+          "hit": true,
+          "w": 123,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:wrap",
+          "hit": true,
+          "w": 123,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:water",
+          "hit": true,
+          "w": 123,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:roast",
+          "hit": true,
+          "w": 140,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 209,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 209,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 209,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 209,
+          "h": 59,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "754-296-large-mixed",
+      "targets": [
+        {
+          "action": "restPack:tonic",
+          "hit": true,
+          "w": 157,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "restPack:dressing",
+          "hit": true,
+          "w": 157,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "restPack:roast",
+          "hit": true,
+          "w": 140,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 209,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 209,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 209,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 209,
+          "h": 59,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "844-390-normal-broth",
+      "targets": [
+        {
+          "action": "restPack:broth",
+          "hit": true,
+          "w": 116,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 209,
+          "h": 54,
+          "risk": false
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 209,
+          "h": 54,
+          "risk": false
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 209,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 209,
+          "h": 54,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "844-390-normal-missing",
+      "targets": [
+        {
+          "action": "recipe:broth",
+          "hit": true,
+          "w": 116,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:wrap",
+          "hit": true,
+          "w": 116,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:water",
+          "hit": true,
+          "w": 116,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:roast",
+          "hit": true,
+          "w": 131,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 209,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 209,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 209,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 209,
+          "h": 54,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "844-390-normal-mixed",
+      "targets": [
+        {
+          "action": "restPack:tonic",
+          "hit": true,
+          "w": 146,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "restPack:dressing",
+          "hit": true,
+          "w": 146,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "restPack:roast",
+          "hit": true,
+          "w": 131,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 209,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 209,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 209,
+          "h": 54,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 209,
+          "h": 54,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "844-390-large-broth",
+      "targets": [
+        {
+          "action": "restPack:broth",
+          "hit": true,
+          "w": 123,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 209,
+          "h": 59,
+          "risk": false
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 209,
+          "h": 59,
+          "risk": false
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 209,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 209,
+          "h": 59,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "844-390-large-missing",
+      "targets": [
+        {
+          "action": "recipe:broth",
+          "hit": true,
+          "w": 123,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:wrap",
+          "hit": true,
+          "w": 123,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:water",
+          "hit": true,
+          "w": 123,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:roast",
+          "hit": true,
+          "w": 140,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 209,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 209,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 209,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 209,
+          "h": 59,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "844-390-large-mixed",
+      "targets": [
+        {
+          "action": "restPack:tonic",
+          "hit": true,
+          "w": 157,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "restPack:dressing",
+          "hit": true,
+          "w": 157,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "restPack:roast",
+          "hit": true,
+          "w": 140,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 209,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 209,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 209,
+          "h": 59,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 209,
+          "h": 59,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "768-1024-normal-broth",
+      "targets": [
+        {
+          "action": "restPack:broth",
+          "hit": true,
+          "w": 128,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 199,
+          "h": 57,
+          "risk": false
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 199,
+          "h": 57,
+          "risk": false
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 199,
+          "h": 57,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 199,
+          "h": 57,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "768-1024-normal-missing",
+      "targets": [
+        {
+          "action": "recipe:broth",
+          "hit": true,
+          "w": 128,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:wrap",
+          "hit": true,
+          "w": 128,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:water",
+          "hit": true,
+          "w": 128,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:roast",
+          "hit": true,
+          "w": 143,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 199,
+          "h": 57,
+          "risk": true
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 199,
+          "h": 57,
+          "risk": true
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 199,
+          "h": 57,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 199,
+          "h": 57,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "768-1024-normal-mixed",
+      "targets": [
+        {
+          "action": "restPack:tonic",
+          "hit": true,
+          "w": 158,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "restPack:dressing",
+          "hit": true,
+          "w": 158,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "restPack:roast",
+          "hit": true,
+          "w": 143,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 199,
+          "h": 57,
+          "risk": true
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 199,
+          "h": 57,
+          "risk": true
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 199,
+          "h": 57,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 199,
+          "h": 57,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "768-1024-large-broth",
+      "targets": [
+        {
+          "action": "restPack:broth",
+          "hit": true,
+          "w": 135,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 199,
+          "h": 62,
+          "risk": false
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 199,
+          "h": 62,
+          "risk": false
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 199,
+          "h": 62,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 199,
+          "h": 62,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "768-1024-large-missing",
+      "targets": [
+        {
+          "action": "recipe:broth",
+          "hit": true,
+          "w": 135,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:wrap",
+          "hit": true,
+          "w": 135,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:water",
+          "hit": true,
+          "w": 135,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:roast",
+          "hit": true,
+          "w": 152,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 199,
+          "h": 62,
+          "risk": true
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 199,
+          "h": 62,
+          "risk": true
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 199,
+          "h": 62,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 199,
+          "h": 62,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "768-1024-large-mixed",
+      "targets": [
+        {
+          "action": "restPack:tonic",
+          "hit": true,
+          "w": 169,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "restPack:dressing",
+          "hit": true,
+          "w": 169,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "restPack:roast",
+          "hit": true,
+          "w": 152,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 199,
+          "h": 62,
+          "risk": true
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 199,
+          "h": 62,
+          "risk": true
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 199,
+          "h": 62,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 199,
+          "h": 62,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "1440-900-normal-broth",
+      "targets": [
+        {
+          "action": "restPack:broth",
+          "hit": true,
+          "w": 128,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 199,
+          "h": 57,
+          "risk": false
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 199,
+          "h": 57,
+          "risk": false
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 199,
+          "h": 57,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 199,
+          "h": 57,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "1440-900-normal-missing",
+      "targets": [
+        {
+          "action": "recipe:broth",
+          "hit": true,
+          "w": 128,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:wrap",
+          "hit": true,
+          "w": 128,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:water",
+          "hit": true,
+          "w": 128,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:roast",
+          "hit": true,
+          "w": 143,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 199,
+          "h": 57,
+          "risk": true
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 199,
+          "h": 57,
+          "risk": true
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 199,
+          "h": 57,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 199,
+          "h": 57,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "1440-900-normal-mixed",
+      "targets": [
+        {
+          "action": "restPack:tonic",
+          "hit": true,
+          "w": 158,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "restPack:dressing",
+          "hit": true,
+          "w": 158,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "restPack:roast",
+          "hit": true,
+          "w": 143,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 199,
+          "h": 57,
+          "risk": true
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 199,
+          "h": 57,
+          "risk": true
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 199,
+          "h": 57,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 199,
+          "h": 57,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "1440-900-large-broth",
+      "targets": [
+        {
+          "action": "restPack:broth",
+          "hit": true,
+          "w": 135,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 199,
+          "h": 62,
+          "risk": false
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 199,
+          "h": 62,
+          "risk": false
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 199,
+          "h": 62,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 199,
+          "h": 62,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "1440-900-large-missing",
+      "targets": [
+        {
+          "action": "recipe:broth",
+          "hit": true,
+          "w": 135,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:wrap",
+          "hit": true,
+          "w": 135,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:water",
+          "hit": true,
+          "w": 135,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "recipe:roast",
+          "hit": true,
+          "w": 152,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 199,
+          "h": 62,
+          "risk": true
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 199,
+          "h": 62,
+          "risk": true
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 199,
+          "h": 62,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 199,
+          "h": 62,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    },
+    {
+      "id": "1440-900-large-mixed",
+      "targets": [
+        {
+          "action": "restPack:tonic",
+          "hit": true,
+          "w": 169,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "restPack:dressing",
+          "hit": true,
+          "w": 169,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "restPack:roast",
+          "hit": true,
+          "w": 152,
+          "h": 52,
+          "risk": false
+        },
+        {
+          "action": "sleep:2",
+          "hit": true,
+          "w": 199,
+          "h": 62,
+          "risk": true
+        },
+        {
+          "action": "sleep:4",
+          "hit": true,
+          "w": 199,
+          "h": 62,
+          "risk": true
+        },
+        {
+          "action": "sleep:8",
+          "hit": true,
+          "w": 199,
+          "h": 62,
+          "risk": true
+        },
+        {
+          "action": "sleep:12",
+          "hit": true,
+          "w": 199,
+          "h": 62,
+          "risk": true
+        }
+      ],
+      "bad": [],
+      "visible": true
+    }
+  ],
+  "errors": []
+}

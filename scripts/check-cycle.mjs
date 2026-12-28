@@ -67,6 +67,7 @@ try {
     await tap('atlas')
     await tap(`inspect:${id}`)
     await tap(`sail:${id}`)
+    await page.locator('#ui[data-lens=sail]').waitFor({ state: 'detached', timeout: 14000 })
     await page.locator('.cloud-pass').waitFor({ state: 'detached', timeout: 15000 })
     await name().waitFor({ state: 'visible' })
     assert.equal(await name().innerText(), expected)
@@ -79,6 +80,7 @@ try {
   const names = await page.locator('[data-field=chart] option:enabled').allTextContents()
   assert.equal(names.length, 19)
   await tap('create')
+  if (await page.locator('#ui[data-lens=intro]').count()) await tap('land')
   const home = await name().innerText()
   assert(names[0].includes(home))
   for (let lap = 1; lap <= 3; lap++) {

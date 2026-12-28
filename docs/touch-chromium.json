@@ -15,6 +15,7 @@
   "actions": [
     "new:survival",
     "create",
+    "land",
     "joystick",
     "pinch",
     "travel:start-wood",
@@ -39,6 +40,7 @@
     "atlas",
     "inspect:18",
     "chooseStart:18",
+    "land",
     "tool:paint",
     "soil:4",
     "undo",
@@ -64,13 +66,18 @@
   "resources": [
     "/",
     "/mark.svg",
-    "/assets/index-BqR-_rIT.css",
-    "/assets/index-DgxClN8A.js",
-    "/assets/three-core-NATRwppB.js",
+    "/assets/index-B096GLvz.css",
+    "/assets/index-BTXskbo6.js",
+    "/assets/archipelago-Dv9NWJyE.js",
     "/assets/three-renderer-D5c7cvbF.js",
+    "/assets/three-core-NATRwppB.js",
     "/assets/terrain-rsLrC4u8.webp",
+    "/assets/vellum-2G4bhVf1.webp",
     "/assets/bay-BE8T09EK.webp",
-    "/assets/inventory-COcJp3SW.webp",
-    "/assets/models-Cdn8rE18.webp"
+    "/assets/inventory-DIKmUzxb.webp",
+    "/assets/models-CDHcT08X.webp",
+    "/assets/satchel-GyLpePhs.webp",
+    "/assets/galley-BOkyIlXG.webp",
+    "/assets/forage-CbyrobDz.webp"
   ]
 }

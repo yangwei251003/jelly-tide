@@ -1,0 +1,208 @@
+{
+  "engine": "firefox",
+  "version": "162.0.1",
+  "physicalDevice": false,
+  "input": "mouse",
+  "fixture": true,
+  "start": {
+    "clock": 8850,
+    "hp": 79,
+    "injury": 4
+  },
+  "quality": "medium",
+  "large": true,
+  "entry": "index-BTXskbo6.js",
+  "widths": [
+    [
+      320,
+      480
+    ],
+    [
+      754,
+      296
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "actions": [
+    "slots",
+    "load:1",
+    "map",
+    "atlas",
+    "inspect:14",
+    "recipe:broth",
+    "craft:broth",
+    "back",
+    "recipe:mask",
+    "craft:mask",
+    "back",
+    "restPack:broth",
+    "back",
+    "restPack:mask",
+    "back",
+    "back",
+    "back",
+    "back",
+    "pause",
+    "save",
+    "slots",
+    "load:2",
+    "map",
+    "atlas",
+    "inspect:8",
+    "restPack:tonic",
+    "back",
+    "back",
+    "inspect:1",
+    "slots",
+    "load:3",
+    "map",
+    "atlas",
+    "inspect:14",
+    "slots",
+    "load:4",
+    "atlas",
+    "inspect:14"
+  ],
+  "observations": [
+    {
+      "shot": "empty",
+      "id": 14,
+      "mask": 0,
+      "broth": 0,
+      "tonic": 0,
+      "sizes": [
+        [
+          "recipe:mask",
+          158,
+          54
+        ],
+        [
+          "recipe:broth",
+          125,
+          54
+        ],
+        [
+          "sail:14",
+          276,
+          46
+        ]
+      ],
+      "layout": {
+        "width": 320,
+        "height": 480,
+        "overflow": 0,
+        "visible": true,
+        "footer": true
+      }
+    },
+    {
+      "shot": "soup",
+      "id": 14,
+      "mask": 0,
+      "broth": 1,
+      "tonic": 0,
+      "sizes": [
+        [
+          "recipe:mask",
+          158,
+          54
+        ],
+        [
+          "restPack:broth",
+          125,
+          54
+        ],
+        [
+          "sail:14",
+          276,
+          46
+        ]
+      ],
+      "layout": {
+        "width": 320,
+        "height": 480,
+        "overflow": 0,
+        "visible": true,
+        "footer": true
+      }
+    },
+    {
+      "shot": "made",
+      "id": 14,
+      "mask": 30,
+      "broth": 1,
+      "tonic": 0,
+      "sizes": [
+        [
+          "restPack:mask",
+          158,
+          54
+        ],
+        [
+          "restPack:broth",
+          125,
+          54
+        ],
+        [
+          "sail:14",
+          704,
+          46
+        ]
+      ],
+      "layout": {
+        "width": 754,
+        "height": 296,
+        "overflow": 0,
+        "visible": true,
+        "footer": true
+      }
+    },
+    {
+      "shot": "tonic",
+      "id": 8,
+      "mask": 6,
+      "broth": 0,
+      "tonic": 2,
+      "sizes": [
+        [
+          "restPack:mask",
+          170,
+          54
+        ],
+        [
+          "restPack:tonic",
+          170,
+          54
+        ],
+        [
+          "sail:8",
+          334,
+          46
+        ]
+      ],
+      "layout": {
+        "width": 390,
+        "height": 844,
+        "overflow": 0,
+        "visible": true,
+        "footer": true
+      }
+    }
+  ],
+  "problems": [],
+  "saved": {
+    "mask": 30,
+    "broth": 1,
+    "stock": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

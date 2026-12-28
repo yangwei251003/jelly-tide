@@ -1,4 +1,5 @@
 import { preparePictures } from './pictures'
+import { forage, galley } from '../data/provisions'
 import { items } from '../data/catalog'
 import { builds, nodes, library, enemies } from '../data/world'
 
@@ -95,6 +96,11 @@ Object.assign(icons, {
   berry: '<path d="M12 9q-9-6-9 3t8 8M12 9q9-6 9 3t-8 8M12 10q-1-8 5-8M8 4l4 4"/>',
   gem: '<path d="m2 10 5-6h10l5 6-10 11Zm0 0h20M12 4l-4 6 4 11 4-11Z"/>',
   relic: '<path d="m3 19 3-14 9-2 5 7-5 11Zm5-4 3-6 4 3"/>',
+  fave: '<path d="m12 2 3.04 6.53 7.05.74-5.25 4.78 1.32 7.02L12 17.51l-6.21 3.56 1.34-7.02-5.24-4.78 7.1-.74Z" stroke-linejoin="round" fill="currentColor" fill-opacity=".24"/>',
+  sort: '<path d="M3 5h12M3 11h8m-8 6h4M18 4v16m-4-4 4 4 4-4"/>',
+  wave: '<path d="M2 14q3-3 5 0t5 0 5 0 5 0M2 19q3-3 5 0t5 0 5 0 5 0M5 11l4-5 6 5M10 6l-4-3"/><circle cx="17" cy="7" r="2.7" fill="currentColor"/>',
+  cleaver: '<path d="M3 21l6-6m-3-2 5 5M8 14 20 2q4 9-9 14Z"/>',
+  crossbow: '<path d="M3 21 21 3M3 8q11-1 13 13M3 8l3 10 10 3M16 3h5v5"/>',
   bowl: '<path d="M2 11h20q-1 10-10 10T2 11ZM7 7Q4 5 7 2m5 5q-3-2 0-5m5 5q-3-2 0-5"/>',
   cup: '<path d="M4 6h14l-2 15H6Zm8 6 3-10h5M5 11q4 3 12 0"/>',
   bandage: '<path d="M3 15 15 3q3-2 6 1 2 3 0 6L9 21q-4 2-6-1-2-3 0-5ZM8 10l6 6m-3-9 6 6"/>',
@@ -181,6 +187,7 @@ export const iconFor = (k: string) =>
   )[k] ??
   'paw'
 const objects = [...library, ...Object.keys(enemies)]
+const modelRows = Math.ceil(objects.length / 8)
 // Measured crop edges of our painted, transparent six-by-six sheet.
 const supplies =
   'wood dew shell stone fish mint herb vine root hard resin fruit star ore piece water roast stew tea wrap broth snack cloth ammo lens plank ration axe pick spear bow coat lamp pack chart compass'.split(
@@ -188,10 +195,69 @@ const supplies =
   )
 const xEdges = [0, 219, 425, 630, 835, 1047, 1261],
   yEdges = [0, 225, 423, 641, 837, 1038, 1247]
+// Same 1254px square canvas, with individually measured gutters where the artist
+// offset a long silhouette. No duplicate item IDs are inferred from labels.
+const sheets = [
+  {
+    key: 'forage',
+    keys: Object.keys(forage),
+    x: [0, 212, 418, 629, 838, 1045, 1254],
+    y: [0, 216, 418, 633, 840, 1046, 1254],
+  },
+  {
+    key: 'galley',
+    keys: Object.keys(galley),
+    x: [0, 264, 505, 751, 984, 1254],
+    y: [0, 265, 514, 751, 986, 1254],
+  },
+] as const
+// Fine gutters in original sheet coordinates; diagonal cuts separate the
+// crab leaf from the bamboo steamer without compressing either silhouette.
+const trims: Record<string, [number, number, number, number, string?]> = {
+  clamSoup: [0, 6, 273, 260],
+  grilledPrawn: [273, 2, 505, 260],
+  crabRice: [505, 4, 751, 262],
+  filter: [266, 990, 487, 1246],
+  salve: [486, 989, 769, 1248],
+  tonic: [772, 983, 950, 1248],
+  dressing: [954, 986, 1251, 1249],
+  forestSoup: [251, 516, 511, 751, '0 0,100% 0,100% 69%,92% 90%,100% 100%,0 100%'],
+  trailMix: [512, 514, 746, 750, '0 0,100% 0,100% 52%,72% 87%,44% 100%,0 100%'],
+  bambooFish: [737, 514, 1015, 755, '0 46%,64% 0,100% 0,100% 43%,42% 100%,0 100%'],
+  limeCrab: [982, 515, 1252, 753, '24% 0,100% 0,100% 100%,0 100%,0 72%'],
+  cord: [258, 753, 500, 985],
+  leather: [500, 755, 761, 983],
+  brassHook: [762, 753, 987, 980],
+}
+const cells = new Map<string, { key: 'forage' | 'galley'; css: string }>()
+for (const sheet of sheets) {
+  const n = sheet.x.length - 1
+  sheet.keys.forEach((id, i) => {
+    const x = i % n,
+      y = Math.floor(i / n)
+    const [u, v, x1, y1, clip] = trims[id] ?? [
+      sheet.x[x] + 3,
+      sheet.y[y] + 3,
+      sheet.x[x + 1] - 3,
+      sheet.y[y + 1] - 3,
+    ]
+    const a = x1 - u,
+      b = y1 - v
+    cells.set(id, {
+      key: sheet.key,
+      css: `background-size:${125400 / a}% ${125400 / b}%;background-position:${(u * 100) / (1254 - a)}% ${(v * 100) / (1254 - b)}%${clip ? `;clip-path:polygon(${clip})` : ''}`,
+    })
+  })
+}
 export function tile(k: string, size = 25, model = false) {
   const index = model ? -1 : supplies.indexOf(k)
   const at = objects.indexOf(k),
     css = `--dim:${size}px;`
+  const cell = !model && cells.get(k)
+  if (cell) {
+    preparePictures(cell.key)
+    return `<span class="tile" data-picture="${k}" style="${css}" aria-hidden="true"><span class="supply ${cell.key}" style="${cell.css}"></span></span>`
+  }
   if (k === 'ammo')
     return `<span class="tile" data-picture="ammo" style="${css}" aria-hidden="true"><span class="supply arrows"></span></span>`
   if (index !== -1) {
@@ -207,7 +273,7 @@ export function tile(k: string, size = 25, model = false) {
   }
   if (at >= 0) {
     preparePictures('models')
-    return `<span class="tile" data-picture="model-${k}" style="${css}" aria-hidden="true"><span class="model" style="background-position:${((at % 8) * 100) / 7}% ${(Math.floor(at / 8) * 100) / 8}%"></span></span>`
+    return `<span class="tile" data-picture="model-${k}" style="${css}" aria-hidden="true"><span class="model" style="background-size:800% ${modelRows * 100}%;background-position:${((at % 8) * 100) / 7}% ${(Math.floor(at / 8) * 100) / (modelRows - 1)}%"></span></span>`
   }
   return `<span class="tile">${icon(iconFor(k), size)}</span>`
 }

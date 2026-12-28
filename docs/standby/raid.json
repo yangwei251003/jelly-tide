@@ -1,0 +1,62 @@
+{
+  "original": {
+    "desktop": {
+      "startTime": "2026-12-28T08:13:25.433Z",
+      "duration": 2849795.261,
+      "expected": 41,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0
+    },
+    "portrait": {
+      "startTime": "2026-12-28T08:11:53.114Z",
+      "duration": 2346983.588,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "failed": "boat",
+    "clock": 7020,
+    "reason": "build:slip not offered during attack at 21:00",
+    "onHand": {
+      "wood": 9,
+      "stone": 5,
+      "vine": 3
+    }
+  },
+  "fixture": {
+    "source": "raid.spec.ts",
+    "day": 5,
+    "seed": 842719,
+    "minute": 1259,
+    "weather": 3,
+    "x": -3,
+    "z": 10.5,
+    "cost": {
+      "wood": 6,
+      "stone": 4,
+      "vine": 2
+    }
+  },
+  "trials": [
+    {
+      "device": "desktop",
+      "minutes": 7020,
+      "stops": 1,
+      "attacks": 2,
+      "slipwaysAfterReload": 1,
+      "durationMs": 23128,
+      "status": "passed"
+    },
+    {
+      "device": "portrait",
+      "minutes": 7020,
+      "stops": 1,
+      "attacks": 2,
+      "slipwaysAfterReload": 1,
+      "durationMs": 19727,
+      "status": "passed"
+    }
+  ]
+}

@@ -8,14 +8,14 @@ import { home } from '../../src/data/regions'
 import { makeWorld, day, minute, findBy, atCamp, type Route } from '../../src/game/state'
 import { Game, type Command } from '../../src/game/game'
 import { findSite } from '../../src/game/navigation'
-import { threat, load } from '../../src/game/actions'
+import { threat, load, room, collectPlan } from '../../src/game/actions'
 import { charts, goalId } from '../../src/data/charts'
 import { travel, cleared, unlocked, explored, packingList } from '../../src/game/voyage'
 import { validate } from '../../src/game/save'
 
 // A headless player. Only movement, attacks and normal player commands change the world.
-function journey(route: Route, seed: number) {
-  const w = makeWorld('survival', seed)
+function journey(route: Route, seed: number, difficulty: 0 | 1 | 2 = 1) {
+  const w = makeWorld('survival', seed, 0, '', difficulty)
   let g = new Game(w)
   const p = w.player
   const history: string[] = []
@@ -43,10 +43,12 @@ function journey(route: Route, seed: number) {
     if ((s.food < 52 || s.water < 34) && p.bag.roast) eat('roast')
     if (s.food < 48 && p.bag.fruit) eat('fruit')
     if (s.water < 32 && p.bag.dew) eat('dew')
-    if (s.wound > 16 && p.bag.wrap) eat('wrap')
+    if ((s.wound > 16 || s.hp < 55) && p.bag.wrap) eat('wrap')
+    if ((s.injury >= 14 || s.hp < 65) && p.bag.broth) eat('broth')
   }
   function fight() {
     for (let i = 0; i < 1800 && threat(w); i++) {
+      if (g.alarm) act({ cmd: 'face' })
       const enemy = w.enemies
         .filter((e) => !['return', 'idle', 'dead'].includes(e.intent))
         .sort((a, b) => dist(a, p) - dist(b, p))[0]
@@ -125,6 +127,13 @@ function journey(route: Route, seed: number) {
         visit(site.id)
         fight()
         if (dist(site, p) > tune.reach) continue
+        // Make space using the same commands as a player, before removing
+        // anything from the node. Never increase capacity or inject stock.
+        const harvest = collectPlan(w, site).goods
+        for (const key of ['fruit', 'water', 'tea', 'roast']) {
+          if (room(w, harvest)) break
+          if (amount(p.bag, key) > (bag[key] ?? 0)) eat(key)
+        }
         act({ cmd: 'collect', id: site.id })
       }
     }
@@ -288,7 +297,54 @@ function journey(route: Route, seed: number) {
   expect(w.ending).toBe(null)
   expect(g.act({ cmd: route === 'boat' ? 'ship' : 'signal' }).ok).toBe(false)
   expect(w.book.endings).toEqual([route])
-  console.log(route, seed, '第', day(w), '天，行动', history.length, '，剩余', bagText(p.bag))
+  expect(w.rescueCount).toBe(0)
+  console.log(
+    route,
+    seed,
+    '难度',
+    difficulty,
+    '第',
+    day(w),
+    '天，行动',
+    history.length,
+    '，剩余',
+    bagText(p.bag),
+    '遭遇首领',
+    w.passage.frights.join(','),
+  )
+  if (process.env.TIDE_MATRIX) {
+    mkdirSync('.local/matrix', { recursive: true })
+    writeFileSync(
+      `.local/matrix/${difficulty}-${seed}-${route}.json`,
+      JSON.stringify({
+        difficulty,
+        seed,
+        route,
+        day: day(w),
+        clock: w.clock,
+        commands: history.length,
+        visited: w.atlas.visited,
+        steps: w.atlas.steps,
+        guardians: w.passage.frights,
+        rescues: w.rescueCount,
+        ending: w.book.endings,
+        stats: p.stats,
+      }),
+    )
+  }
 }
 it('从漂流新档一步步重建帆船并驶离', () => journey('boat', 842719), 120000)
 it('从漂流新档逐步进入洞窟、高地，点亮信标', () => journey('signal', 472046), 120000)
+
+if (process.env.TIDE_MATRIX) {
+  const seeds = process.env.TIDE_MATRIX.split(',').map((n) => Number(n))
+  for (const seed of seeds)
+    for (const difficulty of [0, 1, 2] as const)
+      for (const route of ['boat', 'signal'] as const) {
+        it(
+          `全程零昏迷 / ${seed} / ${difficulty} / ${route}`,
+          () => journey(route, seed, difficulty),
+          120000,
+        )
+      }
+}

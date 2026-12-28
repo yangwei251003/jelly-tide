@@ -1,0 +1,46 @@
+{
+  "profile": "Vite local, monitoring off, hmr false",
+  "desktop": {
+    "passed": 42,
+    "batches": [
+      {
+        "startTime": "2026-12-28T06:44:42.061Z",
+        "durationMs": 3165270.3940000003,
+        "expected": 42,
+        "unexpected": 0,
+        "skipped": 0,
+        "flaky": 0
+      }
+    ]
+  },
+  "portrait": {
+    "startTime": "2026-12-28T07:27:26.837Z",
+    "duration": 1962938.065,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0,
+    "times": {
+      "signal": {
+        "status": "failed",
+        "durationMs": 825108
+      },
+      "boat": {
+        "status": "passed",
+        "durationMs": 1126661
+      }
+    },
+    "boatTaps": {
+      "touch": 1193,
+      "otherPointers": 0,
+      "keys": 0,
+      "stick": 16,
+      "attack": 96,
+      "chart": 1
+    }
+  },
+  "failureScene": "title with continue option",
+  "failureScreenshotUTC": "2026-12-28T07:41:14.065Z",
+  "originalDiagnostic": "TypeError reading player from missing world in diagnostic handler",
+  "firstCauseProven": false
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 186 112"><title>未散的海雾</title>
+ <defs>
+  <linearGradient id="cloud" x1="0%" y1="7%" x2="18%" y2="100%">
+   <stop stop-color="#fff9dd"/><stop offset=".31" stop-color="#eee2b9"/><stop offset="1" stop-color="#9e9c83"/>
+  </linearGradient>
+  <pattern id="hatch" width="4" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+    <path d="M1,0V9" fill="none" stroke="#5b4b36" stroke-width="1.3" opacity=".55"/>
+  </pattern>
+ </defs>
+ <g fill="none" stroke="#705d43" stroke-linecap="round">
+  <path d="M9 68H34M14 57H78M129 58H185M6 77Q43 69 59 74M117 77H174M7 81H68M159 72H179M83 103H134M58 92H105M67 15H99M106 10H148" opacity=".71" stroke-width="1.35"/>
+  <path d="M25 64Q7 62 7 52C7 42 17 39 29 46C29 32 39 23 52 26Q62 13 83 20Q104 4 117 22C133 17 151 29 149 42Q172 36 172 52C172 64 155 68 151 62Q165 75 144 78C133 91 102 88 97 83Q80 92 60 83Q45 86 38 77Q19 77 25 64Z" fill="url(#cloud)" stroke-width="1.9"/>
+  <path d="M20 60Q32 62 39 56Q42 65 63 67L148 65Q167 56 168 63Q156 65 151 62Q165 75 144 78C133 91 102 88 97 83Q80 92 60 83Q45 86 38 77Q19 77 25 64Z" fill="url(#hatch)" stroke="none"/>
+  <path d="M24 62C33 61 39 55 34 50C29 45 24 49 25 54Q28 58 31 55M56 24C71 24 76 33 69 37Q60 38 65 32M117 22C124 30 116 36 111 32Q108 28 113 27M147 42Q135 44 139 53C142 62 153 58 151 52Q149 48 145 52M28 70H51M11 85H41M120 94H171M76 71H120M107 76H156M49 80H72M22 35H9M142 34H163" stroke-width="1.7"/>
+  <path d="M11 48Q17 42 24 47M34 40Q38 27 52 31M130 25Q144 27 145 39M93 18Q105 13 114 21M40 49H78M130 63H182" stroke="#fff8d7" stroke-width="2"/>
+ </g>
+</svg>

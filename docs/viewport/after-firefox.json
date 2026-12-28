@@ -1,0 +1,912 @@
+{
+  "engine": "firefox",
+  "version": "162.0.1",
+  "physicalDevice": false,
+  "deviceScaleFactor": 2,
+  "touch": false,
+  "build": "index-BTXskbo6.js",
+  "readings": [
+    {
+      "quality": "medium",
+      "width": 320,
+      "height": 480,
+      "css": [
+        320,
+        480
+      ],
+      "canvas": [
+        390,
+        585
+      ],
+      "buffer": [
+        390,
+        585
+      ],
+      "viewport": [
+        0,
+        0,
+        390,
+        585
+      ],
+      "screen": true,
+      "contextLost": false
+    },
+    {
+      "quality": "medium",
+      "width": 480,
+      "height": 320,
+      "css": [
+        480,
+        320
+      ],
+      "canvas": [
+        585,
+        390
+      ],
+      "buffer": [
+        585,
+        390
+      ],
+      "viewport": [
+        0,
+        0,
+        585,
+        390
+      ],
+      "screen": true,
+      "contextLost": false
+    },
+    {
+      "quality": "medium",
+      "width": 393,
+      "height": 681,
+      "css": [
+        393,
+        681
+      ],
+      "canvas": [
+        479,
+        830
+      ],
+      "buffer": [
+        479,
+        830
+      ],
+      "viewport": [
+        0,
+        0,
+        479,
+        830
+      ],
+      "screen": true,
+      "contextLost": false
+    },
+    {
+      "quality": "medium",
+      "width": 390,
+      "height": 844,
+      "css": [
+        390,
+        844
+      ],
+      "canvas": [
+        475,
+        1029
+      ],
+      "buffer": [
+        475,
+        1029
+      ],
+      "viewport": [
+        0,
+        0,
+        475,
+        1029
+      ],
+      "screen": true,
+      "contextLost": false
+    },
+    {
+      "quality": "medium",
+      "width": 844,
+      "height": 390,
+      "css": [
+        844,
+        390
+      ],
+      "canvas": [
+        1029,
+        475
+      ],
+      "buffer": [
+        1029,
+        475
+      ],
+      "viewport": [
+        0,
+        0,
+        1029,
+        475
+      ],
+      "screen": true,
+      "contextLost": false
+    },
+    {
+      "quality": "medium",
+      "width": 754,
+      "height": 296,
+      "css": [
+        754,
+        296
+      ],
+      "canvas": [
+        919,
+        361
+      ],
+      "buffer": [
+        919,
+        361
+      ],
+      "viewport": [
+        0,
+        0,
+        919,
+        361
+      ],
+      "screen": true,
+      "contextLost": false
+    },
+    {
+      "quality": "medium",
+      "width": 360,
+      "height": 640,
+      "css": [
+        360,
+        640
+      ],
+      "canvas": [
+        439,
+        780
+      ],
+      "buffer": [
+        439,
+        780
+      ],
+      "viewport": [
+        0,
+        0,
+        439,
+        780
+      ],
+      "screen": true,
+      "contextLost": false
+    },
+    {
+      "quality": "medium",
+      "width": 412,
+      "height": 915,
+      "css": [
+        412,
+        915
+      ],
+      "canvas": [
+        502,
+        1116
+      ],
+      "buffer": [
+        502,
+        1116
+      ],
+      "viewport": [
+        0,
+        0,
+        502,
+        1116
+      ],
+      "screen": true,
+      "contextLost": false
+    },
+    {
+      "quality": "medium",
+      "width": 414,
+      "height": 896,
+      "css": [
+        414,
+        896
+      ],
+      "canvas": [
+        505,
+        1093
+      ],
+      "buffer": [
+        505,
+        1093
+      ],
+      "viewport": [
+        0,
+        0,
+        505,
+        1093
+      ],
+      "screen": true,
+      "contextLost": false
+    },
+    {
+      "quality": "medium",
+      "width": 375,
+      "height": 667,
+      "css": [
+        375,
+        667
+      ],
+      "canvas": [
+        457,
+        813
+      ],
+      "buffer": [
+        457,
+        813
+      ],
+      "viewport": [
+        0,
+        0,
+        457,
+        813
+      ],
+      "screen": true,
+      "contextLost": false
+    },
+    {
+      "quality": "medium",
+      "width": 768,
+      "height": 1024,
+      "css": [
+        768,
+        1024
+      ],
+      "canvas": [
+        936,
+        1249
+      ],
+      "buffer": [
+        936,
+        1249
+      ],
+      "viewport": [
+        0,
+        0,
+        936,
+        1249
+      ],
+      "screen": true,
+      "contextLost": false
+    },
+    {
+      "quality": "medium",
+      "width": 1024,
+      "height": 768,
+      "css": [
+        1024,
+        768
+      ],
+      "canvas": [
+        1249,
+        936
+      ],
+      "buffer": [
+        1249,
+        936
+      ],
+      "viewport": [
+        0,
+        0,
+        1249,
+        936
+      ],
+      "screen": true,
+      "contextLost": false
+    },
+    {
+      "quality": "low",
+      "width": 320,
+      "height": 480,
+      "css": [
+        320,
+        480
+      ],
+      "canvas": [
+        256,
+        384
+      ],
+      "buffer": [
+        256,
+        384
+      ],
+      "viewport": [
+        0,
+        0,
+        256,
+        384
+      ],
+      "screen": true,
+      "contextLost": false
+    },
+    {
+      "quality": "low",
+      "width": 480,
+      "height": 320,
+      "css": [
+        480,
+        320
+      ],
+      "canvas": [
+        384,
+        256
+      ],
+      "buffer": [
+        384,
+        256
+      ],
+      "viewport": [
+        0,
+        0,
+        384,
+        256
+      ],
+      "screen": true,
+      "contextLost": false
+    },
+    {
+      "quality": "low",
+      "width": 393,
+      "height": 681,
+      "css": [
+        393,
+        681
+      ],
+      "canvas": [
+        314,
+        544
+      ],
+      "buffer": [
+        314,
+        544
+      ],
+      "viewport": [
+        0,
+        0,
+        314,
+        544
+      ],
+      "screen": true,
+      "contextLost": false
+    },
+    {
+      "quality": "low",
+      "width": 390,
+      "height": 844,
+      "css": [
+        390,
+        844
+      ],
+      "canvas": [
+        312,
+        675
+      ],
+      "buffer": [
+        312,
+        675
+      ],
+      "viewport": [
+        0,
+        0,
+        312,
+        675
+      ],
+      "screen": true,
+      "contextLost": false
+    },
+    {
+      "quality": "low",
+      "width": 844,
+      "height": 390,
+      "css": [
+        844,
+        390
+      ],
+      "canvas": [
+        675,
+        312
+      ],
+      "buffer": [
+        675,
+        312
+      ],
+      "viewport": [
+        0,
+        0,
+        675,
+        312
+      ],
+      "screen": true,
+      "contextLost": false
+    },
+    {
+      "quality": "low",
+      "width": 754,
+      "height": 296,
+      "css": [
+        754,
+        296
+      ],
+      "canvas": [
+        603,
+        236
+      ],
+      "buffer": [
+        603,
+        236
+      ],
+      "viewport": [
+        0,
+        0,
+        603,
+        236
+      ],
+      "screen": true,
+      "contextLost": false
+    },
+    {
+      "quality": "low",
+      "width": 360,
+      "height": 640,
+      "css": [
+        360,
+        640
+      ],
+      "canvas": [
+        288,
+        512
+      ],
+      "buffer": [
+        288,
+        512
+      ],
+      "viewport": [
+        0,
+        0,
+        288,
+        512
+      ],
+      "screen": true,
+      "contextLost": false
+    },
+    {
+      "quality": "low",
+      "width": 412,
+      "height": 915,
+      "css": [
+        412,
+        915
+      ],
+      "canvas": [
+        329,
+        732
+      ],
+      "buffer": [
+        329,
+        732
+      ],
+      "viewport": [
+        0,
+        0,
+        329,
+        732
+      ],
+      "screen": true,
+      "contextLost": false
+    },
+    {
+      "quality": "low",
+      "width": 414,
+      "height": 896,
+      "css": [
+        414,
+        896
+      ],
+      "canvas": [
+        331,
+        716
+      ],
+      "buffer": [
+        331,
+        716
+      ],
+      "viewport": [
+        0,
+        0,
+        331,
+        716
+      ],
+      "screen": true,
+      "contextLost": false
+    },
+    {
+      "quality": "low",
+      "width": 375,
+      "height": 667,
+      "css": [
+        375,
+        667
+      ],
+      "canvas": [
+        300,
+        533
+      ],
+      "buffer": [
+        300,
+        533
+      ],
+      "viewport": [
+        0,
+        0,
+        300,
+        533
+      ],
+      "screen": true,
+      "contextLost": false
+    },
+    {
+      "quality": "low",
+      "width": 768,
+      "height": 1024,
+      "css": [
+        768,
+        1024
+      ],
+      "canvas": [
+        614,
+        819
+      ],
+      "buffer": [
+        614,
+        819
+      ],
+      "viewport": [
+        0,
+        0,
+        614,
+        819
+      ],
+      "screen": true,
+      "contextLost": false
+    },
+    {
+      "quality": "low",
+      "width": 1024,
+      "height": 768,
+      "css": [
+        1024,
+        768
+      ],
+      "canvas": [
+        819,
+        614
+      ],
+      "buffer": [
+        819,
+        614
+      ],
+      "viewport": [
+        0,
+        0,
+        819,
+        614
+      ],
+      "screen": true,
+      "contextLost": false
+    },
+    {
+      "quality": "high",
+      "width": 320,
+      "height": 480,
+      "css": [
+        320,
+        480
+      ],
+      "canvas": [
+        528,
+        792
+      ],
+      "buffer": [
+        528,
+        792
+      ],
+      "viewport": [
+        0,
+        0,
+        528,
+        792
+      ],
+      "screen": true,
+      "contextLost": false
+    },
+    {
+      "quality": "high",
+      "width": 480,
+      "height": 320,
+      "css": [
+        480,
+        320
+      ],
+      "canvas": [
+        792,
+        528
+      ],
+      "buffer": [
+        792,
+        528
+      ],
+      "viewport": [
+        0,
+        0,
+        792,
+        528
+      ],
+      "screen": true,
+      "contextLost": false
+    },
+    {
+      "quality": "high",
+      "width": 393,
+      "height": 681,
+      "css": [
+        393,
+        681
+      ],
+      "canvas": [
+        648,
+        1123
+      ],
+      "buffer": [
+        648,
+        1123
+      ],
+      "viewport": [
+        0,
+        0,
+        648,
+        1123
+      ],
+      "screen": true,
+      "contextLost": false
+    },
+    {
+      "quality": "high",
+      "width": 390,
+      "height": 844,
+      "css": [
+        390,
+        844
+      ],
+      "canvas": [
+        643,
+        1392
+      ],
+      "buffer": [
+        643,
+        1392
+      ],
+      "viewport": [
+        0,
+        0,
+        643,
+        1392
+      ],
+      "screen": true,
+      "contextLost": false
+    },
+    {
+      "quality": "high",
+      "width": 844,
+      "height": 390,
+      "css": [
+        844,
+        390
+      ],
+      "canvas": [
+        1392,
+        643
+      ],
+      "buffer": [
+        1392,
+        643
+      ],
+      "viewport": [
+        0,
+        0,
+        1392,
+        643
+      ],
+      "screen": true,
+      "contextLost": false
+    },
+    {
+      "quality": "high",
+      "width": 754,
+      "height": 296,
+      "css": [
+        754,
+        296
+      ],
+      "canvas": [
+        1244,
+        488
+      ],
+      "buffer": [
+        1244,
+        488
+      ],
+      "viewport": [
+        0,
+        0,
+        1244,
+        488
+      ],
+      "screen": true,
+      "contextLost": false
+    },
+    {
+      "quality": "high",
+      "width": 360,
+      "height": 640,
+      "css": [
+        360,
+        640
+      ],
+      "canvas": [
+        594,
+        1056
+      ],
+      "buffer": [
+        594,
+        1056
+      ],
+      "viewport": [
+        0,
+        0,
+        594,
+        1056
+      ],
+      "screen": true,
+      "contextLost": false
+    },
+    {
+      "quality": "high",
+      "width": 412,
+      "height": 915,
+      "css": [
+        412,
+        915
+      ],
+      "canvas": [
+        679,
+        1509
+      ],
+      "buffer": [
+        679,
+        1509
+      ],
+      "viewport": [
+        0,
+        0,
+        679,
+        1509
+      ],
+      "screen": true,
+      "contextLost": false
+    },
+    {
+      "quality": "high",
+      "width": 414,
+      "height": 896,
+      "css": [
+        414,
+        896
+      ],
+      "canvas": [
+        683,
+        1478
+      ],
+      "buffer": [
+        683,
+        1478
+      ],
+      "viewport": [
+        0,
+        0,
+        683,
+        1478
+      ],
+      "screen": true,
+      "contextLost": false
+    },
+    {
+      "quality": "high",
+      "width": 375,
+      "height": 667,
+      "css": [
+        375,
+        667
+      ],
+      "canvas": [
+        618,
+        1100
+      ],
+      "buffer": [
+        618,
+        1100
+      ],
+      "viewport": [
+        0,
+        0,
+        618,
+        1100
+      ],
+      "screen": true,
+      "contextLost": false
+    },
+    {
+      "quality": "high",
+      "width": 768,
+      "height": 1024,
+      "css": [
+        768,
+        1024
+      ],
+      "canvas": [
+        1267,
+        1689
+      ],
+      "buffer": [
+        1267,
+        1689
+      ],
+      "viewport": [
+        0,
+        0,
+        1267,
+        1689
+      ],
+      "screen": true,
+      "contextLost": false
+    },
+    {
+      "quality": "high",
+      "width": 1024,
+      "height": 768,
+      "css": [
+        1024,
+        768
+      ],
+      "canvas": [
+        1689,
+        1267
+      ],
+      "buffer": [
+        1689,
+        1267
+      ],
+      "viewport": [
+        0,
+        0,
+        1689,
+        1267
+      ],
+      "screen": true,
+      "contextLost": false
+    }
+  ],
+  "errors": [],
+  "warnings": []
+}

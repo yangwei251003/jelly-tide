@@ -4,14 +4,14 @@
 import { strict as assert } from 'node:assert'
 import { execFileSync } from 'node:child_process'
 import { copyFile, mkdir, readFile, stat, writeFile } from 'node:fs/promises'
-import { createServer } from 'vite'
+import { build, createServer } from 'vite'
 
 const output = 'releases/guide'
 await mkdir(`${output}/images`, { recursive: true })
 const server = await createServer({
   configFile: false,
   appType: 'custom',
-  server: { middlewareMode: true, watch: null, hmr: false },
+  server: { middlewareMode: true, watch: null, hmr: false, ws: false },
   logLevel: 'error',
   optimizeDeps: { noDiscovery: true },
 })
@@ -26,11 +26,41 @@ const image = (key, source) => {
 }
 try {
   const { charts, hazardHelp, marks } = await get('data/charts')
-  const { nodes, assetName, weatherNames, tune } = await get('data/world')
-  const { itemName, bagText } = await get('data/catalog')
+  const { nodes, enemies, assetName, weatherNames, tune } = await get('data/world')
+  const { itemName, bagText, items, recipes, vitals } = await get('data/catalog')
   const { makeWorld } = await get('game/state')
   const { packingList } = await get('game/voyage')
   const { brushes, toolNames } = await get('game/editor')
+  const { neighbours } = await get('game/swimming')
+  const { generateIsland } = await get('game/islands')
+  const { localFinds } = await get('game/foraging')
+  const { tile } = await get('ui/icons')
+  const { songs, scoreName } = await get('assets/score')
+  const { titles } = await get('game/encounter')
+  const setsByItem = new Map(Object.keys(items).map((id) => [id, {}]))
+  const from = (id, name, place) => {
+    const notes = setsByItem.get(id)
+    if (!notes) return
+    notes[name] ??= []
+    const list = notes[name]
+    if (!list.includes(place)) list.push(place)
+  }
+  assert.equal(songs.length, charts.length)
+  // If Web Audio is absent, link to a standalone rendering of the same theme.
+  const previewFile = '.local/soundcheck/themes.json'
+  const checkTime = (await stat(previewFile).catch(() => null))?.mtimeMs ?? 0
+  for (const file of ['scripts/soundcheck.mjs', 'src/assets/ensemble.ts', 'src/assets/score.ts']) {
+    if (checkTime < (await stat(file)).mtimeMs) {
+      execFileSync(process.execPath, ['scripts/soundcheck.mjs'], { stdio: 'inherit', windowsHide: true })
+      break
+    }
+  }
+  const soundcheck = JSON.parse(await text(previewFile))
+  await mkdir(`${output}/music`, { recursive: true })
+
+  for (const id of ['inventory.webp', 'forage.webp', 'galley.webp', 'arrows.svg']) {
+    await copyFile(`src/art/${id}`, `${output}/images/${id}`)
+  }
   const world = makeWorld('survival', 842719)
   const compare = JSON.parse(await text('docs/atlas/comparison.json'))
   assert.equal(charts.length, 19)
@@ -43,10 +73,70 @@ try {
       await copyFile(`${folder}${n}${ext}`, `${output}/images/${n}${ext}`)
     }
     const { gear, goods } = packingList(world, c)
-    const highlights = c.id ? c.sources : Object.keys(nodes)
+    const map = c.id ? generateIsland(world.seed, c.id) : world
+    const highlights = [...new Set(map.objects.map((o) => o.kind).filter((k) => nodes[k]))]
+    for (const kind of [...c.sources, ...localFinds(c.id)])
+      assert(highlights.includes(kind), `${c.name}缺少${kind}`)
+    for (const kind of highlights) {
+      const node = nodes[kind]
+      for (const [id, count] of Object.entries(node.yield)) {
+        const extra = node.tool
+          ? ` · 需${itemName(node.tool)}`
+          : node.bonus
+            ? ` · 推荐${itemName(node.bonus)}`
+            : ''
+        from(id, `${node.name} × ${count}${extra}`, c.id)
+      }
+    }
+    const wildlife = [...new Set(map.enemies.map((e) => e.kind))]
+    const foeName = (k) => (k === 'warden' && titles[c.id]) || enemies[k].name
+    for (const k of wildlife)
+      for (const [id, count] of Object.entries(enemies[k].loot ?? {}))
+        from(id, `击退${foeName(k)} × ${count}`, c.id)
+    for (const [id, count] of Object.entries(c.reward)) from(id, `调查奖励 × ${count}`, c.id)
+    const tuneFile = `${output}/music/${n}.mp3`
+    assert.equal(soundcheck[c.id].title, songs[c.id].title)
+    const raw = `.local/soundcheck/${c.id}.pcm`
+    const built = (await stat(tuneFile).catch(() => null))?.mtimeMs ?? 0
+    if (built < (await stat(raw)).mtimeMs || process.env.TIDE_REPACK) {
+      execFileSync(
+        'ffmpeg',
+        [
+          '-hide_banner',
+          '-loglevel',
+          'error',
+          '-y',
+          '-f',
+          's16le',
+          '-ar',
+          '24000',
+          '-ac',
+          '1',
+          '-i',
+          raw,
+          '-map_metadata',
+          '-1',
+          '-af',
+          'afade=t=in:st=0:d=0.025,afade=t=out:st=10.6:d=1.4',
+          '-t',
+          '12',
+          '-c:a',
+          'libmp3lame',
+          '-b:a',
+          '64k',
+          '-threads',
+          '1',
+          tuneFile,
+        ],
+        { windowsHide: true },
+      )
+    }
     const yields = [...new Set(highlights.flatMap((k) => Object.keys(nodes[k]?.yield ?? {})).map(itemName))]
     places.push({
       n,
+      song: scoreName(c.id),
+      wildlife: wildlife.map(foeName),
+      swim: neighbours(c.id),
       name: c.name,
       coast: c.coast,
       brief: c.brief,
@@ -81,6 +171,36 @@ try {
     places.reduce((n, c) => n + c.jobs.length, 0),
     69,
   )
+  const pocket = Object.fromEntries(
+    Object.entries(items).map(([id, it]) => {
+      const effect = Object.entries(it.use ?? {}).map(
+        ([k, v]) => `${vitals[k]} ${v > 0 ? '+' : ''}${v}${k === 'temp' ? '℃' : ''}`,
+      )
+      const plans = recipes.filter((r) => r.out === id)
+      const applied = recipes.filter((r) => r.cost[id]).map((r) => r.out)
+      const sources = setsByItem.get(id)
+      const art = tile(id, 38)
+      assert(art.includes('data-picture='), id)
+      assert(plans.length || Object.keys(sources).length, `缺少来源 ${id}`)
+      return [
+        id,
+        {
+          name: it.name,
+          type: it.type,
+          info: it.info,
+          weight: it.weight,
+          life: it.life,
+          effect,
+          art,
+          plans,
+          applied,
+          sources,
+        },
+      ]
+    }),
+  )
+  assert.equal(Object.keys(pocket).length, 95)
+  assert.equal(recipes.length, 56)
   const actions = [
     '按住堆起土丘，沿着路线拉出山脊。',
     '把地表压向海面以下，引出潮池。',
@@ -99,10 +219,141 @@ try {
     assert.equal(toolNames[b], labels[i])
     return { name: toolNames[b], note: actions[i] }
   })
-  const shots = ['02-camp', '04-recipes', '08-editor'].map((key, i) => ({
-    name: ['海岸营地', '制作工坊', '地形编辑'][i],
-    old: image(`v1-${i}`, `docs/before/${key}.png`),
-    now: image(`v2-${i}`, `docs/screenshots/${key}.png`),
+  const shots = ['02-camp', '04-recipes', '08-editor', '07-map', '27-dusk'].map((key, i) => ({
+    name: ['营地', '工坊', '塑形', '地图', '暮色'][i],
+    old: image(`shore2-${i}`, `docs/before-v3/${key}.png`),
+    now: image(`shore3-${i}`, `docs/screenshots/${key}.png`),
+  }))
+  const pairs = [
+    [
+      'bag',
+      '随身行囊',
+      '一眼看到 20 格',
+      '两边都有绷带 2 份、总负重 32 / 44。新版把分类缝在袋口，常用物可收藏。点绷带就能查到它还可以做成加压敷料。',
+    ],
+    [
+      'craft',
+      '制作工坊',
+      '先看材料，再看工具属性',
+      '两边都选中石刃斧。新版把材料存量、需要的数量、工具属性放在同一页。已经装备的工具会提示去营地修理。',
+    ],
+    [
+      'status',
+      '生存体征',
+      '先看原因，再决定怎么救急',
+      '现在体力单独显示，每项体征标出每小时变化。点图标能查数值为什么会变。营地里仍可打开日志或背包。',
+    ],
+    [
+      'map',
+      '岛屿地图',
+      '沿着纸上的路认方向',
+      '在同一座旧岛上认桥、营地和地貌分界。新版地图加了罗盘、海岸描边与纸纹，可以筛选标记。小地图也用相同坐标。',
+    ],
+    [
+      'atlas',
+      '群岛航图',
+      '把 19 座岛放进一张海图',
+      '旧版主要按列表排列。新版在海图上标出位置、已开航线和迷雾。当前只开放起点和第一站，列表仍可用。',
+    ],
+    [
+      'camp',
+      '营地与海',
+      '抬头看水，低头看状态',
+      '海面有破碎的日光和水下轮廓。走跑切换放在左手，摇杆上方可以读体力。这里保留旧档的海岸。新档的荒野难度按十个种子测得总干地多了约 34%。',
+    ],
+    [
+      'buildMenu',
+      '营地建造',
+      '先看需要什么，再找落脚点',
+      '床、灶台和储物设施各有图案。选中贝壳床可以读到睡眠效果、材料用量和升级收益。',
+    ],
+    [
+      'book',
+      '潮汐手记',
+      '接下来去哪里',
+      '修船和修灯两条线分别跟踪。翻开任务，能看断桥还缺哪种材料，也能打开地图或直接前往目标。',
+    ],
+    [
+      'rest',
+      '休息',
+      '今晚睡几个小时？',
+      '把休息地点和回复效果写在页首，2、4、8、12 小时四种选择放在下面。背包可随时打开。',
+    ],
+    [
+      'log',
+      '行程日志',
+      '查清体征变化的来由',
+      '在日志里按类别筛选。火堆旁的记录会写下时间、天气、地点和体征变化，能查出体温上升的原因。',
+    ],
+    [
+      'pause',
+      '稍作休息',
+      '看清手里是哪份档',
+      '暂停页保留世界名称、槽位、难度和时间。从这里能保存、读档、调整选项、进入拍照模式和返回主界面。',
+    ],
+  ].map(([key, label, title, note]) => ({
+    label,
+    title,
+    note,
+    old: image(`same2-${key}`, `docs/before-v3/same-${key}.jpg`),
+    now: image(`same3-${key}`, `docs/screenshots/same-${key}.jpg`),
+  }))
+  const gallery = [
+    [
+      '44-pockets',
+      '行囊',
+      '贻贝能煮成什么？',
+      '分格查看随身物资，点右侧的星形扣收藏。选中贻贝，点用途里的清汤，就能查看炖煮时间和缺少的材料。',
+      '#item-mussel',
+      '查贻贝的用途',
+    ],
+    [
+      '45-forage',
+      '浅海',
+      '跟着水下的亮点',
+      '走入水中，岸边物资会出现带引线的标签。点青口礁即可游过去。水下还有海胆和海珠，黄铜潜镜可以扩大搜索范围。',
+      '#item-goggles',
+      '查潜镜怎么做',
+    ],
+    [
+      '43-skiff',
+      '划船',
+      '用船桨穿过海雾',
+      '体温低或想留力作战时，在航图选择乘船。船桨和尾流随动作起落。想自己下水，可以看岸边橙旗通往哪里。',
+      '#sea-02',
+      '查看白沫浅湾',
+    ],
+    [
+      '41-fog',
+      '航路',
+      '雾后是哪一座岛？',
+      '生存时先完成沿路调查，航线会延伸到新的海域。创造时第一天就能任选全部岛屿。',
+      '#trips',
+      '看两次通关路线',
+    ],
+    [
+      '40-prism',
+      '岛体',
+      '把整座岛托在手里',
+      '看完全岛，点地图切到立方体。按住软边再松手，地表会振动。进入创造模式落笔，改出的地形能留在岛上。',
+      '#contact',
+      '回放按压曲线',
+    ],
+    [
+      '49-alarm',
+      '首领',
+      '迎战还是撤退？',
+      '首领出现后，漫画特写会切回原来的视角。选择期间时间暂停，可以看清地形再做决定。这一幕来自预设的首领存档。',
+      '#sea-11',
+      '查鲸骨海门的威胁',
+    ],
+  ].map(([key, name, title, detail, href, link], i) => ({
+    name,
+    title,
+    detail,
+    href,
+    link,
+    src: image(`folio-${i}`, `docs/screenshots/${key}.png`),
   }))
   image('storm', 'docs/screenshots/35-storm.png')
   image('craft', 'docs/screenshots/13-mobile-craft.png')
@@ -179,9 +430,25 @@ try {
   })
   assert.equal(journeys.length, 2)
   assert.equal(seen.size, 18)
-  const data = { places, tools, shots, samples, journeys }
+  const data = { places, tools, shots, samples, journeys, pocket, gallery, pairs }
   const style = await text('guide/reader.css')
-  const reader = await text('guide/reader.js')
+  // Share the game's voice graph. For file playback the fieldbook only
+  // needs the pressure button sample alongside its short island previews.
+  await copyFile('src/art/radio/gel.mp3', `${output}/music/gel.mp3`)
+  const result = await build({
+    configFile: false,
+    logLevel: 'error',
+    publicDir: false,
+    build: {
+      target: 'es2022',
+      write: false,
+      rolldownOptions: { input: 'guide/reader.js', output: { format: 'iife', codeSplitting: false } },
+    },
+  })
+  const { output: chunks } = Array.isArray(result) ? result[0] : result
+  assert.equal(chunks.length, 1)
+  assert.equal(chunks[0].type, 'chunk')
+  const reader = chunks[0].code.replace(/<\/script/gi, '<\\/script')
   const html = (await text('guide/index.html'))
     .replace(
       '<!-- GUIDE_PACK -->',

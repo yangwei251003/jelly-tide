@@ -1,0 +1,110 @@
+/* Lower-left pace switch doubles as the effort gauge. */
+#stride.btn {
+  position: absolute;
+  z-index: 3;
+  pointer-events: auto;
+  bottom: calc(var(--bottom) + 3px);
+  left: var(--left);
+  min-height: 44px;
+  padding: 7px 12px 12px;
+  min-width: 94px;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  color: #ffefc2;
+  background: linear-gradient(164deg, #445f52ee, #142825f5 78%);
+  border: 1.5px solid #e1c28c;
+  box-shadow:
+    0 3px 9px #18262b66,
+    inset 0 1px 4px #ffeaab70;
+  border-radius: 22px 14px 20px 14px;
+  --effort: #a1e7c2;
+}
+#stride.btn[aria-pressed="true"] {
+  background: linear-gradient(145deg, #875137, #582d23);
+  --effort: #fac579;
+}
+#stride.btn.soaked {
+  background: linear-gradient(145deg, #306e75, #103641);
+  --effort: #99f0f3;
+}
+#stride.btn.spent {
+  background: #862e28;
+  --effort: #ff9959;
+}
+#stride i {
+  position: absolute;
+  bottom: 6px;
+  left: 14%;
+  height: 4px;
+  border-radius: 6px;
+  width: 72%;
+  background: linear-gradient(to right, var(--effort) var(--air), #08201eaa var(--air));
+}
+.sea-sign {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  translate: -50% -100%;
+  min-height: 44px;
+  padding: 0;
+  z-index: 1;
+  font-size: 12px;
+  font-weight: 750;
+  color: #fff1c8;
+  --pin: #f7d393;
+}
+.sea-sign.catch {
+  color: #dbfff8;
+  --pin: #82efdf;
+}
+.sea-sign > b {
+  white-space: nowrap;
+  border: 1px solid var(--pin);
+  line-height: 1.25;
+  background: linear-gradient(155deg, #284b48f0, #0a2026f2);
+  border-radius: 5px 12px 10px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  min-height: 29px;
+  box-shadow:
+    1px 2px 5px #001e2699,
+    inset 1px 2px 2px #bffcf426;
+  pointer-events: none;
+}
+.sea-sign.catch > b {
+  padding: 2px 8px 2px 4px;
+}
+.sea-sign > .thread {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--length);
+  height: 1.5px;
+  background: var(--pin);
+  box-shadow: 0 1px 2px #041723;
+  transform-origin: 0 50%;
+  transform: rotate(var(--angle));
+  pointer-events: none;
+  z-index: -1;
+}
+.sea-sign > .thread::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: -3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid #173433;
+  background: var(--pin);
+  box-shadow: 0 0 6px var(--pin);
+}
+.touch #stride.btn {
+  bottom: calc(var(--bottom) + var(--pace-rise));
+  left: calc(var(--left) + var(--pace-left));
+}

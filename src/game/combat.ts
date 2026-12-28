@@ -1,9 +1,13 @@
 import { type Point, point, dist, step, clamp, nextRandom } from '../core/math'
+import { impact, shot, windup, hesitant } from './attacks'
+import { rushMove } from '../data/fauna'
+import { observe, pursue, retreat, anticipate, resetPursuit } from './pursuit'
+import { tides } from '../data/journey'
 import { enemies, tune } from '../data/world'
 import { weaponStats, add, bagText } from '../data/catalog'
-import { regionAt } from '../data/regions'
-import { type World, type Enemy, protectedAt, log, learn } from './state'
-import { stepTo, segment } from './navigation'
+import { gates, regionAt } from '../data/regions'
+import { type World, type Enemy, object, protectedAt, log, learn } from './state'
+import { onRepairedDeck, stepTo, segment } from './navigation'
 import { room } from './actions'
 import { applyState, rescue, wear, dark } from './time'
 import { type Send, yes, no } from './events'
@@ -23,7 +27,8 @@ export function attack(w: World, send: Send, aim?: Point) {
   if (p.weapon !== 'hand' && !p.tools[p.weapon]) p.weapon = 'hand'
   const k = p.weapon,
     g = weaponStats[k]
-  if (k === 'bow' && !p.bag.ammo) return no('没有石箭，制作弹药或切换武器')
+  if ((k === 'bow' || k === 'crossbow') && w.mode === 'survival' && !p.bag.ammo)
+    return no('没有石箭，制作弹药或切换武器')
   let target: Point | undefined = aim
   if (!target) {
     const closest = w.enemies
@@ -32,7 +37,7 @@ export function attack(w: World, send: Send, aim?: Point) {
     if (closest) target = closest
   }
   const dir = target && dist(target, p) > 0.01 ? unit(p, target) : forward(p.facing)
-  if (k === 'bow' && w.mode === 'survival') add(p.bag, { ammo: 1 }, -1)
+  if ((k === 'bow' || k === 'crossbow') && w.mode === 'survival') add(p.bag, { ammo: 1 }, -1)
   p.facing = facing(dir)
   p.target = point(dir.x, dir.z)
   p.attack = g.windup
@@ -67,7 +72,7 @@ function strike(w: World, e: Enemy, damage: number, dir: Point, k: number, send:
   const name = enemies[e.kind].name
   log(
     w,
-    w.player.armed === 'bow'
+    w.player.armed === 'bow' || w.player.armed === 'crossbow'
       ? `石箭击中${name} · −${damage}`
       : `${weaponStats[w.player.armed].name}击中${name} · −${damage}`,
     '战斗',
@@ -79,7 +84,22 @@ function strike(w: World, e: Enemy, damage: number, dir: Point, k: number, send:
     const goods = enemies[e.kind].loot,
       ok = room(w, goods)
     if (ok) add(w.player.bag, goods)
-    const text = `击退${name}${ok ? ` · ${bagText(goods)}` : ' · 背包已满'}`
+    // Bulky expedition spoils are optional. Do not displace story supplies
+    // by automatically packing a pelt after every hunt.
+    const skin =
+      ['thorn', 'tiger', 'wolf', 'croc', 'bear', 'snowcat', 'badger'].includes(e.kind) &&
+      w.mode === 'survival'
+    if (skin) {
+      const drop = `pelt-${e.id}`
+      const bundle = object('trapper', drop, e.x, e.z, 0.64, e.facing)
+      bundle.stock = 1
+      const existing = w.objects.find((o) => o.id === drop)
+      if (existing) Object.assign(existing, bundle)
+      else w.objects.push(bundle)
+      learn(w.known, drop)
+      send({ type: 'change', what: 'world' })
+    }
+    const text = `击退${name}${ok ? ` · ${bagText(goods)}` : ' · 背包已满'}${skin ? ' · 生皮可拾取' : ''}`
     log(w, text, '战斗')
     send({ type: 'notice', text, cue: 'guard' })
     if (e.kind === 'warden') send({ type: 'auto', why: w.atlas.current ? '击败海岛守卫' : '铃塔安静下来' })
@@ -88,10 +108,16 @@ function strike(w: World, e: Enemy, damage: number, dir: Point, k: number, send:
 function damage(w: World, e: Enemy, amount: number, send: Send) {
   const p = w.player
   if (w.mode === 'creative' || p.invuln > 0 || p.dodge > 0 || (!e.raid && protectedAt(w, p))) return
+  amount = Math.max(1, Math.round(amount * tides[w.passage.level].damage * (p.tools.shield ? 0.7 : 1)))
+  if (p.tools.shield) wear(w, 'shield', send)
   const direction = unit(e, p)
   applyState(
     w,
-    { hp: -amount, wound: Math.round(amount * 0.46), mind: -1.7 },
+    {
+      hp: -amount,
+      wound: Math.round(amount * 0.46) + (enemies[e.kind].move === 'venom' ? 6 : 0),
+      mind: -1.7,
+    },
     `${enemies[e.kind].name}袭击`,
   )
   p.invuln = 0.72
@@ -109,7 +135,7 @@ function shoot(
   range: number,
   knock = 0,
 ) {
-  const speed = foe ? 5.763 : 13.56
+  const speed = foe ? impact.boltSpeed : 13.56
   w.bolts.push({
     ...around(source, d, 0.31),
     dx: d.x * speed,
@@ -133,7 +159,7 @@ function resolveAttack(w: World, send: Send) {
     send({ type: 'notice', text: '精神不足，没能瞄准。喝点薄荷饮吧。' })
     return
   }
-  if (k === 'bow') {
+  if (k === 'bow' || k === 'crossbow') {
     shoot(w, p, dir, false, 'player', g.power, g.range, g.push)
     send({ type: 'effect', cue: 'arrow', at: p })
   } else {
@@ -159,13 +185,13 @@ function fly(w: World, send: Send) {
     b.z += dir.z * moved
     b.remaining -= moved
     if (b.foe) {
-      if (segment(w.player, old, b).off <= 0.47) {
+      if (segment(w.player, old, b).off <= impact.boltRadius) {
         const source = w.enemies.find((e) => e.id === b.owner)
         if (source) damage(w, source, b.power, send)
         b.remaining = 0
       }
     } else {
-      const e = w.enemies.find((o) => o.hp > 0 && segment(o, old, b).off < 0.55)
+      const e = w.enemies.find((o) => o.hp > 0 && segment(o, old, b).off < impact.playerRadius)
       if (e) {
         strike(w, e, b.power, dir, b.push, send)
         b.remaining = 0
@@ -179,6 +205,19 @@ function walk(w: World, e: Enemy, v: Point, s: number) {
   e.facing = facing(v)
   return stepTo(w, e, v.x * s * step, v.z * s * step)
 }
+// At a repaired crossing, a small sidestep or an enemy's own knockback can
+// put the player across the region boundary. Once engaged, keep pursuing
+// on that deck until the retreat reaches the far bank. Idle enemies retain
+// their original sight limits. Shelter and maximum pursuit range still win.
+function leftRegion(w: World, e: Enemy) {
+  const p = w.player
+  if (w.atlas.current || Math.abs(p.z - e.nest.z) <= 5) return false
+  const nest = regionAt(e.nest)
+  if (regionAt(p) === nest) return false
+  if (e.intent === 'idle') return true
+  const gate = gates.findIndex((g) => g.to === nest)
+  return gate < 0 || !onRepairedDeck(w, p, gate)
+}
 function brain(w: World, e: Enemy, send: Send) {
   if (e.hp <= 0) return
   const p = w.player,
@@ -186,16 +225,13 @@ function brain(w: World, e: Enemy, send: Send) {
     d = dist(e, p),
     v = unit(e, p)
   const elite = e.kind === 'warden',
-    range = e.kind === 'puff',
-    dash = e.kind === 'thorn'
+    range = data.move === 'throw',
+    dash = rushMove(data.move)
+  const tide = tides[w.passage.level]
   const wind = w.weather === 3 ? 1.15 : w.weather === 2 ? 0.89 : 1
-  const afraid = elite && w.friends.some((f) => f.id === 'pearl' && f.bond >= 4)
-  const notice = data.sight * (dark(w) ? 1.12 : 1) * wind
-  const safe =
-    !e.raid &&
-    (protectedAt(w, p) ||
-      dist(e, e.nest) > 7.75 ||
-      (!w.atlas.current && regionAt(p) !== regionAt(e.nest) && Math.abs(p.z - e.nest.z) > 5))
+  const afraid = hesitant(w, e)
+  const notice = data.sight * (dark(w) ? 1.12 : 1) * wind * tide.vigilance
+  const safe = !e.raid && (protectedAt(w, p) || dist(e, e.nest) > 7.75 * tide.vigilance || leftRegion(w, e))
   e.timer = Math.max(0, e.timer - step)
   if (e.intent === 'idle') {
     if (d > notice || safe) return
@@ -205,7 +241,7 @@ function brain(w: World, e: Enemy, send: Send) {
   }
   if (e.intent !== 'return' && (safe || d > notice + 3.47)) {
     e.intent = 'return'
-    e.timer = 3.1
+    e.timer = 4.12
   }
   if (e.intent === 'return') {
     if (dist(e, e.nest) < 0.1 || e.timer <= 0) {
@@ -213,57 +249,67 @@ function brain(w: World, e: Enemy, send: Send) {
       e.z = e.nest.z
       e.intent = 'idle'
       e.hp = data.hp
-    } else walk(w, e, unit(e, e.nest), 3.11)
+      resetPursuit(e)
+    } else pursue(w, e, data, 3.63, true)
     return
   }
   if (e.intent === 'hurt' || e.intent === 'rest') {
     if (e.timer <= 0) e.intent = 'chase'
-    else if (range && d < 3.29) walk(w, e, { x: -v.x, z: -v.z }, data.speed)
+    else if ((range && d < 3.29) || (data.move === 'feint' && d < 2.29 && e.intent === 'rest')) {
+      e.facing = facing(v)
+      retreat(w, e, v, data.speed * tide.pace)
+    }
     return
   }
   if (e.intent === 'rush') {
     const dir = forward(e.facing)
-    if (d < 1.08) {
+    if (d < impact.rushRadius) {
       damage(w, e, data.power, send)
       e.timer = 0
     }
-    if (!e.timer || !walk(w, e, dir, 9.76)) {
+    if (!e.timer || !walk(w, e, dir, impact.rushSpeed * tide.pace)) {
       e.intent = 'rest'
-      e.timer = data.pause
+      e.timer = data.pause / tide.pace
     }
     return
   }
   if (e.intent === 'aim') {
     if (e.timer > 0) return
     e.intent = 'rest'
-    e.timer = (data.pause * (afraid ? 1.27 : 1)) / wind
+    e.timer = (data.pause * (afraid ? 1.27 : 1)) / (wind * tide.pace)
     const dir = unit(e, e.aim)
     if (dash) {
       e.facing = facing(dir)
-      e.timer = 0.463
+      e.timer = impact.rushSeconds
       e.intent = 'rush'
-    } else if (range || (elite && e.pattern % 2 === 0)) {
-      for (const off of elite ? [-0.43, 0, 0.43] : [0])
-        shoot(w, e, forward(facing(dir) + off), true, e.id, elite ? 16 : data.power, 7.48)
+    } else if (shot(e)) {
+      for (const off of elite ? impact.fan : impact.straight)
+        shoot(w, e, forward(facing(dir) + off), true, e.id, elite ? 16 : data.power, impact.range)
       send({ type: 'effect', at: e, id: e.id, cue: 'arrow' })
-    } else if (d <= data.reach + 0.054 && (elite || dir.x * v.x + dir.z * v.z > 0.27))
+    } else if (
+      d <= data.reach + impact.reachPad &&
+      (data.move === 'sweep' || dir.x * v.x + dir.z * v.z > impact.arcDot)
+    )
       damage(w, e, data.power, send)
     return
   }
   const reach = elite && e.pattern % 2 === 1 ? 6.36 : data.reach
   if (d <= reach) {
     e.intent = 'aim'
-    e.aim = point(p.x, p.z)
-    e.facing = facing(v)
-    e.timer = data.lead * (afraid ? 1.31 : 1)
+    e.aim = anticipate(w, e, data)
+    e.facing = facing(unit(e, e.aim))
+    e.timer = windup(w, e)
     e.pattern++
     return
   }
-  const angle = e.kind === 'crab' ? Math.sin(w.clock * 0.134 + w.fraction * 0.134 + e.id.length) * 0.61 : 0
-  const dir = forward(facing(v) + angle)
-  if (!walk(w, e, dir, data.speed * wind)) walk(w, e, point(dir.z, -dir.x), data.speed)
+  if (e.kind === 'crab') {
+    const angle = Math.sin((w.clock + w.fraction) * 0.134 + e.id.length) * 0.51
+    if (walk(w, e, forward(facing(v) + angle), data.speed * wind * tide.pace)) return
+  }
+  pursue(w, e, data, data.speed * wind)
 }
-export function battleTick(w: World, send: Send) {
+export function battleTick(w: World, send: Send, prior?: Point) {
+  observe(w, prior)
   const p = w.player
   p.invuln = Math.max(0, p.invuln - step)
   p.cool = Math.max(0, p.cool - step)

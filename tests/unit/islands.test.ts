@@ -57,21 +57,24 @@ describe('群岛远征', () => {
           ).toBe(true)
         for (const [n] of c.danger) expect(hazardAt(w, site(c, n))).toBe(c.risk)
         for (const o of w.enemies) expect(pass(w, o), c.name + o.id).toBe(true)
-        const targets = w.objects.filter(
-          (o) => nodes[o.kind] || o.id.startsWith('target-') || o.id === cacheId,
-        )
+        const targets = w.objects
+          .filter((o) => nodes[o.kind] || o.id.startsWith('target-') || o.id === cacheId)
+          .sort((a, b) => Number(!!nodes[a.kind]?.marine) - Number(!!nodes[b.kind]?.marine))
         const prev = point(w.player.x, w.player.z)
         for (const o of targets) {
-          const path = pathTo(w, o, 1.78, prev)
-          if (dist(prev, o) > 1.78) expect(path.length, c.name + o.id).toBeGreaterThan(0)
+          const swim = !!nodes[o.kind]?.marine || !pass(w, prev)
+          const range = nodes[o.kind]?.marine ? 0.79 : 1.78
+          const path = pathTo(w, o, range, prev, swim)
+          if (dist(prev, o) > range) expect(path.length, c.name + o.id).toBeGreaterThan(0)
           for (const v of path) {
             for (const t of [0.25, 0.5, 0.75, 1]) {
               const p = point(prev.x + (v.x - prev.x) * t, prev.z + (v.z - prev.z) * t)
-              if (!pass(w, p)) throw new Error(`${c.id} ${seed} ${o.id} 中途阻断 ${p.x} ${p.z}`)
+              if (!pass(w, p, w.objects, 0, swim))
+                throw new Error(`${c.id} ${seed} ${o.id} 中途阻断 ${p.x} ${p.z}`)
             }
             Object.assign(prev, v)
           }
-          expect(dist(o, prev)).toBeLessThanOrEqual(1.781)
+          expect(dist(o, prev)).toBeLessThanOrEqual(range + 0.001)
         }
       }
     }

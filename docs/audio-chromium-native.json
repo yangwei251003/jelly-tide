@@ -1,0 +1,235 @@
+{
+  "browser": "chromium",
+  "version": "161.0.8219.4",
+  "physicalDevice": false,
+  "portable": false,
+  "deployed": false,
+  "native": true,
+  "checks": [
+    {
+      "key": "beforeGesture",
+      "loops": 0,
+      "ambient": [],
+      "seconds": [],
+      "levels": [],
+      "plays": 0,
+      "fx": 0,
+      "errors": []
+    },
+    {
+      "key": "firstGesture",
+      "loops": 0,
+      "ambient": [],
+      "seconds": [],
+      "levels": [],
+      "plays": 0,
+      "fx": 0,
+      "errors": []
+    },
+    {
+      "key": "muted",
+      "loops": 0,
+      "ambient": [],
+      "seconds": [],
+      "levels": [],
+      "plays": 0,
+      "fx": 0,
+      "errors": []
+    },
+    {
+      "key": "mutedInputs",
+      "loops": 0,
+      "ambient": [],
+      "seconds": [],
+      "levels": [],
+      "plays": 0,
+      "fx": 0,
+      "errors": []
+    },
+    {
+      "key": "zeroMaster",
+      "loops": 0,
+      "ambient": [],
+      "seconds": [],
+      "levels": [],
+      "plays": 0,
+      "fx": 0,
+      "errors": []
+    },
+    {
+      "key": "zeroMusic",
+      "loops": 0,
+      "ambient": [],
+      "seconds": [],
+      "levels": [],
+      "plays": 0,
+      "fx": 0,
+      "errors": []
+    },
+    {
+      "key": "zeroFX",
+      "loops": 0,
+      "ambient": [],
+      "seconds": [],
+      "levels": [],
+      "plays": 0,
+      "fx": 0,
+      "errors": []
+    },
+    {
+      "key": "zeroFXInputs",
+      "loops": 0,
+      "ambient": [],
+      "seconds": [],
+      "levels": [],
+      "plays": 0,
+      "fx": 0,
+      "errors": []
+    },
+    {
+      "key": "snow",
+      "loops": 0,
+      "ambient": [],
+      "seconds": [],
+      "levels": [],
+      "plays": 0,
+      "fx": 0,
+      "errors": []
+    },
+    {
+      "key": "thunder",
+      "loops": 0,
+      "ambient": [],
+      "seconds": [],
+      "levels": [],
+      "plays": 0,
+      "fx": 0,
+      "errors": []
+    },
+    {
+      "key": "pine",
+      "loops": 0,
+      "ambient": [],
+      "seconds": [],
+      "levels": [],
+      "plays": 0,
+      "fx": 0,
+      "errors": []
+    },
+    {
+      "key": "darkPine",
+      "loops": 0,
+      "ambient": [],
+      "seconds": [],
+      "levels": [],
+      "plays": 0,
+      "fx": 0,
+      "errors": []
+    },
+    {
+      "key": "pagehide",
+      "loops": 0,
+      "ambient": [],
+      "seconds": [],
+      "levels": [],
+      "plays": 0,
+      "fx": 0,
+      "errors": []
+    },
+    {
+      "key": "returned",
+      "loops": 0,
+      "ambient": [],
+      "seconds": [],
+      "levels": [],
+      "plays": 0,
+      "fx": 0,
+      "errors": []
+    },
+    {
+      "key": "cloudPause",
+      "loops": 0,
+      "ambient": [],
+      "seconds": [],
+      "levels": [],
+      "plays": 0,
+      "fx": 0,
+      "errors": []
+    },
+    {
+      "key": "landed",
+      "loops": 0,
+      "ambient": [],
+      "seconds": [],
+      "levels": [],
+      "plays": 0,
+      "fx": 0,
+      "errors": []
+    },
+    {
+      "key": "quarry",
+      "loops": 0,
+      "ambient": [],
+      "seconds": [],
+      "levels": [],
+      "plays": 0,
+      "fx": 0,
+      "errors": []
+    },
+    {
+      "key": "airMuted",
+      "loops": 0,
+      "ambient": [],
+      "seconds": [],
+      "levels": [],
+      "plays": 0,
+      "fx": 0,
+      "errors": []
+    },
+    {
+      "key": "airResumed",
+      "loops": 0,
+      "ambient": [],
+      "seconds": [],
+      "levels": [],
+      "plays": 0,
+      "fx": 0,
+      "errors": []
+    },
+    {
+      "key": "menuAgain",
+      "loops": 0,
+      "ambient": [],
+      "seconds": [],
+      "levels": [],
+      "plays": 0,
+      "fx": 0,
+      "errors": []
+    },
+    {
+      "key": "tower",
+      "loops": 0,
+      "ambient": [],
+      "seconds": [],
+      "levels": [],
+      "plays": 0,
+      "fx": 0,
+      "errors": []
+    },
+    {
+      "key": "retreated",
+      "loops": 0,
+      "ambient": [],
+      "seconds": [],
+      "levels": [],
+      "plays": 0,
+      "fx": 0,
+      "errors": []
+    }
+  ],
+  "issues": [],
+  "originalWebAudio": true,
+  "build": "index-BTXskbo6.js",
+  "plays": [],
+  "files": []
+}

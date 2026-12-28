@@ -1,0 +1,35 @@
+{
+  "method": "game modules, isolated inventory and route fixtures, no combat, file export and import",
+  "results": [
+    {
+      "kind": "survival",
+      "worlds": 18,
+      "objectives": 69,
+      "finds": 18,
+      "rejected": 174,
+      "timed": 2,
+      "partialClaims": 0,
+      "closedClaims": 0
+    },
+    {
+      "kind": "overflow",
+      "worlds": 18,
+      "objectives": 69,
+      "finds": 18,
+      "rejected": 174,
+      "timed": 2,
+      "partialClaims": 18,
+      "closedClaims": 18
+    },
+    {
+      "kind": "creative",
+      "worlds": 18,
+      "objectives": 69,
+      "finds": 18,
+      "rejected": 174,
+      "timed": 2,
+      "partialClaims": 0,
+      "closedClaims": 0
+    }
+  ]
+}

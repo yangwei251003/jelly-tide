@@ -1,0 +1,308 @@
+{
+  "platform": "win32",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "deviceScaleFactor": 1,
+  "physicalDevice": false,
+  "method": "Chromium desktop. Whole-system CPU busy sampled with node:os before and after each interval, not process or GPU use. Rates from requestAnimationFrame. 55 frames warm-up. Quality selected through settings before starting survival. Seed 842719.",
+  "issues": [],
+  "trials": [
+    {
+      "index": 1,
+      "quality": "high",
+      "start": "2026-12-28T11:56:06.584Z",
+      "samples": [
+        {
+          "scene": "title",
+          "frames": 180,
+          "buffer": [
+            1440,
+            900
+          ],
+          "fps": 28.96,
+          "median": 33.3,
+          "p95": 66.6,
+          "over50ms": 14,
+          "hostBusyPercent": 97.7
+        },
+        {
+          "scene": "camp",
+          "frames": 300,
+          "buffer": [
+            1440,
+            900
+          ],
+          "fps": 36.36,
+          "median": 33.3,
+          "p95": 50,
+          "over50ms": 2,
+          "hostBusyPercent": 96
+        },
+        {
+          "scene": "orbit",
+          "frames": 300,
+          "buffer": [
+            1440,
+            900
+          ],
+          "fps": 33.46,
+          "median": 33.3,
+          "p95": 50,
+          "over50ms": 8,
+          "hostBusyPercent": 99.9
+        }
+      ],
+      "build": "index-BTXskbo6.js",
+      "api": false,
+      "renderer": "ANGLE (AMD, AMD Radeon (TM) Graphics (0x000015E7) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "index": 2,
+      "quality": "medium",
+      "start": "2026-12-28T11:56:52.955Z",
+      "samples": [
+        {
+          "scene": "title",
+          "frames": 180,
+          "buffer": [
+            1440,
+            900
+          ],
+          "fps": 34.62,
+          "median": 33.3,
+          "p95": 50,
+          "over50ms": 6,
+          "hostBusyPercent": 100
+        },
+        {
+          "scene": "camp",
+          "frames": 300,
+          "buffer": [
+            1440,
+            900
+          ],
+          "fps": 37.11,
+          "median": 33.3,
+          "p95": 50,
+          "over50ms": 6,
+          "hostBusyPercent": 100
+        },
+        {
+          "scene": "orbit",
+          "frames": 300,
+          "buffer": [
+            1440,
+            900
+          ],
+          "fps": 36.15,
+          "median": 33.3,
+          "p95": 50,
+          "over50ms": 5,
+          "hostBusyPercent": 100
+        }
+      ],
+      "build": "index-BTXskbo6.js",
+      "api": false,
+      "renderer": "ANGLE (AMD, AMD Radeon (TM) Graphics (0x000015E7) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "index": 3,
+      "quality": "low",
+      "start": "2026-12-28T11:57:27.476Z",
+      "samples": [
+        {
+          "scene": "title",
+          "frames": 180,
+          "buffer": [
+            1152,
+            720
+          ],
+          "fps": 39.56,
+          "median": 16.7,
+          "p95": 33.4,
+          "over50ms": 1,
+          "hostBusyPercent": 100
+        },
+        {
+          "scene": "camp",
+          "frames": 300,
+          "buffer": [
+            1152,
+            720
+          ],
+          "fps": 45.92,
+          "median": 16.7,
+          "p95": 33.4,
+          "over50ms": 1,
+          "hostBusyPercent": 100
+        },
+        {
+          "scene": "orbit",
+          "frames": 300,
+          "buffer": [
+            1152,
+            720
+          ],
+          "fps": 44.89,
+          "median": 16.7,
+          "p95": 33.4,
+          "over50ms": 1,
+          "hostBusyPercent": 100
+        }
+      ],
+      "build": "index-BTXskbo6.js",
+      "api": false,
+      "renderer": "ANGLE (AMD, AMD Radeon (TM) Graphics (0x000015E7) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "index": 4,
+      "quality": "low",
+      "start": "2026-12-28T11:57:55.122Z",
+      "samples": [
+        {
+          "scene": "title",
+          "frames": 180,
+          "buffer": [
+            1152,
+            720
+          ],
+          "fps": 41.38,
+          "median": 16.7,
+          "p95": 33.4,
+          "over50ms": 0,
+          "hostBusyPercent": 100
+        },
+        {
+          "scene": "camp",
+          "frames": 300,
+          "buffer": [
+            1152,
+            720
+          ],
+          "fps": 46.51,
+          "median": 16.7,
+          "p95": 33.4,
+          "over50ms": 3,
+          "hostBusyPercent": 100
+        },
+        {
+          "scene": "orbit",
+          "frames": 300,
+          "buffer": [
+            1152,
+            720
+          ],
+          "fps": 47.12,
+          "median": 16.7,
+          "p95": 33.4,
+          "over50ms": 0,
+          "hostBusyPercent": 100
+        }
+      ],
+      "build": "index-BTXskbo6.js",
+      "api": false,
+      "renderer": "ANGLE (AMD, AMD Radeon (TM) Graphics (0x000015E7) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "index": 5,
+      "quality": "medium",
+      "start": "2026-12-28T11:58:21.654Z",
+      "samples": [
+        {
+          "scene": "title",
+          "frames": 180,
+          "buffer": [
+            1440,
+            900
+          ],
+          "fps": 33.75,
+          "median": 33.3,
+          "p95": 50,
+          "over50ms": 5,
+          "hostBusyPercent": 100
+        },
+        {
+          "scene": "camp",
+          "frames": 300,
+          "buffer": [
+            1440,
+            900
+          ],
+          "fps": 33.71,
+          "median": 33.3,
+          "p95": 50,
+          "over50ms": 8,
+          "hostBusyPercent": 100
+        },
+        {
+          "scene": "orbit",
+          "frames": 300,
+          "buffer": [
+            1440,
+            900
+          ],
+          "fps": 31.47,
+          "median": 33.3,
+          "p95": 50.1,
+          "over50ms": 17,
+          "hostBusyPercent": 100
+        }
+      ],
+      "build": "index-BTXskbo6.js",
+      "api": false,
+      "renderer": "ANGLE (AMD, AMD Radeon (TM) Graphics (0x000015E7) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "index": 6,
+      "quality": "high",
+      "start": "2026-12-28T11:58:55.858Z",
+      "samples": [
+        {
+          "scene": "title",
+          "frames": 180,
+          "buffer": [
+            1440,
+            900
+          ],
+          "fps": 28.35,
+          "median": 33.3,
+          "p95": 50.1,
+          "over50ms": 9,
+          "hostBusyPercent": 98.4
+        },
+        {
+          "scene": "camp",
+          "frames": 300,
+          "buffer": [
+            1440,
+            900
+          ],
+          "fps": 31.09,
+          "median": 33.3,
+          "p95": 50,
+          "over50ms": 12,
+          "hostBusyPercent": 98.7
+        },
+        {
+          "scene": "orbit",
+          "frames": 300,
+          "buffer": [
+            1440,
+            900
+          ],
+          "fps": 29.13,
+          "median": 33.3,
+          "p95": 50.1,
+          "over50ms": 20,
+          "hostBusyPercent": 100
+        }
+      ],
+      "build": "index-BTXskbo6.js",
+      "api": false,
+      "renderer": "ANGLE (AMD, AMD Radeon (TM) Graphics (0x000015E7) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    }
+  ],
+  "browser": "161.0.8219.4"
+}

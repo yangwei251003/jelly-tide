@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-26T20:07:41.668Z",
+  "date": "2026-12-28T10:22:56.171Z",
   "browser": "161.0.8219.4",
   "viewport": {
     "width": 390,
@@ -9,72 +9,72 @@
     {
       "lap": 1,
       "transitions": 19,
-      "usedSize": 14141996,
-      "backingStorageSize": 9482209,
+      "usedSize": 16332716,
+      "backingStorageSize": 14161411,
       "dom": {
-        "documents": 3,
-        "nodes": 269,
-        "jsEventListeners": 63
+        "documents": 5,
+        "nodes": 506,
+        "jsEventListeners": 65
       },
       "gl": {
-        "Buffer": 438,
-        "Texture": 14,
-        "Program": 13,
-        "VertexArray": 83,
+        "Buffer": 757,
+        "Texture": 15,
+        "Program": 23,
+        "VertexArray": 163,
         "Framebuffer": 7,
         "Renderbuffer": 0
       },
-      "activeNodes": 144,
+      "activeNodes": 145,
       "animations": 0,
-      "localCharacters": 263216,
+      "localCharacters": 304440,
       "webglLost": false,
       "page": "泊舟岛"
     },
     {
       "lap": 2,
       "transitions": 38,
-      "usedSize": 14384732,
-      "backingStorageSize": 9482209,
+      "usedSize": 16482424,
+      "backingStorageSize": 14161077,
       "dom": {
-        "documents": 3,
-        "nodes": 269,
-        "jsEventListeners": 61
+        "documents": 5,
+        "nodes": 506,
+        "jsEventListeners": 65
       },
       "gl": {
-        "Buffer": 438,
-        "Texture": 14,
-        "Program": 13,
-        "VertexArray": 83,
+        "Buffer": 757,
+        "Texture": 15,
+        "Program": 23,
+        "VertexArray": 163,
         "Framebuffer": 7,
         "Renderbuffer": 0
       },
-      "activeNodes": 144,
+      "activeNodes": 145,
       "animations": 0,
-      "localCharacters": 263448,
+      "localCharacters": 304676,
       "webglLost": false,
       "page": "泊舟岛"
     },
     {
       "lap": 3,
       "transitions": 57,
-      "usedSize": 14520760,
-      "backingStorageSize": 9482209,
+      "usedSize": 16333820,
+      "backingStorageSize": 14161077,
       "dom": {
-        "documents": 3,
-        "nodes": 269,
-        "jsEventListeners": 61
+        "documents": 5,
+        "nodes": 506,
+        "jsEventListeners": 64
       },
       "gl": {
-        "Buffer": 438,
-        "Texture": 14,
-        "Program": 13,
-        "VertexArray": 83,
+        "Buffer": 757,
+        "Texture": 15,
+        "Program": 23,
+        "VertexArray": 163,
         "Framebuffer": 7,
         "Renderbuffer": 0
       },
-      "activeNodes": 144,
+      "activeNodes": 145,
       "animations": 0,
-      "localCharacters": 263576,
+      "localCharacters": 304792,
       "webglLost": false,
       "page": "泊舟岛"
     }

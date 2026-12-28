@@ -1,4 +1,4 @@
-// Measure throttled production startup, then abort both large atlases in a separate mobile context.
+// Measure throttled production startup, then abort all four large atlases in a separate mobile context.
 import { chromium } from 'playwright'
 import { preview } from 'vite'
 import { readFile, mkdir, writeFile } from 'node:fs/promises'
@@ -30,6 +30,8 @@ const paint = (p) =>
   )
 const axe = '#dialogs .tile[data-picture=axe] .supply'
 const model = '#dialogs .tile .model'
+const forage = '#dialogs .item-cell .tile .supply.forage'
+const galley = '#dialogs .item-cell .tile .supply.galley'
 const shot = async (p, name) => p.screenshot({ path: `.local/network/${name}.png` })
 async function settledShot(p, name) {
   await p.locator('#dialogs').evaluate(async (dialogs) => {
@@ -41,7 +43,11 @@ async function settledShot(p, name) {
   await paint(p)
   return shot(p, name)
 }
-const press = (p, a) => p.locator(`[data-act="${a}"]:not([inert] *)`).first().tap()
+const press = async (p, a) => {
+  await p.locator(`[data-act="${a}"]:not([inert] *)`).first().tap()
+  if (a === 'create' && (await p.locator('#ui[data-lens=intro]').count()))
+    await p.locator('[data-act=land]').tap()
+}
 async function checkSprite(p, selector) {
   await p.locator(selector).first().waitFor({ state: 'visible' })
   const sprite = await p
@@ -65,12 +71,12 @@ async function checkSprite(p, selector) {
   assert(sprite?.sizeCSS.every((x) => x > 10))
   return sprite
 }
-// The second context deliberately fails only the two large image requests.
+// The second context deliberately fails only the four large image requests.
 // Verify that all gameplay, styles and compact sprite sheets keep working.
 async function failHighResolution() {
   const p = await browser.newPage(device)
   const info = { faults: [], failed: [], issues: [] }
-  const filter = /\/assets\/(?:inventory|models)-[\w-]+\.webp$/
+  const filter = /\/assets\/(?:inventory|models|galley|forage)-[\w-]+\.webp$/
   p.on('console', (m) => {
     if (!['warning', 'error'].includes(m.type())) return
     if (filter.test(m.location().url) && m.text().includes('net::ERR_FAILED')) return
@@ -97,14 +103,20 @@ async function failHighResolution() {
   info.inventory = await checkSprite(p, axe)
   assert.deepEqual(info.inventory.pixels, [278, 274])
   assert.equal(info.inventory.format, 'inline')
+  info.forage = await checkSprite(p, forage)
+  info.galley = await checkSprite(p, galley)
+  assert.deepEqual(info.forage.pixels, [300, 300])
+  assert.deepEqual(info.galley.pixels, [250, 250])
+  assert.equal(info.forage.format, 'inline')
+  assert.equal(info.galley.format, 'inline')
   await settledShot(p, 'low-inventory')
   for (const a of ['back', 'pause', 'home', 'new:creative', 'create', 'catalog']) await press(p, a)
   await paint(p)
   info.models = await checkSprite(p, model)
-  assert.deepEqual(info.models.pixels, [384, 432])
+  assert.deepEqual(info.models.pixels, [384, 672])
   assert.equal(info.models.format, 'inline')
   await settledShot(p, 'low-models')
-  assert.equal(info.faults.length, 2)
+  assert.equal(info.faults.length, 4)
   assert(
     info.faults.some((s) => s.includes('/inventory-')) && info.faults.some((s) => s.includes('/models-')),
   )
@@ -129,11 +141,13 @@ async function failHighResolution() {
   }
   for (const a of ['back', 'catalog']) await press(p, a)
   info.afterReconnect = {
-    models: await upgrade(model, 'models', [1536, 1728], info.models),
+    models: await upgrade(model, 'models', [1536, 2688], info.models),
   }
   await settledShot(p, 'restored-models')
   for (const a of ['back', 'pause', 'home', 'new:survival', 'create', 'skip', 'craft']) await press(p, a)
   info.afterReconnect.inventory = await upgrade(axe, 'inventory', [1261, 1247], info.inventory)
+  info.afterReconnect.forage = await upgrade(forage, 'forage', [1254, 1254], info.forage)
+  info.afterReconnect.galley = await upgrade(galley, 'galley', [1254, 1254], info.galley)
   info.afterReconnect.elapsedMs = await p.evaluate((t) => Math.round(performance.now() - t), start)
   await settledShot(p, 'restored-inventory')
   assert.deepEqual(info.failed.map(([path]) => path).sort(), info.faults.slice().sort())
@@ -211,6 +225,7 @@ try {
   await tap('new:survival')
   await page.locator('[data-field=seed]').fill('842719')
   await tap('create')
+  if (await page.locator('#ui[data-lens=intro]').count()) await tap('land')
   await button('skip').waitFor()
   await event('camp')
   await tap('skip')

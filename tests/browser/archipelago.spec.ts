@@ -88,6 +88,7 @@ for (const existing of [false, true]) {
         await press(p, 'create')
       }
       await p.menu('')
+      await p.land()
       const w = await p.world()
       expect(w.atlas.current, c.name).toBe(c.id)
       expect(w.atlas.visited).toEqual([c.id])
@@ -206,7 +207,7 @@ test('原发布版生成的两个样本能读入、再保存、跨岛并读回',
   await press(p, 'slots')
   await press(p, 'load:1')
   const before = await p.world()
-  expect(before.saveVersion).toBe(3)
+  expect(before.saveVersion).toBe(4)
   expect(before.atlas.legacy).toBe(true)
   expect(before.player.stats.hp).toBeCloseTo(73, 0)
   expect(before.player.tools.axe).toBe(21)

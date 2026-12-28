@@ -102,6 +102,7 @@ async function capture(engine) {
     await p.screenshot({ path: `${folder}/${engine}-ready.png` })
     await tap('inspect:18')
     await tap('chooseStart:18')
+    if (await p.locator('#ui[data-lens=intro]').count()) await tap('land')
     await tap('toggleWalk')
     assert.match(await p.locator('#clock').innerText(), /旧气象所/)
     const row = {

@@ -1,0 +1,268 @@
+{
+  "platform": "Android 14, API 34, x86_64 emulator, 1080 x 2340",
+  "physicalDevice": false,
+  "method": "Touch events via adb input tap and emulator vibrator_manager history. Launcher and all unrelated packages excluded.",
+  "frontend": "Offline HTML in a test-only WebView; network prohibited",
+  "sourceSHA256": "89761109f04243ec7c1db98cf622cbadd3d9753d21e056e0b5233e2a46b1a6c5",
+  "timezone": "UTC+08:00",
+  "date": "2026-12-27",
+  "app": "io.jellytide.pulsecheck",
+  "permissions": [
+    "android.permission.VIBRATE"
+  ],
+  "actions": [
+    {
+      "name": "new:survival",
+      "enabled": true,
+      "phase": 1,
+      "request": [
+        12,
+        114,
+        8
+      ],
+      "pulses": [
+        {
+          "created": "19:25:17.496",
+          "started": "19:25:17.497",
+          "ended": "19:25:17.519",
+          "elapsedMs": 23,
+          "status": "finished",
+          "patternMs": 12
+        },
+        {
+          "created": "19:25:17.836",
+          "started": "19:25:17.837",
+          "ended": "19:25:17.859",
+          "elapsedMs": 23,
+          "status": "finished",
+          "patternMs": 8
+        }
+      ],
+      "startedApartMs": 340
+    },
+    {
+      "name": "calm",
+      "enabled": true,
+      "phase": 1,
+      "request": [
+        12,
+        114,
+        8
+      ],
+      "pulses": [
+        {
+          "created": "19:25:46.370",
+          "started": "19:25:46.372",
+          "ended": "19:25:46.390",
+          "elapsedMs": 20,
+          "status": "finished",
+          "patternMs": 12
+        },
+        {
+          "created": "19:25:46.774",
+          "started": "19:25:46.775",
+          "ended": "19:25:46.785",
+          "elapsedMs": 11,
+          "status": "finished",
+          "patternMs": 8
+        }
+      ],
+      "startedApartMs": 403
+    },
+    {
+      "name": "create",
+      "enabled": true,
+      "phase": 1,
+      "request": [
+        12,
+        114,
+        8
+      ],
+      "pulses": [
+        {
+          "created": "19:26:02.867",
+          "started": "19:26:02.868",
+          "ended": "19:26:02.882",
+          "elapsedMs": 15,
+          "status": "finished",
+          "patternMs": 12
+        },
+        {
+          "created": "19:26:03.068",
+          "started": "19:26:03.069",
+          "ended": "19:26:03.086",
+          "elapsedMs": 18,
+          "status": "finished",
+          "patternMs": 8
+        }
+      ],
+      "startedApartMs": 201
+    },
+    {
+      "name": "bag",
+      "enabled": true,
+      "phase": 1,
+      "request": [
+        12,
+        114,
+        8
+      ],
+      "pulses": [
+        {
+          "created": "19:26:25.898",
+          "started": "19:26:25.899",
+          "ended": "19:26:25.913",
+          "elapsedMs": 15,
+          "status": "finished",
+          "patternMs": 12
+        },
+        {
+          "created": "19:26:26.372",
+          "started": "19:26:26.373",
+          "ended": "19:26:26.392",
+          "elapsedMs": 20,
+          "status": "finished",
+          "patternMs": 8
+        }
+      ],
+      "startedApartMs": 474
+    },
+    {
+      "name": "choose:wrap",
+      "enabled": true,
+      "phase": 1,
+      "request": [
+        7
+      ],
+      "pulses": [
+        {
+          "created": "19:26:36.083",
+          "started": "19:26:36.084",
+          "ended": "19:26:36.106",
+          "elapsedMs": 23,
+          "status": "finished",
+          "patternMs": 7
+        }
+      ]
+    },
+    {
+      "phase": 2,
+      "enabled": false,
+      "sequence": [
+        "close settings",
+        "continue",
+        "bag",
+        "choose:wrap"
+      ],
+      "newPulses": 0,
+      "entriesBefore": 9,
+      "entriesAfter": 9
+    },
+    {
+      "name": "close settings",
+      "enabled": true,
+      "phase": 3,
+      "request": [
+        12,
+        114,
+        8
+      ],
+      "pulses": [
+        {
+          "created": "19:28:10.423",
+          "started": "19:28:10.424",
+          "ended": "19:28:10.451",
+          "elapsedMs": 28,
+          "status": "finished",
+          "patternMs": 12
+        },
+        {
+          "created": "19:28:10.607",
+          "started": "19:28:10.608",
+          "ended": "19:28:10.619",
+          "elapsedMs": 12,
+          "status": "finished",
+          "patternMs": 8
+        }
+      ],
+      "startedApartMs": 184
+    },
+    {
+      "name": "continue",
+      "enabled": true,
+      "phase": 3,
+      "request": [
+        12,
+        114,
+        8
+      ],
+      "pulses": [
+        {
+          "created": "19:28:11.687",
+          "started": "19:28:11.688",
+          "ended": "19:28:11.702",
+          "elapsedMs": 15,
+          "status": "finished",
+          "patternMs": 12
+        },
+        {
+          "created": "19:28:11.836",
+          "started": "19:28:11.839",
+          "ended": "19:28:11.856",
+          "elapsedMs": 20,
+          "status": "finished",
+          "patternMs": 8
+        }
+      ],
+      "startedApartMs": 151
+    },
+    {
+      "name": "bag",
+      "enabled": true,
+      "phase": 3,
+      "request": [
+        12,
+        114,
+        8
+      ],
+      "pulses": [
+        {
+          "created": "19:28:13.238",
+          "started": "19:28:13.243",
+          "ended": "19:28:13.258",
+          "elapsedMs": 20,
+          "status": "finished",
+          "patternMs": 12
+        },
+        {
+          "created": "19:28:13.485",
+          "started": "19:28:13.486",
+          "ended": "19:28:13.504",
+          "elapsedMs": 19,
+          "status": "finished",
+          "patternMs": 8
+        }
+      ],
+      "startedApartMs": 243
+    },
+    {
+      "name": "choose:wrap",
+      "enabled": true,
+      "phase": 3,
+      "request": [
+        7
+      ],
+      "pulses": [
+        {
+          "created": "19:28:14.400",
+          "started": "19:28:14.400",
+          "ended": "19:28:14.410",
+          "elapsedMs": 11,
+          "status": "finished",
+          "patternMs": 7
+        }
+      ]
+    }
+  ],
+  "limitations": "The emulator reports the vibration request and callbacks. These are not measurements of motor amplitude, feel or physical latency."
+}

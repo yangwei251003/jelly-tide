@@ -74,6 +74,7 @@ try {
       await click('new:survival')
       await page.locator('[data-field=seed]').fill('842719')
       await click('create')
+      if (await page.locator('#ui[data-lens=intro]').count()) await click('land')
       for (const a of [
         'showMove',
         'travel:start-wood',
@@ -104,6 +105,7 @@ try {
       assert.equal(await page.locator('[data-field=chart] option:enabled').count(), 19)
       await page.locator('[data-field=chart]').selectOption('13')
       await click('create')
+      if (await page.locator('#ui[data-lens=intro]').count()) await click('land')
       await click('tool:raise')
       await page.mouse.click(739, 512)
       assert.equal(await btn('undo').isEnabled(), true)

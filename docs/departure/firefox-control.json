@@ -1,0 +1,336 @@
+{
+  "physicalDevice": false,
+  "version": "162.0.1",
+  "diagnostics": "BounceTrackingProtection:5, timestamps from the first HTTP response. Default Firefox profile with mode MODE_ENABLED_DRY_RUN in this run.",
+  "events": {
+    "responseMs": 0,
+    "classifiedMs": 10004,
+    "loadedMs": 15430,
+    "activatedMs": 19672,
+    "removedMs": 19672
+  },
+  "fixture": {
+    "engine": "firefox",
+    "version": "162.0.1",
+    "physicalDevice": false,
+    "input": "mouse",
+    "fixture": true,
+    "start": {
+      "clock": 8850,
+      "hp": 79,
+      "injury": 4
+    },
+    "quality": "medium",
+    "large": true,
+    "entry": "index-BTXskbo6.js",
+    "widths": [
+      [
+        320,
+        480
+      ],
+      [
+        754,
+        296
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "actions": [
+      "slots",
+      "load:1",
+      "map",
+      "atlas",
+      "inspect:14",
+      "recipe:broth",
+      "craft:broth",
+      "back",
+      "recipe:mask",
+      "craft:mask",
+      "back",
+      "restPack:broth",
+      "back",
+      "restPack:mask",
+      "back",
+      "back",
+      "back",
+      "back",
+      "pause",
+      "save",
+      "slots",
+      "load:2",
+      "map",
+      "atlas",
+      "inspect:8",
+      "restPack:tonic",
+      "back",
+      "back",
+      "inspect:1",
+      "slots",
+      "load:3",
+      "map",
+      "atlas",
+      "inspect:14",
+      "slots",
+      "load:4",
+      "atlas",
+      "inspect:14"
+    ],
+    "observations": [
+      {
+        "shot": "empty",
+        "id": 14,
+        "mask": 0,
+        "broth": 0,
+        "tonic": 0,
+        "sizes": [
+          [
+            "recipe:mask",
+            158,
+            54
+          ],
+          [
+            "recipe:broth",
+            125,
+            54
+          ],
+          [
+            "sail:14",
+            276,
+            46
+          ]
+        ],
+        "layout": {
+          "width": 320,
+          "height": 480,
+          "overflow": 0,
+          "visible": true,
+          "footer": true
+        }
+      },
+      {
+        "shot": "soup",
+        "id": 14,
+        "mask": 0,
+        "broth": 1,
+        "tonic": 0,
+        "sizes": [
+          [
+            "recipe:mask",
+            158,
+            54
+          ],
+          [
+            "restPack:broth",
+            125,
+            54
+          ],
+          [
+            "sail:14",
+            276,
+            46
+          ]
+        ],
+        "layout": {
+          "width": 320,
+          "height": 480,
+          "overflow": 0,
+          "visible": true,
+          "footer": true
+        }
+      },
+      {
+        "shot": "made",
+        "id": 14,
+        "mask": 30,
+        "broth": 1,
+        "tonic": 0,
+        "sizes": [
+          [
+            "restPack:mask",
+            158,
+            54
+          ],
+          [
+            "restPack:broth",
+            125,
+            54
+          ],
+          [
+            "sail:14",
+            704,
+            46
+          ]
+        ],
+        "layout": {
+          "width": 754,
+          "height": 296,
+          "overflow": 0,
+          "visible": true,
+          "footer": true
+        }
+      },
+      {
+        "shot": "tonic",
+        "id": 8,
+        "mask": 6,
+        "broth": 0,
+        "tonic": 2,
+        "sizes": [
+          [
+            "restPack:mask",
+            170,
+            54
+          ],
+          [
+            "restPack:tonic",
+            170,
+            54
+          ],
+          [
+            "sail:8",
+            334,
+            46
+          ]
+        ],
+        "layout": {
+          "width": 390,
+          "height": 844,
+          "overflow": 0,
+          "visible": true,
+          "footer": true
+        }
+      }
+    ],
+    "problems": [
+      "[JavaScript Warning: \"“127.0.0.1” has been classified as a bounce tracker. If it does not receive user activation within the next 3,600 seconds it will have its state pur"
+    ],
+    "saved": {
+      "mask": 30,
+      "broth": 1,
+      "stock": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "benchmarks": [
+    {
+      "path": "direct",
+      "source": "blank",
+      "method": "late",
+      "events": [
+        {
+          "ms": 4,
+          "what": "load"
+        },
+        {
+          "ms": 1804,
+          "what": "navigation /direct"
+        },
+        {
+          "ms": 1808,
+          "what": "load"
+        },
+        {
+          "ms": 19670,
+          "what": "activated"
+        },
+        {
+          "ms": 21690,
+          "what": "retained"
+        }
+      ]
+    },
+    {
+      "path": "delayed",
+      "source": "blank",
+      "method": "late",
+      "events": [
+        {
+          "ms": 3,
+          "what": "load"
+        },
+        {
+          "ms": 264,
+          "what": "navigation /delayed"
+        },
+        {
+          "ms": 10035,
+          "what": "warning [JavaScript Warning: \"“127.0.0.1” has been classified as a bounce tracker. If it does not receive user activation within the next 3,600 seconds it will have its state purged.\"]"
+        },
+        {
+          "ms": 12372,
+          "what": "load"
+        },
+        {
+          "ms": 18502,
+          "what": "activated"
+        },
+        {
+          "ms": 20543,
+          "what": "retained"
+        }
+      ]
+    },
+    {
+      "path": "delayed",
+      "source": "blank",
+      "method": "early",
+      "events": [
+        {
+          "ms": 6,
+          "what": "load"
+        },
+        {
+          "ms": 238,
+          "what": "navigation /delayed"
+        },
+        {
+          "ms": 598,
+          "what": "activated"
+        },
+        {
+          "ms": 12311,
+          "what": "load"
+        },
+        {
+          "ms": 20226,
+          "what": "retained"
+        }
+      ]
+    },
+    {
+      "path": "direct",
+      "source": "blank",
+      "method": "early",
+      "events": [
+        {
+          "ms": 3,
+          "what": "load"
+        },
+        {
+          "ms": 151,
+          "what": "navigation /direct"
+        },
+        {
+          "ms": 172,
+          "what": "load"
+        },
+        {
+          "ms": 389,
+          "what": "activated"
+        },
+        {
+          "ms": 20016,
+          "what": "retained"
+        }
+      ]
+    }
+  ]
+}

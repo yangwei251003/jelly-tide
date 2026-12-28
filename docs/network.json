@@ -16,47 +16,43 @@
   "events": [
     {
       "event": "loader",
-      "ms": 201
+      "ms": 210
     },
     {
       "event": "buttons",
-      "ms": 3591
+      "ms": 7346
     },
     {
       "event": "terrainDownloaded",
-      "ms": 5361
+      "ms": 8707
     },
     {
       "event": "camp",
-      "ms": 6639
+      "ms": 15362
     },
     {
       "event": "beforeWorkshop",
-      "ms": 7155
+      "ms": 16477
     },
     {
       "event": "workshop",
-      "ms": 7297
-    },
-    {
-      "event": "previewReady",
-      "ms": 7486
+      "ms": 16912
     },
     {
       "event": "inventoryReady",
-      "ms": 11927
+      "ms": 17617
     }
   ],
   "initial": {
     "picture": "axe",
-    "format": "inline",
+    "format": "file",
     "pixels": [
-      278,
-      274
+      1261,
+      1247
     ],
     "sizeCSS": [
-      46,
-      46
+      26,
+      26
     ]
   },
   "full": {
@@ -67,87 +63,111 @@
       1247
     ],
     "sizeCSS": [
-      46,
-      46
+      26,
+      26
     ]
   },
   "requests": [
     {
       "file": "/",
       "start": 0,
-      "end": 193,
-      "bytes": 798,
-      "raw": 1127
+      "end": 191,
+      "bytes": 806,
+      "raw": 1142
     },
     {
-      "file": "/assets/index-DgxClN8A.js",
-      "start": 199,
-      "end": 1507,
-      "bytes": 151714,
-      "raw": 359538
+      "file": "/assets/index-BTXskbo6.js",
+      "start": 206,
+      "end": 2294,
+      "bytes": 217275,
+      "raw": 496449
     },
     {
-      "file": "/assets/index-BqR-_rIT.css",
-      "start": 199,
-      "end": 1101,
-      "bytes": 69134,
-      "raw": 124778
+      "file": "/assets/index-B096GLvz.css",
+      "start": 206,
+      "end": 1965,
+      "bytes": 152536,
+      "raw": 282184
     },
     {
       "file": "/mark.svg",
-      "start": 199,
-      "end": 379,
+      "start": 206,
+      "end": 393,
       "bytes": 572,
       "raw": 572
     },
     {
-      "file": "/assets/three-core-NATRwppB.js",
-      "start": 1512,
-      "end": 2287,
-      "bytes": 61690,
-      "raw": 228793
+      "file": "/assets/archipelago-Dv9NWJyE.js",
+      "start": 2306,
+      "end": 2871,
+      "bytes": 28000,
+      "raw": 56918
     },
     {
       "file": "/assets/three-renderer-D5c7cvbF.js",
-      "start": 1512,
-      "end": 2413,
+      "start": 2306,
+      "end": 3354,
       "bytes": 85965,
       "raw": 361002
     },
     {
+      "file": "/assets/three-core-NATRwppB.js",
+      "start": 2306,
+      "end": 3245,
+      "bytes": 61690,
+      "raw": 228793
+    },
+    {
       "file": "/assets/terrain-rsLrC4u8.webp",
-      "start": 2544,
-      "end": 5274,
+      "start": 3716,
+      "end": 6444,
       "bytes": 508516,
       "raw": 508516
     },
     {
+      "file": "/assets/vellum-2G4bhVf1.webp",
+      "start": 10812,
+      "end": 11879,
+      "bytes": 88318,
+      "raw": 88318
+    },
+    {
       "file": "/assets/bay-BE8T09EK.webp",
-      "start": 6099,
-      "end": 9907,
+      "start": 10818,
+      "end": 13519,
       "bytes": 408326,
       "raw": 408326
     },
     {
-      "file": "/assets/inventory-COcJp3SW.webp",
-      "start": 6571,
-      "end": 11840,
-      "bytes": 697356,
-      "raw": 697356
+      "file": "/assets/inventory-DIKmUzxb.webp",
+      "start": 14400,
+      "end": 16528,
+      "bytes": 388018,
+      "raw": 388018
     }
   ],
   "blocked": {
     "faults": [
-      "/assets/inventory-COcJp3SW.webp",
-      "/assets/models-Cdn8rE18.webp"
+      "/assets/inventory-DIKmUzxb.webp",
+      "/assets/galley-BOkyIlXG.webp",
+      "/assets/forage-CbyrobDz.webp",
+      "/assets/models-CDHcT08X.webp"
     ],
     "failed": [
       [
-        "/assets/inventory-COcJp3SW.webp",
+        "/assets/inventory-DIKmUzxb.webp",
         "net::ERR_FAILED"
       ],
       [
-        "/assets/models-Cdn8rE18.webp",
+        "/assets/galley-BOkyIlXG.webp",
+        "net::ERR_FAILED"
+      ],
+      [
+        "/assets/forage-CbyrobDz.webp",
+        "net::ERR_FAILED"
+      ],
+      [
+        "/assets/models-CDHcT08X.webp",
         "net::ERR_FAILED"
       ]
     ],
@@ -160,8 +180,32 @@
         274
       ],
       "sizeCSS": [
-        46,
-        46
+        26,
+        26
+      ]
+    },
+    "forage": {
+      "picture": "buoybelt",
+      "format": "inline",
+      "pixels": [
+        300,
+        300
+      ],
+      "sizeCSS": [
+        43,
+        43
+      ]
+    },
+    "galley": {
+      "picture": "clamSoup",
+      "format": "inline",
+      "pixels": [
+        250,
+        250
+      ],
+      "sizeCSS": [
+        43,
+        43
       ]
     },
     "models": {
@@ -169,7 +213,7 @@
       "format": "inline",
       "pixels": [
         384,
-        432
+        672
       ],
       "sizeCSS": [
         54,
@@ -182,7 +226,7 @@
         "format": "file",
         "pixels": [
           1536,
-          1728
+          2688
         ],
         "sizeCSS": [
           54,
@@ -197,11 +241,35 @@
           1247
         ],
         "sizeCSS": [
-          46,
-          46
+          26,
+          26
         ]
       },
-      "elapsedMs": 32612
+      "forage": {
+        "picture": "buoybelt",
+        "format": "file",
+        "pixels": [
+          1254,
+          1254
+        ],
+        "sizeCSS": [
+          43,
+          43
+        ]
+      },
+      "galley": {
+        "picture": "clamSoup",
+        "format": "file",
+        "pixels": [
+          1254,
+          1254
+        ],
+        "sizeCSS": [
+          43,
+          43
+        ]
+      },
+      "elapsedMs": 34705
     }
   }
 }

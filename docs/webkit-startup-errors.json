@@ -1,0 +1,527 @@
+{
+  "physicalDevice": false,
+  "build": "index-HGmsciDn.js",
+  "firstPass": [
+    {
+      "engine": "WebKit 27.2 on Windows",
+      "file": "check-release.mjs",
+      "at": "2026-12-27T13:55:45.813Z",
+      "messages": [
+        "WebGL: context lost.",
+        "WebGL: context lost."
+      ],
+      "timeoutMs": 24000,
+      "reloadTextReported": true,
+      "width": 1440,
+      "height": 900,
+      "nonzeroRGBComponents": 0,
+      "imageSHA256": "d603f6c4aead1f40ed560c05bbe3c0e519dd69b0347e6213265b7e381d38e77e"
+    },
+    {
+      "engine": "WebKit 27.2 on Windows",
+      "file": "check-touch.mjs",
+      "at": "2026-12-27T14:01:02.377Z",
+      "messages": [
+        "WebGL: context lost.",
+        "WebGL: context lost."
+      ],
+      "timeoutMs": 30000,
+      "reloadTextReported": null,
+      "width": 780,
+      "height": 1688,
+      "nonzeroRGBComponents": 0,
+      "imageSHA256": "b06da5147a89fd0ffb72279a4c6e700d7dee7f9a31927bf03d0b3b195572b273"
+    }
+  ],
+  "context": "Concurrent host load included a separate Chromium run, rule simulations and a background Android AVD. No device is emulated by these two WebKit processes except viewport and touch settings in the second one. The causal role of memory pressure is not established. Timeout is the configured wait in the script. The first script read a reload message from DOM text. The second did not inspect this field.",
+  "desktopRepeat": [
+    {
+      "engine": "WebKit 27.2 on Windows",
+      "file": "check-release.mjs",
+      "at": "2026-12-27T14:26:29.745Z",
+      "messages": [
+        "WebGL: context lost."
+      ],
+      "timeoutMs": 24000,
+      "reloadTextReported": true,
+      "width": 1440,
+      "height": 900,
+      "nonzeroRGBComponents": 0,
+      "imageSHA256": "d603f6c4aead1f40ed560c05bbe3c0e519dd69b0347e6213265b7e381d38e77e"
+    }
+  ],
+  "repeatContext": "Desktop, same release, after the Android AVD had closed. Chromium tests and rule simulations still active. The subsequent 47-action WebKit touch run passed.",
+  "controls": {
+    "bare": {
+      "agent": "webkit",
+      "cfg": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "hasTouch": false,
+        "isMobile": false,
+        "deviceScaleFactor": 1,
+        "locale": "zh-CN"
+      },
+      "opts": {
+        "alpha": false,
+        "antialias": true,
+        "powerPreference": "high-performance"
+      },
+      "action": "steps",
+      "at": "2026-12-27T14:29:46.074Z",
+      "events": [
+        {
+          "at": 121,
+          "name": "launch"
+        },
+        {
+          "at": 18734,
+          "name": "page"
+        },
+        {
+          "at": 18822,
+          "name": "loaded"
+        },
+        {
+          "at": 24139,
+          "name": "plainCSS",
+          "size": 11064,
+          "sha256": "4e1d3c846f92bbaf96161f179b9a305cedc172762633b030e43061c2bf409504",
+          "pixels": 1296000,
+          "black": 0,
+          "corner": [
+            18,
+            40,
+            42
+          ],
+          "text": "图形启动检查"
+        },
+        {
+          "at": 29515,
+          "name": "webgl2",
+          "context": true,
+          "lost": false,
+          "readable": true,
+          "frame": [
+            13,
+            64,
+            115,
+            255
+          ],
+          "size": [
+            300,
+            150
+          ],
+          "failures": 0
+        },
+        {
+          "at": 32098,
+          "name": "after",
+          "size": 11065,
+          "sha256": "739bea101bcca35b98d9f3187ab91408045e9e7fcab937b56b3185a34cf23115",
+          "pixels": 1296000,
+          "black": 0,
+          "corner": [
+            13,
+            64,
+            115
+          ],
+          "text": "图形启动检查"
+        },
+        {
+          "at": 32103,
+          "name": "complete"
+        }
+      ],
+      "version": "27.2"
+    },
+    "paired": {
+      "physicalDevice": false,
+      "platform": "Windows",
+      "type": "Separate WebKit processes. Compare ordinary HTML without scripts or canvas against unmodified release in the same page. Times in ms from process launch. No save until creative selection.",
+      "trial": [
+        {
+          "start": "2026-12-27T14:41:29.934Z",
+          "first": "game",
+          "errors": [],
+          "steps": [
+            {
+              "name": "browser",
+              "ms": 92
+            },
+            {
+              "name": "newPage",
+              "ms": 457
+            },
+            {
+              "name": "html",
+              "ms": 1082,
+              "status": 200
+            },
+            {
+              "name": "title",
+              "ms": 7429,
+              "entry": "index-HGmsciDn.js",
+              "qa": false,
+              "lost": false,
+              "button": true
+            },
+            {
+              "name": "island",
+              "ms": 11602
+            },
+            {
+              "name": "control-after",
+              "ms": 12153,
+              "visible": true
+            },
+            {
+              "name": "closed",
+              "ms": 12274,
+              "errors": 0
+            }
+          ],
+          "pictures": [
+            {
+              "stage": "title",
+              "ms": 7963,
+              "bytes": 2329683,
+              "sha256": "55caedf3a8739d78dd440e3ba0a6b063bd782c930e5b69251340c733de61a32a",
+              "pixels": 1296000,
+              "black": 0,
+              "corner": [
+                15,
+                29,
+                32
+              ]
+            },
+            {
+              "stage": "landing",
+              "ms": 11599,
+              "bytes": 1881161,
+              "sha256": "9a464bf0e3b330c1f55bf31fc5160d9fae586070b30abbef6cbe6290d53a2b1e",
+              "pixels": 1296000,
+              "black": 0,
+              "corner": [
+                126,
+                148,
+                166
+              ]
+            },
+            {
+              "stage": "control-after",
+              "ms": 12152,
+              "bytes": 11048,
+              "sha256": "f1f28d8690f143721a3af859d726d93ce7a6f88bdfdd6436a48bda808dbdc4e5",
+              "pixels": 1296000,
+              "black": 0,
+              "corner": [
+                18,
+                40,
+                42
+              ]
+            }
+          ],
+          "version": "27.2"
+        },
+        {
+          "start": "2026-12-27T14:41:42.210Z",
+          "first": "plain",
+          "errors": [],
+          "steps": [
+            {
+              "name": "browser",
+              "ms": 74
+            },
+            {
+              "name": "newPage",
+              "ms": 379
+            },
+            {
+              "name": "control-first",
+              "ms": 5718,
+              "visible": true
+            },
+            {
+              "name": "html",
+              "ms": 20935,
+              "status": 200
+            },
+            {
+              "name": "title",
+              "ms": 25347,
+              "entry": "index-HGmsciDn.js",
+              "qa": false,
+              "lost": false,
+              "button": true
+            },
+            {
+              "name": "island",
+              "ms": 29995
+            },
+            {
+              "name": "control-after",
+              "ms": 30515,
+              "visible": true
+            },
+            {
+              "name": "closed",
+              "ms": 30620,
+              "errors": 0
+            }
+          ],
+          "pictures": [
+            {
+              "stage": "control-first",
+              "ms": 5716,
+              "bytes": 11048,
+              "sha256": "f1f28d8690f143721a3af859d726d93ce7a6f88bdfdd6436a48bda808dbdc4e5",
+              "pixels": 1296000,
+              "black": 0,
+              "corner": [
+                18,
+                40,
+                42
+              ]
+            },
+            {
+              "stage": "title",
+              "ms": 26171,
+              "bytes": 2329683,
+              "sha256": "55caedf3a8739d78dd440e3ba0a6b063bd782c930e5b69251340c733de61a32a",
+              "pixels": 1296000,
+              "black": 0,
+              "corner": [
+                15,
+                29,
+                32
+              ]
+            },
+            {
+              "stage": "landing",
+              "ms": 29992,
+              "bytes": 1881569,
+              "sha256": "044fb1e85a0755f662b7901a00e89e85af00d58cbc591858f4d1f29b93155398",
+              "pixels": 1296000,
+              "black": 0,
+              "corner": [
+                126,
+                148,
+                166
+              ]
+            },
+            {
+              "stage": "control-after",
+              "ms": 30514,
+              "bytes": 11048,
+              "sha256": "f1f28d8690f143721a3af859d726d93ce7a6f88bdfdd6436a48bda808dbdc4e5",
+              "pixels": 1296000,
+              "black": 0,
+              "corner": [
+                18,
+                40,
+                42
+              ]
+            }
+          ],
+          "version": "27.2"
+        },
+        {
+          "start": "2026-12-27T14:42:12.831Z",
+          "first": "game",
+          "errors": [],
+          "steps": [
+            {
+              "name": "browser",
+              "ms": 60
+            },
+            {
+              "name": "newPage",
+              "ms": 334
+            },
+            {
+              "name": "html",
+              "ms": 882,
+              "status": 200
+            },
+            {
+              "name": "title",
+              "ms": 7533,
+              "entry": "index-HGmsciDn.js",
+              "qa": false,
+              "lost": false,
+              "button": true
+            },
+            {
+              "name": "island",
+              "ms": 11335
+            },
+            {
+              "name": "control-after",
+              "ms": 11859,
+              "visible": true
+            },
+            {
+              "name": "closed",
+              "ms": 11974,
+              "errors": 0
+            }
+          ],
+          "pictures": [
+            {
+              "stage": "title",
+              "ms": 8121,
+              "bytes": 2329683,
+              "sha256": "55caedf3a8739d78dd440e3ba0a6b063bd782c930e5b69251340c733de61a32a",
+              "pixels": 1296000,
+              "black": 0,
+              "corner": [
+                15,
+                29,
+                32
+              ]
+            },
+            {
+              "stage": "landing",
+              "ms": 11333,
+              "bytes": 1882260,
+              "sha256": "c533be96ba684b5454b68c672f7f6f789748794e462fe935ed640e32de6ce3a0",
+              "pixels": 1296000,
+              "black": 0,
+              "corner": [
+                125,
+                147,
+                165
+              ]
+            },
+            {
+              "stage": "control-after",
+              "ms": 11858,
+              "bytes": 11048,
+              "sha256": "f1f28d8690f143721a3af859d726d93ce7a6f88bdfdd6436a48bda808dbdc4e5",
+              "pixels": 1296000,
+              "black": 0,
+              "corner": [
+                18,
+                40,
+                42
+              ]
+            }
+          ],
+          "version": "27.2"
+        },
+        {
+          "start": "2026-12-27T14:42:24.806Z",
+          "first": "plain",
+          "errors": [],
+          "steps": [
+            {
+              "name": "browser",
+              "ms": 61
+            },
+            {
+              "name": "newPage",
+              "ms": 360
+            },
+            {
+              "name": "control-first",
+              "ms": 4852,
+              "visible": true
+            },
+            {
+              "name": "html",
+              "ms": 14246,
+              "status": 200
+            },
+            {
+              "name": "title",
+              "ms": 17259,
+              "entry": "index-HGmsciDn.js",
+              "qa": false,
+              "lost": false,
+              "button": true
+            },
+            {
+              "name": "island",
+              "ms": 23054
+            },
+            {
+              "name": "control-after",
+              "ms": 23435,
+              "visible": true
+            },
+            {
+              "name": "closed",
+              "ms": 23570,
+              "errors": 0
+            }
+          ],
+          "pictures": [
+            {
+              "stage": "control-first",
+              "ms": 4851,
+              "bytes": 11048,
+              "sha256": "f1f28d8690f143721a3af859d726d93ce7a6f88bdfdd6436a48bda808dbdc4e5",
+              "pixels": 1296000,
+              "black": 0,
+              "corner": [
+                18,
+                40,
+                42
+              ]
+            },
+            {
+              "stage": "title",
+              "ms": 17892,
+              "bytes": 2329683,
+              "sha256": "55caedf3a8739d78dd440e3ba0a6b063bd782c930e5b69251340c733de61a32a",
+              "pixels": 1296000,
+              "black": 0,
+              "corner": [
+                15,
+                29,
+                32
+              ]
+            },
+            {
+              "stage": "landing",
+              "ms": 23050,
+              "bytes": 1881751,
+              "sha256": "0e051d33770f68dbdf71725eb5242bb6337061531a9349f94ea49a1196ed5053",
+              "pixels": 1296000,
+              "black": 0,
+              "corner": [
+                125,
+                147,
+                166
+              ]
+            },
+            {
+              "stage": "control-after",
+              "ms": 23433,
+              "bytes": 11048,
+              "sha256": "f1f28d8690f143721a3af859d726d93ce7a6f88bdfdd6436a48bda808dbdc4e5",
+              "pixels": 1296000,
+              "black": 0,
+              "corner": [
+                18,
+                40,
+                42
+              ]
+            }
+          ],
+          "version": "27.2"
+        }
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "seed": 842719,
+      "chart": 13,
+      "background": "The separate Chromium touch journeys were still running. Checks for visible pixels compare the lossless PNG in RGB24 against 0,0,0; no transparent screenshots were requested. No voice, device identifiers or user files were captured."
+    }
+  }
+}

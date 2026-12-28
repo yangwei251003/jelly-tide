@@ -1,19 +1,15 @@
+import scream from '../art/alarm.mp3?inline'
 import { clamp, dist } from '../core/math'
-import { regionAt } from '../data/regions'
 import { minute, type World } from '../game/state'
 import type { Cue } from '../game/events'
 import type { Options } from '../game/save'
 
-// Each line is a two-bar answer. Timbre and accompaniment change with the island.
-// Degrees of a major pentatonic scale, -1 is a rest.
-const lines = [
-  [2, -1, 4, 5, -1, 4, 1, -1, 0, -1, 2, -1, -1, 1, 0, -1],
-  [4, 5, -1, 7, 6, -1, -1, 4, 2, -1, 1, 2, -1, -1, -1, -1],
-  [1, -1, 3, 4, 6, -1, 4, -1, 5, -1, -1, 3, 2, -1, 1, -1],
-  [0, 2, -1, 3, -1, 4, 2, -1, 1, -1, 0, -1, -1, -1, -1, -1],
-  [5, -1, 7, 9, 8, -1, 5, -1, 4, 3, -1, -1, 4, -1, 2, -1],
-  [3, 2, -1, 1, 0, -1, -1, 2, 5, -1, 6, 5, -1, -1, 4, -1],
-]
+import { Recordings } from './recordings'
+import { VoyageMusic } from './ensemble'
+import { biome } from '../game/time'
+import { tension } from '../game/atmosphere'
+import { immersion } from '../game/navigation'
+
 const pitch = (degree: number) => 293.665 * 2 ** (Math.floor(degree / 5) + [0, 2, 4, 7, 9][degree % 5] / 12)
 const jitter = () => 0.96 + Math.random() * 0.08
 const gain = (v: number) => clamp(v) ** 1.65
@@ -29,31 +25,80 @@ export class Sound {
   private rain!: GainNode
   private noise!: AudioBuffer
   private next = 0
-  private tick = 0
+  private heartbeat = 0
+  private bubbles = 0
+  private band?: VoyageMusic
   private crackle = 0
-  private current = -1
   private voices = 0
   private last = -1
   private failed = false
-  constructor(private options: Options) {}
+  private cry?: AudioBuffer
+  private recorded?: Recordings
+  constructor(
+    private options: Options,
+    private recording: (name: string) => string = () => '',
+  ) {}
   unlock() {
-    if (this.failed || this.options.muted) return
+    if (this.failed || this.options.muted || document.hidden) return
+    if (this.recorded) return this.recorded.unlock()
     try {
+      if (this.ctx?.state === 'closed') {
+        this.ctx = undefined
+        this.next = this.heartbeat = this.bubbles = this.crackle = this.voices = 0
+        this.last = this.lastSpring = -1
+      }
       if (!this.ctx) this.init()
-      if (this.ctx?.state === 'suspended') void this.ctx.resume().catch(() => {})
+      const c = this.ctx
+      if (c && c.state !== 'running' && c.state !== 'closed') void c.resume().catch(() => {})
     } catch {
-      this.failed = true
+      if (this.ctx) void this.ctx.close().catch(() => {})
+      this.ctx = undefined
+      this.band = undefined
+      try {
+        if (typeof Audio === 'undefined' || !new Audio().canPlayType('audio/mpeg')) {
+          this.failed = true
+          return
+        }
+        this.recorded = new Recordings(this.options, this.recording)
+        this.recorded.unlock()
+      } catch {
+        this.recorded = undefined
+        this.failed = true
+      }
     }
   }
+  get audioNote() {
+    if (this.failed || this.recorded?.failed)
+      return '浏览器未能播放声音。请检查网页声音权限和连接，仍可看动作提示与字幕。'
+    if (this.recorded || typeof AudioContext === 'undefined')
+      return '当前使用录制音频。切岛换曲，夜晚、降雨与遇险时会切换环境声。'
+    return ''
+  }
   hide() {
+    if (this.recorded) return this.recorded.hide()
     if (this.ctx?.state === 'running') void this.ctx.suspend().catch(() => {})
   }
+  get score() {
+    return {
+      island: this.band?.island ?? this.recorded?.island,
+      tension: this.band?.level,
+      peak: this.band?.peak,
+      playing: this.band?.playing,
+    }
+  }
   get running() {
-    return this.ctx?.state === 'running'
+    return this.recorded?.running ?? this.ctx?.state === 'running'
   }
   private init() {
     const c = new AudioContext({ latencyHint: 'interactive' })
     this.ctx = c
+    void fetch(scream)
+      .then((r) => r.arrayBuffer())
+      .then((data) => c.decodeAudioData(data))
+      .then((audio) => {
+        this.cry = audio
+      })
+      .catch(() => {})
     const comp = c.createDynamicsCompressor()
     comp.threshold.value = -8
     comp.ratio.value = 10
@@ -82,6 +127,7 @@ export class Sound {
     const data = noise.getChannelData(0)
     for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1
     this.noise = noise
+    this.band = new VoyageMusic(c, noise, this.duck)
     const hiss = (hz: number, width: number, rate: number) => {
       const s = c.createBufferSource(),
         f = c.createBiquadFilter(),
@@ -102,6 +148,7 @@ export class Sound {
     this.apply()
   }
   apply() {
+    if (this.recorded) return this.recorded.apply()
     if (!this.ctx) return
     const t = this.ctx.currentTime,
       o = this.options
@@ -160,7 +207,82 @@ export class Sound {
       env.disconnect()
     }
   }
+  private lastSpring = -1
+  // Both impacts are non-musical resonators. The shell yields under the
+  // fingertip, snaps through, and returns a smaller rounded pulse.
+  duang(size: number) {
+    if (this.recorded) return this.recorded.spring(size)
+    const c = this.ctx
+    if (!c || this.options.muted || !this.options.effects || c.state === 'closed') return
+    const t = c.currentTime
+    if (t - this.lastSpring < 0.067 || this.voices > 37) return
+    const fast = t - this.lastSpring < 0.176
+    this.lastSpring = t
+    const pitch = (238 * jitter()) / Math.sqrt(size)
+    const hit = (at: number, hz: number, vol: number, len: number) => {
+      const osc = c.createOscillator(),
+        env = c.createGain()
+      osc.type = 'sine'
+      osc.frequency.setValueAtTime(hz * 1.86, at)
+      osc.frequency.exponentialRampToValueAtTime(hz * 0.68, at + 0.032)
+      osc.frequency.exponentialRampToValueAtTime(hz * 1.22, at + 0.072)
+      osc.frequency.exponentialRampToValueAtTime(hz * 0.96, at + 0.108)
+      osc.frequency.exponentialRampToValueAtTime(hz, at + len)
+      env.gain.setValueAtTime(0.00001, at)
+      env.gain.linearRampToValueAtTime(vol, at + 0.006)
+      env.gain.exponentialRampToValueAtTime(vol * 0.47, at + 0.058)
+      env.gain.exponentialRampToValueAtTime(0.00001, at + len)
+      osc.connect(env).connect(this.fx)
+      osc.start(at)
+      osc.stop(at + len + 0.01)
+      this.voices++
+      osc.onended = () => {
+        osc.disconnect()
+        env.disconnect()
+        this.voices--
+      }
+      this.note(at, hz * 3.9, hz * 1.85, len * 0.6, vol * 0.38, this.fx, 'sine', 0.003)
+      this.rustle(at, 1330, 0.08, vol * 0.19)
+    }
+    const volume = (size < 0.8 ? 0.165 : 0.237) * (fast ? 0.69 : 1)
+    hit(t, pitch, volume, 0.235)
+    if (!fast) hit(t + (size < 0.8 ? 0.096 : 0.132), pitch * 1.33, volume * 0.61, 0.206)
+  }
+  alarm() {
+    if (this.recorded) return this.recorded.play('alarm')
+    const c = this.ctx
+    if (!c || !this.running || this.options.muted || !this.options.effects) return
+    const t = c.currentTime
+    this.duck.gain.cancelScheduledValues(t)
+    this.duck.gain.setTargetAtTime(0.138, t, 0.014)
+    this.duck.gain.setTargetAtTime(1, t + 0.78, 0.46)
+    if (this.cry) {
+      const mix = c.createGain(),
+        sample = c.createBufferSource()
+      sample.buffer = this.cry
+      mix.gain.value = 0.874
+      sample.connect(mix).connect(this.fx)
+      sample.onended = () => {
+        sample.disconnect()
+        mix.disconnect()
+      }
+      sample.start(t + 0.036)
+    }
+    this.rustle(t, 461, 0.462, 0.218)
+    this.note(t, 107, 41, 0.78, 0.27, this.fx, 'triangle')
+    this.note(t + 0.52, 77, 46, 0.409, 0.22)
+  }
+  paddle() {
+    if (this.recorded) return this.recorded.play('paddle')
+    const c = this.ctx
+    if (c?.state !== 'running' || this.options.muted) return
+    const t = c.currentTime
+    this.rustle(t, 565 * jitter(), 0.34, 0.132)
+    this.rustle(t + 0.07, 1780 * jitter(), 0.315, 0.103)
+    this.note(t + 0.121, 205, 392, 0.067, 0.052)
+  }
   play(cue: Cue, size = 1, firm = 0.5) {
+    if (this.recorded) return this.recorded.play(cue)
     const c = this.ctx
     if (c?.state !== 'running' || this.options.muted) return
     const t = c.currentTime
@@ -240,20 +362,22 @@ export class Sound {
     }
   }
   update(w: World | undefined, inDanger = false) {
+    if (this.recorded) return this.recorded.update(w, inDanger)
     const c = this.ctx
     if (!c || !this.running || this.options.muted) return
     const t = c.currentTime
-    if (this.next < t - 0.6) this.next = t + 0.01
-    if (this.next > t + 0.125) return
-    const area = w?.mode === 'survival' ? regionAt(w.player) : 1
+    const area = w ? biome(w) : 1
     const weather = w?.weather ?? 0
     const night = w && (minute(w) > 1100 || minute(w) < 342)
+    const risk = w ? Math.max(inDanger ? 0.824 : 0, tension(w)) : 0
+    this.band?.update(w?.atlas.current ?? 0, !!night || area === 4, risk, w?.mode === 'creative')
+    if (t < this.next) return
     const herald = w?.mode === 'survival' && minute(w) > 1075 && w.forecast >= 2
     const wind = weather === 3 ? 1 : weather === 2 ? 0.78 : area === 5 ? 0.66 : herald ? 0.62 : 0.2
     const wave = 0.63 + 0.23 * Math.sin(t * 1.21) + 0.133 * Math.sin(t * 0.81)
-    this.breeze.gain.setTargetAtTime(wind * (0.13 + wave * 0.12), t, 0.41)
-    this.surf.gain.setTargetAtTime(wave * [0.094, 0.17, 0.038, 0.021, 0.012, 0.052][area], t, 0.39)
-    this.rain.gain.setTargetAtTime(weather === 1 ? 0.031 : weather === 3 ? 0.067 : 0, t, 0.47)
+    this.breeze.gain.setTargetAtTime(wind * (0.112 + wave * 0.098), t, 0.41)
+    this.surf.gain.setTargetAtTime(wave * [0.069, 0.123, 0.034, 0.02, 0.012, 0.043][area], t, 0.39)
+    this.rain.gain.setTargetAtTime(weather === 1 ? 0.026 : weather === 3 ? 0.052 : 0, t, 0.47)
     if (w && area === 0 && t > this.crackle) {
       const fire = w.objects.find((o) => o.kind === 'fire' && dist(o, w.player) < 4.85)
       if (fire) {
@@ -262,27 +386,18 @@ export class Sound {
       }
       this.crackle = t + 0.55 + Math.random() * 1.03
     }
-    const q = this.tick % 16
-    if (!q) this.current = (this.current + 1 + (area % 3 === 0 ? 1 : 0)) % lines.length
-    const at = Math.max(t, this.next),
-      d = lines[this.current][q]
-    const root = [0, 3, 1, 4, 0, 2][this.current]
-    const dark = !!night || area === 4
-    if (q % 8 === 0) {
-      const base = pitch(root) / 4
-      this.note(at, base, base, 4.24, 0.224, this.duck, 'sine', 0.266)
-      this.note(at, base * 1.5, base * 1.501, 3.74, 0.1, this.duck, 'triangle', 0.352)
+    const swimming = w && w.passage.wet > 0 && immersion(w) > 0.45
+    if (swimming && t > this.bubbles) {
+      this.rustle(t, 497, 0.671, 0.059)
+      this.note(t + 0.24, 246, 479, 0.179, 0.038)
+      this.bubbles = t + 0.71 + Math.random() * 0.716
     }
-    if (d >= 0 && (!dark || q % 2 === 0)) {
-      const f = pitch(d) * (dark ? 0.5 : 1)
-      this.note(at, f, f, 1.75, 0.212, this.duck, 'sine', 0.021)
-      this.note(at, f * 2.006, f * 2, 0.69, area > 3 ? 0.075 : 0.04, this.duck, 'sine', 0.013)
-      if (area === 2 || area === 3)
-        this.note(at + 0.186, f * 0.5, f * 0.5, 1.56, 0.091, this.duck, 'triangle', 0.053)
+    if (risk > 0.612 && t > this.heartbeat) {
+      const volume = (risk - 0.48) * 0.374
+      this.note(t, 137, 56, 0.22, volume, this.fx, 'sine', 0.012)
+      this.note(t + 0.149, 111, 52, 0.24, volume * 0.71)
+      this.heartbeat = t + 1.453 - 0.759 * risk
     }
-    if (inDanger && q % 2 === 0) this.note(at, 120, 54, 0.39, 0.3, this.duck, 'triangle')
-    if (area === 1 && q === 7) this.rustle(at, 1180, 0.23, 0.062)
-    this.next = at + (inDanger ? 0.327 : dark ? 0.538 : 0.417)
-    this.tick++
+    this.next = t + 0.123
   }
 }

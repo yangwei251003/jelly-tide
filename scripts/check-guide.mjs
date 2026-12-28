@@ -23,6 +23,10 @@ try {
       locale: 'zh-CN',
       deviceScaleFactor: mobile ? 2 : 1,
     })
+    const pairRequests = new Set()
+    page.on('request', (r) => {
+      if (/\/images\/same[23]-\w+\.webp$/.test(r.url())) pairRequests.add(r.url())
+    })
     page.on('pageerror', (e) => errors.push(e.message))
     page.on('console', (m) => {
       if (['warning', 'error'].includes(m.type())) errors.push(m.text().slice(0, 200))
@@ -203,6 +207,74 @@ try {
     await page.mouse.click(rect.x + rect.width * 0.71, rect.y + rect.height * 0.5)
     assert(Number(await el('#divider').inputValue()) > 65)
     await capture('comparison')
+    assert.equal(await el('#wasPic').getAttribute('src'), null)
+    assert.equal(phoneLog.pairs.length, 11)
+    assert.equal(pairRequests.size, 0)
+    await page.goto(`${url}#screens`)
+    await el('#screens[open] #wasPic[src]').waitFor()
+    const pair = async (i) => {
+      const item = phoneLog.pairs[i]
+      assert.equal(await el('#pairChoice').inputValue(), String(i))
+      assert.equal(await el('#pairTitle').textContent(), item.title)
+      assert.equal(await el('#pairNote').textContent(), item.note)
+      for (const [id, src] of [
+        ['#wasPic', item.old],
+        ['#nowPic', item.now],
+      ]) {
+        assert.equal(await el(id).getAttribute('src'), src)
+        await decode(id)
+        assert.deepEqual(await el(id).evaluate((img) => [img.naturalWidth, img.naturalHeight]), [780, 1688])
+      }
+      await bounds()
+    }
+    await pair(0)
+    assert.equal(
+      await el('.twins figcaption').evaluate((e) => getComputedStyle(e).color),
+      'rgb(248, 209, 146)',
+    )
+    assert.deepEqual(
+      await el('#pairChoice').evaluate((el) => {
+        const { appearance, backgroundColor, color } = getComputedStyle(el)
+        return [appearance, backgroundColor, color]
+      }),
+      ['none', 'rgb(21, 57, 61)', 'rgb(255, 247, 223)'],
+    )
+    if (process.env.TIDE_GUIDE) assert.equal(pairRequests.size, 2)
+    await press('#pairPrev')
+    await pair(10)
+    await press('#pairNext')
+    await pair(0)
+    for (let i = 1; i < 10; i++) {
+      await el('#pairChoice').selectOption(String(i))
+      await pair(i)
+    }
+    if (process.env.TIDE_GUIDE) assert.equal(pairRequests.size, 22)
+    await el('#pairChoice').selectOption('0')
+    for (const width of mobile ? [320, 390, 740, 754, 844, 390] : [741, 1024, 1440]) {
+      await page.setViewportSize({ width, height: mobile ? (width >= 700 ? 320 : 844) : 950 })
+      await pair(0)
+      const small = await page
+        .locator('#screens :is(button,select,a)')
+        .evaluateAll((nodes) =>
+          nodes.filter((x) => Math.min(x.offsetWidth, x.offsetHeight) < 44).map((x) => x.id),
+        )
+      assert.deepEqual(small, [])
+    }
+    await el('#screens').evaluate((panel) => panel.scrollIntoView({ block: 'start' }))
+    await capture('screens')
+    for (const [link, img] of [
+      ['#pairOld', '#wasPic'],
+      ['#pairNew', '#nowPic'],
+    ]) {
+      await press(link)
+      await decode('#bigScene')
+      assert.equal(await el('#bigScene').getAttribute('src'), await el(img).evaluate((pic) => pic.src))
+      assert(await el('#magnify').isVisible())
+      await press('#magnify .close')
+    }
+    await press('#screens summary')
+    await el('#pairChoice').waitFor({ state: 'hidden' })
+    console.log('Checked 11 pairs, deep link, 22 images and magnified views')
     await press('#routeHelp summary')
     await press('a[href="#trips"]')
     await el('#trips[open]').waitFor()
@@ -348,6 +420,150 @@ try {
         if (width === 320 || width === 754) await capture(`direct-${width}`)
       }
     }
+    const items = Object.entries(phoneLog.pocket)
+    assert.equal(items.length, 95)
+    assert.equal(items.flatMap(([, obj]) => obj.plans).length, 56)
+    assert.equal(new Set(phoneLog.places.map((o) => o.song)).size, 19)
+    for (const [id, obj] of items) {
+      assert(obj.art.includes(`data-picture="${id}"`))
+      assert(obj.plans.length || Object.keys(obj.sources).length)
+      for (const plan of obj.plans) {
+        assert.equal(plan.out, id)
+        for (const part of Object.keys(plan.cost)) assert(phoneLog.pocket[part].applied.includes(id))
+      }
+    }
+    await page.goto(`${url}#item-goggles`)
+    await el('#objects [data-id=goggles][aria-pressed=true]').waitFor()
+    assert.equal(await el('#leaf h3').textContent(), '黄铜潜镜')
+    await el('#provisions').evaluate((el) => el.scrollIntoView({ block: 'start' }))
+    await capture('guide-tools')
+    await press('#leaf [data-open=pearlGem]')
+    await bounds()
+    assert((await el('#leaf').textContent()).includes('珍珠母'))
+    const link = el('#leaf a[href^="#sea-"]'),
+      destination = await link.textContent()
+    await press('#leaf a[href^="#sea-"]')
+    await page.waitForFunction(
+      (title) => document.getElementById('isle').textContent === title,
+      destination,
+    )
+    const synthesizer = await page.evaluate(() => typeof window.AudioContext === 'function')
+    const recorded = await page.evaluate(
+      () =>
+        location.protocol !== 'file:' &&
+        typeof Audio === 'function' &&
+        !!new Audio().canPlayType('audio/mpeg'),
+    )
+    if (synthesizer || recorded) {
+      await press('#audition')
+      await page.waitForFunction(() => Number(document.getElementById('audition').dataset.seconds) > 0.1)
+      assert.equal(await el('#audition').getAttribute('aria-pressed'), 'true')
+      await press('#audition')
+      assert.equal(await el('#audition').getAttribute('aria-pressed'), 'false')
+      await press('#audition')
+      await page.waitForFunction(
+        () => document.getElementById('audition').getAttribute('aria-pressed') === 'true',
+      )
+    } else {
+      assert(await el('#audition').isHidden())
+      assert(await el('#clip').isVisible())
+      const n = phoneLog.places.find((s) => s.name === destination).n
+      assert.equal(await el('#clip').getAttribute('href'), `music/${n}.mp3`)
+      console.log('Web Audio unavailable. Checked the fallback link, no playback claim.')
+    }
+    await press('#next')
+    assert.equal(await el('#audition').getAttribute('aria-pressed'), 'false')
+    assert.equal(await el('#audition').getAttribute('data-seconds'), '0.00')
+    await press('#wipe')
+    await press('#shelves button:nth-child(3)')
+    assert.equal(await page.locator('#objects button').count(), 23)
+    await el('#qItem').fill('整蟹')
+    assert.equal(await page.locator('#objects button').count(), 1)
+    await press('#objects [data-id=crabRice]')
+    assert.equal(await el('#leaf h3').textContent(), '整蟹焖饭')
+    await press('#leaf [data-open=grain]')
+    assert((await el('#leaf').textContent()).includes('整蟹焖饭'))
+    await press('#wipe')
+    assert.equal(phoneLog.gallery.length, 6)
+    await el('#fieldbook').evaluate((el) => el.scrollIntoView({ block: 'start' }))
+    for (const [i, v] of phoneLog.gallery.entries()) {
+      await press(`#entryKeys button:nth-child(${i + 1})`)
+      await decode('#entryShot')
+      assert.equal(await el('#entryTitle').textContent(), v.title)
+      assert.equal(await el('#entryImage').getAttribute('href'), v.src)
+      assert.equal(await el('#entryShot').getAttribute('src'), v.src)
+      assert.equal(await el('#entryLink').getAttribute('href'), v.href)
+    }
+    await press('#entryKeys button:first-child')
+    await decode('#entryShot')
+    await page.evaluate(() => {
+      window.sampleCount = { hits: 0, wiggles: 0 }
+      const gel = document.getElementById('tapGel')
+      const play = gel.animate
+      gel.animate = function (...args) {
+        if (args[0].length === 6 && args[0][0].scale) window.sampleCount.wiggles++
+        return play.apply(this, args)
+      }
+      if (typeof window.AudioContext !== 'function' && typeof HTMLMediaElement === 'function') {
+        const playMedia = HTMLMediaElement.prototype.play
+        HTMLMediaElement.prototype.play = function (...args) {
+          if (this.src.endsWith('/gel.mp3'))
+            this.addEventListener('playing', () => window.sampleCount.hits++, { once: true })
+          return playMedia.apply(this, args)
+        }
+      }
+      if (typeof window.AudioContext === 'function') {
+        const start = OscillatorNode.prototype.start
+        OscillatorNode.prototype.start = function (...args) {
+          window.sampleCount.hits++
+          return start.apply(this, args)
+        }
+      }
+    })
+    await press('#tapGel')
+    if (!synthesizer && recorded) await page.waitForFunction(() => window.sampleCount.hits > 0)
+    const stats = await page.evaluate(() => window.sampleCount)
+    assert.equal(stats.wiggles, 1)
+    if (synthesizer) assert(stats.hits >= 4)
+    await page.waitForTimeout(435)
+    await bounds()
+    await el('#fieldbook').evaluate((el) => el.scrollIntoView({ block: 'start' }))
+    await capture('gallery')
+    await press('#entryImage')
+    await decode('#bigScene')
+    assert.equal(
+      await el('#bigScene').getAttribute('src'),
+      await el('#entryShot').evaluate((img) => img.src),
+    )
+    assert(await el('#magnify').isVisible())
+    await press('#magnify .close')
+    assert(await el('#magnify').isHidden())
+    await press('#entryLink')
+    await el('#objects [data-id=mussel][aria-pressed=true]').waitFor()
+    await press('#wipe')
+    for (const [width, height] of mobile
+      ? [
+          [320, 568],
+          [390, 844],
+          [844, 390],
+        ]
+      : [
+          [1024, 768],
+          [1440, 950],
+        ]) {
+      await page.setViewportSize({ width, height })
+      await el('#provisions').evaluate((el) => el.scrollIntoView({ block: 'start' }))
+      await bounds()
+      await capture(`satchel-${width}`)
+    }
+    console.log(
+      'pocket',
+      items.length,
+      'recipes',
+      56,
+      'source, recipe, filter and reset passed',
+      synthesizer ? 'live audio' : recorded ? 'recorded themes & button' : 'link only',
+    )
     assert.deepEqual(errors, [])
     assert.equal(await page.locator('.play[href="../index.html"]').count(), 2)
     console.log(mobile ? 'touch' : 'desktop', 'islands', seen.size, 'tools', methods.size, 'checks passed')

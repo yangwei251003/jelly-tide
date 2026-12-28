@@ -1,0 +1,242 @@
+{
+  "platform": "Android 14, API 34, x86_64 emulator, 1080 x 2340",
+  "physicalDevice": false,
+  "method": "Touch taps in emulator and vibrator_manager history restricted to the offline test package.",
+  "frontend": "Offline HTML in a test-only WebView; no network",
+  "sourceSHA256": "f993517ae42a17d9349a4feadfadfc319dd8c5d27fd83313b72157cd929900b3",
+  "timezone": "UTC+08:00",
+  "date": "2026-12-27",
+  "app": "io.jellytide.tidewave",
+  "permissions": [
+    "android.permission.VIBRATE"
+  ],
+  "requestWindow": "Target 126 ms, at least 80 ms after the page returns to its task queue. Abandon jobs after 238 ms. OS response time can exceed this.",
+  "actions": [
+    {
+      "enabled": true,
+      "pulses": [
+        {
+          "created": "21:41:37.085",
+          "started": "21:41:37.092",
+          "ended": "21:41:37.109",
+          "elapsedMs": 24,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ],
+      "name": "new:survival",
+      "phase": 1,
+      "plan": [
+        12,
+        114,
+        8
+      ]
+    },
+    {
+      "enabled": true,
+      "pulses": [
+        {
+          "created": "21:41:48.205",
+          "started": "21:41:48.206",
+          "ended": "21:41:48.230",
+          "elapsedMs": 25,
+          "status": "finished",
+          "patternMs": 12
+        },
+        {
+          "created": "21:41:48.356",
+          "started": "21:41:48.357",
+          "ended": "21:41:48.370",
+          "elapsedMs": 14,
+          "status": "finished",
+          "patternMs": 8
+        }
+      ],
+      "startedApartMs": 151,
+      "name": "calm",
+      "phase": 1,
+      "plan": [
+        12,
+        114,
+        8
+      ]
+    },
+    {
+      "enabled": true,
+      "pulses": [
+        {
+          "created": "21:41:50.284",
+          "started": "21:41:50.284",
+          "ended": "21:41:50.311",
+          "elapsedMs": 27,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ],
+      "name": "create",
+      "phase": 1,
+      "plan": [
+        12,
+        114,
+        8
+      ]
+    },
+    {
+      "enabled": true,
+      "pulses": [
+        {
+          "created": "21:42:17.938",
+          "started": "21:42:17.939",
+          "ended": "21:42:17.959",
+          "elapsedMs": 21,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ],
+      "name": "bag",
+      "phase": 1,
+      "plan": [
+        12,
+        114,
+        8
+      ]
+    },
+    {
+      "enabled": true,
+      "pulses": [
+        {
+          "created": "21:42:20.737",
+          "started": "21:42:20.738",
+          "ended": "21:42:20.757",
+          "elapsedMs": 20,
+          "status": "finished",
+          "patternMs": 7
+        }
+      ],
+      "name": "choose:wrap",
+      "phase": 1,
+      "plan": [
+        7
+      ]
+    },
+    {
+      "phase": 2,
+      "enabled": false,
+      "sequence": [
+        "close settings",
+        "continue",
+        "bag",
+        "choose:wrap"
+      ],
+      "newPulses": 0,
+      "entriesBefore": 6,
+      "entriesAfter": 6
+    },
+    {
+      "enabled": true,
+      "pulses": [
+        {
+          "created": "21:43:38.007",
+          "started": "21:43:38.013",
+          "ended": "21:43:38.033",
+          "elapsedMs": 26,
+          "status": "finished",
+          "patternMs": 12
+        },
+        {
+          "created": "21:43:38.267",
+          "started": "21:43:38.268",
+          "ended": "21:43:38.291",
+          "elapsedMs": 24,
+          "status": "finished",
+          "patternMs": 8
+        }
+      ],
+      "startedApartMs": 255,
+      "name": "close settings",
+      "phase": 3,
+      "plan": [
+        12,
+        114,
+        8
+      ]
+    },
+    {
+      "enabled": true,
+      "pulses": [
+        {
+          "created": "21:43:39.053",
+          "started": "21:43:39.057",
+          "ended": "21:43:39.071",
+          "elapsedMs": 18,
+          "status": "finished",
+          "patternMs": 12
+        },
+        {
+          "created": "21:43:39.159",
+          "started": "21:43:39.160",
+          "ended": "21:43:39.176",
+          "elapsedMs": 17,
+          "status": "finished",
+          "patternMs": 8
+        }
+      ],
+      "startedApartMs": 103,
+      "name": "continue",
+      "phase": 3,
+      "plan": [
+        12,
+        114,
+        8
+      ]
+    },
+    {
+      "enabled": true,
+      "pulses": [
+        {
+          "created": "21:43:40.397",
+          "started": "21:43:40.398",
+          "ended": "21:43:40.416",
+          "elapsedMs": 19,
+          "status": "finished",
+          "patternMs": 12
+        },
+        {
+          "created": "21:43:40.620",
+          "started": "21:43:40.621",
+          "ended": "21:43:40.635",
+          "elapsedMs": 14,
+          "status": "finished",
+          "patternMs": 8
+        }
+      ],
+      "startedApartMs": 223,
+      "name": "bag",
+      "phase": 3,
+      "plan": [
+        12,
+        114,
+        8
+      ]
+    },
+    {
+      "enabled": true,
+      "pulses": [
+        {
+          "created": "21:43:41.870",
+          "started": "21:43:41.871",
+          "ended": "21:43:41.895",
+          "elapsedMs": 25,
+          "status": "finished",
+          "patternMs": 7
+        }
+      ],
+      "name": "choose:wrap",
+      "phase": 3,
+      "plan": [
+        7
+      ]
+    }
+  ],
+  "limitations": "No physical amplitude or latency measurements. During this switch test, a CPU-based route simulation was running. No parallel rendering benchmark."
+}

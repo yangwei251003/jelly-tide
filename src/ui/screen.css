@@ -4,6 +4,14 @@
 @import "./shore.css" layer(island);
 @import "./field.css" layer(island);
 @import "./nautical.css" layer(island);
+@import "./coastline.css" layer(island);
+@import "./voyager.css" layer(island);
+@import "./satchel.css" layer(island);
+@import "./bearing.css" layer(island);
+@import "./bedside.css" layer(island);
+@import "./navigator.css" layer(island);
+@import "./survey.css" layer(island);
+@import "./encounter.css" layer(island);
 
 /* Accessibility takes precedence over every component animation. */
 @media (prefers-reduced-motion: reduce) {

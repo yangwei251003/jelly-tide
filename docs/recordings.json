@@ -1,0 +1,350 @@
+{
+  "hz": 24000,
+  "channels": 1,
+  "records": [
+    {
+      "name": "isle-00",
+      "seconds": 17.349416666666666,
+      "peak": 0.2801513671875,
+      "rms": 0.058144118584976714,
+      "bytes": 121992,
+      "sha256": "ef6505c02e73c4fff1193aa965fcf33f10bf17cf7fd4aeffa2a6a79c6cd2e60a"
+    },
+    {
+      "name": "isle-01",
+      "seconds": 20,
+      "peak": 0.2764892578125,
+      "rms": 0.05346670282700728,
+      "bytes": 140640,
+      "sha256": "72ff4e2e44313342d83e1368bd16aedffb1c6d2817921c95d60aa5ed0361a1bf"
+    },
+    {
+      "name": "isle-02",
+      "seconds": 21.176458333333333,
+      "peak": 0.2745361328125,
+      "rms": 0.06906833468609913,
+      "bytes": 148872,
+      "sha256": "0537a2064e33a23f31e4398cc136b6e89413e2fb83fd036d2e5640a49b8d5b43"
+    },
+    {
+      "name": "isle-03",
+      "seconds": 20.487791666666666,
+      "peak": 0.285186767578125,
+      "rms": 0.05546830318829451,
+      "bytes": 144000,
+      "sha256": "92654c38e74fb8bb363025f58ab7170b99e4548e276d8793cc2cddc581aae7cb"
+    },
+    {
+      "name": "isle-04",
+      "seconds": 26.666666666666668,
+      "peak": 0.313720703125,
+      "rms": 0.06576597735408832,
+      "bytes": 187344,
+      "sha256": "c47d06f8cb36d87698ff3fe58f640e65acb3b801eba8e03b0e46293b7d3560a8"
+    },
+    {
+      "name": "isle-05",
+      "seconds": 24.303791666666665,
+      "peak": 0.283905029296875,
+      "rms": 0.06476614952133178,
+      "bytes": 170712,
+      "sha256": "9e5e2b37c553bee48ee54bea31e41d4a25594eabac9ef1687fdd073c7afad3ce"
+    },
+    {
+      "name": "isle-06",
+      "seconds": 18.75,
+      "peak": 0.2989501953125,
+      "rms": 0.0706716676884657,
+      "bytes": 131904,
+      "sha256": "13ff233078ae618b8af134859f3345bab1546f57e83b376d93bd40ae5a0b84ab"
+    },
+    {
+      "name": "isle-07",
+      "seconds": 13.846166666666667,
+      "peak": 0.30450439453125,
+      "rms": 0.06656783863013846,
+      "bytes": 97464,
+      "sha256": "e7ec9114974bfafb59593ec4fde87b5b1a20b0ddfb7c77e0d14d554efd3513d6"
+    },
+    {
+      "name": "isle-08",
+      "seconds": 31.475416666666668,
+      "peak": 0.29974365234375,
+      "rms": 0.050968901973734576,
+      "bytes": 220944,
+      "sha256": "36e21a9fca7225549a58fafbb00481ad72b7bc96d87d4e96df4ad05ecfb5d182"
+    },
+    {
+      "name": "isle-09",
+      "seconds": 15.272708333333334,
+      "peak": 0.2816162109375,
+      "rms": 0.06121108264663576,
+      "bytes": 107544,
+      "sha256": "fb3961fe76a0fc825ddc2f3586a528f1f3ad2e629e7da1dd3dde6e041189c247"
+    },
+    {
+      "name": "isle-10",
+      "seconds": 20.571416666666668,
+      "peak": 0.290863037109375,
+      "rms": 0.06748180807819777,
+      "bytes": 144672,
+      "sha256": "4d10c81be1bb53a642086d99747ba831858ed91a4951d24a2162e7fef857c10e"
+    },
+    {
+      "name": "isle-11",
+      "seconds": 34.28570833333333,
+      "peak": 0.320343017578125,
+      "rms": 0.05158585843160092,
+      "bytes": 240600,
+      "sha256": "11f46f2a262fe715b9d170897de4e189c9f0ba6cd96c9e344c2c4b65617f193a"
+    },
+    {
+      "name": "isle-12",
+      "seconds": 25.80645833333333,
+      "peak": 0.27142333984375,
+      "rms": 0.046657489824351604,
+      "bytes": 181296,
+      "sha256": "816110be4fd0134d0171e5c376fcfb8ac280637bbd1557cfbb319aa614d516d2"
+    },
+    {
+      "name": "isle-13",
+      "seconds": 21.818166666666666,
+      "peak": 0.2913818359375,
+      "rms": 0.07036472787051716,
+      "bytes": 153408,
+      "sha256": "c49c92585313e3583d507c92ad3b2799cd32e82acf70f4009661562d0b479621"
+    },
+    {
+      "name": "isle-14",
+      "seconds": 22.429916666666667,
+      "peak": 0.331573486328125,
+      "rms": 0.05783556813514262,
+      "bytes": 157608,
+      "sha256": "fa7217768808c84a443c60a8039a842175ddb4cc854dd0144a32219304108c64"
+    },
+    {
+      "name": "isle-15",
+      "seconds": 28,
+      "peak": 0.31683349609375,
+      "rms": 0.05440101374306413,
+      "bytes": 196584,
+      "sha256": "7901b55b625311b3abd4de4286f7ac02f325ee8466ec4c6f6fe697e334727163"
+    },
+    {
+      "name": "isle-16",
+      "seconds": 22.068958333333335,
+      "peak": 0.302001953125,
+      "rms": 0.058461082285633084,
+      "bytes": 155088,
+      "sha256": "4173c761bd53df7fc60270f87b8b7b5b6f7a37c2e26ef73e0da0562a36200fd0"
+    },
+    {
+      "name": "isle-17",
+      "seconds": 12.765958333333334,
+      "peak": 0.32183837890625,
+      "rms": 0.06390384837081858,
+      "bytes": 89904,
+      "sha256": "2767e6afa3aded91face3be5a7261f54bafdfab83009ee61ad3ced52daffa4df"
+    },
+    {
+      "name": "isle-18",
+      "seconds": 25.263166666666667,
+      "peak": 0.302154541015625,
+      "rms": 0.06922741778627536,
+      "bytes": 177432,
+      "sha256": "983ee61b6c32082fda527703c32edecf4cde04cdd8ed2b5040a4fdf6a3bf0305"
+    },
+    {
+      "name": "gel",
+      "seconds": 0.52,
+      "peak": 0.294403076171875,
+      "rms": 0.04889429330460436,
+      "bytes": 4800,
+      "sha256": "0203ed5c6f4474d6e96aac6b53dad0369b69b7a88db84ddbb4618b673c1c75ad"
+    },
+    {
+      "name": "gel-small",
+      "seconds": 0.52,
+      "peak": 0.207061767578125,
+      "rms": 0.033952912142463744,
+      "bytes": 4800,
+      "sha256": "1878bb01bd7aaa5b7f36cb4f1a3b4606ed5de7425cd95590aaea655a8e484cff"
+    },
+    {
+      "name": "gel-deep",
+      "seconds": 0.52,
+      "peak": 0.288909912109375,
+      "rms": 0.04875508971608945,
+      "bytes": 4800,
+      "sha256": "d796e5f8cd3ce54b6882f1185873f7c2e1d5e52ea68d062fbbdc813906ffd6fc"
+    },
+    {
+      "name": "paddle",
+      "seconds": 0.56,
+      "peak": 0.1368408203125,
+      "rms": 0.009622291538476076,
+      "bytes": 5184,
+      "sha256": "2ace6f1dff3d93b86b5e2462706bdaec4617e01fb4bff53e73f9e09aa3e61de0"
+    },
+    {
+      "name": "tap",
+      "seconds": 0.52,
+      "peak": 0.15301513671875,
+      "rms": 0.013977008583420318,
+      "bytes": 4800,
+      "sha256": "06d273e8b24ebf2309ffc04838082e0d3ec20fca38fbe036d59199d46ec32f09"
+    },
+    {
+      "name": "bubble",
+      "seconds": 0.52,
+      "peak": 0.329986572265625,
+      "rms": 0.036386318722110116,
+      "bytes": 4800,
+      "sha256": "f955bfe20391c9c9ba36a2f6c5da8b949a7789c6e6ab5da8fe27022f1dbacb39"
+    },
+    {
+      "name": "splash",
+      "seconds": 0.6,
+      "peak": 0.2728271484375,
+      "rms": 0.03170823508495459,
+      "bytes": 5376,
+      "sha256": "1be361eca5781cabf8ff4ff58957f9e8d5e7d90dba7ac5fb3f7acd3d74857d60"
+    },
+    {
+      "name": "pickup",
+      "seconds": 0.52,
+      "peak": 0.279937744140625,
+      "rms": 0.0346992049551329,
+      "bytes": 4800,
+      "sha256": "42c61b20d83538cfe4cc76e8818e6c660515d1ceaebcee050ca775b9bccad85e"
+    },
+    {
+      "name": "make",
+      "seconds": 1.28,
+      "peak": 0.308349609375,
+      "rms": 0.04847234153647154,
+      "bytes": 10944,
+      "sha256": "397d522fed4d6f8bd183d5f398c9bbd1224ee3ba5a2a43b9fe35006c20e752cd"
+    },
+    {
+      "name": "sleep",
+      "seconds": 1.66,
+      "peak": 0.24432373046875,
+      "rms": 0.04769046224546551,
+      "bytes": 14016,
+      "sha256": "84b25e7af7c4018ae4d37a1dd37f26f447500200af169be09d453cac7256b87c"
+    },
+    {
+      "name": "guard",
+      "seconds": 0.9,
+      "peak": 0.201904296875,
+      "rms": 0.031732291677370315,
+      "bytes": 7872,
+      "sha256": "17954fbb5fb5f3835d2b748cb4901eac8819ab9022d39e55989e0c96054e2567"
+    },
+    {
+      "name": "hurt",
+      "seconds": 0.57,
+      "peak": 0.46044921875,
+      "rms": 0.043011775976136486,
+      "bytes": 5184,
+      "sha256": "5402519b82b4380d315af835ba9213e9977cab9847cdb4ca893ed4c50ddafaa3"
+    },
+    {
+      "name": "hit",
+      "seconds": 0.57,
+      "peak": 0.458740234375,
+      "rms": 0.04340852172431939,
+      "bytes": 5184,
+      "sha256": "a2a2de1f13d9445e4c7ab3c807ce25b2df399672f2e5f92ed4a2d2e4da0a7d56"
+    },
+    {
+      "name": "swing",
+      "seconds": 0.52,
+      "peak": 0.2227783203125,
+      "rms": 0.01951681574009284,
+      "bytes": 4800,
+      "sha256": "3dd7ce017c301de7f8b62807a4ad5cd1e6c30f3cf932a6daf5ed83dd710cd8aa"
+    },
+    {
+      "name": "arrow",
+      "seconds": 0.52,
+      "peak": 0.252685546875,
+      "rms": 0.023385139547599857,
+      "bytes": 4800,
+      "sha256": "a798feb2834f11c4d7d47f7643fb3e0e38546290b1aae86cb3ef7bb5c6033a01"
+    },
+    {
+      "name": "chime",
+      "seconds": 1.09,
+      "peak": 0.23333740234375,
+      "rms": 0.03396022428921628,
+      "bytes": 9408,
+      "sha256": "62720d77c7fc4b05cb52469aa710d42f6452d70ab1bca481a51e0411c4c5b8e7"
+    },
+    {
+      "name": "error",
+      "seconds": 0.52,
+      "peak": 0.16876220703125,
+      "rms": 0.019213316507495262,
+      "bytes": 4800,
+      "sha256": "e06b4fc9b3dec430accd4989ba4158869550a66768745939fc3d85365c41fb26"
+    },
+    {
+      "name": "wake",
+      "seconds": 1.23,
+      "peak": 0.280364990234375,
+      "rms": 0.04521964286352669,
+      "bytes": 10560,
+      "sha256": "6672c097e071469dc6f99add6fb8311091f6345409e6605ee3abb23086b59f95"
+    },
+    {
+      "name": "friend",
+      "seconds": 0.52,
+      "peak": 0.167144775390625,
+      "rms": 0.02878791523832135,
+      "bytes": 4800,
+      "sha256": "08acd14c9528fa382b928ea8c0e3636de050369b18c4b0fef9831e8b8f5ce595"
+    },
+    {
+      "name": "air-surf",
+      "seconds": 6.24,
+      "peak": 0.177490234375,
+      "rms": 0.024999242122603214,
+      "bytes": 50496,
+      "sha256": "9e530a09bea7cec2e1fe8bc379bb8e58356a93686976d493aef87e1bce08f906"
+    },
+    {
+      "name": "air-night",
+      "seconds": 6.96,
+      "peak": 0.099029541015625,
+      "rms": 0.021999337472522786,
+      "bytes": 56256,
+      "sha256": "2693223596e4933b14d912b1288798a9b082afd68e010368a3e87ce186f6cd85"
+    },
+    {
+      "name": "air-rain",
+      "seconds": 5.76,
+      "peak": 0.19189453125,
+      "rms": 0.03599893110696863,
+      "bytes": 46656,
+      "sha256": "0c9752a32b35f60f595f1aa578ad12c41d6cec918c06187d7a491e23bc110622"
+    },
+    {
+      "name": "air-cavern",
+      "seconds": 6.72,
+      "peak": 0.105621337890625,
+      "rms": 0.02299929390075572,
+      "bytes": 54336,
+      "sha256": "e10eeefabc2b16fbc70ff65c9aa59d42c82fd4424187c150422b690346135e7a"
+    },
+    {
+      "name": "air-pulse",
+      "seconds": 3.36,
+      "peak": 0.283599853515625,
+      "rms": 0.05099846908566865,
+      "bytes": 27456,
+      "sha256": "444086091f68ab61de98386839ddbfdafa36ab37d850a82b02bc0228a2b1dd20"
+    }
+  ]
+}

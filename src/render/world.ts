@@ -1,13 +1,16 @@
 import * as T from 'three'
 import { clamp, dist, lerp, point, pi, type Point } from '../core/math'
+import { tension } from '../game/atmosphere'
 import { biome } from '../game/time'
 import { surfaceY } from '../game/elastic'
-import { charts, site } from '../data/charts'
-import { targetId, missionAt } from '../game/voyage'
+import { charts } from '../data/charts'
+import { moorings } from '../game/swimming'
+import { targetId, missionAt, unlocked } from '../game/voyage'
+import { impact } from '../game/attacks'
 import { weaponStats } from '../data/catalog'
-import { nodes, tune } from '../data/world'
+import { nodes, tune, enemies } from '../data/world'
 import type { Game } from '../game/game'
-import { crossings, floorAt } from '../game/navigation'
+import { crossings, floorAt, immersion } from '../game/navigation'
 import { baseY, bridgePose, isBrush, type Editor } from '../game/editor'
 import { type Placed, type World, minute, exploring, activeFriends } from '../game/state'
 import { groundY } from '../game/terrain'
@@ -18,6 +21,8 @@ import { asset } from './props'
 import { detailShore } from './strand'
 import { Effects, illumination } from './effects'
 import { Finale } from './finale'
+import { Islet } from './islet'
+import { Skiff } from './skiff'
 
 export const companion = (kind: string): kind is Creature => types.includes(kind as Creature)
 const spiritSize = (id: string) => (id === 'tuan' ? 0.69 : 0.819)
@@ -33,7 +38,12 @@ export class WorldView {
   lastTool = ''
   brushPoint: Point | null = null
   preview: Preview | null = null
-  overview = false
+  islet: Islet
+  skiff?: Skiff
+  castOff() {
+    this.skiff ??= new Skiff(this.stage, this.fx)
+    this.skiff.begin()
+  }
   cinematic = 0
   fade = 0
   chase = new T.Vector3()
@@ -41,6 +51,7 @@ export class WorldView {
   lastGround = -1
   private active = new Set<string>()
   constructor(public stage: Stage) {
+    this.islet = new Islet(stage)
     this.fx = new Effects(stage)
     this.ending = new Finale(stage)
   }
@@ -48,7 +59,7 @@ export class WorldView {
     const { w } = g,
       s = this.stage
     this.game = g
-    this.overview = false
+    this.islet.leave()
     this.cinematic = 0
     this.fx.reset()
     this.lastTool = ''
@@ -57,7 +68,9 @@ export class WorldView {
     for (const key of s.bodies.keys()) s.removeBody(key)
     s.fly = 0
     s.changeGround(w.ground)
-    s.groundAt = (x, z) => (exploring(w) ? floorAt(w, { x, z }) : surfaceY(w.ground, x, z))
+    s.groundAt = (x, z) =>
+      exploring(w) ? Math.max(w.ground.sea - 0.081, floorAt(w, { x, z })) : surfaceY(w.ground, x, z)
+    s.footing = (p) => floorAt(w, p, true)
     this.hour = minute(w)
     this.fade = 0
     this.sync()
@@ -125,10 +138,22 @@ export class WorldView {
         })
       }
     if (exploring(w)) {
+      for (const b of moorings(w)) {
+        list.push({
+          id: `swim-${b.id}`,
+          kind: unlocked(w, b.id) ? 'swimBuoy' : 'buoy-locked',
+          ...b.p,
+          scale: 0.93,
+          level: 1,
+          angle: -0.44,
+          fixedY: w.ground.sea,
+        })
+      }
       detailShore(list, w.ground, charts[w.atlas.current].coast, w.seed + w.atlas.current * 709)
+      stage.lagoon.populate(w.ground, charts[w.atlas.current].coast, w.seed + w.atlas.current * 709)
       this.active.add('player')
       for (const b of [...activeFriends(w), ...w.enemies]) this.active.add(b.id)
-    }
+    } else stage.lagoon.clear()
     for (const id of stage.bodies.keys()) if (!this.active.has(id)) stage.removeBody(id)
     stage.setModels(list)
   }
@@ -181,6 +206,7 @@ export class WorldView {
   zoomBy(factor: number) {
     const s = this.stage
     if (s.title) return
+    if (this.islet.mode) return this.islet.zoom(factor)
     if (this.game && exploring(this.game.w))
       s.zoom = clamp(s.zoom * factor, 5.45, Math.max(40, (51 * s.height) / s.width))
     else s.zoom = clamp(s.zoom * factor, 4, Math.max(76, (79 * s.height) / s.width))
@@ -206,6 +232,12 @@ export class WorldView {
       diff = ((t - this.hour + 2160) % 1440) - 720
     this.hour = (this.hour + (s.reduced || Math.abs(diff) < 3 ? diff : diff * clamp(dt * 5)) + 1440) % 1440
     this.fade = lerp(this.fade, !creative && biome(w) === 4 ? 0.872 : 0, s.reduced ? 1 : clamp(dt * 3.6))
+    const target = this.islet.mode || this.skiff?.active ? 0 : tension(w)
+    U.unease.value = lerp(
+      U.unease.value,
+      target,
+      1 - Math.exp(-dt * (target > U.unease.value ? 3.26 : 1.253)),
+    )
     illumination(s, w, this.hour, this.fade)
     if (creative) {
       for (const o of w.objects) {
@@ -219,6 +251,7 @@ export class WorldView {
         b.speed = active ? 0.4 : 0
       }
       U.lampPower.value = 0
+      U.current.value.w = 0
       return
     }
     const x = lerp(game.prev.x, p.x, alpha),
@@ -226,39 +259,56 @@ export class WorldView {
     const hero = s.placeBody('player', 'ruan', x, z, 1.056, p.facing)
     hero.speed = game.speed
     const rig = hero.ranger!
-    rig.aim = Number(p.weapon !== 'hand')
+    const depth = immersion(w, { x, z })
+    // Sample the supporting leg and torso at the same sub-step, including 90/120 Hz screens.
+    const walked = game.distance - (1 - alpha) * dist(game.prev, p)
+    rig.drive(walked, depth, game.running, s.time)
+    const swim = rig.water,
+      sea = w.ground.sea
+    // The opaque layer supplies the immersed limbs to the refractive surface.
+    // Dry land keeps the original single full-resolution character pass.
+    const overWater = depth > -0.19
+    if (hero.skin.layers.isEnabled(0) !== overWater)
+      hero.root.traverse((o) => {
+        if (o instanceof T.Mesh) o.layers.mask = overWater ? 3 : 2
+      })
+    U.current.value.set(x, z, p.facing, depth > 0.08 ? 0.18 + swim * (0.24 + 0.58 * rig.move) : 0)
+    hero.root.rotation.set(0, p.facing, 0, 'YXZ')
+    rig.follow(hero.root, hero.pivot, sea, dt, !!p.tools.flippers, s.footing!)
+    rig.lenses.visible = !!p.tools.goggles && swim > 0.06
+    rig.belt.visible = !!p.tools.buoybelt && depth > 0
     rig.crouch = p.dodge > 0 ? Math.sin((pi * p.dodge) / tune.dodgeTime) : 0
-    for (const [i, leg] of rig.legs.entries()) {
-      const foot = leg.ankle.getWorldPosition(new T.Vector3())
-      const y = floorAt(w, { x: foot.x, z: foot.z }) - hero.root.position.y
-      rig.footHeights[i] += clamp(dt * 18) * (clamp(y, -0.107, 0.19) - rig.footHeights[i])
-    }
-    hero.root.rotation.x = rig.crouch * 0.202
-    hero.root.position.y += p.dodge > 0 ? 0.29 * Math.sin((p.dodge / tune.dodgeTime) * pi) : 0
-    if (this.lastTool !== p.weapon) {
+    hero.root.rotation.x = rig.crouch * 0.154 * (1 - swim)
+    hero.root.position.y +=
+      p.dodge > 0 ? 1.021 * (p.dodge / tune.dodgeTime) * (1 - p.dodge / tune.dodgeTime) * (1 - swim) : 0
+    // Keep the original grip through the follow-through if a tool breaks.
+    const active = p.attack > 0 || p.cool > 0
+    const held = active ? p.armed : p.weapon
+    const g = weaponStats[held]
+    const elapsed = g.cd - g.windup - p.cool
+    const preload = active && p.attack ? Math.sin((1 - clamp(p.attack / g.windup)) * pi) : 0
+    const swing = active ? clamp((elapsed + 0.084) / 0.102) * clamp(1 - elapsed / 0.254) : 0
+    rig.aim = Number(swim < 0.23 && (held !== 'hand' || swing > 0.005 || preload > 0.005))
+    rig.windup = preload
+    rig.swing = swing
+    if (this.lastTool !== held) {
       this.tool?.removeFromParent()
-      this.lastTool = p.weapon
+      this.lastTool = held
       this.tool = undefined
-      if (p.weapon !== 'hand') {
-        this.tool = new T.Mesh(asset(p.weapon), s.staticMat)
+      if (held !== 'hand') {
+        this.tool = new T.Mesh(asset(held), s.staticMat)
         this.tool.layers.set(1)
         rig.legs[1].hand.add(this.tool)
       }
     }
     if (this.tool) {
-      const g = weaponStats[p.weapon]
-      const wind = p.attack / g.windup
-      const swing = p.cool > 0 && p.attack <= 0 ? clamp((p.cool - (g.cd - g.windup - 0.237)) / 0.237) : 0
-      rig.windup = wind
-      rig.swing = swing
+      this.tool.visible = swim < 0.25 && !w.ending
       this.tool.position.set(0, 0, 0)
-      this.tool.rotation.set(
-        (p.weapon === 'bow' ? 1.37 : p.weapon === 'spear' ? 2.89 : 1.89) - wind * 0.43 + swing * 0.51,
-        0.303 - 0.431 * swing,
-        0.09,
-      )
+      this.tool.rotation.set(0, 0, 0)
     }
-    const h = floorAt(w, p)
+    rig.held = held
+    rig.elapsed = active ? elapsed : 1
+    const h = Math.max(floorAt(w, p), w.ground.sea - 0.065)
     U.lampPos.value.set(x, h + 1, z)
     U.lampPower.value = p.tools.lamp ? Math.max(this.fade, U.darkness.value) * 0.847 : 0
     for (const f of activeFriends(w)) {
@@ -273,6 +323,7 @@ export class WorldView {
         spiritSize(id),
         active ? f.facing : s.yaw + 0.26 * Math.sin(s.time * 0.93 + f.z),
       )
+      b.root.position.y = Math.max(b.root.position.y, w.ground.sea - 0.17)
       b.speed = active ? 3.42 : 0
       if (!s.reduced && dist(f, p) < 2.4 && f.requestAt <= w.clock)
         b.root.position.y += Math.max(0, Math.sin(s.time * 4.8)) ** 3 * 0.123
@@ -281,12 +332,19 @@ export class WorldView {
     U.rivalClear.value.w = 0
     let closest = 5.68
     for (const e of w.enemies) {
-      const size = e.kind === 'warden' ? 1.189 : e.kind === 'crab' ? 0.77 : 0.908
+      const data = enemies[e.kind]
+      const size = data.size ?? (e.kind === 'warden' ? 1.189 : e.kind === 'crab' ? 0.77 : 0.908)
       const b = s.placeBody(e.id, e.kind as Creature, e.x, e.z, size, e.facing)
       b.root.visible = e.hp > 0
       const spot = s.bodySpots.get(e.id)
       if (spot) spot.visible = b.root.visible
       if (!b.root.visible) continue
+      if (data.height)
+        b.root.position.y +=
+          data.height * (e.intent === 'rush' ? 0.29 : 1) +
+          (s.reduced ? 0 : 0.113 * Math.sin(s.time * 4.73 + e.nest.x))
+      if (data.move === 'pounce' && e.intent === 'rush')
+        b.root.position.y += 0.45 * Math.sin(pi * clamp(e.timer / impact.rushSeconds))
       if (e.kind === 'puff')
         b.root.position.y += 0.582 + (s.reduced ? 0 : 0.153 * Math.sin(e.z + s.time * 2.321))
       const d = dist(e, p)
@@ -296,12 +354,10 @@ export class WorldView {
       }
       b.speed = e.intent === 'chase' || e.intent === 'rush' || e.intent === 'return' ? 2.81 : 0
       b.squish.target = e.intent === 'aim' ? -0.218 : e.intent === 'rush' ? 0.184 : 0
-      b.root.rotation.x = e.intent === 'aim' ? 0.244 : 0
+      b.root.rotation.x = e.intent === 'aim' ? (data.size ? 0.079 : 0.244) : 0
     }
     if (this.preview) {
       this.chase.set(0, 0.82, 10)
-    } else if (this.overview) {
-      this.chase.set(0, 0.72, -2)
     } else {
       const start = Math.max(17, (12 * s.height) / s.width)
       const y = clamp((s.zoom - start) / (Math.max(40, (51 * s.height) / s.width) - start))
@@ -343,7 +399,7 @@ export class WorldView {
     else {
       this.ending.hide()
       if (w.ending === 'boat') this.ending.boat(fx, this.cinematic)
-      else if (this.tool) this.tool.visible = true
+      else if (this.tool) this.tool.visible = immersion(w) < 0.219
     }
   }
   draw(dt: number, alpha: number, editor?: Editor | null) {
@@ -381,24 +437,19 @@ export class WorldView {
       if (editor?.current && !this.preview)
         this.fx.mark(editor.current, editor.current.scale * 0.96, '#fff793', 0.89)
       if (w.atlas.current && exploring(w)) {
-        const c = charts[w.atlas.current]
         const target = missionAt(w, targetId(w))
         if (target) this.fx.mark(target, 0.99, '#ffd380', 0.88)
-        for (const [i, r] of c.danger) {
-          const at = site(c, i)
-          if (dist(at, w.player) > s.zoom + r) continue
-          this.fx.mark(at, r, '#c87136', 0.115, 'fill')
-          this.fx.mark(at, r, '#ffc490', 0.46)
-        }
       }
       const path = this.game.path
       for (let i = 1; i < path.length; i += 3) {
         const p = path[i]
-        this.fx.bead(p.x, floorAt(w, p) + 0.119, p.z, 0.071, '#ffffc2')
+        this.fx.bead(p.x, Math.max(floorAt(w, p), w.ground.sea) + 0.119, p.z, 0.071, '#ffffc2')
       }
       if (path.length) this.fx.mark(path[path.length - 1], 0.412, '#fff4ab')
       this.finale(w)
     }
+    if (this.skiff?.active) this.skiff.row(dt)
+    this.islet.draw(dt)
     s.draw(dt)
   }
 }

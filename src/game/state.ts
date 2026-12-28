@@ -1,3 +1,4 @@
+import { freshPassage, type Difficulty, type Passage } from '../data/journey'
 import { crossings } from './navigation'
 import { charts } from '../data/charts'
 import { point, dist, stream, type Point } from '../core/math'
@@ -100,6 +101,7 @@ export const blankAtlas = (legacy = false) => ({
 export type Atlas = ReturnType<typeof blankAtlas>
 export interface World {
   atlas: Atlas
+  passage: Passage
   saveVersion: number
   mode: Mode
   seed: number
@@ -185,10 +187,11 @@ export function enemy(kind: string, id: string, x: number, z: number, raid = fal
     raid,
   }
 }
-export function makeWorld(mode: Mode, seed: number, legacy = 0, name = ''): World {
+import { populate } from './foraging'
+export function makeWorld(mode: Mode, seed: number, legacy = 0, name = '', level: Difficulty = 1): World {
   seed = seed >>> 0 || 1
   const rng = stream(seed)
-  const g = terrain(seed)
+  const g = terrain(seed, false, level)
   const objects: Placed[] = []
   const put = (id: string, kind: string, x: number, z: number, scale = 1, angle = 0) => {
     const a = object(kind, id, x, z, scale, angle)
@@ -348,6 +351,7 @@ export function makeWorld(mode: Mode, seed: number, legacy = 0, name = ''): Worl
   put('chime1', 'bell', -2.34, -17.298, 1.06, 0.414)
   put('chime2', 'bell', 2.37, -17.298, 1.06, -0.414)
   put('chime3', 'bell', 0, -15.874, 1.06)
+  populate(0, seed, g, objects)
   // Small, instanced dressing is generated once and stored so creative edits persist.
   for (let i = 0; i < 286; i++) {
     const x = rng() * 43 - 21.5,
@@ -397,6 +401,7 @@ export function makeWorld(mode: Mode, seed: number, legacy = 0, name = ''): Worl
   if (legacy === 3) tools.pack = items.pack.life ?? 1
   const w: World = {
     atlas: blankAtlas(),
+    passage: freshPassage(level),
     saveVersion: tune.saveVersion,
     mode,
     seed,
@@ -431,9 +436,9 @@ export function makeWorld(mode: Mode, seed: number, legacy = 0, name = ''): Worl
     enemies: [
       enemy('crab', 'red1', -10.91, 9.04),
       enemy('crab', 'red2', -14.741, 10.676),
-      enemy('crab', 'red3', 15.37, 9.751),
+      enemy('viper', 'red3', 13.88, 9.881),
       enemy('thorn', 'thorn1', -12.327, -6.21),
-      enemy('thorn', 'thorn2', -8.727, -9.568),
+      enemy('tiger', 'thorn2', -8.727, -9.568),
       enemy('puff', 'puff1', 11.263, -5.72),
       enemy('puff', 'puff2', 13.217, -8.216),
       enemy('warden', 'guard', 1.256, -18.245),
@@ -467,6 +472,7 @@ export function makeWorld(mode: Mode, seed: number, legacy = 0, name = ''): Worl
 export function toCreative(source: World, name: string): World {
   const w = structuredClone(source)
   w.mode = 'creative'
+  w.passage = { ...freshPassage(w.passage.level), oldShores: w.passage.oldShores, guide: false }
   w.name = name.trim().slice(0, 20) || '我的群岛'
   const { current, maps } = w.atlas
   w.atlas = { ...blankAtlas(), current, maps, visited: [current] }
@@ -536,7 +542,11 @@ export const atCamp = (w: World) => !w.atlas.current && dist(home, w.player) <= 
 export const protectedAt = (w: World, p: Point) => dist(origin(w), p) <= shelterRadius(w)
 export const activeFriends = (w: World) =>
   w.atlas.current ? w.friends.filter((f) => f.id === w.follower) : w.friends
-export const near = (w: World, o: Point, r = tune.reach) => dist(w.player, o) <= r
+export const near = (w: World, o: Point, r = tune.reach) =>
+  dist(w.player, o) <=
+  (r === tune.reach && 'kind' in o && nodes[String(o.kind)]?.marine
+    ? Math.min(r, w.player.tools.goggles ? 1.45 : 0.93)
+    : r)
 export const findBy = (w: World, id: string) => w.objects.find((o) => o.id === id)
 export const located = (w: World, kind: string) => w.objects.filter((o) => o.kind === kind)
 export const level = (w: World, kind: string) =>

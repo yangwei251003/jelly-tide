@@ -1,3 +1,4 @@
+import { warmth } from '../data/provisions'
 import { dist, clamp } from '../core/math'
 import {
   add,
@@ -41,17 +42,30 @@ export function threat(w: World) {
       w.bolts.some((b) => b.foe))
   )
 }
+export function excess(w: World, goods: Bag, paid: Bag = {}) {
+  const over = load(w) - mass(paid) + mass(goods) - capacity(w)
+  return over > 0.0001 ? Number(over.toFixed(3)) : 0
+}
 export function room(w: World, goods: Bag, paid: Bag = {}) {
-  return load(w) - mass(paid) + mass(goods) <= capacity(w) + 0.0001
+  return !excess(w, goods, paid)
 }
 export function collectPlan(w: World, o: Placed) {
   const meta = nodes[o.kind]
-  const tool = meta.tool || (w.player.tools[meta.bonus] ? meta.bonus : '')
+  const angling = !!w.player.tools.rod && 'fish' in meta.yield
+  const tool = angling ? 'rod' : meta.tool || (w.player.tools[meta.bonus] ? meta.bonus : '')
   const benefit = !!(tool && meta.bonus === tool)
-  const time = duration(w, meta.minutes * (benefit ? 0.58 : 1) * (w.weather === 3 ? 1.27 : 1))
+  const timber = ['cedar', 'sap', 'drift', 'cane'].includes(o.kind)
+  const time = duration(
+    w,
+    meta.minutes *
+      (angling ? 0.44 : benefit ? 0.58 : 1) *
+      (w.weather === 3 ? 1.27 : 1) *
+      (timber ? 1.15 : 1),
+  )
   const goods = { ...meta.yield }
   const first = Object.keys(goods)[0]
-  if (benefit) goods[first]++
+  if (angling) goods.fish += 2
+  else if (benefit) goods[first]++
   if (w.weather === 1 && ['herb', 'mint', 'palm'].includes(o.kind)) goods[first]++
   const error = !near(w, o)
     ? '再靠近一些'
@@ -62,12 +76,12 @@ export function collectPlan(w: World, o: Placed) {
         : tool && !w.player.tools[tool]
           ? `需要${itemName(tool)}`
           : !room(w, goods)
-            ? '背包满了，先整理或存入储物箱'
+            ? `背包满了，请腾出 ${excess(w, goods)} 点负重`
             : ''
   return { goods, tool, time, error }
 }
 export function collect(w: World, o: Placed, send: Send) {
-  if (!nodes[o.kind] || !findBy(w, o.id)) return no('资源已变化')
+  if (!nodes[o.kind] || findBy(w, o.id) !== o) return no('资源已变化')
   const { error, goods, tool, time } = collectPlan(w, o)
   if (error) return no(error)
   const p = w.player
@@ -78,7 +92,8 @@ export function collect(w: World, o: Placed, send: Send) {
     return yes(`已观察 · ${assetName(o.kind)}`)
   }
   o.stock--
-  if (!o.next) o.next = w.clock + nodes[o.kind].regen
+  if (o.id.startsWith('pelt-')) w.objects.splice(w.objects.indexOf(o), 1)
+  else if (!o.next) o.next = w.clock + nodes[o.kind].regen
   if (tool) wear(w, tool, send)
   add(p.bag, goods)
   learn(w.book.nodes, o.kind)
@@ -116,7 +131,7 @@ export function recipePlan(w: World, r: Recipe) {
       : !enough
         ? `缺少 ${missing(p.bag, r.cost)}`
         : !tool && !room(w, { [r.out]: r.count }, r.cost)
-          ? '行囊空间不够'
+          ? `还需腾出 ${excess(w, { [r.out]: r.count }, r.cost)} 点负重`
           : '')
   const boost =
     r.place === '营火' && level(w, 'fire') > 1
@@ -138,7 +153,7 @@ export function craft(w: World, id: string, send: Send) {
     if (weaponStats[id]) p.weapon = id
   } else add(p.bag, { [id]: r.count })
   learn(w.book.recipes, id)
-  if (w.lesson === 2) w.lesson = 3
+  if (w.lesson === 2 && id === 'axe') w.lesson = 3
   const text = `制成 ${itemName(id)} ×${r.count} · ${time} 分钟`
   log(w, `${text}，使用 ${bagText(r.cost)}`, '营地')
   send({ type: 'effect', cue: 'make', at: p, id: 'player', text: itemName(id) })
@@ -174,8 +189,7 @@ export function consume(w: World, id: string, send: Send) {
   if (item.use.injury && p.stats.injury <= 0 && p.stats.hp === 100) return no('目前没有内伤')
   add(p.bag, { [id]: 1 }, -1)
   applyState(w, item.use, `使用${item.name}`)
-  if (id === 'roast' || id === 'stew')
-    p.warmUntil = Math.max(p.warmUntil, w.clock + (id === 'stew' ? 180 : 120))
+  if (warmth[id]) p.warmUntil = Math.max(p.warmUntil, w.clock + warmth[id])
   send({ type: 'effect', at: p, cue: 'bubble', id: 'player', text: item.name })
   return yes(`已使用${item.name}`)
 }
@@ -249,10 +263,16 @@ export function upgrade(w: World, o: Placed, send: Send) {
 export function service(w: World, o: Placed, send: Send) {
   if (!atCamp(w) || !['dewpot', 'planter'].includes(o.kind) || !findBy(w, o.id)) return no('请回营地')
   if (!o.stock) return no(`还需 ${Math.max(1, o.next - w.clock)} 分钟`)
+  const extra = o.kind === 'dewpot' && w.player.tools.filter && room(w, { water: 2 })
   const goods: Bag =
-    o.kind === 'dewpot' ? { water: 1 } : o.level > 1 ? { herb: 1, root: 1, mint: 1 } : { herb: 1, root: 1 }
+    o.kind === 'dewpot'
+      ? { water: extra ? 2 : 1 }
+      : o.level > 1
+        ? { herb: 1, root: 1, mint: 1 }
+        : { herb: 1, root: 1 }
   if (!room(w, goods)) return no('背包已满')
   o.stock--
+  if (extra) wear(w, 'filter', send)
   if (!o.next) o.next = w.clock + cropMinutes(o)
   add(w.player.bag, goods)
   log(w, `从${assetName(o.kind)}收取 ${bagText(goods)}`, '营地')

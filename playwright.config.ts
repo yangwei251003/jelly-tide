@@ -1,4 +1,7 @@
 import { defineConfig } from '@playwright/test'
+import { devPort } from './scripts/dev-port.ts'
+
+const origin = `http://127.0.0.1:${devPort}`
 const win = process.platform === 'win32'
 export default defineConfig({
   testDir: './tests/browser',
@@ -12,7 +15,7 @@ export default defineConfig({
     browserName: 'chromium',
     headless: true,
     viewport: { width: 1440, height: 900 },
-    baseURL: 'http://127.0.0.1:5193',
+    baseURL: origin,
     locale: 'zh-CN',
     actionTimeout: 7500,
     navigationTimeout: 20000,
@@ -30,7 +33,7 @@ export default defineConfig({
   },
   webServer: {
     command: 'npm run dev',
-    url: 'http://127.0.0.1:5193',
+    url: origin,
     reuseExistingServer: true,
     timeout: 30000,
   },

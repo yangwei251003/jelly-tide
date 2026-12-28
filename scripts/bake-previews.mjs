@@ -2,8 +2,11 @@
 import { execFileSync } from 'node:child_process'
 import { stat } from 'node:fs/promises'
 for (const [file, size] of [
+  ['alarm', '300:-2'],
+  ['forage', '300:300'],
+  ['galley', '250:250'],
   ['inventory', '278:274'],
-  ['models', '384:432'],
+  ['models', '384:-1'],
 ]) {
   const output = `src/art/${file}-preview.webp`
   execFileSync(

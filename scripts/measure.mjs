@@ -3,6 +3,97 @@ import { preview } from 'vite'
 import { readdir, readFile, writeFile, mkdir } from 'node:fs/promises'
 import { gzipSync } from 'node:zlib'
 
+// Measure each phase while the unmodified build is steering the character.
+// Tag only complete intervals spent within the same phase. Report the
+// transition stalls separately so a fast still frame cannot hide them.
+async function crossSea(page, mobile, results) {
+  const click = async (a) => {
+    const b = page.locator(`[data-act="${a}"]:not([inert] *)`).first()
+    await (mobile ? b.tap() : b.click())
+  }
+  const start = async () => {
+    await page.evaluate(() => {
+      const log = { last: 0, label: '', data: [], handle: 0 }
+      window.captureSwim = log
+      const frame = (t) => {
+        const lens = document.getElementById('ui')?.dataset.lens
+        const stride = document.getElementById('stride')?.textContent ?? ''
+        const label = document.querySelector('.cloud-pass')
+          ? 'cloud'
+          : lens === 'sail'
+            ? 'rowing'
+            : stride.includes('游泳')
+              ? 'swim'
+              : stride.includes('涉水')
+                ? 'wade'
+                : 'other'
+        const width = document.getElementById('sea').width
+        if (log.last) log.data.push([label, t - log.last, width, log.label])
+        log.last = t
+        log.label = label
+        log.handle = requestAnimationFrame(frame)
+      }
+      log.handle = requestAnimationFrame(frame)
+    })
+  }
+  const stop = () =>
+    page.evaluate(() => {
+      const log = window.captureSwim
+      cancelAnimationFrame(log.handle)
+      delete window.captureSwim
+      return log.data
+    })
+  const arrived = async (name) => {
+    await page.waitForFunction(
+      (text) =>
+        document.getElementById('clock')?.textContent.includes(text) &&
+        !document.querySelector('.cloud-pass') &&
+        !document.getElementById('ui')?.dataset.lens,
+      name,
+      { timeout: 40000 },
+    )
+  }
+  for (const id of [1, 0]) {
+    await click('map')
+    await click('atlas')
+    if (id) await click('plot:1')
+    await start()
+    await click(id ? 'swim:1' : 'sail:0')
+    await arrived(id ? '白沫浅湾' : '泊舟营地')
+    const values = await stop()
+    const target = id ? 'swim' : 'rowing'
+    if (values.filter(([tag, , , from]) => tag === target && from === target).length < 6)
+      throw Error(`Not enough frames for ${target}`)
+    for (const [tag, name] of [
+      [target, target],
+      ['cloud', `cloud after ${target}`],
+    ]) {
+      const row = values.filter(([phase, , , from]) => phase === tag && from === tag)
+      if (!row.length) throw Error(`Missing ${name}`)
+      const widths = row.map(([, , width]) => width)
+      const ms = row.map(([, delta]) => delta).sort((a, b) => a - b)
+      const n = ms.length
+      const total = ms.reduce((x, y) => x + y, 0)
+      const item = {
+        scene: name,
+        frames: n,
+        duration: Math.round(total),
+        minWidth: Math.min(...widths),
+        maxWidth: Math.max(...widths),
+        fps: +((1000 * n) / total).toFixed(2),
+        median: +ms[Math.floor(n * 0.5)].toFixed(2),
+        p95: +ms[Math.floor(n * 0.95)].toFixed(2),
+        over50ms: ms.filter((t) => t > 50).length,
+        maxIncludingBoundary: +Math.max(
+          ...values.filter(([phase, , , from]) => phase === tag || from === tag).map(([, dt]) => dt),
+        ).toFixed(2),
+      }
+      results.push(item)
+      console.log(item)
+    }
+  }
+}
+
 const server = await preview({ preview: { host: '127.0.0.1', port: 4297, strictPort: true, open: false } })
 const url = 'http://127.0.0.1:4297/'
 const browser = await chromium.launch({
@@ -105,6 +196,7 @@ try {
       await click(`new:${mode}`)
       await page.locator('[data-field=seed]').fill('842719')
       await click('create')
+      if (await page.locator('#ui[data-lens=intro]').count()) await click('land')
     }
     await sample('title', Math.min(180, length))
     await start('survival')
@@ -122,6 +214,7 @@ try {
     await page.mouse.up()
     await movement
     if (!process.env.TIDE_QUICK) {
+      await crossSea(page, mobile, results)
       await click('pause')
       await click('home')
       await start('creative')

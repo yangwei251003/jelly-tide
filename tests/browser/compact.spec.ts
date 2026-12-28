@@ -13,6 +13,10 @@ test('窄屏和旋转时可触达主操作，地形镜头按屏幕尺寸重排',
   const layouts = [
     [320, 568],
     [568, 320],
+    [320, 480],
+    [480, 320],
+    [390, 510],
+    [901, 844],
     [360, 640],
     [640, 360],
     [412, 915],
@@ -54,7 +58,7 @@ test('窄屏和旋转时可触达主操作，地形镜头按屏幕尺寸重排',
   await tap('skip')
   await check('camp', 'bag craft map pause .joystick dodge attack use .minimap')
   await tap('craft')
-  await check('craft', 'back', layouts.slice(0, 2))
+  await check('craft', 'back', layouts.slice(0, 4))
   await tap('back')
   await tap('pause')
   await tap('home')
@@ -62,15 +66,16 @@ test('窄屏和旋转时可触达主操作，地形镜头按屏幕尺寸重排',
   await page.locator('[data-field=chart]').selectOption('13')
   await tap('create')
   await p.menu('')
+  await p.land()
   await check('snow', 'atlas toggleWalk world pause photo catalog center')
   await tap('tool:raise')
   await check('brush', 'pause undo redo foldBrush catalog toggleWalk')
   await tap('foldBrush')
   await tap('catalog')
-  await check('catalog', 'back', layouts.slice(0, 2))
+  await check('catalog', 'back', layouts.slice(0, 4))
   await tap('back')
   await tap('toggleWalk')
   await check('walk', 'bag map atlas pause .joystick attack use toggleWalk')
   await tap('atlas')
-  await check('charts', 'back', layouts.slice(0, 2))
+  await check('charts', 'back', layouts.slice(0, 4))
 })

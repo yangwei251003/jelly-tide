@@ -21,6 +21,7 @@ export function attachProbe(app: App) {
         player: g && structuredClone(g.w.player),
         path: g?.path.length,
         threat: g && threat(g.w),
+        alarm: !!g?.alarm,
         destination: g?.destination,
         photo: app.photo,
         tool: e?.tool,
@@ -31,12 +32,18 @@ export function attachProbe(app: App) {
         pitch: s.pitch,
         zoom: s.zoom,
         audio: app.sound.running,
+        score: app.sound.score,
         quality: s.quality,
         preview: app.view.preview ? structuredClone(app.view.preview) : null,
       }
     },
     expedition: () => ({
       crossing: app.crossing,
+      lens: app.view.islet.mode,
+      rowing: !!app.view.skiff?.active,
+      magnify: app.view.islet.progress,
+      cube: app.stage.colours.shared.jewel.value.y,
+      fish: app.stage.lagoon.fish.count,
       chart: app.game?.w.atlas.current,
       bed: app.editor?.bed.moving ?? false,
       stroke: app.editor?.painting ?? false,
@@ -45,9 +52,19 @@ export function attachProbe(app: App) {
       spray: app.view.fx.sparks.count,
       rings: app.view.fx.rings.count,
       drops: app.view.fx.drops.count,
+      tension: app.stage.colours.shared.unease.value,
       night: app.stage.colours.shared.darkness.value,
       wet: app.stage.colours.shared.roughSea.value,
     }),
+    swimmer: () => {
+      const rig = s.bodies.get('player')?.ranger
+      if (!rig) return []
+      const spot = (part: typeof rig.torso, h: number) => {
+        const at = part.position.clone().set(0, h, 0).applyMatrix4(part.matrixWorld)
+        return s.project(at, 0, at.y)
+      }
+      return [spot(rig.torso, 1.67), spot(rig.torso, 1.19), ...rig.legs.map((b) => spot(b.ankle, 0))]
+    },
     project: (p: Point, h = 0) => s.project(p, h),
     pick: (x: number, y: number) => s.pick(x, y)?.id,
     point: (x: number, y: number) => s.world(x, y),

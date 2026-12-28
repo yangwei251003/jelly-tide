@@ -1,10 +1,10 @@
 {
   "browser": "161.0.8219.4",
-  "date": "2026-12-26T20:05:58.682Z",
+  "date": "2026-12-28T11:21:59.019Z",
   "files": {
     "index.html": {
-      "bytes": 1127,
-      "gzip": 798
+      "bytes": 1142,
+      "gzip": 806
     },
     "mark.svg": {
       "bytes": 572,
@@ -14,25 +14,217 @@
       "bytes": 3445,
       "gzip": 914
     },
+    "air-cavern-CKxxR3K_.mp3": {
+      "bytes": 54336,
+      "gzip": 52772
+    },
+    "air-night-BnuFh8d7.mp3": {
+      "bytes": 56256,
+      "gzip": 54805
+    },
+    "air-pulse-E-mAX2mo.mp3": {
+      "bytes": 27456,
+      "gzip": 26882
+    },
+    "air-rain-DlO5grfr.mp3": {
+      "bytes": 46656,
+      "gzip": 45884
+    },
+    "air-surf-DoRTsVND.mp3": {
+      "bytes": 50496,
+      "gzip": 49352
+    },
+    "alarm-Cs8b1xw9.mp3": {
+      "bytes": 9822,
+      "gzip": 8821
+    },
+    "alarm-Dg3ITwcg.webp": {
+      "bytes": 268860,
+      "gzip": 268963
+    },
+    "archipelago-Dv9NWJyE.js": {
+      "bytes": 56918,
+      "gzip": 27988
+    },
+    "arrow-DYHGpwvt.mp3": {
+      "bytes": 4800,
+      "gzip": 2678
+    },
     "bay-BE8T09EK.webp": {
       "bytes": 408326,
       "gzip": 408469
     },
-    "index-BqR-_rIT.css": {
-      "bytes": 124778,
-      "gzip": 69064
+    "bubble-BnDmmK-J.mp3": {
+      "bytes": 4800,
+      "gzip": 2688
     },
-    "index-DgxClN8A.js": {
-      "bytes": 359538,
-      "gzip": 151596
+    "chime-s5oLjJw2.mp3": {
+      "bytes": 9408,
+      "gzip": 7922
     },
-    "inventory-COcJp3SW.webp": {
-      "bytes": 697356,
-      "gzip": 697549
+    "error-BD75zcSV.mp3": {
+      "bytes": 4800,
+      "gzip": 2117
     },
-    "models-Cdn8rE18.webp": {
-      "bytes": 437456,
-      "gzip": 436996
+    "forage-CbyrobDz.webp": {
+      "bytes": 388132,
+      "gzip": 388137
+    },
+    "friend-BWfWYrrq.mp3": {
+      "bytes": 4800,
+      "gzip": 3785
+    },
+    "galley-BOkyIlXG.webp": {
+      "bytes": 387782,
+      "gzip": 387668
+    },
+    "gel-CBRZzUVx.mp3": {
+      "bytes": 4800,
+      "gzip": 3044
+    },
+    "gel-deep-Ccoe8HDv.mp3": {
+      "bytes": 4800,
+      "gzip": 3023
+    },
+    "gel-small-B1CWWxrG.mp3": {
+      "bytes": 4800,
+      "gzip": 2871
+    },
+    "guard-N76TWt1s.mp3": {
+      "bytes": 7872,
+      "gzip": 6641
+    },
+    "hit-Bb8j1kZu.mp3": {
+      "bytes": 5184,
+      "gzip": 2882
+    },
+    "hurt-qOF7genG.mp3": {
+      "bytes": 5184,
+      "gzip": 2835
+    },
+    "index-B096GLvz.css": {
+      "bytes": 282184,
+      "gzip": 152376
+    },
+    "index-BTXskbo6.js": {
+      "bytes": 496449,
+      "gzip": 217058
+    },
+    "inventory-DIKmUzxb.webp": {
+      "bytes": 388018,
+      "gzip": 388127
+    },
+    "isle-00-BtYqQcSU.mp3": {
+      "bytes": 121992,
+      "gzip": 116490
+    },
+    "isle-01-OaNyA-zr.mp3": {
+      "bytes": 140640,
+      "gzip": 133798
+    },
+    "isle-02-CyrWy5q3.mp3": {
+      "bytes": 148872,
+      "gzip": 143168
+    },
+    "isle-03-C5cNn5db.mp3": {
+      "bytes": 144000,
+      "gzip": 138919
+    },
+    "isle-04-CoSjF_ef.mp3": {
+      "bytes": 187344,
+      "gzip": 177557
+    },
+    "isle-05-CZUX7qi1.mp3": {
+      "bytes": 170712,
+      "gzip": 164128
+    },
+    "isle-06-CVPVYcVr.mp3": {
+      "bytes": 131904,
+      "gzip": 127640
+    },
+    "isle-07-Ckcizbgc.mp3": {
+      "bytes": 97464,
+      "gzip": 92321
+    },
+    "isle-08-BoSWAI7o.mp3": {
+      "bytes": 220944,
+      "gzip": 213445
+    },
+    "isle-09-CpKlCcGD.mp3": {
+      "bytes": 107544,
+      "gzip": 105142
+    },
+    "isle-10-CWHyG0pT.mp3": {
+      "bytes": 144672,
+      "gzip": 140414
+    },
+    "isle-11-CagEnTZO.mp3": {
+      "bytes": 240600,
+      "gzip": 231854
+    },
+    "isle-12-egbBkuaR.mp3": {
+      "bytes": 181296,
+      "gzip": 174556
+    },
+    "isle-13-BdgQr_ow.mp3": {
+      "bytes": 153408,
+      "gzip": 146850
+    },
+    "isle-14-CWIlsGDj.mp3": {
+      "bytes": 157608,
+      "gzip": 153495
+    },
+    "isle-15-DBPJx7kD.mp3": {
+      "bytes": 196584,
+      "gzip": 188590
+    },
+    "isle-16-CpapB8Zo.mp3": {
+      "bytes": 155088,
+      "gzip": 149561
+    },
+    "isle-17-C1suKavM.mp3": {
+      "bytes": 89904,
+      "gzip": 85159
+    },
+    "isle-18-C5_9IPT9.mp3": {
+      "bytes": 177432,
+      "gzip": 169810
+    },
+    "make-CDJEzSGd.mp3": {
+      "bytes": 10944,
+      "gzip": 9393
+    },
+    "models-CDHcT08X.webp": {
+      "bytes": 409924,
+      "gzip": 409046
+    },
+    "paddle-B6mAbCNc.mp3": {
+      "bytes": 5184,
+      "gzip": 3741
+    },
+    "pickup-C6deQ8N3.mp3": {
+      "bytes": 4800,
+      "gzip": 3054
+    },
+    "satchel-GyLpePhs.webp": {
+      "bytes": 217514,
+      "gzip": 217602
+    },
+    "sleep-Cpcwjdvi.mp3": {
+      "bytes": 14016,
+      "gzip": 12346
+    },
+    "splash-DRxNyWTk.mp3": {
+      "bytes": 5376,
+      "gzip": 4182
+    },
+    "swing-Btd4Ss5A.mp3": {
+      "bytes": 4800,
+      "gzip": 2629
+    },
+    "tap-TwBwpj8P.mp3": {
+      "bytes": 4800,
+      "gzip": 1641
     },
     "terrain-rsLrC4u8.webp": {
       "bytes": 508516,
@@ -45,6 +237,14 @@
     "three-renderer-D5c7cvbF.js": {
       "bytes": 361002,
       "gzip": 85774
+    },
+    "vellum-2G4bhVf1.webp": {
+      "bytes": 88318,
+      "gzip": 88366
+    },
+    "wake-DCURR8DM.mp3": {
+      "bytes": 10560,
+      "gzip": 9075
     }
   },
   "issues": [],
@@ -61,15 +261,16 @@
           1920,
           1080
         ],
-        "start": 2881,
-        "resourceBytes": 877591,
+        "start": 8782,
+        "resourceBytes": 1054554,
         "qa": false
       },
       "firstScreen": [
         "/",
         "/mark.svg",
-        "/assets/index-BqR-_rIT.css",
-        "/assets/index-DgxClN8A.js",
+        "/assets/index-B096GLvz.css",
+        "/assets/index-BTXskbo6.js",
+        "/assets/archipelago-Dv9NWJyE.js",
         "/assets/three-core-NATRwppB.js",
         "/assets/three-renderer-D5c7cvbF.js",
         "/assets/terrain-rsLrC4u8.webp"
@@ -78,92 +279,143 @@
         {
           "scene": "title",
           "frames": 180,
-          "duration": 3267,
+          "duration": 6516,
           "minWidth": 1920,
           "maxWidth": 1920,
-          "fps": 55.1,
-          "median": 16.7,
-          "p95": 33.3,
-          "over50ms": 0
+          "fps": 27.62,
+          "median": 33.4,
+          "p95": 66.7,
+          "over50ms": 20
         },
         {
           "scene": "camp",
           "frames": 300,
-          "duration": 5000,
+          "duration": 11150,
           "minWidth": 1920,
           "maxWidth": 1920,
-          "fps": 60,
-          "median": 16.7,
-          "p95": 16.8,
-          "over50ms": 0
+          "fps": 26.91,
+          "median": 33.3,
+          "p95": 66.7,
+          "over50ms": 38
         },
         {
           "scene": "orbit",
           "frames": 300,
-          "duration": 5083,
+          "duration": 10583,
           "minWidth": 1920,
           "maxWidth": 1920,
-          "fps": 59.02,
+          "fps": 28.35,
+          "median": 33.3,
+          "p95": 66.6,
+          "over50ms": 27
+        },
+        {
+          "scene": "swim",
+          "frames": 66,
+          "duration": 2633,
+          "minWidth": 1920,
+          "maxWidth": 1920,
+          "fps": 25.06,
+          "median": 33.4,
+          "p95": 66.7,
+          "over50ms": 9,
+          "maxIncludingBoundary": 83.3
+        },
+        {
+          "scene": "cloud after swim",
+          "frames": 56,
+          "duration": 2167,
+          "minWidth": 1920,
+          "maxWidth": 1920,
+          "fps": 25.85,
+          "median": 33.3,
+          "p95": 66.7,
+          "over50ms": 8,
+          "maxIncludingBoundary": 300.1
+        },
+        {
+          "scene": "rowing",
+          "frames": 106,
+          "duration": 2783,
+          "minWidth": 1920,
+          "maxWidth": 1920,
+          "fps": 38.08,
           "median": 16.7,
-          "p95": 16.8,
-          "over50ms": 0
+          "p95": 33.4,
+          "over50ms": 2,
+          "maxIncludingBoundary": 349.9
+        },
+        {
+          "scene": "cloud after rowing",
+          "frames": 52,
+          "duration": 2067,
+          "minWidth": 1920,
+          "maxWidth": 1920,
+          "fps": 25.16,
+          "median": 33.3,
+          "p95": 133.3,
+          "over50ms": 7,
+          "maxIncludingBoundary": 216.7
         },
         {
           "scene": "entire island, storm",
           "frames": 300,
-          "duration": 5000,
+          "duration": 8266,
           "minWidth": 1920,
           "maxWidth": 1920,
-          "fps": 60,
-          "median": 16.7,
-          "p95": 16.8,
-          "over50ms": 0
+          "fps": 36.29,
+          "median": 33.3,
+          "p95": 33.5,
+          "over50ms": 1
         },
         {
           "scene": "terrain stroke, storm",
           "frames": 240,
-          "duration": 4050,
+          "duration": 8183,
           "minWidth": 1920,
           "maxWidth": 1920,
-          "fps": 59.26,
-          "median": 16.7,
-          "p95": 16.8,
-          "over50ms": 0
+          "fps": 29.33,
+          "median": 33.3,
+          "p95": 50.1,
+          "over50ms": 15
         },
         {
           "scene": "on foot, offshore storm",
           "frames": 300,
-          "duration": 5000,
+          "duration": 7283,
           "minWidth": 1920,
           "maxWidth": 1920,
-          "fps": 60,
+          "fps": 41.19,
           "median": 16.7,
           "p95": 16.8,
-          "over50ms": 0
+          "over50ms": 3
         },
         {
           "scene": "snow ridge, entire island",
           "frames": 300,
-          "duration": 5000,
+          "duration": 8916,
           "minWidth": 1920,
           "maxWidth": 1920,
-          "fps": 60,
+          "fps": 33.65,
           "median": 16.7,
           "p95": 16.8,
-          "over50ms": 0
+          "over50ms": 5
         }
       ],
       "requested": [
         "/",
         "/mark.svg",
-        "/assets/index-BqR-_rIT.css",
-        "/assets/index-DgxClN8A.js",
+        "/assets/index-B096GLvz.css",
+        "/assets/index-BTXskbo6.js",
+        "/assets/archipelago-Dv9NWJyE.js",
         "/assets/three-core-NATRwppB.js",
         "/assets/three-renderer-D5c7cvbF.js",
         "/assets/terrain-rsLrC4u8.webp",
+        "/assets/vellum-2G4bhVf1.webp",
         "/assets/bay-BE8T09EK.webp",
-        "/assets/inventory-COcJp3SW.webp",
-        "/assets/models-Cdn8rE18.webp"
+        "/assets/inventory-DIKmUzxb.webp",
+        "/assets/models-CDHcT08X.webp",
+        "/assets/forage-CbyrobDz.webp"
       ]
     },
     {
@@ -178,15 +430,16 @@
           475,
           1029
         ],
-        "start": 564,
-        "resourceBytes": 877591,
+        "start": 1387,
+        "resourceBytes": 1054554,
         "qa": false
       },
       "firstScreen": [
         "/",
         "/mark.svg",
-        "/assets/index-BqR-_rIT.css",
-        "/assets/index-DgxClN8A.js",
+        "/assets/index-B096GLvz.css",
+        "/assets/index-BTXskbo6.js",
+        "/assets/archipelago-Dv9NWJyE.js",
         "/assets/three-core-NATRwppB.js",
         "/assets/three-renderer-D5c7cvbF.js",
         "/assets/terrain-rsLrC4u8.webp"
@@ -206,12 +459,12 @@
         {
           "scene": "camp",
           "frames": 300,
-          "duration": 5000,
+          "duration": 5050,
           "minWidth": 475,
           "maxWidth": 475,
-          "fps": 60,
+          "fps": 59.41,
           "median": 16.7,
-          "p95": 16.7,
+          "p95": 16.8,
           "over50ms": 0
         },
         {
@@ -226,12 +479,60 @@
           "over50ms": 0
         },
         {
-          "scene": "entire island, storm",
-          "frames": 300,
-          "duration": 5000,
+          "scene": "swim",
+          "frames": 163,
+          "duration": 2717,
           "minWidth": 475,
           "maxWidth": 475,
           "fps": 60,
+          "median": 16.7,
+          "p95": 16.7,
+          "over50ms": 0,
+          "maxIncludingBoundary": 16.8
+        },
+        {
+          "scene": "cloud after swim",
+          "frames": 110,
+          "duration": 2117,
+          "minWidth": 475,
+          "maxWidth": 475,
+          "fps": 51.97,
+          "median": 16.7,
+          "p95": 16.8,
+          "over50ms": 1,
+          "maxIncludingBoundary": 266.6
+        },
+        {
+          "scene": "rowing",
+          "frames": 165,
+          "duration": 2800,
+          "minWidth": 475,
+          "maxWidth": 475,
+          "fps": 58.93,
+          "median": 16.7,
+          "p95": 16.7,
+          "over50ms": 1,
+          "maxIncludingBoundary": 66.7
+        },
+        {
+          "scene": "cloud after rowing",
+          "frames": 109,
+          "duration": 1983,
+          "minWidth": 475,
+          "maxWidth": 475,
+          "fps": 54.96,
+          "median": 16.7,
+          "p95": 16.7,
+          "over50ms": 1,
+          "maxIncludingBoundary": 150
+        },
+        {
+          "scene": "entire island, storm",
+          "frames": 300,
+          "duration": 5033,
+          "minWidth": 475,
+          "maxWidth": 475,
+          "fps": 59.61,
           "median": 16.7,
           "p95": 16.7,
           "over50ms": 0
@@ -239,10 +540,10 @@
         {
           "scene": "terrain stroke, storm",
           "frames": 240,
-          "duration": 4000,
+          "duration": 4033,
           "minWidth": 475,
           "maxWidth": 475,
-          "fps": 60,
+          "fps": 59.51,
           "median": 16.7,
           "p95": 16.8,
           "over50ms": 0
@@ -255,7 +556,7 @@
           "maxWidth": 475,
           "fps": 60,
           "median": 16.7,
-          "p95": 16.7,
+          "p95": 16.8,
           "over50ms": 0
         },
         {
@@ -266,21 +567,24 @@
           "maxWidth": 475,
           "fps": 60,
           "median": 16.7,
-          "p95": 16.7,
+          "p95": 16.8,
           "over50ms": 0
         }
       ],
       "requested": [
         "/",
         "/mark.svg",
-        "/assets/index-BqR-_rIT.css",
-        "/assets/index-DgxClN8A.js",
+        "/assets/index-B096GLvz.css",
+        "/assets/index-BTXskbo6.js",
+        "/assets/archipelago-Dv9NWJyE.js",
         "/assets/three-core-NATRwppB.js",
         "/assets/three-renderer-D5c7cvbF.js",
         "/assets/terrain-rsLrC4u8.webp",
+        "/assets/vellum-2G4bhVf1.webp",
         "/assets/bay-BE8T09EK.webp",
-        "/assets/inventory-COcJp3SW.webp",
-        "/assets/models-Cdn8rE18.webp"
+        "/assets/inventory-DIKmUzxb.webp",
+        "/assets/models-CDHcT08X.webp",
+        "/assets/forage-CbyrobDz.webp"
       ]
     }
   ]

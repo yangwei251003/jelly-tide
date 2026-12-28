@@ -4,6 +4,7 @@ import type { V } from './sculpt'
 import { Kit, iron, hemp, brass, steel, canvas, lumber, burnt, sin, cos } from './field-kit'
 import { coast } from './coast'
 import { strandModel } from './strand'
+import { expedition } from './provisions'
 import { landmark } from './landmarks'
 
 const cache = new Map<string, T.BufferGeometry>()
@@ -402,11 +403,29 @@ const distantKinds = new Set([
 ])
 const distantCache = new WeakMap<T.BufferGeometry, T.BufferGeometry>()
 export function distantAsset(id: string, full: T.BufferGeometry) {
-  if (!distantKinds.has(id)) return full
+  if (
+    !distantKinds.has(id) &&
+    ![
+      'musselBed',
+      'pearlBed',
+      'shrimpGrass',
+      'urchinBed',
+      'tidePool',
+      'deepShoal',
+      'seaGarden',
+      'cane',
+      'bulrush',
+      'millet',
+      'limeTree',
+      'hazel',
+      'logcap',
+    ].includes(id)
+  )
+    return full
   const cached = distantCache.get(full)
   if (cached) return cached
   const m = new Kit(seedOf(id), true)
-  if (!coast(m, id)) return full
+  if (!coast(m, id) && !expedition(m, id)) return full
   const g = m.complete()
   // Bounding volumes must still enclose the detailed version for picking.
   g.boundingSphere!.union(full.boundingSphere!)
@@ -417,13 +436,14 @@ export function asset(id: string, level = 1) {
   const key = id + level,
     old = cache.get(key)
   if (old) return old
-  const m = new Kit(seedOf(id))
+  const m = new Kit(seedOf(id), id === 'detail-horns' || id === 'detail-fan')
   if (id === 'hut') camp(m)
   else if (id === 'fire') fire(m, level)
   else if (id === 'bench') workbench(m, level)
   else if (id === 'boat' || id === 'skeleton') boat(m, level, id === 'skeleton')
   else if (id === 'dock' || id === 'bridge') bridge(m, id === 'dock')
   else if (
+    !expedition(m, id) &&
     !strandModel(m, id) &&
     !coast(m, id) &&
     !facility(m, id, level) &&

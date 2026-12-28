@@ -1,4 +1,5 @@
 import { clamp, point } from './core/math'
+import { pulse } from './ui/contact'
 import { isBrush } from './game/editor'
 import type { App } from './app'
 type Drag = 'turn' | 'pan' | 'body' | 'brush' | 'place' | 'pinch' | 'rest'
@@ -14,6 +15,7 @@ interface Contact {
 const play: Record<string, string> = {
   KeyE: 'use',
   KeyF: 'attack',
+  KeyR: 'run',
   KeyQ: 'cycle',
   Space: 'dodge',
   Tab: 'bag',
@@ -27,6 +29,7 @@ const play: Record<string, string> = {
 const edit: Record<string, string> = { KeyR: 'rotate', Delete: 'deleteObject', Backspace: 'deleteObject' }
 const common: Record<string, string> = {
   KeyP: 'photo',
+  KeyZ: 'overview',
   KeyG: 'atlas',
   KeyV: 'toggleWalk',
   KeyM: 'map',
@@ -49,13 +52,18 @@ export class Inputs {
   private historyRelease = -Infinity
   private joy?: HTMLElement
   private joyId = -1
+  private pressedForward = -Infinity
+  private quickRun = false
   private stick = point(0, 0)
   private hoverTime = 0
   hoverAt = point(0, 0)
   constructor(private app: App) {
     const canvas = app.stage.canvas
     window.addEventListener('keydown', this.keydown)
-    window.addEventListener('keyup', (e) => this.keys.delete(e.code))
+    window.addEventListener('keyup', (e) => {
+      this.keys.delete(e.code)
+      if (e.code === 'KeyW' || e.code === 'ArrowUp') this.quickRun = false
+    })
     window.addEventListener('pointerdown', () => app.sound.unlock(), { capture: true, passive: true })
     canvas.addEventListener('contextmenu', (e) => e.preventDefault())
     canvas.addEventListener('pointerdown', this.down)
@@ -70,7 +78,14 @@ export class Inputs {
     canvas.addEventListener(
       'wheel',
       (e) => {
-        if (!app.game || app.overlays.active) return
+        if (
+          !app.game ||
+          app.overlays.active ||
+          app.game?.alarm ||
+          app.crossing ||
+          app.view.islet.mode === 'intro'
+        )
+          return
         e.preventDefault()
         app.view.zoomBy(Math.exp(clamp(e.deltaY * (e.deltaMode === 1 ? 0.037 : 0.0012), -0.55, 0.55)))
         app.hint()
@@ -140,6 +155,8 @@ export class Inputs {
   clear() {
     this.historyTouch = undefined
     this.keys.clear()
+    this.pressedForward = -Infinity
+    this.quickRun = false
     this.points.clear()
     this.restJoy()
     this.app.stage.release()
@@ -153,6 +170,30 @@ export class Inputs {
       mod = e.ctrlKey || e.metaKey
     app.sound.unlock()
     if (e.isComposing || e.altKey) return
+    if (app.game?.alarm) return app.encounter.key(e)
+    if (app.crossing) {
+      if (!e.repeat && ['Space', 'Enter', 'Escape'].includes(code)) {
+        e.preventDefault()
+        app.run('skipRow')
+      }
+      return
+    }
+    if (app.view.islet.mode) {
+      if (code === 'Tab') return
+      if (app.view.islet.mode === 'intro') {
+        app.leaveIsland()
+        if (['Space', 'Enter', 'Escape'].includes(code)) {
+          e.preventDefault()
+          return
+        }
+      } else {
+        if (['KeyZ', 'Escape', 'KeyM'].includes(code)) {
+          e.preventDefault()
+          if (!e.repeat) app.leaveIsland()
+        }
+        return
+      }
+    }
     if (menu.active) {
       if (code === 'Escape') {
         e.preventDefault()
@@ -213,6 +254,10 @@ export class Inputs {
       }
     } else if (!mod) {
       if (code.startsWith('Arrow')) e.preventDefault()
+      if (!app.editor && !e.repeat && (code === 'KeyW' || code === 'ArrowUp')) {
+        this.quickRun = e.timeStamp - this.pressedForward < 310
+        this.pressedForward = e.timeStamp
+      }
       this.keys.add(code)
     }
   }
@@ -229,7 +274,7 @@ export class Inputs {
       app.view.pan(x * amount, z * amount, (has('KeyE') - has('KeyQ')) * dt * 7)
     } else {
       g.direction = app.stage.unrotate(x, z)
-      g.sprint = !!shift
+      g.sprint = !!shift || this.quickRun
     }
   }
   private down = (ev: PointerEvent) => {
@@ -239,7 +284,12 @@ export class Inputs {
       canvas = s.canvas,
       x = ev.clientX,
       y = ev.clientY
-    if (app.overlays.active || app.crossing) return
+    if (app.overlays.active || app.game?.alarm || app.crossing) return
+    if (app.view.islet.mode === 'intro') {
+      ev.preventDefault()
+      app.leaveIsland()
+      return
+    }
     if (app.photo) app.revealPhoto()
     ev.preventDefault()
     canvas.focus({ preventScroll: true })
@@ -254,7 +304,15 @@ export class Inputs {
         point.action = 'pinch'
         point.moved = true
       }
-      app.preview(null)
+      if (!app.view.islet.mode) app.preview(null)
+      return
+    }
+    if (app.view.islet.mode) {
+      app.view.islet.press(true)
+      if (app.view.islet.mode === 'cube') {
+        app.sound.duang(1.52)
+        pulse(app.options, [16, 115, 9])
+      }
       return
     }
     if (ev.button === 1 && e) {
@@ -295,7 +353,15 @@ export class Inputs {
     this.hoverAt.z = y
     if (app.photo && ev.pointerType === 'mouse') app.revealPhoto()
     if (!p) {
-      if (!app.game || app.overlays.active || app.photo || ev.pointerType === 'touch') return
+      if (
+        !app.game ||
+        app.game.alarm ||
+        app.view.islet.mode ||
+        app.overlays.active ||
+        app.photo ||
+        ev.pointerType === 'touch'
+      )
+        return
       if (e && (isBrush(e.tool) || e.tool === 'place' || e.tool === 'move')) {
         app.preview(s.world(x, y))
         return
@@ -315,7 +381,8 @@ export class Inputs {
         const d1 = Math.hypot(other.x - p.x, other.y - p.y),
           d2 = Math.hypot(other.x - x, other.y - y)
         if (d2 > 16 && d1 > 16) app.view.zoomBy(clamp(d1 / d2, 0.75, 1.35))
-        if (e) app.view.pan(-dx * s.scaleScreen * 0.5, (-dy * s.scaleScreen * 0.5) / Math.sin(s.pitch))
+        if (e && !app.view.islet.mode)
+          app.view.pan(-dx * s.scaleScreen * 0.5, (-dy * s.scaleScreen * 0.5) / Math.sin(s.pitch))
       }
     } else if (p.action === 'body') s.pull(x, y)
     else if (p.action === 'brush' || p.action === 'place') {
@@ -336,6 +403,10 @@ export class Inputs {
       p = points.get(ev.pointerId)
     if (!p) return
     points.delete(ev.pointerId)
+    if (app.view.islet.mode) {
+      if (!points.size) app.view.islet.press(false)
+      return
+    }
     if (p.action === 'pinch') {
       for (const point of points.values()) point.action = 'rest'
       if (app.editor && !points.size) app.paintBase()

@@ -18,6 +18,7 @@ function fixture(w: World) {
     pose: new T.Matrix4(),
     swap: new T.Matrix4(),
     models: new T.Group(),
+    lagoon: { clear() {} },
     batches: new Map(),
     overrides: new Map(),
     fires: [],

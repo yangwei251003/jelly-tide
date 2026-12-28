@@ -13,9 +13,9 @@
       "beginning": "续上窑火 · 10 分",
       "late": "回上一站补充",
       "lateAfterReload": true,
-      "restart": "续上窑火 · 55 分",
+      "restart": "续上窑火 · 54 分",
       "limit": 55,
-      "remaining": 40,
+      "remaining": 37,
       "steps": [
         2,
         3
@@ -35,7 +35,7 @@
       "lateAfterReload": true,
       "restart": "测试终端 · 64 分",
       "limit": 64,
-      "remaining": 39,
+      "remaining": 33,
       "steps": [
         3,
         4

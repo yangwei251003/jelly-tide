@@ -1,3 +1,4 @@
+import { campRecipes, forage, galley } from './provisions'
 export type Bag = Record<string, number>
 export const vitals = {
   hp: '生命',
@@ -87,7 +88,7 @@ export const items: Record<string, Item> = {
     mind: 24,
   }),
   cloth: made('帆布', 'cloth', '#7289ce', '结实又轻巧。可做篷帆、吊床和防寒衣。'),
-  ammo: made('石箭', 'arrows', '#4297cb', '猎弓每次射击消耗一枚。', 0.125),
+  ammo: made('石箭', 'arrows', '#4297cb', '猎弓与船弩每次射击消耗一枚。', 0.125),
   lens: made('星晶透镜', 'gem', '#9168d7', '以彩贝包裹星晶。能让散落的光重新聚拢。'),
   plank: made('防水船板', 'log', '#b66d47', '用琥珀树脂填实木孔，能抵挡风浪。'),
   ration: made('航海粮', 'box', '#c07a38', '将炖菜与浆果密封，是航程中的储备。'),
@@ -97,6 +98,8 @@ export const items: Record<string, Item> = {
   bow: tool('猎弓', 'bow', '#9771ba', '蓄力射出石箭，射程远，起手稍慢。', 42),
   coat: tool('防寒衣', 'coat', '#d88164', '自动披上。在寒冷环境中减少失温，受寒时每小时消耗一点。', 48),
   lamp: tool('煤油提灯', 'lamp', '#e9a022', '在洞窟或夜间自动亮起。每小时消耗一点。首次开洞门需要它。', 42),
+  ...forage,
+  ...galley,
   pack: tool('藤编背架', 'bag', '#ae7b44', '增加 24 点负重。随身携带即可生效。', 1),
 }
 export type Recipe = {
@@ -132,6 +135,7 @@ export const recipes = [
   mix('snack', { fruit: 1, mint: 1 }, 13, '绒芽', 2),
   mix('plank', { hard: 3, resin: 1 }, 28, '工作台'),
   mix('ration', { stew: 1, fruit: 1 }, 16, '营火'),
+  ...campRecipes,
   mix('lens', { star: 3, shell: 3, resin: 1 }, 45, '二级工作台'),
 ]
 export const itemName = (id: string) => items[id]?.name ?? id
@@ -163,5 +167,7 @@ export const weaponStats: Record<
   axe: { name: '石刃斧', range: 1.91, power: 15, windup: 0.22, cd: 0.71, push: 0.39 },
   pick: { name: '矿镐', range: 1.8, power: 17, windup: 0.32, cd: 0.92, push: 0.44 },
   spear: { name: '石尖长矛', range: 3.03, power: 24, windup: 0.21, cd: 0.78, push: 1.09 },
+  cleaver: { name: '开路刀', range: 2.22, power: 38, windup: 0.28, cd: 0.87, push: 0.9 },
+  crossbow: { name: '船弩', range: 10.3, power: 51, windup: 0.42, cd: 1.64, push: 0.84 },
   bow: { name: '猎弓', range: 8.85, power: 29, windup: 0.36, cd: 1.13, push: 0.42 },
 }

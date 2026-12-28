@@ -1,4 +1,5 @@
 import { type World, type Archive, type Book, formatTime, day, atCamp, level } from '../game/state'
+import { firstSail, guideLength, canGuide, provisions } from '../game/guide'
 import { charts } from '../data/charts'
 import { explored, unlocked, totalExplored } from '../game/voyage'
 import { regions, postcards } from '../data/regions'
@@ -78,6 +79,28 @@ export function goalButton(w: World, id: string, small = false) {
   }
   return btn(`travel:${id}`, '前往目标', small ? 'compass' : 'flag', style)
 }
+function shipmate(w: World) {
+  if (!canGuide(w) || w.lesson < 5) return ''
+  const h = firstSail(w)
+  if (!h) return btn('guide', '继续首航引导', 'flag', 'small soft')
+  const atBay = w.atlas.current === 1
+  const story = atBay
+    ? '沿沙坝经过三个调查点。潮蟹抬钳时，闪到侧面再用长矛反击。'
+    : w.gates[0] || w.atlas.current
+      ? '到白沫浅湾走完三站，引导就会结束。可以带上木料，也可在当地拾取。'
+      : `${w.player.tools.spear || !level(w, 'bench') ? '' : '长矛用 3 根木料，'}修桥用 5 根木料${w.atlas.steps[1] < 2 ? '，还要给缆索留 1 根。' : '。'}`
+  const progress = [
+    ['营地', 5],
+    ['长矛', 6],
+    ['断桥', 7],
+    ['登岛', 8],
+    ['浮标', 11],
+  ] as const
+  return `<div class="shipmate"><div class="between"><b>${icon('compass', 19)} 首航 · ${h.stage}/${guideLength}</b>${btn('skip', '收起引导', '', 'small plain')}</div>
+ <div class="milestones">${progress.map(([name, i]) => `<span class="${h.stage > i ? 'done' : h.stage === i || (h.stage >= 9 && i === 11) ? 'now' : ''}">${name}</span>`).join('')}</div>
+ <p>${story}</p>${w.atlas.current > 1 ? '' : costs(w.player.bag, provisions(w))}
+ <div class="row-actions">${btn('map', '查看地图', 'map', 'soft small')}${btn(h.action, `${h.title}　前往`, 'flag', 'small primary')}</div></div>`
+}
 export function bookScreen(w: World, m: MenuState) {
   const current = goal(w)
   const tab = Number(m.id) || 0
@@ -85,9 +108,14 @@ export function bookScreen(w: World, m: MenuState) {
   if (tab === 0)
     body = `<div class="stack">
    ${w.atlas.current ? btn('atlas', '群岛航图 · 更换岛屿', 'compass', 'soft wide') : `<div class="twins">${btn('track:boat', '重建帆船', 'boat', w.track === 'boat' ? 'selected' : '')}${btn('track:signal', '修复信标', 'tower', w.track === 'signal' ? 'selected' : '')}</div>`}
-   <div class="subcard"><h3>${icon('flag', 20)}${current.name}</h3><p>${current.detail}</p>${costs(w.player.bag, current.cost)}
+   ${shipmate(w)}
+   ${
+     firstSail(w)
+       ? ''
+       : `<div class="subcard"><h3>${icon('flag', 20)}${current.name}</h3><p>${current.detail}</p>${costs(w.player.bag, current.cost)}
    ${Object.entries(current.cost).some(([id, n]) => (w.player.bag[id] ?? 0) < n) ? notes('点红色的材料标签，查看配方或已发现的采集地点。') : ''}
-   <div class="row-actions">${btn('map', '查看地图', 'map', 'soft small')}${goalButton(w, current.id, true)}</div></div>
+   <div class="row-actions">${btn('map', '查看地图', 'map', 'soft small')}${goalButton(w, current.id, true)}</div></div>`
+   }
    <div class="quests">${steps(w, w.track)
      .map(
        ([name, done], i) =>

@@ -1,0 +1,49 @@
+{
+  "platform": "Windows",
+  "physicalDevice": false,
+  "entry": "index-BTXskbo6.js",
+  "test": "node scripts/check-transfer.mjs",
+  "earlier": [
+    {
+      "phase": 1,
+      "engine": "WebKit",
+      "minutes": 630,
+      "weather": 2,
+      "steps": 1,
+      "undo": 1,
+      "bytes": 243238
+    },
+    {
+      "phase": 2,
+      "engine": "Chromium",
+      "minutes": 1320,
+      "weather": 3,
+      "steps": 1,
+      "undo": 1,
+      "bytes": 243239
+    }
+  ],
+  "failed": {
+    "phase": 3,
+    "engine": "WebKit",
+    "eligibleChecks": "Post-reload JSON equality and visible island passed. Failure at final console assertion, without timestamp for the event itself.",
+    "message": "WebGL: context lost.",
+    "visible": [
+      "无敌 20%",
+      "22:00",
+      "旧气象所 · 风暴"
+    ],
+    "screens": [
+      {
+        "name": "phase-3",
+        "sha256": "64b5aea36a1c15cfa47d123066392d3f378926e89ce50c75f0c393183f417723",
+        "at": "2026-12-28T11:13:30.893Z"
+      },
+      {
+        "name": "failure",
+        "sha256": "cb6e2ecc9ba8630aa2f8d09a72ab5ac6793f217f0494f3210672493f6fca8e42",
+        "at": "2026-12-28T11:13:31.473Z"
+      }
+    ]
+  }
+}

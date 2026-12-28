@@ -1,5 +1,8 @@
+import { populate, localFinds } from './foraging'
+import { freshPassage } from '../data/journey'
 import { expand, maxFile, maxSamples, retrieve, stageSnapshot, snapshotKeys, type Store } from './snapshots'
 import { items, vitals, weaponStats, type Bag } from '../data/catalog'
+import { formerFauna } from '../data/fauna'
 import { builds, library, tune, nodes, enemies, spirits } from '../data/world'
 import { pass } from './navigation'
 import { charts, cacheId, goalId } from '../data/charts'
@@ -26,6 +29,7 @@ export interface Options {
   quality: 'low' | 'medium' | 'high'
   large: boolean
   touch: boolean
+  haptic: boolean
 }
 export const defaults: Options = {
   volume: 0.63,
@@ -36,6 +40,7 @@ export const defaults: Options = {
   quality: 'high',
   large: false,
   touch: false,
+  haptic: true,
 }
 export const errorText = (e: unknown) => (e instanceof Error ? e.message : String(e))
 function ensure(test: unknown, msg = '数据字段无效'): asserts test {
@@ -133,6 +138,24 @@ export function migrate(value: unknown) {
     if (plain(value.editor)) value.editor.exploring ??= false
     value.saveVersion = 3
   }
+  if (value.saveVersion === 3) {
+    // Parked, untouched islands in 2.x store their seed only. Never
+    // reconstruct those from the enlarged 3.x coast (including Restore).
+    if (!value.passage) {
+      const flags = freshPassage()
+      if (plain(value.atlas) && Array.isArray(value.atlas.maps)) {
+        const atlas = value.atlas
+        flags.oldShores = [
+          Number(atlas.current),
+          ...value.atlas.maps.map((m) => (plain(m) ? Number(m.id) : -1)),
+        ]
+      }
+      flags.guide = value.mode === 'survival' && Number(value.lesson) < 5
+      value.passage = flags
+    }
+    value.saveVersion = 4
+  }
+  if (value.saveVersion === 4 && plain(value.passage)) value.passage.frights ??= []
   if (Array.isArray(value.objects)) {
     // The first island plans marked broken piers with a single bell.
     for (const o of value.objects) {
@@ -258,7 +281,42 @@ function validateWorld(w: World, parked: boolean) {
       integer(w.lesson, 0, 5),
     '时间或天气无效',
   )
-  if (!parked) validAtlas(w)
+  if (!parked) {
+    validAtlas(w)
+    const t = w.passage
+    const unique = (a: (string | number)[]) => a.length === new Set(a).size
+    ensure(
+      typeof t.guide === 'boolean' &&
+        typeof t.byWeight === 'boolean' &&
+        integer(t.level, 0, 2) &&
+        bounded(t.stamina, 0, 100) &&
+        bounded(t.wet, 0, 120) &&
+        bounded(t.strokes, 0, 60) &&
+        list(t.pinned, 12, (k) => key(k, items)) &&
+        unique(t.pinned) &&
+        list(
+          t.frights,
+          3,
+          (i) => [0, 10, 15].includes(i) && w.mode === 'survival' && w.atlas.visited.includes(i),
+        ) &&
+        unique(t.frights) &&
+        list(
+          t.crossed,
+          charts.length,
+          (i) => integer(i, 0, charts.length - 1) && w.atlas.visited.includes(i),
+        ) &&
+        unique(t.crossed) &&
+        list(
+          t.oldShores,
+          charts.length,
+          (i) =>
+            integer(i, 0, charts.length - 1) &&
+            (i === w.atlas.current || w.atlas.maps.some((m) => m.id === i)),
+        ) &&
+        unique(t.oldShores),
+      '航行、难度或行囊记录无效',
+    )
+  }
   const p = w.player
   ensure(
     coordinate(p) &&
@@ -400,18 +458,36 @@ function validateWorld(w: World, parked: boolean) {
         '外岛地标缺失',
       )
       ensure(
-        c.creatures.every(([, k], n) => w.enemies.some((e) => e.kind === k && e.id === `sentry-${n}`)) &&
-          w.friends.length === 3,
+        c.creatures.every(([, k], n) =>
+          w.enemies.some(
+            (e) =>
+              e.id === `sentry-${n}` &&
+              e.kind === (w.passage.oldShores.includes(c.id) ? formerFauna[c.id][n] : k),
+          ),
+        ) && w.friends.length === 3,
         '外岛生物缺失',
       )
     } else {
       for (const o of example.objects) {
-        if (o.id.startsWith('reef') || o.id.startsWith('flora')) continue
+        if (o.id.startsWith('reef') || o.id.startsWith('flora') || o.id.startsWith('wild-')) continue
         ensure(map.get(o.id) === o.kind, '关键地标或资源点缺失')
       }
       ensure(
         w.friends.length === 3 &&
-          example.enemies.every((a) => w.enemies.some((e) => e.id === a.id && e.kind === a.kind)),
+          example.enemies.every((a) =>
+            w.enemies.some(
+              (e) =>
+                e.id === a.id &&
+                e.kind ===
+                  (w.passage.oldShores.includes(0)
+                    ? a.id === 'red3'
+                      ? 'crab'
+                      : a.id === 'thorn2'
+                        ? 'thorn'
+                        : a.kind
+                    : a.kind),
+            ),
+          ),
         '缺少关键生物',
       )
     }
@@ -419,7 +495,10 @@ function validateWorld(w: World, parked: boolean) {
       w.objects.every((o) => !nodes[o.kind] || o.stock > 0 || o.next > 0),
       '有资源点缺少再生时间',
     )
-    ensure((parked || pass(w, w.player)) && p.stats.hp > 0, '角色位置不可达或生命数据无效')
+    ensure(
+      (parked || pass(w, w.player, w.objects, 0, w.passage.wet > 0)) && p.stats.hp > 0,
+      '角色位置不可达或生命数据无效',
+    )
     ensure(!w.ending || w.book.endings.includes(w.ending), '结局记录不一致')
     ensure(!w.gates[2] || (w.gates[1] && w.read), '高地的解锁记录不完整')
     ensure(!w.gates[1] || w.gates[0], '洞窟的解锁记录不完整')
@@ -487,7 +566,23 @@ export function decode(json: string) {
   }
   expand(data as World)
   checkNumbers(data)
-  return validate(migrate(data))
+  const w = validate(migrate(data))
+  // A veteran who has landed everywhere would have no source for new
+  // recipes. Enrich only unoccupied sites on the survival home coast.
+  // Do not regenerate the saved shoreline, rewrite the player's structures,
+  // touch off-shore collections, or add anything to an edited world.
+  if (w.mode === 'survival' && w.passage.oldShores.includes(0)) {
+    const home = w.atlas.current ? w.atlas.maps.find((m) => !m.id) : w
+    if (
+      home?.ground &&
+      home.objects.length + localFinds(0).length <= 2000 &&
+      ![...home.objects, ...home.enemies, ...w.friends].some((o) => o.id.startsWith('wild-'))
+    ) {
+      populate(0, w.seed, home.ground, home.objects, [...home.enemies, ...w.friends, w.player])
+      validate(w)
+    }
+  }
+  return w
 }
 export class Shelf {
   private latest?: { id: string; raw: string; pieces: [string, string | null][] }
@@ -571,6 +666,7 @@ export class Shelf {
   options(): Options {
     try {
       const o = JSON.parse(this.db.getItem(`${prefix}settings`) || 'null')
+      if (plain(o) && o.haptic === undefined) o.haptic = true
       if (!shape(o, defaults) || !['low', 'medium', 'high'].includes(o.quality)) return { ...defaults }
       return { ...o, volume: clamp(o.volume), music: clamp(o.music), effects: clamp(o.effects) }
     } catch {

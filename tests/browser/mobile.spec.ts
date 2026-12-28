@@ -8,6 +8,7 @@ test('竖屏触控，拖摇杆、旋转、捏合、教学与战斗按钮', async
   await p.noOverflow()
   await touch('create')
   await p.lesson(0)
+  await p.land()
   await p.frames(12)
   await p.snap('12-mobile-game')
   await p.noOverflow()

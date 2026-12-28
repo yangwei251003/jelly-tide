@@ -1,0 +1,186 @@
+{
+  "date": "2026-12-28",
+  "timezone": "UTC+08:00",
+  "device": "Android 14, API 34, x86_64 emulator, 1080 x 2340",
+  "physicalDevice": false,
+  "app": "io.jellytide.tidewave",
+  "permissions": [
+    "android.permission.VIBRATE"
+  ],
+  "sourceSHA256": "d86ffc72735be5811b30b9e69dcb4b9e56b6d331c72629fde7914c72eaaa5354",
+  "priorSHA256": "f993517ae42a17d9349a4feadfadfc319dd8c5d27fd83313b72157cd929900b3",
+  "changed": "Added a sleep risk forecast, remedy controls and corrected status centering and viewport rounding. Also added a predeparture check for sulphur fog. Identical haptic feedback module.",
+  "method": "Unmodified release HTML in an isolated WebView granted VIBRATE with no network permission. Android touch taps with new records for this package in dumpsys vibrator_manager after each operation. Control steps excluded from on/off comparison. Each cycle measures opening the inventory after closing it. gfxinfo reports the test container during the isolated cycle. Continued from the previous release test in the same active game, selecting low quality on screen. Metrics reset before re-opening inventory eight times. Excludes closing and settings changes.",
+  "steps": [
+    {
+      "n": "cycle1",
+      "kind": "cycle",
+      "x": 113,
+      "y": 2092,
+      "waitMs": 2100,
+      "pulses": [
+        {
+          "created": "14:42:19.099",
+          "started": "14:42:19.101",
+          "ended": "14:42:19.116",
+          "elapsedMs": 17,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ]
+    },
+    {
+      "n": "cycle2",
+      "kind": "cycle",
+      "x": 113,
+      "y": 2092,
+      "waitMs": 2100,
+      "pulses": [
+        {
+          "created": "14:42:31.727",
+          "started": "14:42:31.728",
+          "ended": "14:42:31.741",
+          "elapsedMs": 14,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ]
+    },
+    {
+      "n": "cycle3",
+      "kind": "cycle",
+      "x": 113,
+      "y": 2092,
+      "waitMs": 2100,
+      "pulses": [
+        {
+          "created": "14:42:43.658",
+          "started": "14:42:43.661",
+          "ended": "14:42:43.674",
+          "elapsedMs": 16,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ]
+    },
+    {
+      "n": "cycle4",
+      "kind": "cycle",
+      "x": 113,
+      "y": 2092,
+      "waitMs": 2100,
+      "pulses": [
+        {
+          "created": "14:42:56.964",
+          "started": "14:42:56.984",
+          "ended": "14:42:57.004",
+          "elapsedMs": 40,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ]
+    },
+    {
+      "n": "cycle5",
+      "kind": "cycle",
+      "x": 113,
+      "y": 2092,
+      "waitMs": 2100,
+      "pulses": [
+        {
+          "created": "14:43:18.425",
+          "started": "14:43:18.426",
+          "ended": "14:43:18.440",
+          "elapsedMs": 15,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ]
+    },
+    {
+      "n": "cycle6",
+      "kind": "cycle",
+      "x": 113,
+      "y": 2092,
+      "waitMs": 2100,
+      "pulses": [
+        {
+          "created": "14:43:29.492",
+          "started": "14:43:29.495",
+          "ended": "14:43:29.511",
+          "elapsedMs": 19,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ]
+    },
+    {
+      "n": "cycle7",
+      "kind": "cycle",
+      "x": 113,
+      "y": 2092,
+      "waitMs": 2100,
+      "pulses": [
+        {
+          "created": "14:43:40.410",
+          "started": "14:43:40.411",
+          "ended": "14:43:40.424",
+          "elapsedMs": 14,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ]
+    },
+    {
+      "n": "cycle8",
+      "kind": "cycle",
+      "x": 113,
+      "y": 2092,
+      "waitMs": 2100,
+      "pulses": [
+        {
+          "created": "14:43:51.817",
+          "started": "14:43:51.819",
+          "ended": "14:43:51.831",
+          "elapsedMs": 14,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "on": {
+      "actions": 0,
+      "finished": 0,
+      "echoes": 0,
+      "all": 0,
+      "interval": []
+    },
+    "off": {
+      "actions": 0,
+      "finished": 0,
+      "echoes": 0,
+      "all": 0,
+      "interval": []
+    },
+    "cycle": {
+      "actions": 8,
+      "finished": 8,
+      "echoes": 0,
+      "all": 8,
+      "interval": []
+    }
+  },
+  "frameContext": [
+    "Total frames rendered: 1312",
+    "Janky frames: 1164 (88.72%)"
+  ],
+  "quality": "low",
+  "host": {
+    "sample": "2026-12-28T14:40+08:00",
+    "logicalProcessors": 12,
+    "loadPercentage": 100,
+    "comment": "A single Win32_Processor sample taken BETWEEN the two runs. The emulator used host graphics. Simultaneous work and scheduler load were not controlled."
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "url": "http://127.0.0.1:4357/",
+  "engine": "firefox",
+  "method": "Released HTML on another loopback port. Fresh temporary persistent profile. No browser preferences changed. Test the same program after closing the tab, then after restarting the browser in this profile.",
+  "physicalDevice": false,
+  "started": "2026-12-27T15:05:40.656Z",
+  "checks": [
+    {
+      "name": "after two reloads",
+      "ms": 64058,
+      "keys": 4,
+      "slotSHA256": "764cbe82d1ab118f81e05cda0a71043fcf0c46672a37fb43b310383e264782fb",
+      "profileSHA256": "1ab0d324a99eee4b03676eb7c6832408f986181fcf6af030edb0c36ad88839cb"
+    },
+    {
+      "name": "only blank tab remains",
+      "ms": 64108,
+      "closed": "2026-12-27T15:06:44.764Z",
+      "next": "2026-12-27T16:12:44.764Z"
+    },
+    {
+      "name": "tool stopped on 304",
+      "description": "The first no-cache-only assertion stopped before slot inspection. Re-open the original QA profile and verify twice, including a second full browser restart."
+    },
+    {
+      "name": "revisit",
+      "ms": 4089349,
+      "keys": 4,
+      "slotSHA256": "764cbe82d1ab118f81e05cda0a71043fcf0c46672a37fb43b310383e264782fb",
+      "profileSHA256": "1ab0d324a99eee4b03676eb7c6832408f986181fcf6af030edb0c36ad88839cb",
+      "idleMs": 4025241
+    },
+    {
+      "name": "browser reopened",
+      "ms": 4106161,
+      "keys": 4,
+      "slotSHA256": "764cbe82d1ab118f81e05cda0a71043fcf0c46672a37fb43b310383e264782fb",
+      "profileSHA256": "1ab0d324a99eee4b03676eb7c6832408f986181fcf6af030edb0c36ad88839cb"
+    },
+    {
+      "name": "continued",
+      "ms": 4112887,
+      "gear": "石刃斧 · 26\nQ"
+    }
+  ],
+  "warnings": [],
+  "issues": [],
+  "loads": [
+    {
+      "stage": "new",
+      "ms": 8703,
+      "pathname": "/",
+      "redirected": false
+    },
+    {
+      "stage": "after-save",
+      "ms": 40416,
+      "pathname": "/",
+      "redirected": false
+    },
+    {
+      "stage": "after-save",
+      "ms": 55470,
+      "pathname": "/",
+      "redirected": false
+    },
+    {
+      "stage": "revisit",
+      "ms": 4024966,
+      "pathname": "/",
+      "redirected": false,
+      "responseStatus": 304
+    },
+    {
+      "stage": "after 304 and process restart",
+      "ms": 4079261,
+      "pathname": "/",
+      "redirected": false,
+      "responseStatus": 304,
+      "code": "index-BKWPNtc4.js",
+      "style": "index-DDBUU-28.css"
+    },
+    {
+      "stage": "reopen",
+      "ms": 4096211,
+      "pathname": "/",
+      "redirected": false,
+      "responseStatus": 304,
+      "code": "index-BKWPNtc4.js",
+      "style": "index-DDBUU-28.css"
+    }
+  ],
+  "browser": "162.0.1"
+}

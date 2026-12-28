@@ -3,9 +3,21 @@ import { Spring, clamp, stream, tau, pi } from '../core/math'
 import { type V, at } from './sculpt'
 import { Kit, sin, cos, brass } from './field-kit'
 import { Ranger } from './ranger'
+import { wildModel } from './wildlife'
+import { native, species } from '../data/fauna'
 import type { Palette } from './materials'
 
-export const types = ['ruan', 'tuan', 'sprig', 'pearl', 'crab', 'puff', 'thorn', 'warden'] as const
+export const types = [
+  'ruan',
+  'tuan',
+  'sprig',
+  'pearl',
+  'crab',
+  'puff',
+  'thorn',
+  'warden',
+  ...species,
+] as const
 export type Creature = (typeof types)[number]
 const bodyCache = new Map<Creature, T.BufferGeometry[]>()
 export function jelly(type: Creature) {
@@ -231,6 +243,11 @@ function boar(shell: Kit, trim: Kit, core: Kit) {
 export function shape(type: Creature) {
   const old = bodyCache.get(type)
   if (old) return old
+  if (native(type)) {
+    const shapes = [wildModel(type)]
+    bodyCache.set(type, shapes)
+    return shapes
+  }
   const shell = new Kit(),
     trim = new Kit(),
     core = new Kit()
@@ -257,6 +274,7 @@ export class Body {
   moving = 0
   speed = 0
   flash = 0
+  private wild = false
   constructor(
     public type: Creature,
     palette: Palette,
@@ -270,6 +288,16 @@ export class Body {
       return
     }
     const [outer, face, bubbles] = shape(type)
+    if (native(type)) {
+      this.wild = true
+      const skin = palette.solid('fur')
+      this.mats = [skin]
+      this.skin = new T.Mesh(outer, skin)
+      this.skin.layers.set(1)
+      this.pivot.add(this.skin)
+      this.root.add(this.pivot)
+      return
+    }
     const soft = palette.solid(jelly(type) ? 'gel' : 'face'),
       top = palette.solid('face')
     this.mats = [soft, top]
@@ -330,6 +358,19 @@ export class Body {
     if (this.ranger) {
       this.ranger.pose(time)
       this.mats[0].uniforms.flash.value.setRGB(this.flash * 1.38, this.flash * 0.18, this.flash * 0.07)
+      return
+    }
+    if (this.wild) {
+      const m = this.mats[0].uniforms
+      const q = reduce ? 0.238 : 1
+      const aim = clamp(-this.squish.value * 4),
+        push = clamp(this.squish.value * 4)
+      m.stride.value.set(this.phase, this.moving, aim, push)
+      m.flash.value.setRGB(this.flash * 1.66, this.flash * 0.29, this.flash * 0.115)
+      this.pivot.position.y =
+        q * (0.012 * Math.sin(time * 2.71) + 0.037 * this.moving * Math.abs(Math.cos(this.phase)))
+      this.pivot.rotation.z = 0.021 * Math.sin(this.phase) * this.moving * q
+      this.pivot.scale.y = 1 - 0.063 * aim + 0.018 * push
       return
     }
     const lift = 0.5 - 0.5 * Math.cos(this.phase)

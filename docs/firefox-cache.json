@@ -1,0 +1,92 @@
+{
+  "url": "http://127.0.0.1:4308/",
+  "engine": "firefox",
+  "method": "Released HTML on the loopback address and port from the warning test. Fresh temporary persistent profile. No browser preferences changed. Test the same program after closing the tab, then after restarting the browser in this profile.",
+  "physicalDevice": false,
+  "started": "2026-12-27T16:14:52.272Z",
+  "checks": [
+    {
+      "name": "after two reloads",
+      "ms": 85830,
+      "keys": 4,
+      "slotSHA256": "d2da025b9bbb9b40bb8db32e791dc94ab9541f6a10d4590dc1d211976b16c3f7",
+      "profileSHA256": "324813d9af839837505ec24537dd019d8f2f1497fcef5098a05fb361d79d137d"
+    },
+    {
+      "name": "only blank tab remains",
+      "ms": 85889,
+      "closed": "2026-12-27T16:16:18.159Z",
+      "next": "2026-12-27T17:22:18.159Z"
+    },
+    {
+      "name": "revisit",
+      "ms": 4057231,
+      "keys": 4,
+      "slotSHA256": "d2da025b9bbb9b40bb8db32e791dc94ab9541f6a10d4590dc1d211976b16c3f7",
+      "profileSHA256": "324813d9af839837505ec24537dd019d8f2f1497fcef5098a05fb361d79d137d",
+      "idleMs": 3971344
+    },
+    {
+      "name": "browser reopened",
+      "ms": 4075134,
+      "keys": 4,
+      "slotSHA256": "d2da025b9bbb9b40bb8db32e791dc94ab9541f6a10d4590dc1d211976b16c3f7",
+      "profileSHA256": "324813d9af839837505ec24537dd019d8f2f1497fcef5098a05fb361d79d137d"
+    },
+    {
+      "name": "continued",
+      "ms": 4082037,
+      "gear": "石刃斧 · 26\nQ"
+    }
+  ],
+  "warnings": [
+    {
+      "stage": "new",
+      "ms": 29597,
+      "message": "[JavaScript Warning: \"“127.0.0.1” has been classified as a bounce tracker. If it does not receive user activation within the next 3,600 seconds it will have its state purged.\"]"
+    }
+  ],
+  "issues": [],
+  "loads": [
+    {
+      "stage": "new",
+      "ms": 11011,
+      "pathname": "/",
+      "redirected": false,
+      "responseStatus": 200,
+      "code": "index-BKWPNtc4.js",
+      "style": "index-DDBUU-28.css"
+    },
+    {
+      "stage": "after-save",
+      "ms": 56008,
+      "pathname": "/",
+      "redirected": false
+    },
+    {
+      "stage": "after-save",
+      "ms": 74586,
+      "pathname": "/",
+      "redirected": false
+    },
+    {
+      "stage": "revisit",
+      "ms": 4046844,
+      "pathname": "/",
+      "redirected": false,
+      "responseStatus": 304,
+      "code": "index-BKWPNtc4.js",
+      "style": "index-DDBUU-28.css"
+    },
+    {
+      "stage": "reopen",
+      "ms": 4064176,
+      "pathname": "/",
+      "redirected": false,
+      "responseStatus": 304,
+      "code": "index-BKWPNtc4.js",
+      "style": "index-DDBUU-28.css"
+    }
+  ],
+  "browser": "162.0.1"
+}

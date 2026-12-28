@@ -1,0 +1,888 @@
+{
+  "source": "c7d37c8adf4cb1858b46116d6b6ec0f3b7ffb521",
+  "target": "3.0.0",
+  "from": 3,
+  "to": 4,
+  "notes": "Old and new modules under Vite in Node.js. Generated in memory, not browser storage. Slot 2 has artificial progress to unlock all coastlines. Each migrated world is saved twice before replaying any edits. Slot 5 alternates between terrain and object edits. Counts of compared grid positions are per coast at the point of upgrade.",
+  "stats": {
+    "slots": 6,
+    "coasts": 79,
+    "seedOnly": 43,
+    "heightValues": 743311,
+    "paintValues": 743311,
+    "objects": 21836,
+    "extras": 63,
+    "enemies": 221,
+    "undo": 228,
+    "redo": 76,
+    "moved": 54,
+    "history": 684,
+    "restore": 58,
+    "charactersBefore": 2174878,
+    "charactersAfter": 2249400
+  },
+  "runs": [
+    {
+      "slot": 6,
+      "mode": "creative",
+      "seed": 63234,
+      "coasts": 19,
+      "originalBytes": 5376710,
+      "moved": 18,
+      "backsteps": 513,
+      "restore": 19,
+      "shores": [
+        {
+          "id": 0,
+          "ground": "3aaae321f05ed2d4518710eedc4d1d79694d5d9ec05489c312810a83605b55ec",
+          "seedOnly": false,
+          "objects": 220,
+          "added": 0,
+          "enemies": 0,
+          "undo": 9,
+          "redo": 3
+        },
+        {
+          "id": 11,
+          "ground": "2d8dc4ea8228348290cbec5c9146b54a5a1959893ae2431ecd76498dfa9f364d",
+          "seedOnly": false,
+          "objects": 273,
+          "added": 0,
+          "enemies": 3,
+          "undo": 9,
+          "redo": 3
+        },
+        {
+          "id": 3,
+          "ground": "1381e5e59b3966e3425ebd0922f7378776bc1fd01a8f12dce5ad926c9b502c0f",
+          "seedOnly": false,
+          "objects": 281,
+          "added": 0,
+          "enemies": 2,
+          "undo": 9,
+          "redo": 3
+        },
+        {
+          "id": 14,
+          "ground": "2e67f8f51a81abaea492170ca604ed3abce822744456f9225ca668c87f88dadc",
+          "seedOnly": false,
+          "objects": 276,
+          "added": 0,
+          "enemies": 3,
+          "undo": 9,
+          "redo": 3
+        },
+        {
+          "id": 6,
+          "ground": "d33f2bde5d5e7b0a67eef350c97fb6cd70ee4aae8623e84558ae7ed3cfe15820",
+          "seedOnly": false,
+          "objects": 268,
+          "added": 0,
+          "enemies": 3,
+          "undo": 9,
+          "redo": 3
+        },
+        {
+          "id": 17,
+          "ground": "36fc0fbdc6a6b5ad9f9c63e675864d9e5c92a118bca22570075858be2bb6b2ce",
+          "seedOnly": false,
+          "objects": 281,
+          "added": 0,
+          "enemies": 3,
+          "undo": 9,
+          "redo": 3
+        },
+        {
+          "id": 9,
+          "ground": "b314b8aed5d7752b84bf6a5d0798112e8f7cad2949d46d4b826cd1596c3fd908",
+          "seedOnly": false,
+          "objects": 268,
+          "added": 0,
+          "enemies": 3,
+          "undo": 9,
+          "redo": 3
+        },
+        {
+          "id": 1,
+          "ground": "379c94741a27be537a8f4e08f0ec0f999fb76201504d5b599aff3fa149d6fa1d",
+          "seedOnly": false,
+          "objects": 245,
+          "added": 0,
+          "enemies": 1,
+          "undo": 9,
+          "redo": 3
+        },
+        {
+          "id": 12,
+          "ground": "c7e1ed636659dcf025c00acace50471fbff3cd76b660bba9d82ad780eaae7650",
+          "seedOnly": false,
+          "objects": 257,
+          "added": 0,
+          "enemies": 3,
+          "undo": 9,
+          "redo": 3
+        },
+        {
+          "id": 4,
+          "ground": "cdf4dedf594cbc600106b33258dd93ed2cc8bf1efc8d7c6abe74b85367525da9",
+          "seedOnly": false,
+          "objects": 294,
+          "added": 0,
+          "enemies": 2,
+          "undo": 9,
+          "redo": 3
+        },
+        {
+          "id": 15,
+          "ground": "3cbc604d79610ace4421a5bfd06a13120f7275f76d1e9eedc9926efb375ec5e1",
+          "seedOnly": false,
+          "objects": 266,
+          "added": 0,
+          "enemies": 4,
+          "undo": 9,
+          "redo": 3
+        },
+        {
+          "id": 7,
+          "ground": "a648472850ad33137bddd078440ffff6eabf47ae542f13756113f1597722dc89",
+          "seedOnly": false,
+          "objects": 302,
+          "added": 0,
+          "enemies": 4,
+          "undo": 9,
+          "redo": 3
+        },
+        {
+          "id": 18,
+          "ground": "a58d3f58d2c58604a98b46e31ad53ec89c704ce0b5fd0a4b49efe75a26af4043",
+          "seedOnly": false,
+          "objects": 275,
+          "added": 0,
+          "enemies": 3,
+          "undo": 9,
+          "redo": 3
+        },
+        {
+          "id": 10,
+          "ground": "aa96414612bba84619cd15bacb126c06a759477cfe6ae82c9e5d5b3b9ebeeb2a",
+          "seedOnly": false,
+          "objects": 303,
+          "added": 0,
+          "enemies": 4,
+          "undo": 9,
+          "redo": 3
+        },
+        {
+          "id": 2,
+          "ground": "0ba2df6b339d9c2dbca3f4c57e5603b68238f2782c6f3886901cd0dcdc1289d7",
+          "seedOnly": false,
+          "objects": 286,
+          "added": 0,
+          "enemies": 2,
+          "undo": 9,
+          "redo": 3
+        },
+        {
+          "id": 13,
+          "ground": "720b08d01432144a017b3baa0cff5fa64c41fa8ff36aa94b75064f58c587cf1d",
+          "seedOnly": false,
+          "objects": 307,
+          "added": 0,
+          "enemies": 3,
+          "undo": 9,
+          "redo": 3
+        },
+        {
+          "id": 5,
+          "ground": "8c765acc47d7e5bbc003467f6ef3a8028cb4432042ef2c0d04f4312406fc742c",
+          "seedOnly": false,
+          "objects": 255,
+          "added": 0,
+          "enemies": 3,
+          "undo": 9,
+          "redo": 3
+        },
+        {
+          "id": 16,
+          "ground": "5099d2d87e04668ed069a4afeaf9a27828bbe027b11fe26940590077e439fdf4",
+          "seedOnly": false,
+          "objects": 278,
+          "added": 0,
+          "enemies": 2,
+          "undo": 9,
+          "redo": 3
+        },
+        {
+          "id": 8,
+          "ground": "cdd12fb1e5c49638cfb1699050cbce66b334d5afd71b36513fb3b2803d94d62a",
+          "seedOnly": false,
+          "objects": 278,
+          "added": 0,
+          "enemies": 3,
+          "undo": 9,
+          "redo": 3
+        }
+      ]
+    },
+    {
+      "slot": 5,
+      "mode": "creative",
+      "seed": 44187,
+      "coasts": 19,
+      "originalBytes": 1800769,
+      "moved": 18,
+      "backsteps": 171,
+      "restore": 19,
+      "shores": [
+        {
+          "id": 0,
+          "ground": "4d3b8013ad31253cd4d4a0a9ae8a33b1ae174aa789d1f94b9ee3f517372934e0",
+          "seedOnly": false,
+          "objects": 229,
+          "added": 0,
+          "enemies": 0,
+          "undo": 3,
+          "redo": 1
+        },
+        {
+          "id": 16,
+          "ground": "35480b5bd74540a017d813376ec43e847f9f686089be1175971dd077f14a6512",
+          "seedOnly": true,
+          "objects": 278,
+          "added": 0,
+          "enemies": 2,
+          "undo": 3,
+          "redo": 1
+        },
+        {
+          "id": 13,
+          "ground": "4948cab6669e3db2698c87a9fdec690fa4ce00404fbaaec59686664ced81ad6e",
+          "seedOnly": false,
+          "objects": 274,
+          "added": 0,
+          "enemies": 3,
+          "undo": 3,
+          "redo": 1
+        },
+        {
+          "id": 10,
+          "ground": "429e6da67e364c5953b1182d69b00da3f191bc77af523b293d07027a615d4a98",
+          "seedOnly": true,
+          "objects": 296,
+          "added": 0,
+          "enemies": 4,
+          "undo": 3,
+          "redo": 1
+        },
+        {
+          "id": 7,
+          "ground": "13f9e4d0407dbae3d442653ebfeb036c973f5b7cbd3cd13ae96b7a797b1e712a",
+          "seedOnly": false,
+          "objects": 310,
+          "added": 0,
+          "enemies": 4,
+          "undo": 3,
+          "redo": 1
+        },
+        {
+          "id": 4,
+          "ground": "a8ca694f77c18b11004cb6156a550b0b6cf9d66a5c2073e1eae4748ebc1f66e5",
+          "seedOnly": true,
+          "objects": 300,
+          "added": 0,
+          "enemies": 2,
+          "undo": 3,
+          "redo": 1
+        },
+        {
+          "id": 1,
+          "ground": "38badee0ddb0c4a6c5cd4421333620a12d7104b0382be9b82ef588fa21e388dd",
+          "seedOnly": false,
+          "objects": 240,
+          "added": 0,
+          "enemies": 1,
+          "undo": 3,
+          "redo": 1
+        },
+        {
+          "id": 17,
+          "ground": "22b8eb00ee8066f4d53f25ea1136a3d9bbad76c2bf9177320bf8c141b994e82e",
+          "seedOnly": false,
+          "objects": 290,
+          "added": 0,
+          "enemies": 3,
+          "undo": 3,
+          "redo": 1
+        },
+        {
+          "id": 14,
+          "ground": "362b99733dc1ad6872282917dee31ca8c367e4a284d0d1febbe8cf4b593dc6d9",
+          "seedOnly": true,
+          "objects": 286,
+          "added": 0,
+          "enemies": 3,
+          "undo": 3,
+          "redo": 1
+        },
+        {
+          "id": 11,
+          "ground": "98e5106b633e650f3caf3ae0b6a895ac62c78200a7eea53e75f86e41f143215f",
+          "seedOnly": false,
+          "objects": 276,
+          "added": 0,
+          "enemies": 3,
+          "undo": 3,
+          "redo": 1
+        },
+        {
+          "id": 8,
+          "ground": "042cbd757f413b4f7d42908b4732309a1f3ec0d00d986ddd2dbe15425b18a181",
+          "seedOnly": true,
+          "objects": 292,
+          "added": 0,
+          "enemies": 3,
+          "undo": 3,
+          "redo": 1
+        },
+        {
+          "id": 5,
+          "ground": "f608d1a85d6d112a1af2086f7f1617cb6643449f91f4ba214a65727ff0c25b51",
+          "seedOnly": false,
+          "objects": 269,
+          "added": 0,
+          "enemies": 3,
+          "undo": 3,
+          "redo": 1
+        },
+        {
+          "id": 2,
+          "ground": "851a95faa006bab4349ac2d761af17bccee7cca138c6e2bb91e2769ceb25dfc7",
+          "seedOnly": true,
+          "objects": 277,
+          "added": 0,
+          "enemies": 2,
+          "undo": 3,
+          "redo": 1
+        },
+        {
+          "id": 18,
+          "ground": "47b0e0038be3a5184049432be9022f63155076cf0b6d9316477eded7e027e052",
+          "seedOnly": true,
+          "objects": 286,
+          "added": 0,
+          "enemies": 3,
+          "undo": 3,
+          "redo": 1
+        },
+        {
+          "id": 15,
+          "ground": "e43c0b8c5be10fe0ec1efb9b8a22b7268426f4759760b6528f976c615a0b8d28",
+          "seedOnly": false,
+          "objects": 269,
+          "added": 0,
+          "enemies": 4,
+          "undo": 3,
+          "redo": 1
+        },
+        {
+          "id": 12,
+          "ground": "2fab2b2b689f1148462974fdbe4a1bb06a974eef067534e461c26af5b995d13f",
+          "seedOnly": true,
+          "objects": 270,
+          "added": 0,
+          "enemies": 3,
+          "undo": 3,
+          "redo": 1
+        },
+        {
+          "id": 9,
+          "ground": "a8fbcdb4dc3806bf2fbb5e45420d6398ef53c9a58da5fe9aabe5a736eb2f880a",
+          "seedOnly": false,
+          "objects": 272,
+          "added": 0,
+          "enemies": 3,
+          "undo": 3,
+          "redo": 1
+        },
+        {
+          "id": 6,
+          "ground": "4bb9c6838d3a15b6c6309d855e0d73f60625acd7cdc8d38f2c3cdfdfa13ec531",
+          "seedOnly": true,
+          "objects": 274,
+          "added": 0,
+          "enemies": 3,
+          "undo": 3,
+          "redo": 1
+        },
+        {
+          "id": 3,
+          "ground": "240684fbd13201c49c6bfe3ab0b1a397b87ae6321649813a8356b085038a98b6",
+          "seedOnly": false,
+          "objects": 264,
+          "added": 0,
+          "enemies": 2,
+          "undo": 3,
+          "redo": 1
+        }
+      ]
+    },
+    {
+      "slot": 4,
+      "mode": "creative",
+      "seed": 76411,
+      "coasts": 19,
+      "originalBytes": 771817,
+      "moved": 18,
+      "backsteps": 0,
+      "restore": 19,
+      "shores": [
+        {
+          "id": 0,
+          "ground": "6670c429964f07fb180cad0f1fee5b4388211b5f6c804ca8795f431161be12c6",
+          "seedOnly": false,
+          "objects": 236,
+          "added": 0,
+          "enemies": 0,
+          "undo": 0,
+          "redo": 0
+        },
+        {
+          "id": 4,
+          "ground": "353f07a299b23b4b3bb907bcc2b7633e403a2f803752b63be77a76df917d228e",
+          "seedOnly": true,
+          "objects": 312,
+          "added": 0,
+          "enemies": 2,
+          "undo": 0,
+          "redo": 0
+        },
+        {
+          "id": 8,
+          "ground": "ed37e39509abd0dd8f6de978ce5e474fb9802615035a62238bba52bb5e17e571",
+          "seedOnly": true,
+          "objects": 285,
+          "added": 0,
+          "enemies": 3,
+          "undo": 0,
+          "redo": 0
+        },
+        {
+          "id": 12,
+          "ground": "51b0188d1b755870eb57b1c743fb96406bc376dd7a8ee05f693fba40ce479296",
+          "seedOnly": true,
+          "objects": 268,
+          "added": 0,
+          "enemies": 3,
+          "undo": 0,
+          "redo": 0
+        },
+        {
+          "id": 16,
+          "ground": "174f4ffb172a38c97b7fbec65ba77cc9b5731223952338dc6f23545ab0192485",
+          "seedOnly": true,
+          "objects": 258,
+          "added": 0,
+          "enemies": 2,
+          "undo": 0,
+          "redo": 0
+        },
+        {
+          "id": 1,
+          "ground": "4aa9325154bb3d65b52655bb7e3c415cbc9a47062b7de359d66d3f90ec0d66c0",
+          "seedOnly": true,
+          "objects": 264,
+          "added": 0,
+          "enemies": 1,
+          "undo": 0,
+          "redo": 0
+        },
+        {
+          "id": 5,
+          "ground": "fb99e6a5b8b60efb261ca89cebb2a28b9b177ed07be2fa5d2d8d719505519da2",
+          "seedOnly": true,
+          "objects": 264,
+          "added": 0,
+          "enemies": 3,
+          "undo": 0,
+          "redo": 0
+        },
+        {
+          "id": 9,
+          "ground": "67a8e18ef556198c74c33e65e06e19e75bf8e55ad3117208ef9dd39f61906ded",
+          "seedOnly": true,
+          "objects": 258,
+          "added": 0,
+          "enemies": 3,
+          "undo": 0,
+          "redo": 0
+        },
+        {
+          "id": 13,
+          "ground": "473cf73fa00c06e3908c0b053324b874ce7e1f9506810ed51ef12f23766fe2e1",
+          "seedOnly": true,
+          "objects": 269,
+          "added": 0,
+          "enemies": 3,
+          "undo": 0,
+          "redo": 0
+        },
+        {
+          "id": 17,
+          "ground": "69691bcb24112d960d869d4250962ad1e170e2c0b6d3dbc063998d3e70284417",
+          "seedOnly": true,
+          "objects": 296,
+          "added": 0,
+          "enemies": 3,
+          "undo": 0,
+          "redo": 0
+        },
+        {
+          "id": 2,
+          "ground": "e15deb46d8333068fcda0d2ae8c63cae7f6a90f3d94fa340aac27cff6b16023b",
+          "seedOnly": true,
+          "objects": 267,
+          "added": 0,
+          "enemies": 2,
+          "undo": 0,
+          "redo": 0
+        },
+        {
+          "id": 6,
+          "ground": "bf97f638f562a805839d03e2ca5610ee6bea2a8811b373075c916c29ab068b29",
+          "seedOnly": true,
+          "objects": 280,
+          "added": 0,
+          "enemies": 3,
+          "undo": 0,
+          "redo": 0
+        },
+        {
+          "id": 10,
+          "ground": "2a55d8a5a6849902aaaba64a16399193e6afde479380ed32b994806c046e627e",
+          "seedOnly": true,
+          "objects": 291,
+          "added": 0,
+          "enemies": 4,
+          "undo": 0,
+          "redo": 0
+        },
+        {
+          "id": 14,
+          "ground": "d81f5c9365666e04f00f38e08970acec099ac86222aa3752c40abc1735cb7c61",
+          "seedOnly": true,
+          "objects": 297,
+          "added": 0,
+          "enemies": 3,
+          "undo": 0,
+          "redo": 0
+        },
+        {
+          "id": 18,
+          "ground": "51d1515bd2714bdbb23bec4d69e573604e5be2ab173bb479f9126e76711e674f",
+          "seedOnly": true,
+          "objects": 273,
+          "added": 0,
+          "enemies": 3,
+          "undo": 0,
+          "redo": 0
+        },
+        {
+          "id": 3,
+          "ground": "8a31bf16a5013a42cf13b934b7005fee2a763f27b9db0ab2db28732d3af66572",
+          "seedOnly": true,
+          "objects": 291,
+          "added": 0,
+          "enemies": 2,
+          "undo": 0,
+          "redo": 0
+        },
+        {
+          "id": 7,
+          "ground": "db7d27ccf79106c98c75cae4822c40bdf842dfaecb77f87638b4c025c79505b3",
+          "seedOnly": true,
+          "objects": 305,
+          "added": 0,
+          "enemies": 4,
+          "undo": 0,
+          "redo": 0
+        },
+        {
+          "id": 11,
+          "ground": "05ee15c9727613db1411bf088f0b77ceb1947a319e6f22573e9082164317613a",
+          "seedOnly": true,
+          "objects": 279,
+          "added": 0,
+          "enemies": 3,
+          "undo": 0,
+          "redo": 0
+        },
+        {
+          "id": 15,
+          "ground": "f17b6ca5264de5dbec0932e2e086eb8b0fc3e85d4934d5b7e8d8786b6ce5ef3d",
+          "seedOnly": false,
+          "objects": 275,
+          "added": 0,
+          "enemies": 4,
+          "undo": 0,
+          "redo": 0
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "mode": "creative",
+      "seed": 86404,
+      "coasts": 1,
+      "originalBytes": 117616,
+      "moved": 0,
+      "backsteps": 0,
+      "restore": 1,
+      "shores": [
+        {
+          "id": 0,
+          "ground": "ab36c2fae40c6f0967b2c1f876375b335273f0cb517acee7f00376778b41d103",
+          "seedOnly": false,
+          "objects": 238,
+          "added": 0,
+          "enemies": 0,
+          "undo": 0,
+          "redo": 0
+        }
+      ]
+    },
+    {
+      "slot": 2,
+      "mode": "survival",
+      "seed": 472046,
+      "coasts": 19,
+      "originalBytes": 785263,
+      "moved": 0,
+      "backsteps": 0,
+      "restore": 0,
+      "shores": [
+        {
+          "id": 0,
+          "ground": "1ff0edbf0dc1fe71d25f561eeb65177dd32efd0ce1d77c0e4831b6fd8158c9a5",
+          "seedOnly": false,
+          "objects": 235,
+          "added": 32,
+          "enemies": 8,
+          "undo": 0,
+          "redo": 0
+        },
+        {
+          "id": 1,
+          "ground": "d59ef9ebf37b944763fb0784fa53aa2971b18cdb928c66f607d6b2b14642f1e7",
+          "seedOnly": true,
+          "objects": 272,
+          "added": 0,
+          "enemies": 1,
+          "undo": 0,
+          "redo": 0
+        },
+        {
+          "id": 2,
+          "ground": "f224f12e97521a196f38b113d89051355145ec4afe8550645a1efc0afc2b5f85",
+          "seedOnly": true,
+          "objects": 279,
+          "added": 0,
+          "enemies": 2,
+          "undo": 0,
+          "redo": 0
+        },
+        {
+          "id": 3,
+          "ground": "3afc22b7070478932d6df0a5d09cf663c756759143ed579553d715aef405d005",
+          "seedOnly": true,
+          "objects": 306,
+          "added": 0,
+          "enemies": 2,
+          "undo": 0,
+          "redo": 0
+        },
+        {
+          "id": 4,
+          "ground": "289bb1bc1c1c13e8923799154ef28a68363d66fe63e2fc8ef56d12a22b274232",
+          "seedOnly": true,
+          "objects": 308,
+          "added": 0,
+          "enemies": 2,
+          "undo": 0,
+          "redo": 0
+        },
+        {
+          "id": 5,
+          "ground": "abf876696584e808edaf43ae1b6a20c4ea06810d2a86bfbe84e596c0fa15475d",
+          "seedOnly": true,
+          "objects": 264,
+          "added": 0,
+          "enemies": 3,
+          "undo": 0,
+          "redo": 0
+        },
+        {
+          "id": 6,
+          "ground": "34fb196ea6c8192372bd436d6a5acc3098fd5ea1a105f2ef0a99d7be5341473a",
+          "seedOnly": true,
+          "objects": 284,
+          "added": 0,
+          "enemies": 3,
+          "undo": 0,
+          "redo": 0
+        },
+        {
+          "id": 7,
+          "ground": "a48f4ab37634e4547f93bbac0a7ffe3e893d94648464e9e209f465a1fc22d4dc",
+          "seedOnly": true,
+          "objects": 311,
+          "added": 0,
+          "enemies": 4,
+          "undo": 0,
+          "redo": 0
+        },
+        {
+          "id": 8,
+          "ground": "71ae21791774502a08c6bacfae519260d3721bbbc2af8617a02823d4439a40e4",
+          "seedOnly": true,
+          "objects": 277,
+          "added": 0,
+          "enemies": 3,
+          "undo": 0,
+          "redo": 0
+        },
+        {
+          "id": 9,
+          "ground": "607162f32dfc7ba26a271c235228c9c164fae133919d4c630d5f12ccd33daf0d",
+          "seedOnly": true,
+          "objects": 279,
+          "added": 0,
+          "enemies": 3,
+          "undo": 0,
+          "redo": 0
+        },
+        {
+          "id": 10,
+          "ground": "08659a28351d73f61a50e38cc7e4286ef52add54bd71bfa11f96c1429db49e33",
+          "seedOnly": true,
+          "objects": 311,
+          "added": 0,
+          "enemies": 4,
+          "undo": 0,
+          "redo": 0
+        },
+        {
+          "id": 11,
+          "ground": "4be8b428074780f115319a76cccd61764727fa703f1c9c33512b6aa27ba3d89a",
+          "seedOnly": true,
+          "objects": 270,
+          "added": 0,
+          "enemies": 3,
+          "undo": 0,
+          "redo": 0
+        },
+        {
+          "id": 12,
+          "ground": "1fbba3aee6b5e97ddc3b68f6bab4ef3c70152aef1583f99ad4097f627ed13b50",
+          "seedOnly": true,
+          "objects": 271,
+          "added": 0,
+          "enemies": 3,
+          "undo": 0,
+          "redo": 0
+        },
+        {
+          "id": 13,
+          "ground": "1a0e53b1d2de0f5c1270e39205dac2d97ead474f0f086ad54f5c853d5e0c947a",
+          "seedOnly": true,
+          "objects": 287,
+          "added": 0,
+          "enemies": 3,
+          "undo": 0,
+          "redo": 0
+        },
+        {
+          "id": 14,
+          "ground": "725264116eb1288d4298ea8ca04a45694f7228dd90b92162ebeaf6ac4d1030d7",
+          "seedOnly": true,
+          "objects": 277,
+          "added": 0,
+          "enemies": 3,
+          "undo": 0,
+          "redo": 0
+        },
+        {
+          "id": 15,
+          "ground": "2a057257813b3dde41a06ffc9f958c8954ae65532d4d6fa43e9e0767356431b6",
+          "seedOnly": true,
+          "objects": 269,
+          "added": 0,
+          "enemies": 4,
+          "undo": 0,
+          "redo": 0
+        },
+        {
+          "id": 16,
+          "ground": "d891097bea7966eb141af7354729fc3093f3b8ef89ae51abc0c963166e1791b5",
+          "seedOnly": true,
+          "objects": 293,
+          "added": 0,
+          "enemies": 2,
+          "undo": 0,
+          "redo": 0
+        },
+        {
+          "id": 17,
+          "ground": "eb4b849079ee1eaed1eaff89e5f32ee123983a46087e537896a30f7c7fd1d1fc",
+          "seedOnly": true,
+          "objects": 303,
+          "added": 0,
+          "enemies": 3,
+          "undo": 0,
+          "redo": 0
+        },
+        {
+          "id": 18,
+          "ground": "99934013fcf1c93c0a125fb9821a2ad0ca1cc19e8c463b9fafeea761c9b2afff",
+          "seedOnly": false,
+          "objects": 266,
+          "added": 0,
+          "enemies": 3,
+          "undo": 0,
+          "redo": 0
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "mode": "survival",
+      "seed": 842719,
+      "coasts": 2,
+      "originalBytes": 230972,
+      "moved": 0,
+      "backsteps": 0,
+      "restore": 0,
+      "shores": [
+        {
+          "id": 0,
+          "ground": "e1de7ebe0a262c480897735d00bf97f618c75491d451c13537f38d07f26a5a0e",
+          "seedOnly": false,
+          "objects": 236,
+          "added": 31,
+          "enemies": 8,
+          "undo": 0,
+          "redo": 0
+        },
+        {
+          "id": 1,
+          "ground": "d2a1755f84f3d3298b000c42f903be1f3381cd2c332e8d8dd3d3c0e5a93a82f5",
+          "seedOnly": false,
+          "objects": 267,
+          "added": 0,
+          "enemies": 1,
+          "undo": 0,
+          "redo": 0
+        }
+      ]
+    }
+  ]
+}

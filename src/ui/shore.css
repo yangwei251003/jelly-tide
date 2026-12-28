@@ -390,7 +390,7 @@ button:active:not(:disabled),
   }
   .start-wrap {
     left: max(6%, calc(env(safe-area-inset-left) + 6px));
-    width: min(32.1vw, 64vh);
+    width: max(184px, min(32.1vw, 64vh));
     gap: 5.5vh;
     transform: translateY(-48%);
   }

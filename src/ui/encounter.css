@@ -1,0 +1,168 @@
+#ui[data-lens="alarm"] #survey {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  pointer-events: auto;
+}
+.ambush {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  outline: 0;
+  background: linear-gradient(#08161c40, transparent 33%, transparent 50%, #08131cc4);
+}
+.closeup {
+  position: absolute;
+  inset: 0;
+  background: #0b1212;
+  overflow: hidden;
+}
+.closeup img {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  object-fit: cover;
+  object-position: 60.8% 34%;
+  height: min(100%, 175vw);
+  margin-block: auto;
+  animation: alarm-cut 1.21s ease-out both;
+}
+.closeup::before,
+.closeup::after {
+  content: "";
+  position: absolute;
+  background: #080c0e;
+  inset-inline: -3%;
+  height: 7%;
+  transform: rotate(-2deg);
+  z-index: 1;
+  box-shadow: 0 0 0 2px #dcb97366;
+}
+.closeup::before {
+  top: -3%;
+}
+.closeup::after {
+  bottom: -3%;
+}
+.closeup .btn {
+  position: absolute;
+  top: var(--top);
+  right: var(--right);
+  z-index: 2;
+  background: #0e2326cf;
+  color: #fff0cf;
+  border: 1px solid #e1c08a80;
+  min-height: 41px;
+}
+@keyframes alarm-cut {
+  0% {
+    transform: scale(1.19);
+    filter: contrast(1.4);
+  }
+  19% {
+    transform: scale(1.003);
+  }
+  100% {
+    transform: scale(1.046);
+  }
+}
+.ambush > section {
+  width: min(450px, 100% - var(--left) - var(--right));
+  max-height: calc(100% - var(--top) - var(--bottom));
+  overflow: auto;
+  position: absolute;
+  bottom: max(var(--bottom), 5dvh);
+  left: 50%;
+  translate: -50% 0;
+  border: 1px solid #d0965e;
+  border-radius: 6px;
+  padding: clamp(13px, 2.7vh, 24px) clamp(12px, 4vw, 34px);
+  box-shadow:
+    0 0 0 4px #141918cc,
+    0 18px 50px #080f12a8,
+    inset 0 0 0 4px #141d1f,
+    inset 0 0 0 5px #ebc6794d;
+  color: #f9e9c9;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at top, #773924b5, transparent 57%),
+    linear-gradient(#1e2726f0, #0b1a1cf5),
+    url("../art/vellum.webp") center / cover;
+  animation: face-choice 0.19s ease-out;
+}
+@keyframes face-choice {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.ambush small {
+  font-size: 0.79rem;
+  letter-spacing: 0.114em;
+  color: #f4c684;
+}
+.ambush h2 {
+  color: #fae8bb;
+  display: block;
+  text-align: center;
+  font:
+    700 1.64rem / 1.36 "KaiTi",
+    "STKaiti",
+    serif;
+  margin: 6px 0;
+  letter-spacing: 0.145em;
+}
+.ambush h2:after {
+  flex: none;
+  content: "";
+  display: block;
+  width: 198px;
+  height: 13px;
+  margin: 1px auto;
+  background: url("../art/rule.svg") center / contain no-repeat;
+}
+.ambush p {
+  color: #eae4cf;
+  font-size: 0.865rem;
+  line-height: 1.65;
+  margin: 6px 0 13px;
+  text-wrap: pretty;
+}
+.ambush section > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.ambush section .btn {
+  min-height: 48px;
+}
+.ambush section .btn.soft {
+  color: #ecf5e3;
+  background: linear-gradient(#355654, #1a3434);
+  border: 1px solid #749587;
+}
+.ambush section .btn.primary {
+  background: linear-gradient(#c46134, #973522);
+  color: #fff1ce;
+  border: 1px solid #edb77e;
+}
+.ambush kbd {
+  margin-left: 6px;
+}
+@media (min-aspect-ratio: 1 / 1) and (max-height: 580px) {
+  .ambush > section {
+    left: auto;
+    right: var(--right);
+    translate: 0;
+    width: min(44vw, 370px);
+    padding: 14px;
+    bottom: var(--bottom);
+  }
+  .ambush h2 {
+    font-size: 1.33rem;
+  }
+  .ambush p {
+    font-size: 0.79rem;
+  }
+}

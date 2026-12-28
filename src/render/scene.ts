@@ -10,6 +10,7 @@ import { Landscape, pickSurface } from './ground'
 import { Body, type Creature } from './critters'
 import { asset, distantAsset } from './props'
 import { detailShore } from './strand'
+import { Lagoon } from './lagoon'
 
 export interface ModelPoint extends Point {
   id: string
@@ -44,7 +45,7 @@ export class Stage {
   renderer: T.WebGLRenderer
   bloom = new Bloom()
   scene = new T.Scene()
-  camera = new T.OrthographicCamera(-10, 10, 10, -10, 0.1, 235)
+  camera = new T.OrthographicCamera(-10, 10, 10, -10, 0.1, 768)
   ray = new T.Raycaster()
   private frustum = new T.Frustum()
   private projectionView = new T.Matrix4()
@@ -53,6 +54,7 @@ export class Stage {
   private bounds = new T.Sphere()
   cursor = new T.Vector2()
   colours = new Palette()
+  lagoon = new Lagoon(this.colours)
   ground: Landscape
   sun = new T.OrthographicCamera(-20, 20, 20, -20, 0.1, 125)
   depthMaterial = new T.MeshBasicMaterial({ colorWrite: false })
@@ -64,6 +66,7 @@ export class Stage {
   models = new T.Group()
   fires: { id: string; position: T.Vector3; scale: number }[] = []
   groundAt: ((x: number, z: number) => number) | null = null
+  footing: ((p: T.Vector3) => number) | null = null
   dynamic = new Set<T.Object3D>()
   private dirtyContacts = false
   overrides = new Map<
@@ -95,6 +98,7 @@ export class Stage {
   quality: Quality = 'high'
   reduced = false
   title = true
+  private seaPrepared = false
   scaleScreen = 1
   width = 1
   height = 1
@@ -108,6 +112,9 @@ export class Stage {
       powerPreference: 'high-performance',
       alpha: false,
     })
+    canvas.addEventListener('webglcontextrestored', () => {
+      this.seaPrepared = false
+    })
     this.renderer.info.autoReset = false
     this.renderer.toneMapping = T.NeutralToneMapping
     this.renderer.toneMappingExposure = 1
@@ -115,11 +122,15 @@ export class Stage {
     this.opaque.texture.minFilter = T.LinearFilter
     this.opaque.texture.magFilter = T.LinearFilter
     this.colours.shared.glass.value = this.opaque.texture
+    if (!this.opaque.depthTexture) this.opaque.depthTexture = new T.DepthTexture(1, 1, T.UnsignedIntType)
+    this.colours.shared.cameraDepth.value = this.opaque.depthTexture
+    this.colours.shared.seaView.value.set(this.camera.far - this.camera.near, 1)
     this.colours.shared.isCover.value = 1
     this.ground = new Landscape(this.colours, terrain(771, true), true)
     this.contact.frustumCulled = false
     this.contact.count = 0
-    this.scene.add(this.models, this.ground.sea, this.ground.land, this.contact)
+    this.scene.add(this.models, this.ground.sea, this.ground.land, this.contact, this.lagoon.fish)
+    this.dynamic.add(this.lagoon.fish)
     this.setQuality(quality)
     this.menu()
   }
@@ -130,6 +141,7 @@ export class Stage {
     this.focus.set(0, 0.713, 0.962)
     const u = this.colours.shared
     u.mist.value = 0.153
+    u.settingSun.value = 0.47
     u.haze.value.set('#bac6c6')
     u.firePower.value = 0.57
     u.skyTint.value.setRGB(0.721, 0.84, 0.923)
@@ -188,6 +200,7 @@ export class Stage {
       put('rock', x, z, size, rand() * 6)
     }
     detailShore(arr, this.ground.g, '沙湾', 1093, true)
+    this.lagoon.populate(this.ground.g, '沙湾', 1093, true)
     this.setModels(arr)
     this.placeBody('player', 'ruan', -0.464, 0.495, 1.21, 2.457)
     this.placeBody('tuan', 'tuan', -0.156, 1.72, 0.776, 0.03)
@@ -196,11 +209,17 @@ export class Stage {
   changeGround(g: Ground, title = false) {
     this.release()
     this.title = title
+    this.lagoon.clear()
     this.groundAt = null
+    this.footing = null
     this.colours.shared.skyTint.value.setRGB(1, 1, 1)
     this.colours.shared.lightTint.value.setRGB(1, 1, 1)
     this.colours.shared.darkness.value = 0
+    this.colours.shared.settingSun.value = title ? 0.52 : 0
+    this.colours.shared.current.value.w = 0
+    this.colours.shared.keel.value.w = 0
     this.colours.shared.cave.value = 0
+    this.colours.shared.unease.value = 0
     this.colours.shared.roughSea.value = 0
     this.colours.shared.mist.value = 0.03
     this.colours.shared.firePower.value = 0
@@ -240,7 +259,11 @@ export class Stage {
     this.width = w
     this.height = h
     const cap = this.quality === 'high' ? 1.65 : this.quality === 'medium' ? this.budget.limit : 0.8
-    this.renderer.setDrawingBufferSize(w, h, Math.min(window.devicePixelRatio || 1, cap))
+    const scale = Math.min(window.devicePixelRatio || 1, cap)
+    this.renderer.setDrawingBufferSize(w, h, scale)
+    // Three floors the backing store, but rounds the default viewport on
+    // return from offscreen passes. Align to the actual whole-pixel canvas.
+    this.renderer.setViewport(0, 0, this.canvas.width / scale, this.canvas.height / scale)
     this.bloom.resize(this.canvas.width, this.canvas.height, this.budget.filter ? this.quality : 'low')
     const d = this.composite
       ? 1
@@ -262,7 +285,7 @@ export class Stage {
     const yaw = this.yaw + (this.title && !this.reduced ? Math.sin(this.time * 0.22) * 0.051 : 0)
     const pitch = this.pitch
     forward.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch))
-    cam.position.copy(this.focus).addScaledVector(forward, 91)
+    cam.position.copy(this.focus).addScaledVector(forward, 364)
     cam.position.y += this.fly
     cam.lookAt(this.focus.x, this.focus.y + this.fly, this.focus.z)
     this.colours.shared.eye.value.copy(forward)
@@ -305,6 +328,14 @@ export class Stage {
         mesh?.removeFromParent()
         mesh?.dispose()
         const plant = [
+          'millet',
+          'bulrush',
+          'cane',
+          'limeTree',
+          'rhizome',
+          'seaGarden',
+          'shrimpGrass',
+          'hazel',
           'detail-sedge',
           'detail-fescue',
           'detail-laminaria',
@@ -346,7 +377,7 @@ export class Stage {
         const disc = count
         if (
           !kind.startsWith('detail-') &&
-          !['dock', 'bridge', 'boat', 'shoal', 'coral'].includes(kind) &&
+          !['dock', 'bridge', 'boat', 'shoal', 'coral', 'swimBuoy', 'buoy-locked'].includes(kind) &&
           count < this.contact.instanceMatrix.count
         ) {
           echo.position.set(x + 0.091 * scale, y + 0.035, z - 0.061 * scale)
@@ -594,7 +625,7 @@ export class Stage {
     for (const { mesh, items } of this.batches.values()) {
       mesh.count = items.length
       if (!mesh.boundingSphere) mesh.computeBoundingSphere()
-      mesh.visible = true
+      mesh.visible = !items[0].kind.startsWith('detail-')
     }
     scene.overrideMaterial = this.depthMaterial
     renderer.setRenderTarget(this.atlas)
@@ -618,8 +649,13 @@ export class Stage {
       this.accumulator -= step
     }
     this.colours.shared.uTime.value = this.time
+    this.colours.shared.marineTime.value += dt * (this.reduced ? 0.22 : 1)
+    this.colours.shared.seaView.value.y = this.reduced ? 0.32 : this.quality === 'low' ? 0.74 : 1
     this.colours.shared.breeze.value = this.reduced ? 0 : 0.046 + 0.681 * this.colours.shared.roughSea.value
-    for (const b of this.bodies.values()) b.update(this.time, this.reduced)
+    for (const b of this.bodies.values()) {
+      b.update(this.time, this.reduced)
+      if (b.ranger && this.footing && b.root.visible) b.ranger.settle(b.root, this.footing, dt)
+    }
     this.positionCamera()
     const far =
       !!this.composite &&
@@ -631,21 +667,22 @@ export class Stage {
       this.distant = far
       this.shadowDirty = true
     }
-    if (!far) return this.renderLayers()
+    if (!far) return this.renderLayers(dt)
     // Swap only while drawing. Input, contact supports and close-up inspection
     // always see the original meshes, even after a context interruption.
     try {
       for (const { mesh, items, full } of this.batches.values())
         mesh.geometry = distantAsset(items[0].kind, full)
-      this.renderLayers()
+      this.renderLayers(dt)
     } finally {
       for (const { mesh, full } of this.batches.values()) mesh.geometry = full
     }
   }
-  private renderLayers() {
+  private renderLayers(dt: number) {
     const { renderer, scene, camera } = this
     this.shadow()
     this.visibleInstances()
+    this.lagoon.draw(this.frustum, this.title ? 13 : this.zoom, this.quality === 'low', dt)
     if (this.dirtyContacts && this.contact.count) {
       const m = this.contact.instanceMatrix
       m.clearUpdateRanges()
@@ -656,7 +693,21 @@ export class Stage {
     camera.layers.set(0)
     renderer.setRenderTarget(this.opaque)
     this.colours.shared.screen.value.set(this.opaque.width, this.opaque.height)
-    renderer.render(scene, camera)
+    // Link both refraction variants together with the first island. A ship
+    // and a volley of arrows already cover the plain and instanced layouts.
+    // Resolve uniforms only after the other cold programs have been submitted.
+    if (!this.seaPrepared) {
+      const programs = renderer.info.programs
+      const count = programs?.length ?? 0
+      scene.traverse((object) => {
+        if (object instanceof T.Mesh && object.material === this.staticMat)
+          renderer.compile(object, camera, scene)
+      })
+      const linked = programs?.slice(count)
+      renderer.render(scene, camera)
+      for (const program of linked ?? []) program.getUniforms()
+      this.seaPrepared = true
+    } else renderer.render(scene, camera)
     this.bloom.filter(renderer, this.opaque.texture)
     renderer.setRenderTarget(null)
     this.colours.shared.screen.value.set(this.canvas.width, this.canvas.height)

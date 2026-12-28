@@ -77,6 +77,7 @@ try {
     await tap('new:survival')
     await page.locator('[data-field=seed]').fill('842719')
     await tap('create')
+    if (await page.locator('#ui[data-lens=intro]').count()) await tap('land')
     await page.locator('[data-joy]').waitFor({ state: 'visible' })
     await shot('camp')
     if (engine === 'chromium') {
@@ -141,6 +142,7 @@ try {
     await shot('islands')
     await tap('inspect:18')
     await tap('chooseStart:18')
+    if (await page.locator('#ui[data-lens=intro]').count()) await tap('land')
     for (const a of ['tool:paint', 'soil:4']) await tap(a)
     await page.touchscreen.tap(151, 448)
     await tap('undo')

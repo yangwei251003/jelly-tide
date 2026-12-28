@@ -6,6 +6,7 @@ import { btn, round, range, notes, toggle, tabs, badge, heading } from './parts'
 import { tile, icon, weatherIcon } from './icons'
 import type { MenuState } from './system'
 import { currentChart, explored } from '../game/voyage'
+import { horizon } from './almanac'
 import { touchDevice } from '../core/device'
 const brushList: Tool[] = ['orbit', 'select', ...brushes]
 export const labels: Record<string, string> = {
@@ -79,9 +80,25 @@ export function toolCard(e: Editor) {
    ${e.tool === 'select' ? `<div class="object-edit">${btn('moveObject', '移动', 'move', 'small')}${btn('duplicate', '复制', 'copy', 'small')}${round('deleteObject', 'trash', '删除物体', 'tiny')}</div>` : btn('cancelTool', `取消${toolNames[e.tool]}`, 'close', 'small')}
  </section>`
 }
-const libraryCategories = ['全部', '建筑', '植被', '矿石', '装饰', '岛灵']
+const libraryCategories = ['全部', '建筑', '植被', '岩矿', '地标', '岛灵', '海底', '遗物']
 function group(id: string) {
-  if (['tuan', 'sprig', 'pearl', 'ruan', 'shoal'].includes(id)) return 5
+  if (['tuan', 'sprig', 'pearl', 'ruan'].includes(id)) return 5
+  if (nodes[id]?.marine || ['shoal', 'kelp', 'starfish', 'coral', 'shell'].includes(id)) return 6
+  if (
+    [
+      'trapper',
+      'hearth',
+      'wreckage',
+      'roost',
+      'floatBox',
+      'drift',
+      'relic',
+      'skeleton',
+      'tarn',
+      'cache',
+    ].includes(id)
+  )
+    return 7
   if (
     builds[id] ||
     [
@@ -104,8 +121,7 @@ function group(id: string) {
     ].includes(id)
   )
     return 1
-  if (['ore', 'stone', 'crystal', 'relic', 'rock', 'geode', 'column', 'ice'].includes(id)) return 3
-  if (['drift', 'shell', 'coral'].includes(id)) return 4
+  if (['ore', 'stone', 'crystal', 'saltPan', 'rock', 'geode', 'column', 'ice'].includes(id)) return 3
   if (nodes[id] || ['flowers', 'bush', 'pine', 'ashTree', 'reed', 'kelp'].includes(id)) return 2
   return 4
 }
@@ -115,8 +131,9 @@ export function catalogScreen(m: MenuState, w: World) {
     '岛屿资产库',
     'box',
     `<div class="stack">${tabs('tab', libraryCategories, libraryCategories[m.tab])}
-  <div class="catalog">${list.map((id) => `<button class="item-cell" data-act="asset:${id}">${tile(id, 32, true)}<strong>${assetName(id)}</strong></button>`).join('')}</div>${notes(`无需材料 · 岛上物件 ${w.objects.length} / 1800。点选后可移动、旋转、缩放、复制或删除。`)}</div>`,
-    'wide-panel',
+  <div class="catalog-note"><strong>${libraryCategories[m.tab]} · ${list.length}</strong><span>岛上 ${w.objects.length} / 1800</span></div>
+  <div class="catalog">${list.map((id) => `<button class="item-cell" data-act="asset:${id}">${tile(id, 32, true)}<strong>${assetName(id)}</strong></button>`).join('')}</div>${notes(`无需材料。选好后点地面摆放，再用选择工具旋转、移动、复制或删除。`)}</div>`,
+    'wide-panel specimen-case',
   )
 }
 export function lightingScreen(w: World) {
@@ -125,8 +142,8 @@ export function lightingScreen(w: World) {
     '时间与天气',
     'sun',
     `<div class="stack">
-  <div class="between"><h3>光照时间</h3><b id="edit-time">${formatTime(e.time)}</b></div>
-  ${range('时间', 'time', e.time, 0, 1439, 1, ' 分')}
+  <div id="horizon">${horizon(w)}</div>
+  <label class="slider clock-dial"><span>时间</span><input type="range" min="0" max="1439" step="1" data-range="time" value="${e.time}" aria-label="光照时间" aria-valuetext="${formatTime(e.time)}"><output id="edit-time">${formatTime(e.time)}</output></label>
   <div class="tabs">${['清晨', '正午', '黄昏', '夜晚'].map((v, i) => btn(`time:${i}`, v, '', 'small')).join('')}</div>
   <h3>天气</h3>
   <div class="tabs">${weatherNames.map((v, i) => btn(`weather:${i}`, v, weatherIcon[i], i === w.weather ? 'selected' : '')).join('')}</div>

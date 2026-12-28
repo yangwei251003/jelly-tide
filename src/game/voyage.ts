@@ -1,19 +1,24 @@
 import { charts, cacheId, goalId, site, permit, type Chart } from '../data/charts'
 import { add, canPay, missing, bagText, itemName, items, type Bag } from '../data/catalog'
 import { assetName, tune } from '../data/world'
-import { dist, point } from '../core/math'
-import { regions, regionAt } from '../data/regions'
+import { dist, point, type Point } from '../core/math'
+import { regions, regionAt, onSlipway } from '../data/regions'
 import { learn, log, origin, near, findBy, atCamp, type World, type Route, makeWorld } from './state'
 import { advance, ecology } from './time'
-import { pass } from './navigation'
+import { reachedBuoy, swimLanding } from './swimming'
+import { pass, inWater } from './navigation'
 import { refreshDecks } from './structures'
 import { threat, room } from './actions'
 import { type Send, noop, no, yes, type Result } from './events'
-import { chartTerrain, generateIsland, parkIsland, residents } from './islands'
+import { chartTerrain, generateIsland, parkIsland, residents, profileOf } from './islands'
 
 export const currentChart = (w: World) => charts[w.atlas.current]
-export const currentName = (w: World) =>
-  w.atlas.current ? currentChart(w).name : regions[regionAt(w.player)].name
+export function currentName(w: World, p: Point = w.player) {
+  if (w.atlas.current) return currentChart(w).name
+  if (inWater(w, p)) return '泊舟近海'
+  if (onSlipway(p)) return '泊舟南滩'
+  return regions[regionAt(p)].name
+}
 export const currentIndex = (w: World) => w.atlas.steps[w.atlas.current]
 export const currentTask = (w: World) => currentChart(w).jobs[currentIndex(w)]
 export const cleared = (w: World, id: number) =>
@@ -72,18 +77,21 @@ export function travelError(w: World, id: number) {
   if (w.mode === 'survival' && threat(w)) return '先脱离战斗'
   return ''
 }
-export function travel(w: World, id: number, send: Send = noop): Result {
+export function travel(w: World, id: number, send: Send = noop, swimming = false): Result {
   const error = travelError(w, id)
   if (error) return no(error)
   const c = charts[id],
     a = w.atlas,
     p = w.player
+  const from = a.current
+  if (swimming && !reachedBuoy(w, id)) return no('先游到航标旁')
   const saved = a.maps.find((f) => f.id === id)
-  const next = saved ?? generateIsland(w.seed, id)
-  const ground = next.ground ?? chartTerrain(w.seed, id)
+  const next = saved ?? generateIsland(w.seed, id, w.passage.level)
+  const ground = next.ground ?? chartTerrain(w.seed, id, profileOf(w, id))
   if (w.mode === 'survival') {
     if (w.lesson < 5) w.lesson = 5
-    if (c.passage && !advance(w, c.passage, '航行', send)) return no('途中失去意识，已送回出发地')
+    if (!swimming && c.passage && !advance(w, c.passage, '航行', send))
+      return no('途中失去意识，已送回出发地')
   }
   if (!a.current) a.baseWeather = w.weather
   const parked = parkIsland(w)
@@ -115,13 +123,20 @@ export function travel(w: World, id: number, send: Send = noop): Result {
   if (w.mode === 'creative' && !w.enemies.length && w.editor.exploring) w.enemies = residents(id)
   Object.assign(p, { ...origin(w), cool: 0, dodge: 0, attack: 0, evadeCd: 0, invuln: 1.5, facing: Math.PI })
   if (w.mode === 'creative' && w.editor.exploring) clearLanding(w)
+  if (swimming) {
+    learn(w.passage.crossed, id)
+    swimLanding(w, from)
+  } else {
+    w.passage.stamina = 100
+    w.passage.wet = 0
+  }
   if (w.follower) {
     const friend = w.friends.find((f) => f.id === w.follower)
     if (friend) Object.assign(friend, { x: p.x + 0.71, z: p.z + 0.74 })
   }
   if (w.mode === 'survival') ecology(w, send)
   if (id === 0) learn(a.homeZones, 0)
-  log(w, `靠岸 · ${c.name}。${c.brief}`)
+  log(w, `${swimming ? '游抵' : '靠岸'} · ${c.name}。${c.brief}`)
   send({ type: 'change', what: 'world' })
   send({ type: 'auto', why: `靠岸 · ${c.name}` })
   return yes(`${c.name} · ${w.mode === 'creative' ? '自由创造' : c.coast}`)
@@ -282,6 +297,10 @@ export function investigate(w: World, id: string, answer: number | undefined, se
     note = j.text
     if (cleared(w, c.id)) {
       const next = charts.filter((q) => q.from === c.id).map((q) => q.name)
+      if (!free && c.id === 1 && w.passage.guide) {
+        w.passage.guide = false
+        log(w, '首航完成。以后去哪里，由我自己决定。', '行程')
+      }
       const prize = award(w, c.reward)
       title = `${c.name} · 完成`
       note = `${prize}${!free && next.length ? `。新航线 ${next.join('、')}` : ''}`

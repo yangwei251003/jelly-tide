@@ -1,0 +1,124 @@
+{
+  "day": "2026-12-27",
+  "timezone": "UTC+08:00",
+  "app": "io.jellytide.tidewave",
+  "physicalDevice": false,
+  "sourceSHA256": "f993517ae42a17d9349a4feadfadfc319dd8c5d27fd83313b72157cd929900b3",
+  "method": "Android input taps, closing with the plain × then opening the inventory. Vibrator manager history for this application only. gfxinfo reset at each series start. 8 repetitions during the browser test suite and a separate graphical game check.",
+  "frameContext": [
+    "Total frames rendered: 385",
+    "Janky frames: 242 (62.86%)",
+    "Janky frames (legacy): 385 (100.00%)",
+    "50th percentile: 53ms",
+    "90th percentile: 121ms",
+    "95th percentile: 200ms",
+    "99th percentile: 300ms"
+  ],
+  "actions": [
+    {
+      "pulses": [
+        {
+          "created": "21:48:10.019",
+          "started": "21:48:10.021",
+          "ended": "21:48:10.035",
+          "elapsedMs": 16,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ]
+    },
+    {
+      "pulses": [
+        {
+          "created": "21:48:12.871",
+          "started": "21:48:12.873",
+          "ended": "21:48:12.886",
+          "elapsedMs": 15,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ]
+    },
+    {
+      "pulses": [
+        {
+          "created": "21:48:15.681",
+          "started": "21:48:15.683",
+          "ended": "21:48:15.697",
+          "elapsedMs": 16,
+          "status": "finished",
+          "patternMs": 12
+        },
+        {
+          "created": "21:48:15.902",
+          "started": "21:48:15.903",
+          "ended": "21:48:15.911",
+          "elapsedMs": 9,
+          "status": "finished",
+          "patternMs": 8
+        }
+      ],
+      "startedApartMs": 220
+    },
+    {
+      "pulses": [
+        {
+          "created": "21:48:19.071",
+          "started": "21:48:19.072",
+          "ended": "21:48:19.087",
+          "elapsedMs": 16,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ]
+    },
+    {
+      "pulses": [
+        {
+          "created": "21:48:24.370",
+          "started": "21:48:24.371",
+          "ended": "21:48:24.389",
+          "elapsedMs": 19,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ]
+    },
+    {
+      "pulses": [
+        {
+          "created": "21:48:27.199",
+          "started": "21:48:27.203",
+          "ended": "21:48:27.217",
+          "elapsedMs": 18,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ]
+    },
+    {
+      "pulses": [
+        {
+          "created": "21:48:30.132",
+          "started": "21:48:30.132",
+          "ended": "21:48:30.150",
+          "elapsedMs": 17,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ]
+    },
+    {
+      "pulses": [
+        {
+          "created": "21:48:32.944",
+          "started": "21:48:32.945",
+          "ended": "21:48:32.968",
+          "elapsedMs": 24,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ]
+    }
+  ]
+}

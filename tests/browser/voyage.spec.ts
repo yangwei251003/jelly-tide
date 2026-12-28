@@ -1,5 +1,6 @@
 import { test, expect, type Pilot } from './pilot'
 import { PhonePilot } from './phone-pilot'
+import { campPanel } from './camp'
 import { amount, recipes, weaponStats, type Bag } from '../../src/data/catalog'
 import { beaconCost, boatSteps, builds, chargeCost, gateCosts, nodes, tune } from '../../src/data/world'
 import { type Route, day, findBy, minute, atCamp } from '../../src/game/state'
@@ -55,6 +56,15 @@ async function voyage(p: Pilot, route: Route) {
     if (s.food < 40 && b.fruit) await eat('fruit')
     if (s.water < 28 && b.dew) await eat('dew')
     if ((s.wound >= 16 || s.hp < 55) && b.wrap) await eat('wrap')
+    // Heavy internal injury keeps depleting HP during sleep. Use an actual
+    // remedy with the same inventory controls as food and bandages.
+    if (s.injury >= 14 && (b.broth || b.tonic)) {
+      const id = b.broth ? 'broth' : 'tonic'
+      await eat(id)
+      const after = await world()
+      expect(after.player.stats.injury).toBeLessThan(s.injury)
+      console.log('服药', id, +s.injury.toFixed(1), '→', +after.player.stats.injury.toFixed(1))
+    }
   }
   async function fight() {
     if (!(await p.state()).threat) return
@@ -85,6 +95,11 @@ async function voyage(p: Pilot, route: Route) {
           }
         })
         expect(state.screen).not.toBe('rescue')
+        if (state.alarm) {
+          await setMove([])
+          await click('face')
+          continue
+        }
         if (!state.threat) break
         const a = state.player!
         if (wound > 18 && a.bag.wrap) {
@@ -113,7 +128,8 @@ async function voyage(p: Pilot, route: Route) {
           await setMove(direction)
         } else {
           await setMove([])
-          if (state.path) await p.press('s')
+          // Press attack to stop following the map at the current position.
+          // Pulling the stick south is a retreat, not a stop command.
           if (!a.cool && !a.attack && !a.dodge) {
             await p.press('f')
             count++
@@ -170,6 +186,7 @@ async function voyage(p: Pilot, route: Route) {
         }
         await p.walk()
       }
+      if (id === 'camp-bench' && (await p.state()).screen === 'craft') await click(`benchManage:${id}`)
       if ((await p.state()).screen === 'interact') {
         if (id.startsWith('target-') || id === cacheId) {
           if (await page.locator(`#dialogs [data-act^="survey:${id}"]:enabled`).count()) return
@@ -194,9 +211,12 @@ async function voyage(p: Pilot, route: Route) {
     throw Error(`反复尝试无法接近 ${id}`)
   }
   async function rest(hours = 8) {
-    await camp()
-    await care()
-    await p.press('h')
+    await campPanel(p, 'rest', async () => {
+      await camp()
+      await care()
+    })
+    // Do not waive the zero-rescue assertion by confirming a dangerous sleep.
+    await expect(p.button(`sleep:${hours}`)).not.toHaveAttribute('data-collapse', 'true')
     await click(`sleep:${hours}`)
     count++
     await fight()
@@ -268,8 +288,7 @@ async function voyage(p: Pilot, route: Route) {
   }
   async function construct(id: string) {
     await need(builds[id].cost)
-    await camp()
-    await p.press('b')
+    await campPanel(p, 'build', camp)
     await click(`choose:${id}`)
     await click(`build:${id}`)
     await click('confirmBuild')
@@ -352,6 +371,15 @@ async function voyage(p: Pilot, route: Route) {
       for (const id of pack.gear) await prepare(id)
       const tools = (await world()).player.tools
       for (const k of ['coat', 'lamp']) if (tools[k]) await prepare(k, 6)
+      // A bandage stops bleeding, but does nothing for prolonged sulphur
+      // exposure. Pack medicine before the crossing, even if the route has a
+      // later cache. Gather and cook it using normal UI and time costs.
+      if (c.risk === '硫雾') {
+        await need({ broth: 1 })
+        const stock = (await world()).player.bag
+        expect(amount(stock, 'broth')).toBeGreaterThan(0)
+        console.log('硫雾前备药', c.name, amount(stock, 'broth'))
+      }
       await need({ roast: 3, water: 2, wrap: 2, ammo: 16 })
       await need(pack.goods)
       if (!(await world()).player.tools.bow) await prepare('bow')
@@ -487,25 +515,31 @@ async function voyage(p: Pilot, route: Route) {
     expect((await world()).ending).toBeNull()
     expect((await world()).book.endings).toEqual([route])
   } catch (error) {
-    await report('中断')
-    const w = await world()
-    console.log(
-      '位置',
-      w.player.x,
-      w.player.z,
-      dist(w.player, home),
-      w.player.tools,
-      '战斗',
-      threat(w),
-      '最后日志',
-      w.journal.slice(0, 3),
-    )
-    console.log(
-      '面板',
-      await page.locator('#dialogs').innerText(),
-      '消息',
-      await page.locator('#notice').innerText(),
-    )
+    // A navigation or closed tab may have removed the world itself. Keep the
+    // first exception even if gathering extra context is no longer possible.
+    try {
+      await report('中断')
+      const w = await world()
+      console.log(
+        '位置',
+        w.player.x,
+        w.player.z,
+        dist(w.player, home),
+        w.player.tools,
+        '战斗',
+        threat(w),
+        '最后日志',
+        w.journal.slice(0, 3),
+      )
+      console.log(
+        '面板',
+        await page.locator('#dialogs').innerText(),
+        '消息',
+        await page.locator('#notice').innerText(),
+      )
+    } catch {
+      console.log('中断时无法读取现场，保留最初的失败信息')
+    }
     throw error
   }
 }
@@ -517,7 +551,7 @@ test.use({
     : {}),
 })
 test.describe('从零开始的远航', () => {
-  for (const route of ['boat', 'signal'] as const) {
+  for (const route of ['signal', 'boat'] as const) {
     test(`只用页面操作达成 ${route}`, async ({ pilot }) => {
       test.setTimeout(touch ? 3300000 : 2200000)
       if (!touch) return voyage(pilot, route)

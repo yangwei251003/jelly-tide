@@ -11,11 +11,12 @@ const vite = await createServer({
 })
 try {
   const get = (name) => vite.ssrLoadModule(`/src/${name}.ts`)
-  const { makeWorld, origin } = await get('game/state')
+  const { makeWorld, origin, near } = await get('game/state')
   const { generateIsland } = await get('game/islands')
   const { charts, cacheId } = await get('data/charts')
   const { Game } = await get('game/game')
-  const { nodes, tune } = await get('data/world')
+  const { nodes } = await get('data/world')
+  const { localFinds } = await get('game/foraging')
   const { pass } = await get('game/navigation')
   const { dist } = await get('core/math')
 
@@ -32,6 +33,8 @@ try {
     returns: 0,
     segments: 0,
     samples: 0,
+    marine: 0,
+    waterSegments: 0,
     missing: 0,
   }))
   const issues = []
@@ -59,7 +62,7 @@ try {
       }
       if (!pass(w, home)) report('landing', 'spawn', home)
       for (const creature of w.enemies) if (!pass(w, creature)) report(creature.id, 'spawn', creature)
-      for (const kind of c.sources)
+      for (const kind of [...c.sources, ...localFinds(c.id)])
         if (!w.objects.some((o) => o.kind === kind)) {
           row.missing++
           report(kind, 'missing resource', home)
@@ -77,6 +80,7 @@ try {
               ? 'tasks'
               : 'supplies'
         row[kind]++
+        if (nodes[dst.kind]?.marine) row.marine++
         const result = g.walkTo(dst, dst.id)
         if (!result.ok) {
           report(dst.id, 'no path', dst)
@@ -87,17 +91,18 @@ try {
         let blocked = false
         for (const to of g.path) {
           row.segments++
+          if (g.waterPath) row.waterSegments++
           for (let i = 1; i <= 8; i++) {
             const q = { x: p.x + ((to.x - p.x) * i) / 8, z: p.z + ((to.z - p.z) * i) / 8 }
             row.samples++
-            if (!pass(w, q) && !blocked) {
+            if (!pass(w, q, w.objects, 0, g.waterPath) && !blocked) {
               blocked = true
               report(dst.id, 'blocked segment', q)
             }
           }
           Object.assign(p, to)
         }
-        if (dist(dst, p) > (dst.id ? tune.reach : 0.381)) report(dst.id, 'out of reach', p)
+        if (dst.id ? !near(w, dst) : dist(dst, p) > 0.381) report(dst.id, 'out of reach', p)
       }
     }
     if ((seed - seeds[0]) % (809 * 5) === 0)

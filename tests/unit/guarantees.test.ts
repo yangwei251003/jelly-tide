@@ -39,7 +39,8 @@ describe('坏档隔离', () => {
         findBy(w, 'camp-fire')!.level = 4
       },
       (w) => {
-        w.player.x = 25.5
+        // 25.5 now lies on the eastern spit. The limit for a player centre is 27.4.
+        w.player.x = 27.75
       },
       (w) => {
         w.gates = [false, true, false]

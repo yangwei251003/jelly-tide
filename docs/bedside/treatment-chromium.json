@@ -1,0 +1,73 @@
+{
+  "engine": "chromium",
+  "version": "161.0.8219.4",
+  "physicalDevice": false,
+  "input": "touch",
+  "fixture": true,
+  "start": {
+    "clock": 8850,
+    "hp": 46.2,
+    "injury": 17.6
+  },
+  "quality": "medium",
+  "large": true,
+  "entry": "index-BTXskbo6.js",
+  "widths": [
+    [
+      320,
+      480
+    ],
+    [
+      754,
+      296
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "actions": [
+    "slots",
+    "load:1",
+    "rest",
+    "sleep:8",
+    "back",
+    "restPack:broth",
+    "eat:broth",
+    "back",
+    "sleep:8",
+    "pause",
+    "save",
+    "slots",
+    "load:2",
+    "rest",
+    "recipe:broth",
+    "back",
+    "sleep:12",
+    "accept",
+    "revive",
+    "pause",
+    "save"
+  ],
+  "observations": [
+    {
+      "slot": 1,
+      "seed": 472046,
+      "clock": 9331,
+      "hp": 94.79999999999701,
+      "injury": 0,
+      "broth": 0,
+      "rescues": 0
+    },
+    {
+      "slot": 2,
+      "seed": 472046,
+      "clock": 9312,
+      "hp": 65,
+      "injury": 4,
+      "broth": 0,
+      "rescues": 1
+    }
+  ],
+  "problems": []
+}

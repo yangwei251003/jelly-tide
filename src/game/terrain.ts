@@ -1,3 +1,4 @@
+import { tides, type Difficulty } from '../data/journey'
 import { clamp, lerp, smooth, round3 } from '../core/math'
 export const N = 97,
   half = (N - 1) / 2,
@@ -24,7 +25,7 @@ const oval = (x: number, z: number, rx: number, rz: number) =>
 function mound(x: number, z: number, rx: number, rz: number) {
   return smooth(-0.65, 1.15, oval(x, z, rx, rz))
 }
-export function terrain(seed: number, title = false): Ground {
+export function terrain(seed: number, title = false, level: Difficulty | null = 1): Ground {
   const height: number[] = [],
     paint: number[] = []
   const phase = seed % 83
@@ -77,6 +78,27 @@ export function terrain(seed: number, title = false): Ground {
         const cave = oval(x - 11, z + 7.25, 8.3, 6.62)
         const peak = oval(x, z + 18.45, 7.15, 6.7)
         coast = max(camp, forest, cave, peak) + ripple * 0.52
+        if (level !== null) {
+          // Widen the outer coasts, keeping the three straits and the wreck open.
+          const t = tides[level]
+          const capes = max(
+            oval(x + 17.8, z - 16.3, 6.4, 5.15),
+            oval(x - 14.6, z - 16.72, 7.15, 7.18),
+            oval(x - 21.3, z - 8.24, 4.45, 5.83),
+            oval(x + 21, z + 9.75, 4.31, 6.13),
+            oval(x + 11.7, z + 16.2, 4.22, 5.74),
+            oval(x - 18.41, z + 10.81, 6.97, 5.64),
+            oval(x - 6.02, z + 21.12, 5.67, 4.72),
+          )
+          const bay = smooth(5, 10, Math.abs(x)) * smooth(2, 9, Math.abs(z))
+          const rill = t.rough * sin(x * 1.27 + z * 0.36) * cos(0.84 * z)
+          const strait = smooth(1.53, 3.8, Math.abs(peak - max(forest, cave)))
+          coast = lerp(
+            coast,
+            max(coast + bay * t.shelf * 0.86, capes + ripple * 0.49 + rill * 0.63),
+            strait,
+          )
+        }
         soil = peak > 0 ? 4 : forest > 0 ? 5 : cave > 0 ? 3 : x > 6 ? 2 : x < -6 ? 0 : 1
         if (
           z > 3 &&
@@ -92,6 +114,16 @@ export function terrain(seed: number, title = false): Ground {
         if (z > 0 && x > 4)
           base += 0.64 * mound(x - 13, z - 8, 6.85, 4.9) + 0.5 * mound(x - 15, z - 6, 3.8, 2.6)
         if (z > 0 && x < -5) base += 0.4 * mound(x + 15, z - 6, 4, 3.4)
+        if (level !== null) {
+          const edge = max(
+            smooth(16, 23, Math.abs(x)),
+            smooth(15, 22, z),
+            smooth(14, 21, -z) * smooth(7, 13, Math.abs(x)),
+          )
+          const ridge = sin(x * 1.12 + z * 0.43) * cos(1.43 * z + 0.34 * x)
+          base += edge * (0.26 + tides[level].rough * (0.38 * ridge + 0.34 * ripple))
+          if (level === 2 && edge > 0.45 && ridge < -0.36) soil = 11
+        }
         if (z < 0)
           base +=
             0.42 * mound(x + 12, z + 9, 7, 5) +

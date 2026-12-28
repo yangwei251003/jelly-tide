@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite'
+import { devPort } from './scripts/dev-port.ts'
 export default defineConfig({
   base: './',
   build: {
@@ -9,12 +10,21 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
+          // Pure data and math have no dependency on the player, WebGL or DOM.
+          // Keep this reusable across changes to art, controls or game screens.
+          const path = id.replaceAll('\\', '/')
+          if (
+            path.includes('/src/data/') ||
+            path.endsWith('/src/core/math.ts') ||
+            path.endsWith('/src/assets/score.ts')
+          )
+            return 'archipelago'
           if (id.includes('node_modules/three/'))
             return id.includes('three.core') ? 'three-core' : 'three-renderer'
         },
       },
     },
   },
-  server: { port: 5193, strictPort: true, watch: { ignored: ['**/.local/**', '**/releases/**'] } },
+  server: { port: devPort, strictPort: true, watch: { ignored: ['**/.local/**', '**/releases/**'] } },
   preview: { port: 4193, strictPort: true },
 })

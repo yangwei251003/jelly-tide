@@ -1,12 +1,14 @@
 import inventory from '../art/inventory.webp'
 import models from '../art/models.webp'
 
-const sheets = { inventory, models }
+import forage from '../art/forage.webp'
+import galley from '../art/galley.webp'
+const sheets = { inventory, models, forage, galley }
 type Sheet = keyof typeof sheets
 const pending = new Set<Sheet>()
 const nextTry = new Map<Sheet, number>()
 
-// The mobile stylesheet carries a compact copy of both sprite sheets. Upgrade
+// The mobile stylesheet carries a compact copy of the sprite sheets. Upgrade
 // a sheet in one paint only when its full-size pixels are available.
 export function preparePictures(key: Sheet) {
   if (typeof document === 'undefined' || pending.has(key) || performance.now() < (nextTry.get(key) ?? 0))

@@ -1,0 +1,30 @@
+{
+  "engine": "WebKit 27.2 on Windows",
+  "physicalDevice": false,
+  "entry": "index-BTXskbo6.js",
+  "test": "TIDE_ENGINE=webkit node scripts/check-release.mjs",
+  "viewport": [
+    1440,
+    900
+  ],
+  "imageAt": "2026-12-28T10:51:45.047Z",
+  "timeoutMs": 24000,
+  "messages": [
+    "WebGL: context lost.",
+    "WebGL: context lost."
+  ],
+  "body": [
+    "图形设备暂时无法启动。请关闭其他占用图形资源的页面后重新加载，已有存档会保留。",
+    "重新加载"
+  ],
+  "screen": {
+    "sha256": "d603f6c4aead1f40ed560c05bbe3c0e519dd69b0347e6213265b7e381d38e77e",
+    "pixels": 1296000,
+    "nonzeroRGBComponents": 0
+  },
+  "newBrowserSameTest": [
+    "webkit 27.2",
+    "webkit PASS | survival tutorial, axe retained, brush history, weather, 19 global entries, per-island saves and clouds, no QA API | resources 15 issues 0"
+  ],
+  "scope": "Local, previous test process exited. No other tests of this project running at the same time. Other host activity unmeasured."
+}

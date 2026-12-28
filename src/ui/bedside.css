@@ -1,0 +1,78 @@
+/* A medical note only appears when the traveller needs care. */
+.sleep-check {
+  display: grid;
+  gap: 7px;
+  padding: 12px 14px;
+  border: 1px solid #b78354;
+  border-inline-start: 4px solid #943b29;
+  border-radius: 4px 9px 7px 6px;
+  color: #562b1e;
+  background: linear-gradient(104deg, #ebc69f87, #fff4dd99), var(--cloth);
+  box-shadow: inset 0 0 0 2px #fff4cf9e;
+  line-height: 1.45;
+}
+.sleep-check strong,
+.sleep-check > div,
+.sleep-check .btn > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sleep-check strong {
+  color: #8c301a;
+  font-family: var(--serif);
+  font-size: 1.06rem;
+}
+.sleep-check p {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.8em;
+  text-wrap: balance;
+  margin: 0;
+  font-size: 0.91rem;
+}
+.sleep-check p > span:first-child {
+  font-weight: 730;
+  color: #862d18;
+}
+.sleep-check > div {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.sleep-check b {
+  font-size: 0.94rem;
+}
+.sleep-check .btn {
+  min-height: 44px;
+  padding: 6px 11px;
+}
+.panel .sleep-options .btn > span {
+  display: block;
+  line-height: 1.22;
+}
+.panel .sleep-options .btn small {
+  display: block;
+  color: inherit;
+  line-height: 1.22;
+  margin-top: 3px;
+  font-size: 0.84rem;
+  font-weight: 630;
+}
+.panel .sleep-options .btn.danger {
+  background: linear-gradient(#963f27, #722a1d);
+  color: #fff0d0;
+  border-color: #7b3a25;
+  box-shadow:
+    inset 0 0 0 2px #ecc28f4f,
+    0 2px 1px #472913;
+}
+@media (max-width: 375px), (max-height: 400px) {
+  .sleep-check {
+    padding: 9px;
+    gap: 4px;
+  }
+  .sleep-check .btn,
+  .sleep-options .btn {
+    padding-inline: 5px;
+  }
+}

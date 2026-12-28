@@ -1,0 +1,937 @@
+/* The frame is a nine-slice of the empty pack. Cells, labels and buckles
+   remain separate from the controls and do not intercept touch gestures. */
+.veil:has(.satchel) {
+  background: linear-gradient(105deg, #070e12a8, #13171450 72%, #18171320);
+  backdrop-filter: blur(1.6px);
+}
+.panel.satchel {
+  --skin-height: 95px;
+  --skin-width: 90px;
+  --pocket: rgba(27, 25, 19, 0.64);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: calc(var(--skin-height) * 0.773) minmax(0, 1fr);
+  border: none;
+  color: #f1e6c8;
+  padding: 0 17px 19px;
+  border-radius: 10px;
+  width: min(912px, 100%);
+  height: min(736px, 100%);
+  max-height: min(92dvh, 100%);
+  box-shadow:
+    2px 10px 43px #080a0cd4,
+    0 0 0 2px #251710;
+  background: #122825;
+}
+@media (min-width: 1180px) {
+  .veil:has(.satchel) {
+    justify-items: start;
+    padding-left: clamp(38px, 7vw, 220px);
+  }
+  .panel.satchel {
+    width: min(940px, 72vw);
+  }
+}
+.panel.satchel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border: solid transparent;
+  border-width: var(--skin-height) var(--skin-width) 32px;
+  border-image-source: url("../art/satchel.webp");
+  border-image-slice: 26% 22% 9.5% fill;
+}
+.panel.satchel > header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.panel.satchel > header h2 {
+  color: #fff3cc;
+  letter-spacing: 0.16em;
+  font-size: clamp(19px, 3.2vw, 26px);
+  text-shadow:
+    0 2px 2px #1e1104,
+    0 0 16px #180d05;
+}
+.satchel .pin-item svg {
+  width: 23px;
+  height: 23px;
+}
+.panel.satchel > header h2 svg {
+  color: #f7d290;
+  filter: drop-shadow(0 2px 2px #210e03);
+}
+.panel.satchel > header .btn.circle {
+  position: absolute;
+  right: -9px;
+  margin: 0;
+  top: 50%;
+  translate: 0 -46%;
+  background: radial-gradient(circle at 48% 26%, #665039, #2c2016 75%);
+  box-shadow:
+    inset 0 0 0 3px #291609a8,
+    0 2px 4px #0b0806;
+  border: 1px solid #d9ab65;
+  color: #ffe8b3;
+}
+.panel.satchel > .scroll {
+  padding: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  overflow: hidden;
+}
+.satchel .stash-main {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: 9px;
+  min-width: 0;
+}
+.satchel .pack-line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 12px 0 54px;
+  min-width: 0;
+}
+.pack-load {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  position: relative;
+  margin-right: auto;
+  padding: 2px 2px 7px;
+  color: #faf0d6;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.pack-load::after {
+  position: absolute;
+  content: "";
+  inset: auto 0 1px;
+  height: 4px;
+  background: linear-gradient(to right, #f3c470 var(--load), #9c8e704d var(--load));
+  box-shadow: 0 1px #ffffff28;
+  border-radius: 3px;
+}
+.satchel .pack-line .btn {
+  padding: 0 13px;
+  gap: 6px;
+  min-height: 42px;
+  min-width: 43px;
+  font-size: 14px;
+  background: linear-gradient(120deg, #72462799, #37251f9e);
+  color: #f4dcb1;
+  border-radius: 7px 12px 7px 8px;
+  border: 1px solid #9c7346;
+  box-shadow:
+    inset 0 0 0 2px #2b1b11bd,
+    0 2px 6px #170d04a1;
+}
+.satchel .pack-line .btn.sorter {
+  padding: 0;
+  width: 44px;
+}
+.satchel .pack-line .sorter[aria-pressed="true"] {
+  color: #261b0c;
+  background: #ebc886;
+}
+.panel.satchel .tabs.stash-tabs {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  border-radius: 0;
+  overflow: visible;
+  background: none;
+  box-shadow: none;
+  border: 0;
+  padding: 0 2px;
+}
+.satchel .bind-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 6px 1px;
+  min-height: 47px;
+  border-radius: 6px 7px 3px 3px;
+  border: 1px solid #976939;
+  color: #f1dfc3;
+  background: linear-gradient(165deg, #704927, #3a271ce8 85%);
+  text-shadow: 0 2px 3px #251308;
+  box-shadow:
+    inset 0 0 0 2px #27190965,
+    0 2px 3px #06090acd;
+  font-size: 14px;
+  font-weight: 680;
+  cursor: pointer;
+}
+.satchel .bind-tab .tile[data-picture] {
+  width: 29px;
+  height: 29px;
+}
+.satchel .bind-tab .i-fave {
+  color: #ffcb65;
+  fill: #fac564;
+  fill-opacity: 0.66;
+}
+.satchel .bind-tab i {
+  position: absolute;
+  top: 0;
+  right: 2px;
+  font-size: 10px;
+  font-weight: 800;
+  font-style: normal;
+}
+.satchel .bind-tab:is(.selected, :hover) {
+  color: #331f12;
+  background: linear-gradient(153deg, #ffe8b1, #ca9951 90%);
+  border-color: #fff0bd;
+  box-shadow:
+    inset 0 0 0 2px #9d632ba8,
+    0 1px 0 #331906;
+  text-shadow: 0 1px #ffebaf61;
+}
+.satchel .bind-tab.selected .i-fave {
+  color: #845223;
+}
+.satchel .bind-tab.selected::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  bottom: -5px;
+  left: calc(50% - 4px);
+  background: #e8bb77;
+  rotate: 45deg;
+  border-right: 1px solid #f3d296;
+  border-bottom: 1px solid #f3d296;
+}
+.satchel .split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.63fr) minmax(288px, 1fr);
+  gap: 10px;
+  align-items: stretch;
+  min-height: 0;
+  overflow: hidden;
+}
+.satchel .split .item-list {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  max-height: none;
+  touch-action: pan-y;
+  border: 0;
+  border-top: 1px dashed #c0ad7b99;
+  padding: 8px 3px 7px;
+  scrollbar-color: #bc955c #1b100760;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+:is(.satchel, .shipyard) .inventory-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  align-content: start;
+  min-height: 100%;
+}
+.shipyard .inventory-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+:is(.satchel, .shipyard) .inventory-grid :is(.item-cell, .pocket) {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  align-items: center;
+  width: auto;
+  min-width: 0;
+  height: auto;
+  aspect-ratio: 0.91;
+  padding: 2px 2px 3px;
+  margin: 0;
+  gap: 0;
+  background:
+    radial-gradient(ellipse at 46% 52%, #8f64318f, #422917b3),
+    repeating-linear-gradient(76deg, #5c402c 0px, #563d2d 2px, #533521 3px);
+  border-radius: 7px 8px 6px 8px;
+  border: 1px solid #95724a;
+  box-shadow:
+    inset 0 0 0 2px #211408ad,
+    inset 0 3px 8px #140c0499,
+    0 1px 0 #dfcb8c35,
+    0 2px 4px #110902d4;
+  color: #fff4cb;
+}
+:is(.satchel, .shipyard) .inventory-grid .pocket {
+  background: repeating-linear-gradient(130deg, #2f221c9e, #30221a94 2px, #181b178c 4px);
+  border-color: #624831c9;
+}
+.pocket::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px dashed #99734566;
+  border-radius: 5px;
+}
+.satchel .pocket-empty {
+  position: absolute;
+  top: 12%;
+  left: 8%;
+  width: 84%;
+  padding: 10px;
+  background: #11251ffd;
+  border: 1px solid #bb975a;
+  color: #efda9f;
+  font-size: 14px;
+  text-align: center;
+}
+:is(.satchel, .shipyard) .inventory-grid .item-cell strong {
+  position: relative;
+  display: block;
+  white-space: nowrap;
+  max-width: 100%;
+  font-size: clamp(11px, 1.14vw, 13px);
+  line-height: 1.4;
+  color: #fff0cf;
+  font-weight: 600;
+  text-shadow: 0 1px 3px #1b0d05;
+}
+:is(.satchel, .shipyard) .inventory-grid .item-cell:is(:hover, .is-selected) {
+  border-color: #fff4bc;
+  box-shadow:
+    inset 0 0 0 2px #fac55e,
+    0 0 6px #ffd98570;
+  background: radial-gradient(circle at 44% 40%, #ecc783 0%, #936039 65%, #50351e 95%);
+}
+:is(.satchel, .shipyard) .inventory-grid .item-cell.is-selected strong {
+  color: white;
+  text-shadow:
+    0 1px 3px #130905,
+    0 0 4px #1c0b04;
+}
+:is(.satchel, .shipyard) .inventory-grid .item-cell .tile[data-picture] {
+  width: 74%;
+  height: auto;
+  aspect-ratio: 1;
+  max-width: 77px;
+}
+:is(.satchel, .shipyard) .item-cell .tile .supply {
+  filter: drop-shadow(0 1px 1px #000) drop-shadow(0 0 3px #f5d9a26b);
+}
+.satchel .inventory-grid .item-cell small,
+.satchel .inventory-grid .item-cell i {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  left: auto;
+  line-height: 1.18;
+  font-size: 12px;
+  font-weight: 770;
+  font-style: normal;
+  border-radius: 5px 5px 4px 6px;
+  width: auto;
+  height: auto;
+  min-width: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 3px;
+  background: #211508d9;
+  color: #ffe9bc;
+  text-shadow: 0 1px 2px #2a1607;
+}
+.satchel .inventory-grid .item-cell.ready small {
+  background: #176453;
+  color: #cbffdf;
+}
+.satchel .inventory-grid .item-cell i {
+  right: auto;
+  left: 3px;
+  color: #ffdc72;
+  padding: 1px;
+}
+.satchel .inventory-grid .item-cell em {
+  position: absolute;
+  bottom: 1px;
+  left: 9%;
+  width: 82%;
+  height: 2px;
+  background: linear-gradient(to right, #96edb7 var(--life), #824956 var(--life));
+}
+
+/* A paper label over the canvas. Only the label content scrolls. */
+.satchel .split .detail {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  padding: 10px 9px;
+  gap: 8px;
+  overflow: hidden;
+  border: 1px solid #dfbc7c;
+  border-radius: 5px 8px 4px 7px;
+  background:
+    linear-gradient(124deg, #fff2d272, #f7d99224),
+    url("../art/vellum.webp") center center / 110% 114%;
+  box-shadow:
+    inset 0 0 0 3px #77482041,
+    0 2px 9px #0a110f;
+  color: #3f3323;
+}
+.satchel .inspection {
+  display: flex;
+  flex-flow: column nowrap;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 2px 5px 7px;
+  gap: 9px;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  scrollbar-color: #94633590 #71491c18;
+  scrollbar-width: thin;
+}
+.satchel .inspection > * {
+  flex: none;
+}
+.satchel .split .detail .item-name {
+  align-items: center;
+  gap: 9px;
+  padding: 1px 0 7px;
+  border-bottom: 1px dashed #87501d8c;
+}
+.satchel .split .detail .item-name .tile[data-picture] {
+  width: 60px;
+  height: 60px;
+  filter: drop-shadow(0 1px 3px #976d3752);
+}
+.satchel .split .detail .item-name > div {
+  align-items: flex-start;
+  gap: 2px;
+  flex-direction: column;
+  color: #5f4828;
+  font-size: 13px;
+  font-weight: 620;
+  line-height: 1.4;
+}
+.satchel .item-name h3 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  color: #3d2e19;
+  font-size: 19px;
+}
+.satchel .item-name .badge {
+  padding: 1px 6px;
+  background: #71543216;
+  color: #6e502b;
+  font-size: 11px;
+  border: 1px solid #855e3385;
+  border-radius: 5px;
+}
+.satchel .pin-item.btn {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  margin-left: auto;
+  background: none;
+  box-shadow: none;
+  border: 1px solid #96643370;
+  border-radius: 50%;
+  color: #63492a;
+}
+.satchel .pin-item.marked svg {
+  fill: #f6c447;
+  stroke: #744109;
+}
+.satchel .inspection > p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.56;
+  color: #302c20;
+}
+.satchel .effect,
+.satchel .armament {
+  padding: 7px 8px;
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: 620;
+  background: #2d6c5516;
+  border-left: 3px solid #557452;
+  color: #204734;
+}
+.satchel .armament {
+  border-color: #af6430;
+  background: #aa593420;
+  color: #763d25;
+}
+.satchel .ingredient-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 8px;
+  justify-content: space-between;
+  line-height: 1.4;
+  font-size: 13px;
+  color: #733d21;
+  font-weight: 580;
+}
+.satchel .ingredient-note b,
+.satchel .uses b {
+  font-size: 15px;
+  color: #47341e;
+}
+.satchel .uses {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.satchel .btn.small {
+  background: #6b431910;
+  box-shadow: none;
+  border: 1px solid #89522c73;
+  min-height: 40px;
+  padding: 4px 9px;
+  font-size: 13px;
+  color: #623915;
+}
+.satchel .cost {
+  gap: 5px;
+}
+.satchel .cost :is(.enough, .lack) {
+  padding: 5px 6px;
+  min-height: 42px;
+  gap: 3px;
+}
+.satchel .cost .enough {
+  background: #738c5244;
+  color: #2d462b;
+  border-color: #6e804d91;
+}
+.satchel .cost .lack {
+  background: #fde6c694;
+  color: #883e16;
+  border-color: #9e5527a3;
+}
+.satchel .pocket-note {
+  display: grid;
+  flex: 1;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+  font-size: 14px;
+  gap: 10px;
+  padding: 0 12px;
+  color: #694a24;
+}
+.satchel .detail-actions {
+  display: flex;
+  align-items: center;
+  flex: none;
+  justify-content: center;
+  gap: 6px;
+  position: relative;
+  padding: 4px 3px 2px;
+  border-top: 1px solid #98633077;
+  box-shadow: 0 -4px 6px -5px #7842184a;
+}
+.satchel .detail-actions:empty {
+  display: none;
+}
+@media (max-width: 368px), (max-height: 530px) {
+  .satchel .split .detail-actions .trace + .btn svg {
+    display: none;
+  }
+}
+.satchel .split .detail-actions .btn {
+  min-width: 0;
+  flex: 1 1 auto;
+  min-height: 46px;
+  font-size: 15px;
+  gap: 6px;
+  margin: 0;
+  padding: 6px 9px;
+}
+.satchel .detail-actions .btn.discard {
+  flex: 0 0 44px;
+  color: #753c24;
+  background: #bc674727;
+  border: 1px solid #92512f70;
+  box-shadow: none;
+}
+.satchel .detail-actions .btn:disabled {
+  color: #625136;
+  opacity: 1;
+  background: #a8926961;
+  box-shadow: inset 0 0 0 2px #7d61392e;
+  border: 1px solid #96723f93;
+  text-shadow: none;
+}
+.satchel .split .detail-actions .trace + .btn {
+  width: auto;
+  min-width: 0;
+}
+@media (max-width: 875px) {
+  .satchel .inventory-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .satchel .bind-tab {
+    gap: 4px;
+  }
+  .satchel .pack-line .btn {
+    min-height: 44px;
+  }
+}
+@media (max-width: 740px) and (min-height: 531px), (max-width: 449px) {
+  .panel.satchel {
+    width: min(550px, 100%);
+    height: min(895px, 100%);
+    max-height: min(96dvh, 100%);
+    --skin-height: 77px;
+    --skin-width: 70px;
+    padding: 0 11px 14px;
+  }
+  .satchel .stash-main {
+    gap: 6px;
+  }
+  .satchel .pack-line {
+    padding: 4px 3px 0 6px;
+    gap: 5px;
+  }
+  .satchel .pack-line .btn {
+    font-size: 13px;
+    padding: 0 9px;
+    gap: 3px;
+  }
+  .satchel .pack-line .btn.sorter {
+    width: 42px;
+  }
+  .satchel .pack-load {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .panel.satchel .tabs.stash-tabs {
+    gap: 4px;
+  }
+  .satchel .bind-tab {
+    flex-direction: column;
+    font-size: 12px;
+    gap: 0;
+    line-height: 1.4;
+    padding: 3px 0;
+    min-height: 54px;
+  }
+  .satchel .bind-tab .tile[data-picture] {
+    width: 26px;
+    height: 26px;
+  }
+  .satchel .bind-tab .i-fave {
+    height: 26px;
+  }
+  .satchel .split {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) min(35dvh, 322px);
+    gap: 4px;
+  }
+  .satchel .inventory-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .satchel .split .item-list {
+    padding-top: 6px;
+  }
+  .satchel .split .detail {
+    gap: 3px;
+    padding: 7px 7px 6px;
+  }
+  .satchel .split .detail .item-name .tile[data-picture] {
+    width: 51px;
+    height: 51px;
+  }
+  .satchel .item-name h3 {
+    font-size: 17px;
+  }
+  .satchel .split .detail .item-name {
+    padding-block: 0 5px;
+  }
+  .satchel .inspection {
+    gap: 7px;
+    padding: 1px 5px 6px;
+  }
+  .satchel .split .detail-actions .btn {
+    font-size: 14px;
+  }
+  .satchel .bind-tab i {
+    top: 0;
+    right: 0;
+    background: #30220ddf;
+    color: #fff4d6;
+    min-width: 12px;
+    border-radius: 4px;
+  }
+}
+@media (max-width: 375px) {
+  .satchel .inventory-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .satchel .pack-line .btn {
+    padding: 0 6px;
+  }
+  .satchel .pack-load svg,
+  .satchel .pack-line .bench-menu svg {
+    display: none;
+  }
+  .satchel .pack-load {
+    font-size: 12px;
+  }
+  .satchel .split .detail-actions .btn {
+    padding-inline: 4px;
+    gap: 3px;
+    font-size: 13px;
+  }
+}
+@media (max-height: 700px) and (min-height: 531px) and (max-width: 525px),
+  (max-height: 530px) and (max-width: 449px) {
+  .panel.satchel {
+    --skin-height: 62px;
+    --skin-width: 66px;
+  }
+  .satchel .stash-main {
+    gap: 4px;
+  }
+  .satchel .bind-tab {
+    min-height: 44px;
+    flex-direction: column;
+  }
+  .satchel .bind-tab .tile[data-picture] {
+    width: 22px;
+    height: 22px;
+  }
+  .satchel .pack-line {
+    padding-block: 0;
+  }
+  .satchel .split {
+    grid-template-rows: minmax(0, 1fr) 38dvh;
+  }
+  .satchel .split .detail .item-name .tile[data-picture] {
+    width: 44px;
+    height: 44px;
+  }
+  .satchel .inspection {
+    gap: 4px;
+  }
+  .satchel .detail-actions {
+    padding: 3px 2px;
+  }
+}
+@media (max-height: 530px) and (min-width: 450px) {
+  .veil:has(.satchel) {
+    padding-block: max(env(safe-area-inset-top), 5px) max(env(safe-area-inset-bottom), 5px);
+  }
+  .panel.satchel {
+    max-height: 100%;
+    --skin-height: 65px;
+    --skin-width: 68px;
+    padding: 0 12px 12px;
+  }
+  .panel.satchel > header {
+    justify-content: start;
+    padding-left: 73px;
+  }
+  .panel.satchel > header h2 {
+    letter-spacing: 0.04em;
+    font-size: 18px;
+  }
+  .satchel .pack-line {
+    position: absolute;
+    top: 3px;
+    right: 53px;
+    gap: 5px;
+    padding: 0;
+  }
+  .satchel .pack-line .btn {
+    background: #352312d9;
+    font-size: 13px;
+    padding: 0 8px;
+  }
+  .satchel .pack-load {
+    font-size: 13px;
+    gap: 4px;
+    text-shadow: 0 1px 3px black;
+  }
+  .satchel .pack-load svg {
+    display: none;
+  }
+  .panel.satchel .tabs.stash-tabs {
+    gap: 5px;
+  }
+  .satchel .bind-tab {
+    min-height: 42px;
+    padding-block: 2px;
+    font-size: 13px;
+  }
+  .satchel .stash-main {
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 6px;
+  }
+  .satchel .split {
+    grid-template-columns: minmax(0, 1.42fr) minmax(254px, 1fr);
+    gap: 7px;
+  }
+  .satchel .inventory-grid {
+    grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+    gap: 5px;
+  }
+  .satchel .split .detail {
+    padding: 6px;
+    gap: 2px;
+  }
+  .satchel .split .detail .item-name .tile[data-picture] {
+    width: 45px;
+    height: 45px;
+  }
+  .satchel .split .detail .item-name {
+    padding-bottom: 3px;
+  }
+  .satchel .item-name h3 {
+    font-size: 16px;
+  }
+  .satchel .inspection {
+    gap: 5px;
+    padding: 1px 4px 3px;
+  }
+  .satchel .inspection > p {
+    font-size: 13px;
+  }
+  .satchel .split .detail-actions .btn {
+    min-height: 42px;
+    font-size: 14px;
+    padding: 3px 6px;
+  }
+}
+@media (max-height: 530px) and (min-width: 450px) and (max-width: 655px) {
+  .panel.satchel > header {
+    padding-left: 69px;
+  }
+  .panel.satchel > header h2 {
+    font-size: 16px;
+  }
+  .satchel .pack-line {
+    right: 43px;
+  }
+  .satchel .pack-line .btn svg {
+    display: none;
+  }
+  .satchel .pack-line .btn.sorter svg {
+    display: inline-block;
+  }
+  .satchel .pack-line .btn {
+    font-size: 12px;
+    padding: 0 4px;
+  }
+  .satchel .pack-load {
+    font-size: 12px;
+  }
+}
+
+@media (max-height: 710px) or (max-width: 375px) {
+  .satchel.making .inspection {
+    gap: 4px;
+  }
+  .satchel.making .ingredient-note b {
+    font-size: 13px;
+  }
+  .satchel.making .cost .tile[data-picture] {
+    width: 21px;
+    height: 21px;
+  }
+  .satchel.making .cost {
+    gap: 3px;
+  }
+  .satchel.making .cost :is(.enough, .lack) {
+    gap: 2px;
+    padding: 2px 4px;
+    font-size: 12px;
+  }
+  .satchel.making .cost .lack svg {
+    width: 13px;
+    height: 13px;
+  }
+  .satchel.making .armament {
+    font-size: 12px;
+    padding: 4px;
+  }
+  .satchel.making .inspection > p {
+    font-size: 13px;
+  }
+}
+
+/* Leave room for both real inventory slots and the current recipe on short screens. */
+@media (max-height: 530px) and (min-width: 450px) and (max-width: 568px) {
+  .panel.satchel > header {
+    padding-left: 56px;
+  }
+  .panel.satchel > header h2 {
+    font-size: 15px;
+    gap: 5px;
+  }
+  .satchel .pack-line {
+    gap: 4px;
+  }
+  .satchel .split {
+    grid-template-columns: minmax(0, 1fr) minmax(214px, 1.12fr);
+  }
+  .satchel .inventory-grid {
+    grid-template-columns: repeat(auto-fill, minmax(57px, 1fr));
+    gap: 4px;
+  }
+  .satchel .bind-tab {
+    font-size: 12px;
+    gap: 2px;
+  }
+  .satchel .bind-tab .tile[data-picture],
+  .satchel .bind-tab .i-fave {
+    width: 21px;
+    height: 21px;
+  }
+  .satchel .split .detail-actions .btn {
+    font-size: 13px;
+    padding-inline: 4px;
+    gap: 3px;
+  }
+  .satchel .split .detail .item-name .tile[data-picture] {
+    width: 40px;
+    height: 40px;
+  }
+  .satchel .item-name h3 {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 355px) {
+  .veil:has(.satchel) {
+    padding-inline: max(4px, env(safe-area-inset-left)) max(4px, env(safe-area-inset-right));
+  }
+  .panel.satchel .tabs.stash-tabs {
+    gap: 1.5px;
+    padding-inline: 0;
+  }
+}

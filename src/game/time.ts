@@ -1,4 +1,4 @@
-import { clamp, dist, nextRandom, point } from '../core/math'
+import { clamp, dist, nextRandom, point, smooth } from '../core/math'
 import {
   vitals,
   items,
@@ -10,14 +10,29 @@ import {
   type Stat,
   type Use,
 } from '../data/catalog'
+import { tides } from '../data/journey'
 import { charts } from '../data/charts'
-import { hazardAt } from './climate'
+import { hazardAt, waterLoss } from './climate'
+import { immersion, inWater } from './navigation'
 import { home, regions, regionAt } from '../data/regions'
 import { tune, weatherNames, weatherOffset, nodes } from '../data/world'
 import { origin, atCamp, minute, day, enemy, level, log, type World, type Placed } from './state'
 import { noop, type Send } from './events'
 export type Activity =
-  '调查' | '静息' | '走动' | '奔跑' | '休息' | '采集' | '建造' | '制作' | '航行' | '修复' | '守夜' | '照料'
+  | '游泳'
+  | '脱险'
+  | '调查'
+  | '静息'
+  | '走动'
+  | '奔跑'
+  | '休息'
+  | '采集'
+  | '建造'
+  | '制作'
+  | '航行'
+  | '修复'
+  | '守夜'
+  | '照料'
 export function deltaText(before: Vitals, after: Vitals) {
   const result: string[] = []
   for (const s of Object.keys(vitals) as Stat[]) {
@@ -91,9 +106,12 @@ export function thermals(w: World, sleeping = false) {
   const meal = w.player.warmUntil > w.clock ? 6 : 0
   const bed = sleeping && level(w, 'bed') === 2 ? 4 : 0
   const felt = outside + Math.min(Math.max(0, 19 - outside), protection + fire + meal + bed)
+  // The heat load of an exposed shore falls away as the swimmer submerges.
+  // Keep the air temperature, dehydration and cold response independent.
+  const exposed = 1 - smooth(0, 0.55, immersion(w))
   const target =
     tune.bodyRest +
-    Math.max(0, outside - 24) * tune.heatResponse -
+    Math.max(0, outside - 24 - (w.player.tools.hood && !dark(w) ? 3 : 0)) * tune.heatResponse * exposed -
     Math.max(0, 12 - felt) * tune.coldResponse
   return { outside, felt, fire, protection, meal, bed, target }
 }
@@ -108,7 +126,8 @@ export function condition(w: World, sleeping = false, running = false) {
     bleed = s.wound > tune.bleeding
   const freezing = s.temp < tune.cold,
     hot = s.temp > tune.hot
-  const wind = running ? tune.runCost : 1
+  const tide = tides[w.passage.level]
+  const wind = (running ? tune.runCost : 1) * tide.hunger
   const critical = Number(freezing || hot) * tune.stress + Number(s.food < 5) * 3.9 + Number(bleed) * 2.6
   const loss =
     Number(bleed) * tune.woundLoss +
@@ -120,7 +139,8 @@ export function condition(w: World, sleeping = false, running = false) {
   const hp = loss > 0 ? -loss : sleeping && !hungry && !thirst ? 4.2 * comfort : 0
   const rate: Vitals = {
     food: -b.food * wind,
-    water: -b.water * wind * (1 + Math.max(0, env.outside - 23) * 0.085),
+    water:
+      -b.water * wind * (1 + Math.max(0, env.outside - 23 - (p.tools.hood && !dark(w) ? 5 : 0)) * 0.085),
     tired: b.tired * (sleeping ? comfort : running ? 1.63 : 1),
     mind,
     hp,
@@ -129,12 +149,12 @@ export function condition(w: World, sleeping = false, running = false) {
     temp: (env.target - s.temp) * 1.41,
   }
   const h = hazardAt(w)
-  if (h === '割礁' && !p.tools.coat) rate.wound += 12
-  if (h === '泥沼') rate.tired += 12
-  if (h === '湍流') rate.tired += 8
-  if (h === '黑潮' && !p.tools.lamp) rate.mind -= 18
-  if (h === '硫雾') rate.injury += 9
-  if (h === '晒滩' && !dark(w)) rate.water -= 5
+  if (h === '割礁' && !p.tools.coat && !p.tools.gaiters) rate.wound += 12 * tide.hazard
+  if (h === '泥沼') rate.tired += (p.tools.gaiters ? 4 : 12) * tide.hazard
+  if (h === '湍流') rate.tired += 8 * tide.hazard
+  if (h === '黑潮' && !p.tools.lamp) rate.mind -= 18 * tide.hazard
+  if (h === '硫雾') rate.injury += (p.tools.mask ? 1.8 : 9) * tide.hazard
+  if (h === '晒滩' && !dark(w)) rate.water -= (p.tools.hood ? 1 : 5) * tide.hazard
   const why = [
     h ?? '',
     env.outside > 23 ? '暑热耗水' : '',
@@ -152,6 +172,19 @@ export function condition(w: World, sleeping = false, running = false) {
   ].filter(Boolean)
   return { rate, why, env }
 }
+// For display only. The world already applies these losses in fixed steps.
+export function idleCondition(w: World) {
+  const estimate = condition(w)
+  if (w.mode === 'survival' && inWater(w)) {
+    const { cooling, fatigue } = waterLoss(w, immersion(w))
+    const secondsPerHour = 60 / tune.minuteRate
+    estimate.rate.temp -= cooling * secondsPerHour
+    estimate.rate.tired += fatigue * secondsPerHour
+    estimate.why.push(w.player.tools.wetsuit ? '潜水衣减缓散热' : '浸水散热')
+  }
+  return estimate
+}
+
 export function efficiency(w: World) {
   const s = w.player.stats
   return (
@@ -172,6 +205,8 @@ export function rescue(w: World, send: Send) {
   const previous = p.stats
   p.stats = { hp: 65, water: 59, food: 58, tired: 37, mind: 63, temp: 36.3, wound: 4, injury: 4 }
   w.bolts = []
+  w.passage.stamina = 62
+  w.passage.wet = 0
   w.rescueCount++
   for (const e of w.enemies)
     if (e.intent !== 'dead') {
@@ -254,6 +289,10 @@ function hour(w: World, send: Send) {
     log(w, text)
     send({ type: 'notice', text, cue: w.forecast === 2 ? 'warn' : 'bubble' })
   }
+  const risk = hazardAt(w)
+  if (risk === '割礁' || risk === '泥沼') wear(w, 'gaiters', send)
+  if (risk === '硫雾') wear(w, 'mask', send)
+  if (!dark(w) && (risk === '晒滩' || thermals(w).outside > 23)) wear(w, 'hood', send)
   if (p.tools.coat && thermals(w).outside < 12) wear(w, 'coat', send)
   if (p.tools.lamp && (dark(w) || biome(w) === 4)) wear(w, 'lamp', send)
   if (!w.atlas.current) raidCheck(w, send)
@@ -311,7 +350,7 @@ function recordNatural(w: World, action: Activity, why: string[], start: Vitals,
 export function advance(w: World, minutes: number, action: Activity, send: Send = noop) {
   if (w.mode !== 'survival') return true
   const rest = action === '休息',
-    normal = action === '走动' || action === '奔跑' || action === '静息'
+    normal = action === '走动' || action === '奔跑' || action === '静息' || action === '游泳'
   const p = w.player,
     start = { ...p.stats }
   const causes = new Set<string>()
@@ -341,12 +380,19 @@ export function advance(w: World, minutes: number, action: Activity, send: Send 
   send({ type: 'change', what: 'hud' })
   return true
 }
-export function advanceNatural(w: World, running: boolean, dt: number, send: Send, moving = true) {
+export function advanceNatural(
+  w: World,
+  running: boolean,
+  dt: number,
+  send: Send,
+  moving = true,
+  swim = false,
+) {
   w.fraction += dt * tune.minuteRate
   if (w.fraction >= 1) {
     const n = Math.floor(w.fraction)
     w.fraction -= n
-    return advance(w, n, running ? '奔跑' : moving ? '走动' : '静息', send)
+    return advance(w, n, swim ? '游泳' : running ? '奔跑' : moving ? '走动' : '静息', send)
   }
   return true
 }

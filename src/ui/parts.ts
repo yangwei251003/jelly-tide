@@ -40,10 +40,10 @@ export function effects(use: Use) {
     .map(([k, v]) => `${vitals[k as Stat]} ${v > 0 ? '+' : ''}${v}${k === 'temp' ? '℃' : ''}`)
     .join(' · ')
 }
-export function heading(title: string, ico: string, content: string, css = '', canExit = true) {
+export function heading(title: string, ico: string, content: string, css = '', canExit = true, foot = '') {
   return `<div class="veil"><section role="dialog" aria-modal="true" aria-labelledby="panelTitle" class="panel ${css}">
    <header><h2 id="panelTitle">${icon(ico, 27)}${title}</h2>${canExit ? round('back', 'close', '关闭', 'tiny') : ''}</header>
-   <div class="scroll">${content}</div>
+   <div class="scroll">${content}</div>${foot}
  </section></div>`
 }
 export function tabs(action: string, options: string[], selected: string) {

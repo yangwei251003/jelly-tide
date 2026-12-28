@@ -1,0 +1,2278 @@
+{
+  "physicalDevice": false,
+  "fixture": true,
+  "browser": "161.0.8219.4",
+  "build": "index-BTXskbo6.js",
+  "order": "width,height,top,right,bottom,left",
+  "checks": [
+    {
+      "view": [
+        320,
+        480,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 40.84
+    },
+    {
+      "view": [
+        320,
+        496,
+        20,
+        0,
+        14,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 40.84
+    },
+    {
+      "view": [
+        350,
+        490,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        375,
+        512,
+        35,
+        0,
+        20,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        390,
+        510,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        412,
+        530,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        412,
+        531,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        430,
+        480,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        480,
+        520,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        512,
+        512,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        480,
+        320,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 40
+    },
+    {
+      "view": [
+        492,
+        300,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 40
+    },
+    {
+      "view": [
+        516,
+        376,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 40
+    },
+    {
+      "view": [
+        540,
+        360,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 41.42
+    },
+    {
+      "view": [
+        568,
+        320,
+        0,
+        44,
+        21,
+        44
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 40
+    },
+    {
+      "view": [
+        575,
+        320,
+        0,
+        47,
+        21,
+        47
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 40
+    },
+    {
+      "view": [
+        644,
+        376,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        645,
+        376,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        695,
+        355,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        696,
+        355,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        715,
+        355,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        716,
+        355,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 43
+    },
+    {
+      "view": [
+        740,
+        360,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        740,
+        360,
+        0,
+        44,
+        21,
+        44
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        760,
+        640,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        761,
+        663,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        900,
+        844,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        901,
+        844,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        915,
+        535,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        940,
+        618,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        941,
+        618,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        1160,
+        768,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        1161,
+        768,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        1920,
+        1080,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        320,
+        568,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 40.28
+    },
+    {
+      "view": [
+        355,
+        675,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        360,
+        640,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        375,
+        561,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        390,
+        844,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        393,
+        681,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        428,
+        801,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        540,
+        300,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 41.42
+    },
+    {
+      "view": [
+        568,
+        320,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        600,
+        300,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        640,
+        300,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        667,
+        375,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        712,
+        384,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        720,
+        360,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 43.25
+    },
+    {
+      "view": [
+        754,
+        296,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        768,
+        1024,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        800,
+        540,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        844,
+        320,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        916,
+        412,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        1024,
+        768,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        1132,
+        536,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        1440,
+        900,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        390,
+        844,
+        47,
+        0,
+        34,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        375,
+        812,
+        44,
+        0,
+        34,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        393,
+        852,
+        59,
+        0,
+        34,
+        0
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        812,
+        375,
+        0,
+        44,
+        21,
+        44
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        844,
+        390,
+        0,
+        47,
+        21,
+        47
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        852,
+        393,
+        0,
+        59,
+        21,
+        59
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        932,
+        430,
+        0,
+        66,
+        21,
+        66
+      ],
+      "large": false,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        320,
+        480,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": true,
+      "targets": 19,
+      "min": 40.84
+    },
+    {
+      "view": [
+        320,
+        496,
+        20,
+        0,
+        14,
+        0
+      ],
+      "large": false,
+      "healed": true,
+      "targets": 19,
+      "min": 40.84
+    },
+    {
+      "view": [
+        390,
+        510,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": true,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        480,
+        520,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": true,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        480,
+        320,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": true,
+      "targets": 19,
+      "min": 40
+    },
+    {
+      "view": [
+        568,
+        320,
+        0,
+        44,
+        21,
+        44
+      ],
+      "large": false,
+      "healed": true,
+      "targets": 19,
+      "min": 40
+    },
+    {
+      "view": [
+        695,
+        355,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": true,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        715,
+        355,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": true,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        740,
+        360,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": true,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        740,
+        360,
+        0,
+        44,
+        21,
+        44
+      ],
+      "large": false,
+      "healed": true,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        901,
+        844,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": true,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        1161,
+        768,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": true,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        320,
+        568,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": true,
+      "targets": 19,
+      "min": 40.28
+    },
+    {
+      "view": [
+        390,
+        844,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": true,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        568,
+        320,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": true,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        754,
+        296,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": true,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        1440,
+        900,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": false,
+      "healed": true,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        390,
+        844,
+        47,
+        0,
+        34,
+        0
+      ],
+      "large": false,
+      "healed": true,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        320,
+        480,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 40.84
+    },
+    {
+      "view": [
+        320,
+        496,
+        20,
+        0,
+        14,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 40.84
+    },
+    {
+      "view": [
+        350,
+        490,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        375,
+        512,
+        35,
+        0,
+        20,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        390,
+        510,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        412,
+        530,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        412,
+        531,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        430,
+        480,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        480,
+        520,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        512,
+        512,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        480,
+        320,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 40
+    },
+    {
+      "view": [
+        492,
+        300,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 40
+    },
+    {
+      "view": [
+        516,
+        376,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 40
+    },
+    {
+      "view": [
+        540,
+        360,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 41.42
+    },
+    {
+      "view": [
+        568,
+        320,
+        0,
+        44,
+        21,
+        44
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 40
+    },
+    {
+      "view": [
+        575,
+        320,
+        0,
+        47,
+        21,
+        47
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 40
+    },
+    {
+      "view": [
+        644,
+        376,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        645,
+        376,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        695,
+        355,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        696,
+        355,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        715,
+        355,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        716,
+        355,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 43
+    },
+    {
+      "view": [
+        740,
+        360,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        740,
+        360,
+        0,
+        44,
+        21,
+        44
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        760,
+        640,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        761,
+        663,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        900,
+        844,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        901,
+        844,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        915,
+        535,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        940,
+        618,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        941,
+        618,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        1160,
+        768,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        1161,
+        768,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        1920,
+        1080,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        320,
+        568,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 40.28
+    },
+    {
+      "view": [
+        355,
+        675,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        360,
+        640,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        375,
+        561,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        390,
+        844,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        393,
+        681,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        428,
+        801,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        540,
+        300,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 41.42
+    },
+    {
+      "view": [
+        568,
+        320,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        600,
+        300,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        640,
+        300,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        667,
+        375,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        712,
+        384,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        720,
+        360,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 43.25
+    },
+    {
+      "view": [
+        754,
+        296,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        768,
+        1024,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        800,
+        540,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        844,
+        320,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        916,
+        412,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        1024,
+        768,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        1132,
+        536,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        1440,
+        900,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        390,
+        844,
+        47,
+        0,
+        34,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        375,
+        812,
+        44,
+        0,
+        34,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        393,
+        852,
+        59,
+        0,
+        34,
+        0
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        812,
+        375,
+        0,
+        44,
+        21,
+        44
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        844,
+        390,
+        0,
+        47,
+        21,
+        47
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        852,
+        393,
+        0,
+        59,
+        21,
+        59
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        932,
+        430,
+        0,
+        66,
+        21,
+        66
+      ],
+      "large": true,
+      "healed": false,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        320,
+        480,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": true,
+      "targets": 19,
+      "min": 40.84
+    },
+    {
+      "view": [
+        320,
+        496,
+        20,
+        0,
+        14,
+        0
+      ],
+      "large": true,
+      "healed": true,
+      "targets": 19,
+      "min": 40.84
+    },
+    {
+      "view": [
+        390,
+        510,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": true,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        480,
+        520,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": true,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        480,
+        320,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": true,
+      "targets": 19,
+      "min": 40
+    },
+    {
+      "view": [
+        568,
+        320,
+        0,
+        44,
+        21,
+        44
+      ],
+      "large": true,
+      "healed": true,
+      "targets": 19,
+      "min": 40
+    },
+    {
+      "view": [
+        695,
+        355,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": true,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        715,
+        355,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": true,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        740,
+        360,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": true,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        740,
+        360,
+        0,
+        44,
+        21,
+        44
+      ],
+      "large": true,
+      "healed": true,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        901,
+        844,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": true,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        1161,
+        768,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": true,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        320,
+        568,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": true,
+      "targets": 19,
+      "min": 40.28
+    },
+    {
+      "view": [
+        390,
+        844,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": true,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        568,
+        320,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": true,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        754,
+        296,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": true,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        1440,
+        900,
+        0,
+        0,
+        0,
+        0
+      ],
+      "large": true,
+      "healed": true,
+      "targets": 19,
+      "min": 44
+    },
+    {
+      "view": [
+        390,
+        844,
+        47,
+        0,
+        34,
+        0
+      ],
+      "large": true,
+      "healed": true,
+      "targets": 19,
+      "min": 44
+    }
+  ],
+  "issues": []
+}

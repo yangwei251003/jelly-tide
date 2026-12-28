@@ -1,0 +1,829 @@
+{
+  "mode": "Game.tick + player commands",
+  "seeds": [
+    1,
+    2,
+    3,
+    93,
+    100,
+    842719,
+    472046,
+    4294967295,
+    657,
+    81261
+  ],
+  "groups": [
+    {
+      "difficulty": 0,
+      "route": "boat",
+      "games": 10,
+      "days": [
+        6,
+        7
+      ],
+      "minutes": [
+        7168,
+        8999
+      ],
+      "actions": [
+        209,
+        226
+      ],
+      "jobs": [
+        45,
+        45
+      ],
+      "finalHP": [
+        100,
+        100
+      ]
+    },
+    {
+      "difficulty": 0,
+      "route": "signal",
+      "games": 10,
+      "days": [
+        6,
+        6
+      ],
+      "minutes": [
+        7069,
+        7186
+      ],
+      "actions": [
+        205,
+        213
+      ],
+      "jobs": [
+        42,
+        42
+      ],
+      "finalHP": [
+        100,
+        100
+      ]
+    },
+    {
+      "difficulty": 1,
+      "route": "boat",
+      "games": 10,
+      "days": [
+        6,
+        7
+      ],
+      "minutes": [
+        7347,
+        8710
+      ],
+      "actions": [
+        225,
+        234
+      ],
+      "jobs": [
+        45,
+        45
+      ],
+      "finalHP": [
+        100,
+        100
+      ]
+    },
+    {
+      "difficulty": 1,
+      "route": "signal",
+      "games": 10,
+      "days": [
+        6,
+        6
+      ],
+      "minutes": [
+        7232,
+        7290
+      ],
+      "actions": [
+        218,
+        224
+      ],
+      "jobs": [
+        42,
+        42
+      ],
+      "finalHP": [
+        88,
+        100
+      ]
+    },
+    {
+      "difficulty": 2,
+      "route": "boat",
+      "games": 10,
+      "days": [
+        6,
+        7
+      ],
+      "minutes": [
+        7328,
+        8660
+      ],
+      "actions": [
+        224,
+        239
+      ],
+      "jobs": [
+        45,
+        45
+      ],
+      "finalHP": [
+        68,
+        100
+      ]
+    },
+    {
+      "difficulty": 2,
+      "route": "signal",
+      "games": 10,
+      "days": [
+        6,
+        6
+      ],
+      "minutes": [
+        7236,
+        7322
+      ],
+      "actions": [
+        215,
+        228
+      ],
+      "jobs": [
+        42,
+        42
+      ],
+      "finalHP": [
+        86,
+        100
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "seed": 1,
+      "difficulty": 0,
+      "route": "boat",
+      "day": 6,
+      "minutes": 7224,
+      "actions": 209,
+      "jobs": 45,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 2,
+      "difficulty": 0,
+      "route": "boat",
+      "day": 6,
+      "minutes": 7168,
+      "actions": 211,
+      "jobs": 45,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 3,
+      "difficulty": 0,
+      "route": "boat",
+      "day": 6,
+      "minutes": 7190,
+      "actions": 213,
+      "jobs": 45,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 93,
+      "difficulty": 0,
+      "route": "boat",
+      "day": 6,
+      "minutes": 7194,
+      "actions": 213,
+      "jobs": 45,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 100,
+      "difficulty": 0,
+      "route": "boat",
+      "day": 6,
+      "minutes": 7224,
+      "actions": 209,
+      "jobs": 45,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 842719,
+      "difficulty": 0,
+      "route": "boat",
+      "day": 7,
+      "minutes": 8999,
+      "actions": 226,
+      "jobs": 45,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 472046,
+      "difficulty": 0,
+      "route": "boat",
+      "day": 6,
+      "minutes": 7274,
+      "actions": 219,
+      "jobs": 45,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 4294967295,
+      "difficulty": 0,
+      "route": "boat",
+      "day": 6,
+      "minutes": 7262,
+      "actions": 216,
+      "jobs": 45,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 657,
+      "difficulty": 0,
+      "route": "boat",
+      "day": 6,
+      "minutes": 7196,
+      "actions": 214,
+      "jobs": 45,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 81261,
+      "difficulty": 0,
+      "route": "boat",
+      "day": 7,
+      "minutes": 8896,
+      "actions": 220,
+      "jobs": 45,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 1,
+      "difficulty": 0,
+      "route": "signal",
+      "day": 6,
+      "minutes": 7184,
+      "actions": 208,
+      "jobs": 42,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 2,
+      "difficulty": 0,
+      "route": "signal",
+      "day": 6,
+      "minutes": 7139,
+      "actions": 212,
+      "jobs": 42,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 3,
+      "difficulty": 0,
+      "route": "signal",
+      "day": 6,
+      "minutes": 7145,
+      "actions": 207,
+      "jobs": 42,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 93,
+      "difficulty": 0,
+      "route": "signal",
+      "day": 6,
+      "minutes": 7142,
+      "actions": 208,
+      "jobs": 42,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 100,
+      "difficulty": 0,
+      "route": "signal",
+      "day": 6,
+      "minutes": 7155,
+      "actions": 208,
+      "jobs": 42,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 842719,
+      "difficulty": 0,
+      "route": "signal",
+      "day": 6,
+      "minutes": 7147,
+      "actions": 207,
+      "jobs": 42,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 472046,
+      "difficulty": 0,
+      "route": "signal",
+      "day": 6,
+      "minutes": 7069,
+      "actions": 205,
+      "jobs": 42,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 4294967295,
+      "difficulty": 0,
+      "route": "signal",
+      "day": 6,
+      "minutes": 7159,
+      "actions": 207,
+      "jobs": 42,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 657,
+      "difficulty": 0,
+      "route": "signal",
+      "day": 6,
+      "minutes": 7186,
+      "actions": 208,
+      "jobs": 42,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 81261,
+      "difficulty": 0,
+      "route": "signal",
+      "day": 6,
+      "minutes": 7172,
+      "actions": 213,
+      "jobs": 42,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 1,
+      "difficulty": 1,
+      "route": "boat",
+      "day": 6,
+      "minutes": 7361,
+      "actions": 229,
+      "jobs": 45,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 2,
+      "difficulty": 1,
+      "route": "boat",
+      "day": 6,
+      "minutes": 7360,
+      "actions": 225,
+      "jobs": 45,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 3,
+      "difficulty": 1,
+      "route": "boat",
+      "day": 6,
+      "minutes": 7360,
+      "actions": 225,
+      "jobs": 45,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 93,
+      "difficulty": 1,
+      "route": "boat",
+      "day": 6,
+      "minutes": 7358,
+      "actions": 229,
+      "jobs": 45,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 100,
+      "difficulty": 1,
+      "route": "boat",
+      "day": 6,
+      "minutes": 7359,
+      "actions": 229,
+      "jobs": 45,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 842719,
+      "difficulty": 1,
+      "route": "boat",
+      "day": 7,
+      "minutes": 8710,
+      "actions": 230,
+      "jobs": 45,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 472046,
+      "difficulty": 1,
+      "route": "boat",
+      "day": 6,
+      "minutes": 7349,
+      "actions": 227,
+      "jobs": 45,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 4294967295,
+      "difficulty": 1,
+      "route": "boat",
+      "day": 6,
+      "minutes": 7347,
+      "actions": 227,
+      "jobs": 45,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 657,
+      "difficulty": 1,
+      "route": "boat",
+      "day": 6,
+      "minutes": 7356,
+      "actions": 229,
+      "jobs": 45,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 81261,
+      "difficulty": 1,
+      "route": "boat",
+      "day": 7,
+      "minutes": 8642,
+      "actions": 234,
+      "jobs": 45,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 1,
+      "difficulty": 1,
+      "route": "signal",
+      "day": 6,
+      "minutes": 7282,
+      "actions": 223,
+      "jobs": 42,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 2,
+      "difficulty": 1,
+      "route": "signal",
+      "day": 6,
+      "minutes": 7248,
+      "actions": 223,
+      "jobs": 42,
+      "hp": 88,
+      "rescues": 0
+    },
+    {
+      "seed": 3,
+      "difficulty": 1,
+      "route": "signal",
+      "day": 6,
+      "minutes": 7284,
+      "actions": 223,
+      "jobs": 42,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 93,
+      "difficulty": 1,
+      "route": "signal",
+      "day": 6,
+      "minutes": 7290,
+      "actions": 224,
+      "jobs": 42,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 100,
+      "difficulty": 1,
+      "route": "signal",
+      "day": 6,
+      "minutes": 7278,
+      "actions": 224,
+      "jobs": 42,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 842719,
+      "difficulty": 1,
+      "route": "signal",
+      "day": 6,
+      "minutes": 7275,
+      "actions": 222,
+      "jobs": 42,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 472046,
+      "difficulty": 1,
+      "route": "signal",
+      "day": 6,
+      "minutes": 7242,
+      "actions": 221,
+      "jobs": 42,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 4294967295,
+      "difficulty": 1,
+      "route": "signal",
+      "day": 6,
+      "minutes": 7283,
+      "actions": 223,
+      "jobs": 42,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 657,
+      "difficulty": 1,
+      "route": "signal",
+      "day": 6,
+      "minutes": 7239,
+      "actions": 219,
+      "jobs": 42,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 81261,
+      "difficulty": 1,
+      "route": "signal",
+      "day": 6,
+      "minutes": 7232,
+      "actions": 218,
+      "jobs": 42,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 1,
+      "difficulty": 2,
+      "route": "boat",
+      "day": 6,
+      "minutes": 7363,
+      "actions": 233,
+      "jobs": 45,
+      "hp": 80,
+      "rescues": 0
+    },
+    {
+      "seed": 2,
+      "difficulty": 2,
+      "route": "boat",
+      "day": 6,
+      "minutes": 7354,
+      "actions": 234,
+      "jobs": 45,
+      "hp": 68,
+      "rescues": 0
+    },
+    {
+      "seed": 3,
+      "difficulty": 2,
+      "route": "boat",
+      "day": 6,
+      "minutes": 7356,
+      "actions": 232,
+      "jobs": 45,
+      "hp": 80,
+      "rescues": 0
+    },
+    {
+      "seed": 93,
+      "difficulty": 2,
+      "route": "boat",
+      "day": 6,
+      "minutes": 7339,
+      "actions": 224,
+      "jobs": 45,
+      "hp": 80,
+      "rescues": 0
+    },
+    {
+      "seed": 100,
+      "difficulty": 2,
+      "route": "boat",
+      "day": 6,
+      "minutes": 7338,
+      "actions": 229,
+      "jobs": 45,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 842719,
+      "difficulty": 2,
+      "route": "boat",
+      "day": 7,
+      "minutes": 8660,
+      "actions": 239,
+      "jobs": 45,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 472046,
+      "difficulty": 2,
+      "route": "boat",
+      "day": 6,
+      "minutes": 7328,
+      "actions": 229,
+      "jobs": 45,
+      "hp": 80,
+      "rescues": 0
+    },
+    {
+      "seed": 4294967295,
+      "difficulty": 2,
+      "route": "boat",
+      "day": 6,
+      "minutes": 7328,
+      "actions": 229,
+      "jobs": 45,
+      "hp": 80,
+      "rescues": 0
+    },
+    {
+      "seed": 657,
+      "difficulty": 2,
+      "route": "boat",
+      "day": 6,
+      "minutes": 7356,
+      "actions": 233,
+      "jobs": 45,
+      "hp": 68,
+      "rescues": 0
+    },
+    {
+      "seed": 81261,
+      "difficulty": 2,
+      "route": "boat",
+      "day": 7,
+      "minutes": 8648,
+      "actions": 232,
+      "jobs": 45,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 1,
+      "difficulty": 2,
+      "route": "signal",
+      "day": 6,
+      "minutes": 7303,
+      "actions": 227,
+      "jobs": 42,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 2,
+      "difficulty": 2,
+      "route": "signal",
+      "day": 6,
+      "minutes": 7299,
+      "actions": 227,
+      "jobs": 42,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 3,
+      "difficulty": 2,
+      "route": "signal",
+      "day": 6,
+      "minutes": 7305,
+      "actions": 227,
+      "jobs": 42,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 93,
+      "difficulty": 2,
+      "route": "signal",
+      "day": 6,
+      "minutes": 7322,
+      "actions": 228,
+      "jobs": 42,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 100,
+      "difficulty": 2,
+      "route": "signal",
+      "day": 6,
+      "minutes": 7313,
+      "actions": 227,
+      "jobs": 42,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 842719,
+      "difficulty": 2,
+      "route": "signal",
+      "day": 6,
+      "minutes": 7251,
+      "actions": 215,
+      "jobs": 42,
+      "hp": 86,
+      "rescues": 0
+    },
+    {
+      "seed": 472046,
+      "difficulty": 2,
+      "route": "signal",
+      "day": 6,
+      "minutes": 7236,
+      "actions": 215,
+      "jobs": 42,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 4294967295,
+      "difficulty": 2,
+      "route": "signal",
+      "day": 6,
+      "minutes": 7313,
+      "actions": 227,
+      "jobs": 42,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 657,
+      "difficulty": 2,
+      "route": "signal",
+      "day": 6,
+      "minutes": 7238,
+      "actions": 215,
+      "jobs": 42,
+      "hp": 100,
+      "rescues": 0
+    },
+    {
+      "seed": 81261,
+      "difficulty": 2,
+      "route": "signal",
+      "day": 6,
+      "minutes": 7237,
+      "actions": 215,
+      "jobs": 42,
+      "hp": 100,
+      "rescues": 0
+    }
+  ]
+}

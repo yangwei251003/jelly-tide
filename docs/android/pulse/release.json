@@ -1,0 +1,497 @@
+{
+  "date": "2026-12-28",
+  "timezone": "UTC+08:00",
+  "device": "Android 14, API 34, x86_64 emulator, 1080 x 2340",
+  "physicalDevice": false,
+  "app": "io.jellytide.tidewave",
+  "permissions": [
+    "android.permission.VIBRATE"
+  ],
+  "sourceSHA256": "d86ffc72735be5811b30b9e69dcb4b9e56b6d331c72629fde7914c72eaaa5354",
+  "priorSHA256": "f993517ae42a17d9349a4feadfadfc319dd8c5d27fd83313b72157cd929900b3",
+  "changed": "Added a sleep risk forecast, remedy controls and corrected status centering and viewport rounding. Also added a predeparture check for sulphur fog. Identical haptic feedback module.",
+  "method": "Unmodified release HTML in an isolated WebView granted VIBRATE with no network permission. Android touch taps with new records for this package in dumpsys vibrator_manager after each operation. Control steps excluded from on/off comparison. Each cycle measures opening the inventory after closing it. gfxinfo reports the test container during the isolated cycle.",
+  "steps": [
+    {
+      "n": "survival",
+      "kind": "on",
+      "x": 518,
+      "y": 1737,
+      "waitMs": 1893,
+      "pulses": [
+        {
+          "created": "14:30:16.989",
+          "started": "14:30:16.991",
+          "ended": "14:30:17.004",
+          "elapsedMs": 15,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ]
+    },
+    {
+      "n": "calm",
+      "kind": "on",
+      "x": 215,
+      "y": 948,
+      "waitMs": 1880,
+      "pulses": [
+        {
+          "created": "14:30:38.115",
+          "started": "14:30:38.116",
+          "ended": "14:30:38.129",
+          "elapsedMs": 14,
+          "status": "finished",
+          "patternMs": 12
+        },
+        {
+          "created": "14:30:38.613",
+          "started": "14:30:38.614",
+          "ended": "14:30:38.625",
+          "elapsedMs": 12,
+          "status": "finished",
+          "patternMs": 8
+        }
+      ]
+    },
+    {
+      "n": "create",
+      "kind": "on",
+      "x": 537,
+      "y": 1623,
+      "waitMs": 4180,
+      "pulses": [
+        {
+          "created": "14:31:00.051",
+          "started": "14:31:00.053",
+          "ended": "14:31:00.066",
+          "elapsedMs": 15,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ]
+    },
+    {
+      "n": "bag",
+      "kind": "on",
+      "x": 113,
+      "y": 2092,
+      "waitMs": 2111,
+      "pulses": [
+        {
+          "created": "14:31:35.135",
+          "started": "14:31:35.137",
+          "ended": "14:31:35.150",
+          "elapsedMs": 15,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ]
+    },
+    {
+      "n": "wrap",
+      "kind": "tile",
+      "x": 540,
+      "y": 755,
+      "waitMs": 1924,
+      "pulses": [
+        {
+          "created": "14:31:48.900",
+          "started": "14:31:48.901",
+          "ended": "14:31:48.908",
+          "elapsedMs": 8,
+          "status": "finished",
+          "patternMs": 7
+        }
+      ]
+    },
+    {
+      "n": "close1",
+      "kind": "control",
+      "x": 990,
+      "y": 254,
+      "waitMs": 1870,
+      "pulses": []
+    },
+    {
+      "n": "pause1",
+      "kind": "control",
+      "x": 990,
+      "y": 237,
+      "waitMs": 1870,
+      "pulses": []
+    },
+    {
+      "n": "prefs1",
+      "kind": "control",
+      "x": 293,
+      "y": 1447,
+      "waitMs": 1780,
+      "pulses": []
+    },
+    {
+      "n": "quiet",
+      "kind": "control",
+      "x": 944,
+      "y": 1136,
+      "waitMs": 2165,
+      "pulses": []
+    },
+    {
+      "n": "quietdone",
+      "kind": "off",
+      "x": 540,
+      "y": 2027,
+      "waitMs": 1900,
+      "pulses": []
+    },
+    {
+      "n": "continueoff",
+      "kind": "off",
+      "x": 540,
+      "y": 1153,
+      "waitMs": 2321,
+      "pulses": []
+    },
+    {
+      "n": "quietbag",
+      "kind": "off",
+      "x": 113,
+      "y": 2092,
+      "waitMs": 2280,
+      "pulses": []
+    },
+    {
+      "n": "quietwrap",
+      "kind": "off",
+      "x": 540,
+      "y": 755,
+      "waitMs": 2200,
+      "pulses": []
+    },
+    {
+      "n": "close2",
+      "kind": "control",
+      "x": 990,
+      "y": 254,
+      "waitMs": 1870,
+      "pulses": []
+    },
+    {
+      "n": "pause2",
+      "kind": "control",
+      "x": 990,
+      "y": 237,
+      "waitMs": 1870,
+      "pulses": []
+    },
+    {
+      "n": "prefs2",
+      "kind": "control",
+      "x": 293,
+      "y": 1447,
+      "waitMs": 1870,
+      "pulses": []
+    },
+    {
+      "n": "loud",
+      "kind": "control",
+      "x": 944,
+      "y": 1136,
+      "waitMs": 1870,
+      "pulses": []
+    },
+    {
+      "n": "done",
+      "kind": "on",
+      "x": 540,
+      "y": 2027,
+      "waitMs": 1870,
+      "pulses": [
+        {
+          "created": "14:36:38.614",
+          "started": "14:36:38.616",
+          "ended": "14:36:38.629",
+          "elapsedMs": 15,
+          "status": "finished",
+          "patternMs": 12
+        },
+        {
+          "created": "14:36:39.045",
+          "started": "14:36:39.052",
+          "ended": "14:36:39.061",
+          "elapsedMs": 16,
+          "status": "finished",
+          "patternMs": 8
+        }
+      ]
+    },
+    {
+      "n": "continue",
+      "kind": "on",
+      "x": 540,
+      "y": 1153,
+      "waitMs": 2254,
+      "pulses": [
+        {
+          "created": "14:36:45.017",
+          "started": "14:36:45.019",
+          "ended": "14:36:45.040",
+          "elapsedMs": 15,
+          "status": "finished",
+          "patternMs": 12
+        },
+        {
+          "created": "14:36:45.233",
+          "started": "14:36:45.234",
+          "ended": "14:36:45.244",
+          "elapsedMs": 12,
+          "status": "finished",
+          "patternMs": 8
+        }
+      ]
+    },
+    {
+      "n": "bag2",
+      "kind": "on",
+      "x": 113,
+      "y": 2092,
+      "waitMs": 2366,
+      "pulses": [
+        {
+          "created": "14:36:52.397",
+          "started": "14:36:52.398",
+          "ended": "14:36:52.412",
+          "elapsedMs": 15,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ]
+    },
+    {
+      "n": "wrap2",
+      "kind": "tile",
+      "x": 540,
+      "y": 755,
+      "waitMs": 1870,
+      "pulses": [
+        {
+          "created": "14:36:58.595",
+          "started": "14:36:58.599",
+          "ended": "14:36:58.609",
+          "elapsedMs": 14,
+          "status": "finished",
+          "patternMs": 7
+        }
+      ]
+    },
+    {
+      "n": "close3",
+      "kind": "control",
+      "x": 990,
+      "y": 254,
+      "waitMs": 1870,
+      "pulses": []
+    },
+    {
+      "n": "pause3",
+      "kind": "control",
+      "x": 990,
+      "y": 237,
+      "waitMs": 1870,
+      "pulses": []
+    },
+    {
+      "n": "go3",
+      "kind": "control",
+      "x": 540,
+      "y": 1153,
+      "waitMs": 2400,
+      "pulses": [
+        {
+          "created": "14:37:29.970",
+          "started": "14:37:29.971",
+          "ended": "14:37:29.984",
+          "elapsedMs": 14,
+          "status": "finished",
+          "patternMs": 12
+        },
+        {
+          "created": "14:37:30.129",
+          "started": "14:37:30.131",
+          "ended": "14:37:30.140",
+          "elapsedMs": 11,
+          "status": "finished",
+          "patternMs": 8
+        }
+      ]
+    },
+    {
+      "n": "cycle1",
+      "kind": "cycle",
+      "x": 113,
+      "y": 2092,
+      "waitMs": 2100,
+      "pulses": [
+        {
+          "created": "14:37:51.859",
+          "started": "14:37:51.861",
+          "ended": "14:37:51.874",
+          "elapsedMs": 15,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ]
+    },
+    {
+      "n": "cycle2",
+      "kind": "cycle",
+      "x": 113,
+      "y": 2092,
+      "waitMs": 2100,
+      "pulses": [
+        {
+          "created": "14:38:02.950",
+          "started": "14:38:02.951",
+          "ended": "14:38:02.965",
+          "elapsedMs": 15,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ]
+    },
+    {
+      "n": "cycle3",
+      "kind": "cycle",
+      "x": 113,
+      "y": 2092,
+      "waitMs": 2100,
+      "pulses": [
+        {
+          "created": "14:38:14.670",
+          "started": "14:38:14.671",
+          "ended": "14:38:14.686",
+          "elapsedMs": 16,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ]
+    },
+    {
+      "n": "cycle4",
+      "kind": "cycle",
+      "x": 113,
+      "y": 2092,
+      "waitMs": 2100,
+      "pulses": [
+        {
+          "created": "14:38:29.373",
+          "started": "14:38:29.374",
+          "ended": "14:38:29.387",
+          "elapsedMs": 14,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ]
+    },
+    {
+      "n": "cycle5",
+      "kind": "cycle",
+      "x": 113,
+      "y": 2092,
+      "waitMs": 2100,
+      "pulses": [
+        {
+          "created": "14:38:52.580",
+          "started": "14:38:52.581",
+          "ended": "14:38:52.595",
+          "elapsedMs": 15,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ]
+    },
+    {
+      "n": "cycle6",
+      "kind": "cycle",
+      "x": 113,
+      "y": 2092,
+      "waitMs": 2100,
+      "pulses": [
+        {
+          "created": "14:39:07.731",
+          "started": "14:39:07.732",
+          "ended": "14:39:07.746",
+          "elapsedMs": 15,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ]
+    },
+    {
+      "n": "cycle7",
+      "kind": "cycle",
+      "x": 113,
+      "y": 2092,
+      "waitMs": 2100,
+      "pulses": [
+        {
+          "created": "14:39:22.586",
+          "started": "14:39:22.587",
+          "ended": "14:39:22.601",
+          "elapsedMs": 15,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ]
+    },
+    {
+      "n": "cycle8",
+      "kind": "cycle",
+      "x": 113,
+      "y": 2092,
+      "waitMs": 2100,
+      "pulses": [
+        {
+          "created": "14:39:42.217",
+          "started": "14:39:42.219",
+          "ended": "14:39:42.232",
+          "elapsedMs": 15,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "on": {
+      "actions": 9,
+      "finished": 9,
+      "echoes": 3,
+      "all": 12,
+      "interval": [
+        498,
+        436,
+        215
+      ]
+    },
+    "off": {
+      "actions": 4,
+      "finished": 0,
+      "echoes": 0,
+      "all": 0,
+      "interval": []
+    },
+    "cycle": {
+      "actions": 8,
+      "finished": 8,
+      "echoes": 0,
+      "all": 8,
+      "interval": []
+    }
+  },
+  "frameContext": [
+    "Total frames rendered: 1206",
+    "Janky frames: 1137 (94.28%)"
+  ]
+}

@@ -66,20 +66,26 @@ try {
       }),
     )
     await page.goto(url)
-    const sheets = (await readdir('dist/assets')).filter(
-      (name) => name.startsWith(`${file}-`) && name.endsWith('.webp'),
-    )
-    assert.equal(sheets.length, 1)
+    const requests = models ? ['models'] : ['inventory', 'forage', 'galley']
+    const assets = await readdir('dist/assets')
+    const sheets = requests.map((name) => {
+      const matches = assets.filter((path) => path.startsWith(`${name}-`) && path.endsWith('.webp'))
+      assert.equal(matches.length, 1)
+      return { file: name, src: `./assets/${matches[0]}` }
+    })
     for (const variant of ['preview', 'full']) {
       if (variant === 'full')
         await page.evaluate(
-          async ({ file, src }) => {
-            const image = new Image()
-            image.src = src
-            await image.decode()
-            document.documentElement.style.setProperty(`--${file}-sheet`, `url("${image.src}")`)
-          },
-          { file, src: `./assets/${sheets[0]}` },
+          async (sheets) =>
+            Promise.all(
+              sheets.map(async ({ file, src }) => {
+                const image = new Image()
+                image.src = src
+                await image.decode()
+                document.documentElement.style.setProperty(`--${file}-sheet`, `url("${image.src}")`)
+              }),
+            ),
+          sheets,
         )
       const check = await page.evaluate(async () => {
         const cells = [...document.querySelectorAll('.tile')]
@@ -96,14 +102,14 @@ try {
           await image.decode()
         }
         return {
-          high: [...imgs].some((value) => value.includes('/assets/')),
+          high: [...imgs].filter((value) => value.includes('/assets/') && value.includes('.webp')).length,
           unique: new Set(rects.map((row) => row[2] + row[3])).size,
           dimensions: rects.map((row) => row.slice(0, 2)),
           keys: rects.map((row) => row[4]),
           bottom: document.querySelector('footer').getBoundingClientRect().bottom,
         }
       })
-      assert.equal(check.high, variant === 'full')
+      assert.equal(check.high, variant === 'full' ? requests.length : 0)
       assert.equal(check.keys.length, list.length)
       assert.equal(check.unique, list.length)
       assert(check.dimensions.every(([x, y]) => x === width && y === width))
@@ -189,6 +195,7 @@ try {
         }
       }, png.toString('base64'))
       assert.equal(pixels.compared, (list.length * (list.length - 1)) / 2)
+      assert.equal(pixels.scale, 2, 'Expected a 390 CSS px contact sheet at 2x, with no page overflow')
       assert(pixels.minInk > 0)
       console.log(file, variant, pixels.compared, 'pixel comparisons', pixels.closest[0])
       report.push({ file, variant, cssSize: width, ...pixels })

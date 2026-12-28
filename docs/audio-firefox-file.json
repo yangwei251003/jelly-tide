@@ -1,0 +1,809 @@
+{
+  "browser": "firefox",
+  "version": "162.0.1",
+  "physicalDevice": false,
+  "portable": true,
+  "deployed": false,
+  "native": false,
+  "checks": [
+    {
+      "key": "beforeGesture",
+      "loops": 0,
+      "ambient": [],
+      "seconds": [],
+      "levels": [],
+      "plays": 0,
+      "fx": 0,
+      "errors": []
+    },
+    {
+      "key": "firstGesture",
+      "loops": 1,
+      "ambient": [],
+      "seconds": [
+        0.324083
+      ],
+      "levels": [
+        0.11149958109917255
+      ],
+      "plays": 2,
+      "fx": 1,
+      "errors": []
+    },
+    {
+      "key": "muted",
+      "loops": 0,
+      "ambient": [],
+      "seconds": [],
+      "levels": [],
+      "plays": 4,
+      "fx": 3,
+      "errors": []
+    },
+    {
+      "key": "mutedInputs",
+      "loops": 0,
+      "ambient": [],
+      "seconds": [],
+      "levels": [],
+      "plays": 4,
+      "fx": 3,
+      "errors": []
+    },
+    {
+      "key": "zeroMaster",
+      "loops": 0,
+      "ambient": [],
+      "seconds": [],
+      "levels": [],
+      "plays": 5,
+      "fx": 3,
+      "errors": []
+    },
+    {
+      "key": "zeroMusic",
+      "loops": 0,
+      "ambient": [],
+      "seconds": [],
+      "levels": [],
+      "plays": 6,
+      "fx": 3,
+      "errors": []
+    },
+    {
+      "key": "zeroFX",
+      "loops": 1,
+      "ambient": [],
+      "seconds": [
+        2.669492
+      ],
+      "levels": [
+        0.11149958109917255
+      ],
+      "plays": 7,
+      "fx": 3,
+      "errors": []
+    },
+    {
+      "key": "zeroFXInputs",
+      "loops": 1,
+      "ambient": [],
+      "seconds": [
+        3.826871
+      ],
+      "levels": [
+        0.11149958109917255
+      ],
+      "plays": 7,
+      "fx": 3,
+      "errors": []
+    },
+    {
+      "key": "snow",
+      "loops": 1,
+      "ambient": [
+        {
+          "key": "night",
+          "seconds": 2.236645,
+          "level": 0.21056050510379973
+        }
+      ],
+      "seconds": [
+        2.034708
+      ],
+      "levels": [
+        0.0836246858243794
+      ],
+      "plays": 16,
+      "fx": 10,
+      "errors": []
+    },
+    {
+      "key": "thunder",
+      "loops": 1,
+      "ambient": [
+        {
+          "key": "rain",
+          "seconds": 0.318208,
+          "level": 0.18763170468920243
+        }
+      ],
+      "seconds": [
+        3.710937
+      ],
+      "levels": [
+        0.09236863664479165
+      ],
+      "plays": 18,
+      "fx": 11,
+      "errors": []
+    },
+    {
+      "key": "pine",
+      "loops": 1,
+      "ambient": [
+        {
+          "key": "surf",
+          "seconds": 6.114958,
+          "level": 0.1981745930388703
+        }
+      ],
+      "seconds": [
+        6.221312
+      ],
+      "levels": [
+        0.11149958109917255
+      ],
+      "plays": 37,
+      "fx": 27,
+      "errors": []
+    },
+    {
+      "key": "darkPine",
+      "loops": 1,
+      "ambient": [
+        {
+          "key": "night",
+          "seconds": 0.359041,
+          "level": 0.14951901467420817
+        }
+      ],
+      "seconds": [
+        7.878666
+      ],
+      "levels": [
+        0.08459292752980682
+      ],
+      "plays": 40,
+      "fx": 29,
+      "errors": []
+    },
+    {
+      "key": "pagehide",
+      "loops": 0,
+      "ambient": [],
+      "seconds": [],
+      "levels": [],
+      "plays": 44,
+      "fx": 32,
+      "errors": []
+    },
+    {
+      "key": "returned",
+      "loops": 1,
+      "ambient": [
+        {
+          "key": "surf",
+          "seconds": 4.048854,
+          "level": 0.1981745930388703
+        }
+      ],
+      "seconds": [
+        13.019125
+      ],
+      "levels": [
+        0.11081027754106179
+      ],
+      "plays": 46,
+      "fx": 32,
+      "errors": []
+    },
+    {
+      "key": "cloudPause",
+      "loops": 0,
+      "ambient": [],
+      "seconds": [],
+      "levels": [],
+      "plays": 57,
+      "fx": 43,
+      "errors": []
+    },
+    {
+      "key": "landed",
+      "loops": 1,
+      "ambient": [
+        {
+          "key": "night",
+          "seconds": 0.28475,
+          "level": 0.21056050510379973
+        }
+      ],
+      "seconds": [
+        0.4765
+      ],
+      "levels": [
+        0.0840397701740505
+      ],
+      "plays": 61,
+      "fx": 44,
+      "errors": []
+    },
+    {
+      "key": "quarry",
+      "loops": 1,
+      "ambient": [
+        {
+          "key": "cavern",
+          "seconds": 1.199812,
+          "level": 0.17959572494147621
+        }
+      ],
+      "seconds": [
+        1.275416
+      ],
+      "levels": [
+        0.07470471933644561
+      ],
+      "plays": 73,
+      "fx": 54,
+      "errors": []
+    },
+    {
+      "key": "airMuted",
+      "loops": 1,
+      "ambient": [],
+      "seconds": [
+        2.44875
+      ],
+      "levels": [
+        0.07470471933644561
+      ],
+      "plays": 75,
+      "fx": 56,
+      "errors": []
+    },
+    {
+      "key": "airResumed",
+      "loops": 1,
+      "ambient": [
+        {
+          "key": "cavern",
+          "seconds": 2.369041,
+          "level": 0.17959572494147621
+        }
+      ],
+      "seconds": [
+        2.490354
+      ],
+      "levels": [
+        0.07470471933644561
+      ],
+      "plays": 76,
+      "fx": 56,
+      "errors": []
+    },
+    {
+      "key": "menuAgain",
+      "loops": 1,
+      "ambient": [],
+      "seconds": [
+        0
+      ],
+      "levels": [
+        0.09178500610890884
+      ],
+      "plays": 78,
+      "fx": 58,
+      "errors": []
+    },
+    {
+      "key": "tower",
+      "loops": 1,
+      "ambient": [
+        {
+          "key": "pulse",
+          "seconds": 0.259187,
+          "level": 0.05348920624570892
+        }
+      ],
+      "seconds": [
+        7.76902
+      ],
+      "levels": [
+        0.007280907017782385
+      ],
+      "plays": 86,
+      "fx": 64,
+      "errors": []
+    },
+    {
+      "key": "retreated",
+      "loops": 1,
+      "ambient": [
+        {
+          "key": "rain",
+          "seconds": 0.267062,
+          "level": 0.12076264263306159
+        }
+      ],
+      "seconds": [
+        9.910625
+      ],
+      "levels": [
+        0.06935482157001127
+      ],
+      "plays": 88,
+      "fx": 65,
+      "errors": []
+    }
+  ],
+  "issues": [],
+  "originalWebAudio": true,
+  "build": "inline",
+  "plays": [
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": true,
+      "level": 0.11149958109917255
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": true,
+      "level": 0.11149958109917255
+    },
+    {
+      "name": "inline",
+      "music": true,
+      "level": 0.11149958109917255
+    },
+    {
+      "name": "inline",
+      "music": true,
+      "level": 0.11149958109917255
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "air": "night",
+      "level": 0.13290579082151838
+    },
+    {
+      "name": "inline",
+      "music": true,
+      "level": 0.08881984088842476
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "air": "rain",
+      "level": 0.06254390156306747
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "air": "night",
+      "level": 0.06645289541075919
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": true,
+      "level": 0.09656429701563943
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "air": "surf",
+      "level": 0.06254390156306747
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "air": "night",
+      "level": 0.049839671558069384
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "air": "surf",
+      "level": 0.06254390156306747
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "air": "surf",
+      "level": 0.1981745930388703
+    },
+    {
+      "name": "inline",
+      "music": true,
+      "level": 0.11081027754106179
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "air": "surf",
+      "level": 0.1981745930388703
+    },
+    {
+      "name": "inline",
+      "music": true,
+      "level": 0.11149958109917255
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "air": "night",
+      "level": 0.06645289541075919
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": true,
+      "level": 0.07636716895694012
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "air": "cavern",
+      "level": 0.05668041079152989
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "air": "cavern",
+      "level": 0.17959572494147621
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": true,
+      "level": 0.09178500610890884
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "air": "pulse",
+      "level": 0.041537959019436854
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "level": 0.30964780162323485
+    },
+    {
+      "name": "inline",
+      "music": false,
+      "air": "rain",
+      "level": 0.029537334761620536
+    }
+  ],
+  "files": []
+}

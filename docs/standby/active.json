@@ -1,0 +1,87 @@
+{
+  "actualHardware": false,
+  "seed": 842719,
+  "manualSaves": 0,
+  "viewport": {
+    "width": 393,
+    "height": 681
+  },
+  "dpr": 2.75,
+  "events": [
+    {
+      "type": "visibilitychange",
+      "hidden": true,
+      "trusted": true,
+      "clock": "第 1 天　07:45"
+    },
+    {
+      "type": "freeze",
+      "hidden": true,
+      "trusted": true,
+      "clock": "第 1 天　07:45"
+    },
+    {
+      "type": "resume",
+      "hidden": true,
+      "trusted": true,
+      "clock": "第 1 天　07:45"
+    },
+    {
+      "type": "visibilitychange",
+      "hidden": false,
+      "trusted": true,
+      "clock": "第 1 天　07:45"
+    }
+  ],
+  "issues": [],
+  "navigation": 2,
+  "storage": [
+    {
+      "when": "before",
+      "clock": 420,
+      "axe": 0,
+      "hp": 100,
+      "main": "c3c8af04b2e2de5c1252633cd6e16117de874f9dab2114f6747fe97ce7804ef0"
+    },
+    {
+      "when": "hidden",
+      "clock": 465,
+      "axe": 26,
+      "hp": 100,
+      "main": "627efc67bb9b311c00ee2b5db3c30e8928e49b31efd059e5916be9a61426e567"
+    },
+    {
+      "when": "after",
+      "clock": 465,
+      "axe": 26,
+      "hp": 100,
+      "main": "627efc67bb9b311c00ee2b5db3c30e8928e49b31efd059e5916be9a61426e567"
+    },
+    {
+      "when": "paused",
+      "clock": 465,
+      "axe": 26,
+      "hp": 100,
+      "main": "627efc67bb9b311c00ee2b5db3c30e8928e49b31efd059e5916be9a61426e567"
+    },
+    {
+      "when": "reload",
+      "clock": 465,
+      "axe": 26,
+      "hp": 100,
+      "main": "627efc67bb9b311c00ee2b5db3c30e8928e49b31efd059e5916be9a61426e567"
+    },
+    {
+      "when": "continued",
+      "clock": 465,
+      "axe": 26,
+      "hp": 100,
+      "main": "627efc67bb9b311c00ee2b5db3c30e8928e49b31efd059e5916be9a61426e567"
+    }
+  ],
+  "browser": "Chrome/161.0.8219.4",
+  "entry": "./assets/index-BTXskbo6.js",
+  "frozenMs": 100016,
+  "gear": "石刃斧 · 26",
+  "passed": true
+}

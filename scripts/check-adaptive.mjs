@@ -75,6 +75,7 @@ try {
   await page.locator('[data-field=seed]').fill('842719')
   await page.locator('[data-field=chart]').selectOption('1')
   await tap('create')
+  if (await page.locator('#ui[data-lens=intro]').count()) await tap('land')
   await entry('tool:raise').waitFor()
   assert.equal(await entry('fix').count(), 0)
   await atWidth(475, 60000)

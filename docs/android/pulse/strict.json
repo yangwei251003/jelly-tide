@@ -1,0 +1,115 @@
+{
+  "day": "2026-12-27",
+  "timezone": "UTC+08:00",
+  "app": "io.jellytide.echolag",
+  "physicalDevice": false,
+  "sourceSHA256": "849510f7cceb26254c6b89f4db1c2bd551386e8734a0f1876b64c00aa855bd67",
+  "method": "Open and close inventory using Android input taps, with no separate game tests running. One primary vibration requested for each open. The close control uses a plain click. Measured by dumpsys vibrator_manager for the test app. Frame context via gfxinfo after resetting this test package counters.",
+  "frameContext": [
+    "Total frames rendered: 828",
+    "Janky frames: 196 (23.67%)",
+    "Janky frames (legacy): 811 (97.95%)",
+    "50th percentile: 36ms",
+    "90th percentile: 65ms",
+    "95th percentile: 101ms",
+    "99th percentile: 150ms"
+  ],
+  "actions": [
+    {
+      "pulses": [
+        {
+          "created": "20:23:20.364",
+          "started": "20:23:20.365",
+          "ended": "20:23:20.387",
+          "elapsedMs": 23,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ]
+    },
+    {
+      "pulses": [
+        {
+          "created": "20:23:23.995",
+          "started": "20:23:23.996",
+          "ended": "20:23:24.021",
+          "elapsedMs": 25,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ]
+    },
+    {
+      "pulses": [
+        {
+          "created": "20:23:27.657",
+          "started": "20:23:27.657",
+          "ended": "20:23:27.676",
+          "elapsedMs": 19,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ]
+    },
+    {
+      "pulses": [
+        {
+          "created": "20:23:31.295",
+          "started": "20:23:31.296",
+          "ended": "20:23:31.317",
+          "elapsedMs": 22,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ]
+    },
+    {
+      "pulses": [
+        {
+          "created": "20:23:39.152",
+          "started": "20:23:39.153",
+          "ended": "20:23:39.177",
+          "elapsedMs": 25,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ]
+    },
+    {
+      "pulses": [
+        {
+          "created": "20:23:42.783",
+          "started": "20:23:42.784",
+          "ended": "20:23:42.800",
+          "elapsedMs": 17,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ]
+    },
+    {
+      "pulses": [
+        {
+          "created": "20:23:46.393",
+          "started": "20:23:46.394",
+          "ended": "20:23:46.418",
+          "elapsedMs": 25,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ]
+    },
+    {
+      "pulses": [
+        {
+          "created": "20:23:50.038",
+          "started": "20:23:50.040",
+          "ended": "20:23:50.055",
+          "elapsedMs": 17,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ]
+    }
+  ]
+}

@@ -61,6 +61,11 @@ export function regionAt(p: Point) {
   return p.x < 0 ? 1 : 2
 }
 
+// The slipway belongs to the harbour. Leaving by the central pier should
+// not discover either of the off-axis land regions along the way.
+export const onSlipway = (p: Point) => p.z >= 14.5 && Math.abs(p.x) < 5.5
+export const surveyRegion = (p: Point) => (onSlipway(p) ? 0 : regionAt(p))
+
 export const postcards = [
   {
     id: 'arrival',

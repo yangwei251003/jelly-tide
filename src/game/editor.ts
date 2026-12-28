@@ -1,8 +1,8 @@
 import { clamp, dist, lerp, round3, smooth, type Point } from '../core/math'
-import { library, tune, assetName, builds, radius } from '../data/world'
+import { library, tune, assetName, builds, radius, nodes } from '../data/world'
 import { findBy, object, type Edit, type PainterChange, type World, type Placed } from './state'
 import { ElasticBed, surfaceY } from './elastic'
-import { chartTerrain } from './islands'
+import { chartTerrain, profileOf } from './islands'
 import { N, half, spacing, groundY, rootRadius, slope, soils, type Ground } from './terrain'
 import { siteError } from './navigation'
 import { no, yes, type Result } from './events'
@@ -63,7 +63,8 @@ export function adjustment(w: World, o: Placed) {
         return '桥面被地形遮挡'
     }
   }
-  if (floatKinds.includes(o.kind) || o.kind === 'coral' || o.id.startsWith('reef')) return ''
+  if (nodes[o.kind]?.marine || floatKinds.includes(o.kind) || o.kind === 'coral' || o.id.startsWith('reef'))
+    return ''
   // Shore arches have pilings, and shrubs anchor with a narrow root, unlike a floor slab.
   const broad = builds[o.kind] || o.kind === 'hut' || o.kind === 'signal'
   const footprint = broad ? radius(o.kind) * 0.74 : rootRadius
@@ -134,7 +135,12 @@ export class Editor {
     this.flattenLevel = groundY(this.w.ground, p.x, p.z)
     this.sampling = this.tool === 'stamp' && !this.stamp
     if (this.sampling) this.stamp = { p: { ...p }, ground: structuredClone(this.w.ground) }
-    if (this.tool === 'restore') this.natural ??= chartTerrain(this.w.seed, this.w.atlas.current)
+    if (this.tool === 'restore')
+      this.natural ??= chartTerrain(
+        this.w.seed,
+        this.w.atlas.current,
+        profileOf(this.w, this.w.atlas.current),
+      )
     this.bed.press(p, this.size, pressure)
   }
   advance(seconds: number, reduced = false) {

@@ -232,3 +232,149 @@ test('风暴深夜失血、雨丝与落地溅水，包扎后暗角恢复，控�
   await tap('atlas')
   await p.noOverflow()
 })
+
+test('塑形、海平面与撤销会刷新海岸线，读图时转屏不丢地图', async ({ page, pilot: p }) => {
+  const tap = (act: string) => p.button(act).tap()
+  await tap('new:creative')
+  await page.locator('[data-field=seed]').fill('842719')
+  await tap('create')
+  await p.menu('')
+  // Capture the actual source layer, separate from newly discovered pins.
+  type Layer = HTMLCanvasElement & { paper?: HTMLCanvasElement }
+  await page.evaluate(() => {
+    const proto = CanvasRenderingContext2D.prototype
+    proto.drawImage = new Proxy(proto.drawImage, {
+      apply(target, ctx: CanvasRenderingContext2D, args) {
+        const src = args[0]
+        if (
+          ctx.canvas.hasAttribute('data-chart') &&
+          src instanceof HTMLCanvasElement &&
+          src.width === 480 &&
+          src.height === 480
+        )
+          (ctx.canvas as Layer).paper = src
+        return Reflect.apply(target, ctx, args)
+      },
+    })
+  })
+  const readPlate = async (paper = false) => {
+    const canvas = page.locator('.panel canvas[data-chart]')
+    await expect(canvas).toHaveAttribute('data-relief', 'full')
+    const print = await canvas.evaluate((sheet: Layer, base) => {
+      const c = base ? sheet.paper! : sheet
+      const ctx = c.getContext('2d')!
+      const data = ctx.getImageData(0, 0, c.width, c.height).data
+      let n = 0,
+        painted = 0
+      for (let i = 0; i < data.length; i += 4) {
+        n = (Math.imul(n, 31) + data[i] * 65536 + data[i + 1] * 256 + data[i + 2]) >>> 0
+        if (data[i + 3] === 255) painted++
+      }
+      return [n, painted / (c.width * c.height)]
+    }, paper)
+    expect(print[1]).toBeGreaterThan(0.99)
+    return print[0]
+  }
+  const coast = async (paper = false) => {
+    await tap('map')
+    const print = await readPlate(paper)
+    await tap('back')
+    return print
+  }
+  const raw = await coast()
+  await tap('tool:raise')
+  await tap('foldBrush')
+  await page.touchscreen.tap(136, 406)
+  const ink = await coast()
+  const terrain = await coast(true)
+  const saved = geometry((await p.world()).ground)
+  const known = (await p.world()).known.length
+  expect(ink).not.toEqual(raw)
+  await tap('undo')
+  expect(await coast()).toEqual(raw)
+  await tap('redo')
+  expect(await coast()).toEqual(ink)
+  await tap('world')
+  await page.locator('.panel [data-range=sea]').fill('1.25')
+  await tap('back')
+  await expect.poll(async () => (await p.world()).ground.sea).toBe(1.25)
+  const flooded = await coast()
+  expect(flooded).not.toEqual(ink)
+  await tap('undo')
+  expect(await coast()).toEqual(ink)
+  await tap('toggleWalk')
+  await tap('map')
+  // Exploration adds live bearings, player position and direction. Keep
+  // the same chart open while the viewport changes to isolate rotation.
+  const compass = await readPlate()
+  expect(compass).not.toEqual(ink)
+  expect(await readPlate(true)).toEqual(terrain)
+  await page.setViewportSize({ width: 844, height: 390 })
+  await p.frames(10)
+  await p.noOverflow()
+  await expect(page.locator('.panel canvas[data-chart]')).toBeVisible()
+  expect(await readPlate()).toEqual(compass)
+  await tap('back')
+  await tap('toggleWalk')
+  expect(geometry((await p.world()).ground) === saved).toBe(true)
+  expect(await coast(true)).toEqual(terrain)
+  console.log('切换探索时已知地点数', known, (await p.world()).known.length, '地形图层', terrain)
+})
+
+test('窄屏工具栏逐组点开所有笔刷并能从末组回到开头', async ({ page, pilot: p }) => {
+  await p.newGame('creative')
+  for (const [width, height] of [
+    [320, 568],
+    [360, 740],
+    [393, 681],
+    [568, 320],
+    [754, 296],
+    [844, 390],
+  ]) {
+    await page.setViewportSize({ width, height })
+    await p.frames(8)
+    const more = p.button('brushMore')
+    const names = new Set<string>()
+    let turns = 0
+    const count = async () => {
+      const area = await page.evaluate(() => {
+        const el = document.querySelector('.pencils')!
+        const box = el.getBoundingClientRect()
+        const all = Array.from(el.querySelectorAll<HTMLButtonElement>('button')).filter((b) => {
+          const r = b.getBoundingClientRect()
+          return (
+            r.left >= box.left - 1 &&
+            r.right <= box.right + 1 &&
+            b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))
+          )
+        })
+        return {
+          names: all.map((b) => b.dataset.act!),
+          min: Math.min(...all.map((b) => Math.min(b.offsetWidth, b.offsetHeight))),
+          pos: el.scrollLeft,
+        }
+      })
+      expect(area.min).toBeGreaterThanOrEqual(44)
+      for (const id of area.names) names.add(id)
+      return area.pos
+    }
+    await count()
+    if (await more.isVisible()) {
+      const rect = await more.boundingBox()
+      expect(Math.min(rect!.width, rect!.height)).toBeGreaterThanOrEqual(44)
+      while ((await more.getAttribute('aria-label')) !== '回到第一组工具' && turns++ < 6) {
+        await more.tap()
+        await page.waitForTimeout(555)
+        await count()
+      }
+      await expect(more).toHaveAttribute('aria-label', '回到第一组工具')
+      await more.tap()
+      await page.waitForTimeout(602)
+      expect(await count()).toBeLessThanOrEqual(1)
+    }
+    expect(Array.from(names), String(width)).toEqual(
+      ['orbit', 'select', ...brushes].map((k) => `tool:${k}`),
+    )
+    console.log('笔刷栏', width, height, names.size, turns)
+  }
+})

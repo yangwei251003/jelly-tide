@@ -23,6 +23,7 @@ export type Cue =
 export type Event =
   | { type: 'notice'; text: string; cue?: Cue }
   | { type: 'effect'; cue: Cue; at: Point; id?: string; text?: string; from?: Point }
+  | { type: 'alarm' }
   | { type: 'auto'; why: string }
   | { type: 'scene'; id: string }
   | { type: 'finish'; route: Route }

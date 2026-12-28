@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="176" height="176" viewBox="0 0 176 176" fill="none" stroke="#7f4e24">
+<title>航海罗盘</title>
+<defs>
+<g id="rose"><path fill="#7f4e24" stroke="none" d="M88 4V88L79 67Z"/><path d="M88 5L79 67L88 88L97 67Z M88 63V19"/><path d="M85 40L88 27L91 40M88 11V1"/><path fill="#7f4e24" d="M82 33L72 37L79 28L80 18L86 27M94 33L104 37L97 28L96 18L90 27" transform="translate(34 6)scale(.61)"/></g>
+<g id="minor"><path d="M88 32L83 73L88 88L93 73Z"/><path fill="#7f4e24" stroke="none" d="M88 32V88L93 73Z"/></g>
+<g id="tick"><path d="M88 17V28M88 42V46"/><path d="M88 66V22" transform="rotate(7.5,88,88)" stroke-width=".35"/><path d="M88 66V22" transform="rotate(15,88,88)" stroke-width=".65"/></g>
+<g id="ticks"><use href="#tick"/><use href="#tick" transform="rotate(22.5,88,88)"/><use href="#tick" transform="rotate(45,88,88)"/><use href="#tick" transform="rotate(67.5,88,88)"/></g>
+</defs>
+<circle cx="88" cy="88" r="67" stroke-width=".8"/><circle cx="88" cy="88" r="71" stroke-width="1.5"/><circle cx="88" cy="88" r="61" stroke-dasharray="1 2.992" stroke-width="6"/><circle cx="88" cy="88" r="57"/><circle cx="88" cy="88" r="40"/><circle cx="88" cy="88" r="38"/>
+<use href="#ticks"/><use href="#ticks" transform="rotate(90,88,88)"/><use href="#ticks" transform="rotate(180,88,88)"/><use href="#ticks" transform="rotate(270,88,88)"/>
+<use href="#minor" transform="rotate(45,88,88)"/><use href="#minor" transform="rotate(135,88,88)"/><use href="#minor" transform="rotate(225,88,88)"/><use href="#minor" transform="rotate(315,88,88)"/>
+<use href="#rose"/><use href="#rose" transform="rotate(90,88,88)"/><use href="#rose" transform="rotate(180,88,88)"/><use href="#rose" transform="rotate(270,88,88)"/>
+<circle cx="88" cy="88" r="7" fill="#e5c68d"/><circle cx="88" cy="88" r="4" fill="#7f4e24"/>
+</svg>

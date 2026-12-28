@@ -4,11 +4,14 @@ import type { Cue } from '../game/events'
 import type { Stage } from './scene'
 import { beanGeometry } from './sculpt'
 import { Halos } from './glow'
-import { enemies } from '../data/world'
+import { moorings } from '../game/swimming'
+import { exploring } from '../game/state'
+import { nodes, tune } from '../data/world'
 import type { World } from '../game/state'
 import { floorAt } from '../game/navigation'
 import { dark } from '../game/time'
-import { forward } from '../game/combat'
+import { Fronts } from './fronts'
+import { AttackTraces } from './attacks'
 const dotGeo = beanGeometry(1, 0, 8, 6)
 const markerGeo = new T.RingGeometry(0.91, 1, 64).rotateX(-pi / 2)
 const diskGeo = new T.CircleGeometry(1, 48).rotateX(-pi / 2)
@@ -78,10 +81,40 @@ export class Effects {
   pool = Array.from({ length: 128 }, () => new Motes())
   rand = stream(616)
   springs = new Map<string, Spring>()
+  private bubbles: { x: number; z: number; time: number; size: number }[] = Array.from(
+    { length: 18 },
+    () => ({ x: 0, z: 0, time: 1, size: 0 }),
+  )
+  private nextBubble = 0
+  private waterPoint = new T.Vector3()
+  private contact = [false, false]
+  private splashTime = -1
+  onStroke?: () => void
+  spray(x: number, z: number, size: number) {
+    if (this.view.reduced) return
+    const m = this.bubbles[this.nextBubble++ % this.bubbles.length]
+    m.x = x
+    m.z = z
+    m.time = 0
+    m.size = size
+    for (let i = 0; i < 6; i++) {
+      const drop = this.pool[this.index++ % this.pool.length]
+      const a = this.rand() * tau,
+        k = size * (0.63 + this.rand() * 0.91)
+      drop.p.set(x, this.view.ground.g.sea + 0.028, z)
+      drop.v.set(Math.sin(a) * k, 0.56 + this.rand() * 1.23 * size, Math.cos(a) * k)
+      drop.max = drop.life = 0.195 + this.rand() * 0.177
+      drop.size = 0.014 + this.rand() * 0.026 * size
+      drop.tint = i % 2 ? '#def8ed' : '#9de2df'
+    }
+  }
   index = 0
   fraction = 0
   weather = Array.from({ length: 556 }, () => [this.rand(), this.rand(), this.rand()])
+  fronts = new Fronts(this.group)
+  traces: AttackTraces
   constructor(public view: Stage) {
+    this.traces = new AttackTraces(this.group, view)
     this.group.add(this.beads, this.drops, this.rings, this.sparks)
     for (const set of [this.drops, this.rings, this.sparks]) {
       set.layers.set(1)
@@ -95,7 +128,10 @@ export class Effects {
     view.dynamic.add(this.group)
   }
   reset() {
+    this.traces.reset()
     this.index = 0
+    this.contact.fill(false)
+    for (const b of this.bubbles) b.time = 1
     this.springs.clear()
     this.count = this.beads.count = this.drops.count = 0
     for (const p of this.pool) p.life = 0
@@ -118,6 +154,7 @@ export class Effects {
       }
     }
     const y = this.view.groundAt?.(p.x, p.z) ?? this.view.ground.at(p.x, p.z)
+    if (cue === 'hit' || cue === 'hurt') this.traces.hit(p, y + 0.76, from, cue === 'hurt')
     const n = Math.min(18, Math.ceil((this.view.reduced ? 0.78 : 3.4) * k))
     for (let i = 0; i < n; i++) {
       const mote = this.pool[this.index++ % this.pool.length]
@@ -191,6 +228,8 @@ export class Effects {
       time = view.time
     this.count = 0
     this.glow.begin()
+    this.traces.update(w, dt, view.reduced)
+    this.fronts.update(w, view, dt)
     this.beads.count = 0
     for (const disk of this.disks) disk.visible = false
     this.fraction += dt
@@ -252,48 +291,110 @@ export class Effects {
     this.drops.count = this.rings.count = this.sparks.count = 0
     if (w) {
       for (const b of w.bolts) {
-        const h = Math.max(0.33, floorAt(w, b)) + 0.84
-        this.bead(b.x, h, b.z, b.foe ? 0.208 : 0.158, b.foe ? '#ff4177' : '#abfffd')
-        this.bead(b.x - b.dx * 0.015, h, b.z - b.dz * 0.015, 0.085, white)
-      }
-      for (const o of w.enemies) {
-        if (o.intent !== 'aim') continue
-        const data = enemies[o.kind],
-          t = 1 - clamp(o.timer / data.lead)
-        const shot = o.kind === 'puff' || (o.kind === 'warden' && o.pattern % 2 === 0)
-        if (o.kind === 'thorn' || shot) {
-          const len = shot ? 7.5 : 4.5,
-            vec = forward(o.facing)
-          const centre = { x: o.x + vec.x * len * 0.5, z: o.z + vec.z * len * 0.5 }
-          this.mark(
-            centre,
-            shot ? 0.184 : 0.86,
-            cherry,
-            0.24 + t * 0.398,
-            'line',
-            o.facing,
-            len,
-            floorAt(w, o) + 0.134,
-          )
-          this.mark(o.aim, 0.54, cherry, 0.92, 'ring', 0, 1, floorAt(w, o.aim) + 0.134)
-        } else {
-          this.mark(o, data.reach, cherry, 0.78, 'ring', 0, 1, floorAt(w, o) + 0.145)
-          this.mark(
-            o,
-            data.reach * (0.1 + 0.9 * t),
-            cherry,
-            0.143 + 0.17 * t,
-            'fill',
-            0,
-            1,
-            floorAt(w, o) + 0.129,
-          )
+        const h = Math.max(w.ground.sea, floorAt(w, b)) + 0.872
+        if (b.foe) {
+          const stone = ['tern', 'owl'].includes(w.enemies.find((o) => o.id === b.owner)?.kind ?? '')
+          this.bead(b.x, h, b.z, stone ? 0.156 : 0.203, stone ? '#955235' : '#fc5332')
+          this.bead(b.x - b.dx * 0.023, h + 0.031, b.z - b.dz * 0.023, 0.114, white)
+          this.glow.add(b.x, h, b.z, 1.37, '#ff5b12', 0.46)
         }
+        if (!reduced)
+          for (let i = 1; i <= 4; i++)
+            this.bead(
+              b.x - b.dx * i * 0.018,
+              h,
+              b.z - b.dz * i * 0.018,
+              0.077 - i * 0.014,
+              b.foe ? '#ffae5c' : '#b7f2e5',
+            )
       }
       const cave = w.mode === 'survival' && view.colours.shared.cave.value > 0.43
       const rain = !cave && (w.weather === 1 || w.weather === 3),
         frost = !cave && w.weather === 2
+      const roaming = exploring(w)
+      const body = view.bodies.get('player')
+      if (roaming && body?.ranger && body.root.visible && !w.ending) {
+        const rig = body.ranger
+        for (const [i, leg] of rig.legs.entries()) {
+          if (rig.depth < 0.025 || rig.move < 0.41 || u.keel.value.w > 0.01) {
+            this.contact[i] = false
+            continue
+          }
+          const swimming = rig.water > 0.56
+          const point = (swimming ? leg.hand : leg.ankle).getWorldPosition(this.waterPoint)
+          const wet = point.y < w.ground.sea + 0.023
+          if (wet && !this.contact[i] && view.ground.at(point.x, point.z) < w.ground.sea) {
+            this.spray(point.x, point.z, swimming ? 0.86 : 0.59)
+            if (time - this.splashTime > 0.373) {
+              this.splashTime = time
+              this.onStroke?.()
+            }
+          }
+          this.contact[i] = wet
+        }
+      }
+      for (const b of this.bubbles) {
+        if (b.time >= 1) continue
+        b.time = Math.min(1, b.time + dt * 1.39)
+        this.mark(
+          b,
+          0.122 + b.size * 0.49 * Math.sqrt(b.time),
+          '#e3fffd',
+          0.59 * (1 - b.time),
+          'ring',
+          0,
+          1,
+          w.ground.sea + 0.027,
+        )
+      }
+      if (roaming)
+        for (const b of moorings(w)) {
+          const a = b.p.x * 0.43 + b.p.z + time * 1.97
+          const id = `swim-${b.id}`
+          const cold = view.overrides.get(id)?.item.kind === 'buoy-locked'
+          if (!reduced) {
+            view.lift(id, w.ground.sea + 0.052 * Math.sin(a))
+            view.flex(id, 0, 0.073 * Math.cos(a))
+          }
+          if (!cold)
+            this.glow.add(
+              b.p.x,
+              w.ground.sea + 0.65,
+              b.p.z,
+              1.12,
+              '#f9cc66',
+              reduced ? 0.32 : 0.42 + 0.1 * Math.sin(a),
+            )
+        }
       for (const o of w.objects) {
+        const meta = nodes[o.kind],
+          bench = o.kind === 'bench'
+        if (roaming && (bench || (meta && o.stock > 0)) && Math.abs(o.x - w.player.x) < 4) {
+          const d = Math.hypot(o.x - w.player.x, o.z - w.player.z)
+          const radius = meta?.marine ? (w.player.tools.goggles ? 1.45 : 0.93) : tune.reach
+          const proximity = clamp((radius + 1.34 - d) / 1.34)
+          if (proximity > 0) {
+            const y = Math.max(w.ground.sea + 0.06, view.ground.at(o.x, o.z))
+            const t = reduced ? 0 : time * 3.17 + o.z
+            const hue = bench ? '#ffca68' : meta?.marine ? '#94fff3' : '#ffe88c'
+            const size = bench ? 1.04 : 0.28 + meta.radius
+            const amount = proximity * (0.78 + 0.22 * Math.sin(t))
+            this.glow.add(o.x, y + (bench ? 0.81 : 0.33), o.z, size * 2.16, hue, amount * 0.41)
+            this.mark(o, size * (1 + 0.045 * Math.sin(t)), hue, amount * 0.74, 'ring', 0, 1, y + 0.076)
+            for (let i = 0; i < 3; i++) {
+              const a = t * 0.73 + (i * tau) / 3
+              const h = (1 + Math.sin(t + i * 2)) * 0.3
+              this.bead(
+                o.x + Math.sin(a) * size * 0.89,
+                y + 0.23 + h + (bench ? 0.57 : 0.06),
+                o.z + Math.cos(a) * size * 0.89,
+                0.037 * amount,
+                hue,
+                1.84,
+              )
+            }
+          }
+        }
         if (o.kind === 'crystal' && o.stock) {
           const y = view.ground.at(o.x, o.z) + 1.28 * o.scale
           this.glow.add(o.x, y, o.z + 0.12, 3 * o.scale, '#97dbff', cave ? 0.29 : 0.079)
@@ -462,8 +563,20 @@ export function illumination(view: Stage, w: World, minutes: number, dimmer: num
     u.lightTint.value.g *= 0.81
   }
   if (preset === 3) u.lightTint.value.g *= 0.83
+  // Cool work light on the model table. It fades towards daylight and
+  // disappears completely when walking, including in invincible exploration.
+  if (!exploring(w)) {
+    const edge = (1 - bright) * (0.55 + 0.45 * clamp((view.zoom - 14) / 26)) * (1 + rain * 1.7)
+    u.lightTint.value.r += edge * 0.186
+    u.lightTint.value.g += edge * 0.19
+    u.lightTint.value.b += edge * 0.128
+    u.skyTint.value.r += edge * 0.071
+    u.skyTint.value.g += edge * 0.085
+    u.skyTint.value.b += edge * 0.05
+  }
   const caution = w.mode === 'survival' && minutes > 1075 && w.forecast >= 2
   u.cave.value = dimmer
+  u.settingSun.value = dusk * (minutes < 720 ? 0.74 : 1)
   u.mist.value = (w.weather === 2 ? 0.278 : 0.046) + rain + (caution ? 0.085 : 0) + dimmer * 0.136
   u.haze.value.set(
     dimmer > 0.32

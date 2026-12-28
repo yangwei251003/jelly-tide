@@ -1,0 +1,233 @@
+{
+  "platform": "Android 14, API 34, x86_64 emulator, 1080 x 2340",
+  "physicalDevice": false,
+  "method": "Touch taps in emulator and vibrator_manager history restricted to the offline test package.",
+  "frontend": "Offline HTML in a test-only WebView; no network",
+  "sourceSHA256": "a62a0f4890f750fff98b00b78ef03f64a5a0cf283dc3d03400398e1f4729f96f",
+  "timezone": "UTC+08:00",
+  "date": "2026-12-27",
+  "app": "io.jellytide.echogate",
+  "permissions": [
+    "android.permission.VIBRATE"
+  ],
+  "requestWindow": "second request after 126 ms, allowed until 198 ms. OS response time can exceed this.",
+  "actions": [
+    {
+      "enabled": true,
+      "pulses": [
+        {
+          "created": "20:00:36.119",
+          "started": "20:00:36.120",
+          "ended": "20:00:36.148",
+          "elapsedMs": 29,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ],
+      "name": "new:survival",
+      "phase": 1,
+      "plan": [
+        12,
+        114,
+        8
+      ]
+    },
+    {
+      "enabled": true,
+      "pulses": [
+        {
+          "created": "20:00:52.508",
+          "started": "20:00:52.509",
+          "ended": "20:00:52.522",
+          "elapsedMs": 14,
+          "status": "finished",
+          "patternMs": 12
+        },
+        {
+          "created": "20:00:52.740",
+          "started": "20:00:52.741",
+          "ended": "20:00:52.754",
+          "elapsedMs": 14,
+          "status": "finished",
+          "patternMs": 8
+        }
+      ],
+      "startedApartMs": 232,
+      "name": "calm",
+      "phase": 1,
+      "plan": [
+        12,
+        114,
+        8
+      ]
+    },
+    {
+      "enabled": true,
+      "pulses": [
+        {
+          "created": "20:00:56.555",
+          "started": "20:00:56.556",
+          "ended": "20:00:56.583",
+          "elapsedMs": 28,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ],
+      "name": "create",
+      "phase": 1,
+      "plan": [
+        12,
+        114,
+        8
+      ]
+    },
+    {
+      "enabled": true,
+      "pulses": [
+        {
+          "created": "20:01:14.908",
+          "started": "20:01:14.912",
+          "ended": "20:01:14.939",
+          "elapsedMs": 32,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ],
+      "name": "bag",
+      "phase": 1,
+      "plan": [
+        12,
+        114,
+        8
+      ]
+    },
+    {
+      "enabled": true,
+      "pulses": [
+        {
+          "created": "20:01:39.031",
+          "started": "20:01:39.032",
+          "ended": "20:01:39.042",
+          "elapsedMs": 11,
+          "status": "finished",
+          "patternMs": 7
+        }
+      ],
+      "name": "choose:wrap",
+      "phase": 1,
+      "plan": [
+        7
+      ]
+    },
+    {
+      "phase": 2,
+      "enabled": false,
+      "sequence": [
+        "close settings",
+        "continue",
+        "bag",
+        "choose:wrap"
+      ],
+      "newPulses": 0,
+      "entriesBefore": 6,
+      "entriesAfter": 6
+    },
+    {
+      "enabled": true,
+      "pulses": [
+        {
+          "created": "20:02:41.977",
+          "started": "20:02:41.977",
+          "ended": "20:02:41.998",
+          "elapsedMs": 21,
+          "status": "finished",
+          "patternMs": 12
+        },
+        {
+          "created": "20:02:42.169",
+          "started": "20:02:42.173",
+          "ended": "20:02:42.184",
+          "elapsedMs": 15,
+          "status": "finished",
+          "patternMs": 8
+        }
+      ],
+      "startedApartMs": 196,
+      "name": "close settings",
+      "phase": 3,
+      "plan": [
+        12,
+        114,
+        8
+      ]
+    },
+    {
+      "enabled": true,
+      "pulses": [
+        {
+          "created": "20:02:43.621",
+          "started": "20:02:43.622",
+          "ended": "20:02:43.648",
+          "elapsedMs": 27,
+          "status": "finished",
+          "patternMs": 12
+        },
+        {
+          "created": "20:02:43.707",
+          "started": "20:02:43.708",
+          "ended": "20:02:43.727",
+          "elapsedMs": 20,
+          "status": "finished",
+          "patternMs": 8
+        }
+      ],
+      "startedApartMs": 86,
+      "name": "continue",
+      "phase": 3,
+      "plan": [
+        12,
+        114,
+        8
+      ]
+    },
+    {
+      "enabled": true,
+      "pulses": [
+        {
+          "created": "20:02:45.628",
+          "started": "20:02:45.631",
+          "ended": "20:02:45.644",
+          "elapsedMs": 16,
+          "status": "finished",
+          "patternMs": 12
+        }
+      ],
+      "name": "bag",
+      "phase": 3,
+      "plan": [
+        12,
+        114,
+        8
+      ]
+    },
+    {
+      "enabled": true,
+      "pulses": [
+        {
+          "created": "20:02:47.601",
+          "started": "20:02:47.601",
+          "ended": "20:02:47.613",
+          "elapsedMs": 12,
+          "status": "finished",
+          "patternMs": 7
+        }
+      ],
+      "name": "choose:wrap",
+      "phase": 3,
+      "plan": [
+        7
+      ]
+    }
+  ],
+  "limitations": "No physical amplitude or latency measurements. Other test processes running on the host."
+}

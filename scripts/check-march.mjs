@@ -16,22 +16,22 @@ try {
   const { charts, cacheId } = await get('data/charts')
   const { Game } = await get('game/game')
   const { nodes } = await get('data/world')
-  const { pass } = await get('game/navigation')
+  const { pass, immersion } = await get('game/navigation')
   const { dist } = await get('core/math')
   const seeds = Array.from({ length: 101 }, (_, i) => 7654345 + i * 809)
-  const rows = charts
-    .slice(1)
-    .map((c) => ({
-      id: c.id,
-      name: c.name,
-      maps: 0,
-      aims: 0,
-      walks: 0,
-      runs: 0,
-      alreadyClose: 0,
-      arrivals: 0,
-      steps: 0,
-    }))
+  const rows = charts.slice(1).map((c) => ({
+    id: c.id,
+    name: c.name,
+    maps: 0,
+    aims: 0,
+    walks: 0,
+    runs: 0,
+    alreadyClose: 0,
+    arrivals: 0,
+    steps: 0,
+    marine: 0,
+    wetSteps: 0,
+  }))
   const issues = []
   for (const seed of seeds) {
     for (const row of rows) {
@@ -55,10 +55,19 @@ try {
       const points = w.objects.filter(
         (o) => nodes[o.kind] || o.id.startsWith('target-') || o.id === cacheId,
       )
-      points.push(w.objects.find((o) => o.id === 'landing'))
+      const landing = w.objects.find((o) => o.id === 'landing')
+      // Visit all inland sites before returning to the pier. Each dive starts
+      // with full stamina and includes the return leg. No teleport in transit.
+      const dry = points.filter((o) => !nodes[o.kind]?.marine)
+      const wet = points.filter((o) => nodes[o.kind]?.marine)
+      const course = [...dry, landing, ...wet.flatMap((o) => [o, landing])]
       const p = w.player
-      for (const [i, dst] of points.entries()) {
+      for (const [i, dst] of course.entries()) {
         row.aims++
+        if (nodes[dst.kind]?.marine) {
+          row.marine++
+          w.passage.stamina = 100
+        }
         if (near(w, dst)) {
           row.alreadyClose++
           continue
@@ -89,11 +98,13 @@ try {
           break
         }
         let ticks = 0
+        const water = g.waterPath
         while (g.path.length && ticks < 4600) {
           g.tick()
           row.steps++
           ticks++
-          if (!pass(w, p)) {
+          if (immersion(w) > 0.55) row.wetSteps++
+          if (!pass(w, p, w.objects, 0, water)) {
             report('collision')
             break
           }

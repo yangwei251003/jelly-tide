@@ -1,7 +1,8 @@
 import type { Bag } from './catalog'
+import { nativeBeasts, type Beast } from './fauna'
 import { marks } from './charts'
 export const tune = {
-  minuteRate: 2.1,
+  minuteRate: 2.46,
   walk: 3.56,
   sprint: 5.54,
   dodgeSpeed: 8.25,
@@ -11,7 +12,7 @@ export const tune = {
   extraPack: 24,
   safe: 6.6,
   reach: 2.15,
-  saveVersion: 3,
+  saveVersion: 4,
   history: 80,
   awake: { food: 3.21, water: 3.74, tired: 3.74, mind: 0.97 },
   rest: { food: 1.43, water: 1.65, tired: -9.3, mind: -7.2 },
@@ -38,6 +39,7 @@ export const weatherNames = ['晴', '雨', '寒潮', '风暴']
 export const weatherOffset = [0, -5, -13, -9]
 export const skyStyles = ['自然', '落日', '海雾', '暮蓝']
 export type Resource = {
+  marine?: boolean
   name: string
   yield: Bag
   minutes: number
@@ -62,6 +64,33 @@ function resource(
   return { name, area, yield: yielded, minutes, regen: regen * 60, stock, tool, bonus, radius }
 }
 export const nodes: Record<string, Resource> = {
+  musselBed: { ...resource('青口礁', 1, { mussel: 3 }, 12, 6, 3, '', '', 0.37), marine: true },
+  shrimpGrass: { ...resource('甜虾草甸', 1, { prawn: 2 }, 16, 7, 3, '', 'handnet', 0.35), marine: true },
+  tidePool: {
+    ...resource('蟹礁', 1, { crabmeat: 1, seaSalt: 1 }, 16, 9, 2, '', 'handnet', 0.39),
+    marine: true,
+  },
+  seaGarden: { ...resource('海菜林', 1, { laver: 3 }, 12, 6, 2, '', 'handnet', 0.4), marine: true },
+  pearlBed: {
+    ...resource('珍珠母', 1, { pearlGem: 1, shell: 1 }, 22, 16, 2, '', 'goggles', 0.36),
+    marine: true,
+  },
+  urchinBed: { ...resource('海胆岩', 1, { urchin: 2 }, 17, 8, 2, '', 'goggles', 0.36), marine: true },
+  deepShoal: { ...resource('游鱼群', 1, { fish: 2 }, 23, 7, 3, '', 'rod', 0.44), marine: true },
+  saltPan: resource('天然盐洼', 1, { seaSalt: 3, glass: 1 }, 9, 8, 2, '', '', 0.36),
+  limeTree: resource('岛柠', 2, { citrus: 3 }, 10, 10, 2, '', '', 0.44),
+  hive: resource('蜜巢木', 3, { honey: 2 }, 19, 14, 2, '', '', 0.43),
+  logcap: resource('菌木', 3, { mushroom: 3 }, 10, 7, 3, '', '', 0.41),
+  cane: resource('细竹丛', 2, { bamboo: 3 }, 18, 9, 3, '', 'axe', 0.42),
+  rhizome: resource('山姜苗', 2, { ginger: 3 }, 13, 8, 2, '', '', 0.32),
+  hazel: resource('胡桃枝', 3, { walnut: 3 }, 13, 9, 2, '', '', 0.4),
+  millet: resource('野麦田', 2, { grain: 4 }, 14, 9, 3, '', '', 0.4),
+  bulrush: resource('白穗芦', 1, { reedfiber: 4 }, 11, 6, 3, '', '', 0.41),
+  roost: resource('弃鸟巢', 1, { feathers: 3 }, 7, 8, 2, '', '', 0.32),
+  trapper: resource('旧猎架', 3, { hide: 1, fat: 1 }, 18, 12, 2, '', '', 0.4),
+  wreckage: resource('拆船堆', 1, { scrap: 3, tin: 1, wire: 1 }, 22, 10, 3, '', 'pick', 0.48),
+  floatBox: resource('渔具箱', 1, { cork: 3, wire: 1, glass: 1 }, 14, 9, 3, '', '', 0.44),
+  hearth: resource('废火塘', 1, { ash: 3, tin: 1 }, 8, 9, 2, '', '', 0.4),
   drift: resource('漂流木', 1, { wood: 3 }, 12, 5, 3, '', 'axe'),
   palm: resource('椰树', 1, { dew: 3 }, 14, 6, 3, '', 'axe', 0.47),
   shell: resource('虹贝滩', 1, { shell: 2 }, 9, 5, 3),
@@ -194,23 +223,10 @@ export const boatSteps = [
 ]
 export const beaconCost: Bag = { piece: 4, lens: 2, ore: 4 }
 export const chargeCost: Bag = { star: 3, resin: 2 }
-export const enemies: Record<
-  string,
-  {
-    name: string
-    hp: number
-    power: number
-    reach: number
-    speed: number
-    sight: number
-    lead: number
-    pause: number
-    loot: Bag
-    tip: string
-  }
-> = {
+export const enemies: Record<string, Beast> = {
   crab: {
     name: '礁岸蟹',
+    move: 'bite',
     hp: 43,
     power: 11,
     reach: 1.6,
@@ -223,6 +239,7 @@ export const enemies: Record<
   },
   puff: {
     name: '刺水母',
+    move: 'throw',
     hp: 52,
     power: 12,
     reach: 5.8,
@@ -235,6 +252,7 @@ export const enemies: Record<
   },
   thorn: {
     name: '野猪',
+    move: 'rush',
     hp: 79,
     power: 16,
     reach: 4.14,
@@ -247,6 +265,7 @@ export const enemies: Record<
   },
   warden: {
     name: '铃塔守卫',
+    move: 'sweep',
     hp: 155,
     power: 22,
     reach: 3.52,
@@ -257,6 +276,7 @@ export const enemies: Record<
     loot: { star: 2, piece: 2 },
     tip: '交替释放环形冲击和三枚光弹。蓄力时退到光圈外。',
   },
+  ...nativeBeasts,
 }
 export const spirits: Record<
   string,

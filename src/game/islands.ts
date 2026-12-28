@@ -1,3 +1,6 @@
+import { populate } from './foraging'
+import { spurs } from '../data/headlands'
+import { tides, type Difficulty } from '../data/journey'
 import { clamp, dist, lerp, point, round3, smooth, stream, type Point } from '../core/math'
 import { cacheId, charts, goalId, site, type Chart, type Coast } from '../data/charts'
 import { nodes, radius } from '../data/world'
@@ -19,10 +22,13 @@ const ecos: Record<Coast, [number, number, number, string[]]> = {
   礁群: [11, 0, 6, ['column', 'rock', 'starfish', 'bush', 'reed']],
 }
 // Blend neighbouring cross sections instead of snapping at nearest-edge bisectors.
-export function chartTerrain(seed: number, id: number): Ground {
-  if (!id) return terrain(seed)
+export const profileOf = (w: World, id: number) =>
+  w.passage.oldShores.includes(id) ? null : w.passage.level
+export function chartTerrain(seed: number, id: number, level: Difficulty | null = 1): Ground {
+  if (!id) return terrain(seed, false, level)
   const c = charts[id],
-    links = edges(c),
+    links = level === null ? edges(c) : [...edges(c), ...spurs(c)],
+    tide = level === null ? undefined : tides[level],
     [main, alt, path] = ecos[c.coast]
   const phase = (seed % 101) + id * 17,
     height: number[] = [],
@@ -42,7 +48,7 @@ export function chartTerrain(seed: number, id: number): Ground {
         const u = x - a[0] - dx * t,
           v = z - a[1] - dz * t,
           off = Math.sqrt(u * u + v * v)
-        const r = lerp(a[2], b[2], t),
+        const r = lerp(a[2], b[2], t) * (tide?.shelf ?? 1),
           m = r - off
         inside = Math.max(m, inside)
         track = Math.min(track, off)
@@ -59,11 +65,16 @@ export function chartTerrain(seed: number, id: number): Ground {
         0.18 * Math.cos(4 * z + x * 2)
       const rift = smooth(0.68, 2.8, track),
         rocks = c.coast === '峡谷' || c.coast === '矿脊' || c.coast === '灰烬'
-      const rim = inside + rift * (0.55 * broad + 0.45 * noise)
+      const fluting = tide
+        ? Math.sin(1.32 * x - 0.8 * z + phase) * Math.sin(1.04 * z + 0.41 * x) * tide.rough
+        : 0
+      const channels = level === 2 ? 0.95 * smooth(1.72, 3.9, track) * smooth(0.45, 1.17, fluting) : 0
+      const rim = inside + rift * (0.55 * broad + 0.45 * noise + 0.29 * fluting) - channels
       const floor =
         top / (w || 1) +
         rift * ((0.27 * broad + 0.12 * noise) * (rocks ? 2 : 1) + (rocks ? 0.33 : 0.02)) +
-        0.04 * noise
+        0.04 * noise +
+        (tide ? rift * (0.36 * fluting - 0.79 * channels) : 0)
       const ocean = -0.47 - clamp(-rim * 0.32, 0, 2.62) + 0.09 * noise + 0.09 * broad
       const y = lerp(ocean, Math.max(0.31, floor), smooth(-0.84, Math.min(1.15, 0.8 + 0.09 * floor), rim))
       height.push(round3(clamp(y, -3.62, 6.65)))
@@ -83,13 +94,17 @@ export function residents(id: number) {
     return enemy(k, `sentry-${i}`, p.x + 1.23, p.z + 0.32)
   })
 }
-export function generateIsland(seed: number, id: number): IslandSave & { ground: Ground } {
+export function generateIsland(
+  seed: number,
+  id: number,
+  level: Difficulty = 1,
+): IslandSave & { ground: Ground } {
   if (!id) {
-    const w = makeWorld('survival', seed)
+    const w = makeWorld('survival', seed, 0, '', level)
     return { id, ground: w.ground, objects: w.objects, enemies: w.enemies, undo: [], redo: [], known: [] }
   }
   const c = charts[id],
-    g = chartTerrain(seed, id),
+    g = chartTerrain(seed, id, level),
     rng = stream((seed ^ Math.imul(id + 1, 0x9e3779b9)) >>> 0)
   const objects: Placed[] = [],
     enemies = residents(id),
@@ -100,7 +115,7 @@ export function generateIsland(seed: number, id: number): IslandSave & { ground:
     return o
   }
   const spawn = site(c, 0),
-    links = edges(c)
+    links = [...edges(c), ...spurs(c)]
   const distanceToTrail = (p: Point) => {
     let best = 1000
     for (const [a, b] of links) {
@@ -127,7 +142,7 @@ export function generateIsland(seed: number, id: number): IslandSave & { ground:
   function bank() {
     const [a, b] = links[Math.floor(rng() * links.length)]
     const t = rng(),
-      l = lerp(a[2], b[2], t)
+      l = lerp(a[2], b[2], t) * tides[level].shelf
     const r = 1.15 + rng() * (l - 0.94)
     const angle = Math.atan2(b[1] - a[1], b[0] - a[0]) + (rng() > 0.5 ? 1 : -1) * 1.57
     return point(lerp(a[0], b[0], t) + r * Math.cos(angle), lerp(a[1], b[1], t) + r * Math.sin(angle))
@@ -143,7 +158,8 @@ export function generateIsland(seed: number, id: number): IslandSave & { ground:
       break
     }
   }
-  for (let i = 0; i < 390; i++) {
+  populate(id, seed, g, objects, enemies, distanceToTrail)
+  for (let i = 0; i < 490; i++) {
     const p = bank()
     const y = groundY(g, p.x, p.z)
     if (y < 0.12 || !free(p, 0.24) || distanceToTrail(p) < 1.13) continue
@@ -153,7 +169,7 @@ export function generateIsland(seed: number, id: number): IslandSave & { ground:
     if (slope(g, p.x, p.z, 0.21 * size).range > 0.5) continue
     plant(`flora${i}`, kind, p, size)
   }
-  for (let i = 0; i < 430; i++) {
+  for (let i = 0; i < 470; i++) {
     const p = point(rng() * 52 - 26, rng() * 52 - 26),
       y = groundY(g, p.x, p.z)
     if (y > -0.19 || y < -1.79 || !free(p, 0.34)) continue

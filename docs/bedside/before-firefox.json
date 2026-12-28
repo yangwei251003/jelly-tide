@@ -1,0 +1,78 @@
+{
+  "engine": "firefox",
+  "version": "162.0.1",
+  "physicalDevice": false,
+  "input": "mouse",
+  "fixture": true,
+  "start": {
+    "clock": 8850,
+    "hp": 46.2,
+    "injury": 17.6
+  },
+  "quality": "medium",
+  "large": true,
+  "entry": "index-tmtTP3nv.js",
+  "widths": [
+    [
+      320,
+      480
+    ],
+    [
+      754,
+      296
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "actions": [
+    "slots",
+    "load:1",
+    "rest",
+    "sleep:8",
+    "back",
+    "restPack:broth",
+    "eat:broth",
+    "back",
+    "sleep:8",
+    "pause",
+    "save",
+    "slots",
+    "load:2",
+    "rest",
+    "recipe:broth",
+    "back",
+    "sleep:12",
+    "accept",
+    "revive",
+    "pause",
+    "save"
+  ],
+  "observations": [
+    {
+      "slot": 1,
+      "seed": 472046,
+      "clock": 9331,
+      "hp": 94.79999999999701,
+      "injury": 0,
+      "broth": 0,
+      "rescues": 0
+    },
+    {
+      "slot": 2,
+      "seed": 472046,
+      "clock": 9313,
+      "hp": 65,
+      "injury": 4,
+      "broth": 0,
+      "rescues": 1
+    }
+  ],
+  "problems": [
+    "[JavaScript Warning: \"WebGL warning: drawElementsInstanced: Drawing to a destination rect smaller than the viewport rect. (This warning will only be given once)\"]",
+    "[JavaScript Warning: \"“127.0.0.1” has been classified as a bounce tracker. If it does not receive user activation within the next 3,600 seconds it will have its state pur",
+    "[JavaScript Warning: \"WebGL warning: drawElementsInstanced: Drawing to a destination rect smaller than the viewport rect. (This warning will only be given once)\"]",
+    "[JavaScript Warning: \"WebGL warning: drawElementsInstanced: Drawing to a destination rect smaller than the viewport rect. (This warning will only be given once)\"]"
+  ]
+}

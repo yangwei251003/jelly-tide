@@ -11,3 +11,5 @@ coverage/
 *.tsbuildinfo
 .vscode/
 *.zip
+# Raw mobile run captures are copied to docs/phone/ by scripts/test-report.mjs.
+/docs/screenshots/touch-*.png

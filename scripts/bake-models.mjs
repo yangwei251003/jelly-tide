@@ -5,7 +5,7 @@ import { createServer } from 'vite'
 import { writeFile } from 'node:fs/promises'
 
 const server = await createServer({
-  server: { port: 5203, host: '127.0.0.1', strictPort: false, hmr: false, open: false },
+  server: { port: 17403, host: '127.0.0.1', strictPort: false, hmr: false, open: false },
   logLevel: 'warn',
 })
 await server.listen()
@@ -87,8 +87,12 @@ try {
           'reed',
         ].includes(id)
           ? 0.64
-          : 0.39,
-        creature ? -0.46 : -0.635,
+          : id === 'owl'
+            ? 0.47
+            : id === 'tern'
+              ? 0.67
+              : 0.39,
+        id === 'owl' ? 0.104 : id === 'tern' ? -0.73 : creature ? -0.46 : -0.635,
         0,
         'XYZ',
       )
@@ -107,7 +111,7 @@ try {
       renderer.render(scene, cam)
       scene.remove(obj)
     }
-    return { ids, columns, rows, keys: Object.keys(items), data: canvas.toDataURL('image/webp', 0.97) }
+    return { ids, columns, rows, keys: Object.keys(items), data: canvas.toDataURL('image/webp', 0.84) }
   })
   if (!result.data.startsWith('data:image/webp')) throw Error('Chromium WebP required')
   await writeFile('src/art/models.webp', Buffer.from(result.data.split(',')[1], 'base64'))

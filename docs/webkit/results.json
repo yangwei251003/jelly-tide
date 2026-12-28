@@ -1,0 +1,673 @@
+{
+  "platform": "win32",
+  "physicalDevice": false,
+  "viewport": [
+    1440,
+    900
+  ],
+  "bootDeadlineMs": 24000,
+  "entry": "index-BTXskbo6.js",
+  "cases": [
+    {
+      "round": 1,
+      "start": "2026-12-28T11:02:46.728Z",
+      "stages": [
+        {
+          "name": "game",
+          "issues": [],
+          "loadMs": 1730,
+          "title": true,
+          "notices": "",
+          "production": true,
+          "available": true,
+          "scripts": [
+            "index-BTXskbo6.js"
+          ],
+          "readyMs": 12612,
+          "shot": {
+            "black": 0,
+            "bright": 28948,
+            "dark": 1047672,
+            "pixels": 1296000,
+            "first": [
+              15,
+              29,
+              32
+            ],
+            "sha256": "55caedf3a8739d78dd440e3ba0a6b063bd782c930e5b69251340c733de61a32a"
+          },
+          "ms": 14105
+        },
+        {
+          "name": "plain",
+          "issues": [],
+          "readyMs": 210,
+          "shot": {
+            "black": 0,
+            "bright": 2519,
+            "dark": 1292959,
+            "pixels": 1296000,
+            "first": [
+              35,
+              73,
+              85
+            ],
+            "sha256": "a745a5c8b56d241000d4ba1a1c14a482288c48de51d00947172500ab7a939008"
+          },
+          "ms": 658
+        },
+        {
+          "name": "clear",
+          "issues": [],
+          "gl": {
+            "context": true,
+            "vertex": true,
+            "fragment": true,
+            "lost": false,
+            "pixel": [
+              25,
+              89,
+              153,
+              255
+            ]
+          },
+          "readyMs": 202,
+          "shot": {
+            "black": 0,
+            "bright": 0,
+            "dark": 1295999,
+            "pixels": 1296000,
+            "first": [
+              60,
+              113,
+              168
+            ],
+            "different": 1,
+            "examples": [
+              {
+                "x": 0,
+                "y": 0,
+                "rgb": [
+                  60,
+                  113,
+                  168
+                ]
+              }
+            ],
+            "sha256": "6050756ccb3839df19b8664cef8ae5df365d11c705c29ae8e136a54e25a0d8ca"
+          },
+          "ms": 683
+        },
+        {
+          "name": "after",
+          "issues": [],
+          "readyMs": 103,
+          "shot": {
+            "black": 0,
+            "bright": 2519,
+            "dark": 1292959,
+            "pixels": 1296000,
+            "first": [
+              35,
+              73,
+              85
+            ],
+            "sha256": "a745a5c8b56d241000d4ba1a1c14a482288c48de51d00947172500ab7a939008"
+          },
+          "ms": 528
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "start": "2026-12-28T11:03:04.147Z",
+      "stages": [
+        {
+          "name": "plain",
+          "issues": [],
+          "readyMs": 136,
+          "shot": {
+            "black": 0,
+            "bright": 2519,
+            "dark": 1292959,
+            "pixels": 1296000,
+            "first": [
+              35,
+              73,
+              85
+            ],
+            "sha256": "a745a5c8b56d241000d4ba1a1c14a482288c48de51d00947172500ab7a939008"
+          },
+          "ms": 5605
+        },
+        {
+          "name": "clear",
+          "issues": [],
+          "gl": {
+            "context": true,
+            "vertex": true,
+            "fragment": true,
+            "lost": false,
+            "pixel": [
+              25,
+              89,
+              153,
+              255
+            ]
+          },
+          "readyMs": 4329,
+          "shot": {
+            "black": 0,
+            "bright": 0,
+            "dark": 1295999,
+            "pixels": 1296000,
+            "first": [
+              60,
+              113,
+              168
+            ],
+            "different": 1,
+            "examples": [
+              {
+                "x": 0,
+                "y": 0,
+                "rgb": [
+                  60,
+                  113,
+                  168
+                ]
+              }
+            ],
+            "sha256": "6050756ccb3839df19b8664cef8ae5df365d11c705c29ae8e136a54e25a0d8ca"
+          },
+          "ms": 5223
+        },
+        {
+          "name": "game",
+          "issues": [],
+          "loadMs": 37203,
+          "title": true,
+          "notices": "",
+          "production": true,
+          "available": true,
+          "scripts": [
+            "index-BTXskbo6.js"
+          ],
+          "readyMs": 44238,
+          "shot": {
+            "black": 0,
+            "bright": 28993,
+            "dark": 1047409,
+            "pixels": 1296000,
+            "first": [
+              15,
+              29,
+              32
+            ],
+            "sha256": "02dc79f7e59ce855b660e1bc5231b3288d418771a8b77b87a3fc40c46a6366f1"
+          },
+          "ms": 46490
+        },
+        {
+          "name": "after",
+          "issues": [],
+          "readyMs": 107,
+          "shot": {
+            "black": 0,
+            "bright": 2519,
+            "dark": 1292959,
+            "pixels": 1296000,
+            "first": [
+              35,
+              73,
+              85
+            ],
+            "sha256": "a745a5c8b56d241000d4ba1a1c14a482288c48de51d00947172500ab7a939008"
+          },
+          "ms": 569
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "start": "2026-12-28T11:04:03.428Z",
+      "stages": [
+        {
+          "name": "clear",
+          "issues": [],
+          "gl": {
+            "context": true,
+            "vertex": true,
+            "fragment": true,
+            "lost": false,
+            "pixel": [
+              25,
+              89,
+              153,
+              255
+            ]
+          },
+          "readyMs": 445,
+          "shot": {
+            "black": 0,
+            "bright": 0,
+            "dark": 1295999,
+            "pixels": 1296000,
+            "first": [
+              60,
+              113,
+              168
+            ],
+            "different": 1,
+            "examples": [
+              {
+                "x": 0,
+                "y": 0,
+                "rgb": [
+                  60,
+                  113,
+                  168
+                ]
+              }
+            ],
+            "sha256": "6050756ccb3839df19b8664cef8ae5df365d11c705c29ae8e136a54e25a0d8ca"
+          },
+          "ms": 5415
+        },
+        {
+          "name": "game",
+          "issues": [],
+          "loadMs": 40640,
+          "title": true,
+          "notices": "",
+          "production": true,
+          "available": true,
+          "scripts": [
+            "index-BTXskbo6.js"
+          ],
+          "readyMs": 48400,
+          "shot": {
+            "black": 0,
+            "bright": 28993,
+            "dark": 1047409,
+            "pixels": 1296000,
+            "first": [
+              15,
+              29,
+              32
+            ],
+            "sha256": "02dc79f7e59ce855b660e1bc5231b3288d418771a8b77b87a3fc40c46a6366f1"
+          },
+          "ms": 49632
+        },
+        {
+          "name": "plain",
+          "issues": [],
+          "readyMs": 245,
+          "shot": {
+            "black": 0,
+            "bright": 2519,
+            "dark": 1292959,
+            "pixels": 1296000,
+            "first": [
+              35,
+              73,
+              85
+            ],
+            "sha256": "a745a5c8b56d241000d4ba1a1c14a482288c48de51d00947172500ab7a939008"
+          },
+          "ms": 809
+        },
+        {
+          "name": "after",
+          "issues": [],
+          "readyMs": 99,
+          "shot": {
+            "black": 0,
+            "bright": 2519,
+            "dark": 1292959,
+            "pixels": 1296000,
+            "first": [
+              35,
+              73,
+              85
+            ],
+            "sha256": "a745a5c8b56d241000d4ba1a1c14a482288c48de51d00947172500ab7a939008"
+          },
+          "ms": 795
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "start": "2026-12-28T11:05:01.854Z",
+      "stages": [
+        {
+          "name": "game",
+          "issues": [],
+          "loadMs": 1815,
+          "title": true,
+          "notices": "",
+          "production": true,
+          "available": true,
+          "scripts": [
+            "index-BTXskbo6.js"
+          ],
+          "readyMs": 12446,
+          "shot": {
+            "black": 0,
+            "bright": 28948,
+            "dark": 1047672,
+            "pixels": 1296000,
+            "first": [
+              15,
+              29,
+              32
+            ],
+            "sha256": "55caedf3a8739d78dd440e3ba0a6b063bd782c930e5b69251340c733de61a32a"
+          },
+          "ms": 13891
+        },
+        {
+          "name": "clear",
+          "issues": [],
+          "gl": {
+            "context": true,
+            "vertex": true,
+            "fragment": true,
+            "lost": false,
+            "pixel": [
+              25,
+              89,
+              153,
+              255
+            ]
+          },
+          "readyMs": 227,
+          "shot": {
+            "black": 0,
+            "bright": 0,
+            "dark": 1295999,
+            "pixels": 1296000,
+            "first": [
+              60,
+              113,
+              168
+            ],
+            "different": 1,
+            "examples": [
+              {
+                "x": 0,
+                "y": 0,
+                "rgb": [
+                  60,
+                  113,
+                  168
+                ]
+              }
+            ],
+            "sha256": "6050756ccb3839df19b8664cef8ae5df365d11c705c29ae8e136a54e25a0d8ca"
+          },
+          "ms": 965
+        },
+        {
+          "name": "plain",
+          "issues": [],
+          "readyMs": 127,
+          "shot": {
+            "black": 0,
+            "bright": 2519,
+            "dark": 1292959,
+            "pixels": 1296000,
+            "first": [
+              35,
+              73,
+              85
+            ],
+            "sha256": "a745a5c8b56d241000d4ba1a1c14a482288c48de51d00947172500ab7a939008"
+          },
+          "ms": 565
+        },
+        {
+          "name": "after",
+          "issues": [],
+          "readyMs": 90,
+          "shot": {
+            "black": 0,
+            "bright": 2519,
+            "dark": 1292959,
+            "pixels": 1296000,
+            "first": [
+              35,
+              73,
+              85
+            ],
+            "sha256": "a745a5c8b56d241000d4ba1a1c14a482288c48de51d00947172500ab7a939008"
+          },
+          "ms": 527
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "start": "2026-12-28T11:05:19.666Z",
+      "stages": [
+        {
+          "name": "clear",
+          "issues": [],
+          "gl": {
+            "context": true,
+            "vertex": true,
+            "fragment": true,
+            "lost": false,
+            "pixel": [
+              25,
+              89,
+              153,
+              255
+            ]
+          },
+          "readyMs": 304,
+          "shot": {
+            "black": 0,
+            "bright": 0,
+            "dark": 1295999,
+            "pixels": 1296000,
+            "first": [
+              60,
+              113,
+              168
+            ],
+            "different": 1,
+            "examples": [
+              {
+                "x": 0,
+                "y": 0,
+                "rgb": [
+                  60,
+                  113,
+                  168
+                ]
+              }
+            ],
+            "sha256": "6050756ccb3839df19b8664cef8ae5df365d11c705c29ae8e136a54e25a0d8ca"
+          },
+          "ms": 5397
+        },
+        {
+          "name": "plain",
+          "issues": [],
+          "readyMs": 128,
+          "shot": {
+            "black": 0,
+            "bright": 2519,
+            "dark": 1292959,
+            "pixels": 1296000,
+            "first": [
+              35,
+              73,
+              85
+            ],
+            "sha256": "a745a5c8b56d241000d4ba1a1c14a482288c48de51d00947172500ab7a939008"
+          },
+          "ms": 565
+        },
+        {
+          "name": "game",
+          "issues": [],
+          "loadMs": 30135,
+          "title": true,
+          "notices": "",
+          "production": true,
+          "available": true,
+          "scripts": [
+            "index-BTXskbo6.js"
+          ],
+          "readyMs": 38055,
+          "shot": {
+            "black": 0,
+            "bright": 28993,
+            "dark": 1047409,
+            "pixels": 1296000,
+            "first": [
+              15,
+              29,
+              32
+            ],
+            "sha256": "02dc79f7e59ce855b660e1bc5231b3288d418771a8b77b87a3fc40c46a6366f1"
+          },
+          "ms": 40082
+        },
+        {
+          "name": "after",
+          "issues": [],
+          "readyMs": 727,
+          "shot": {
+            "black": 0,
+            "bright": 2519,
+            "dark": 1292959,
+            "pixels": 1296000,
+            "first": [
+              35,
+              73,
+              85
+            ],
+            "sha256": "a745a5c8b56d241000d4ba1a1c14a482288c48de51d00947172500ab7a939008"
+          },
+          "ms": 1306
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "start": "2026-12-28T11:06:08.658Z",
+      "stages": [
+        {
+          "name": "plain",
+          "issues": [],
+          "readyMs": 201,
+          "shot": {
+            "black": 0,
+            "bright": 2519,
+            "dark": 1292959,
+            "pixels": 1296000,
+            "first": [
+              35,
+              73,
+              85
+            ],
+            "sha256": "a745a5c8b56d241000d4ba1a1c14a482288c48de51d00947172500ab7a939008"
+          },
+          "ms": 5590
+        },
+        {
+          "name": "game",
+          "issues": [],
+          "loadMs": 21718,
+          "title": true,
+          "notices": "",
+          "production": true,
+          "available": true,
+          "scripts": [
+            "index-BTXskbo6.js"
+          ],
+          "readyMs": 29044,
+          "shot": {
+            "black": 0,
+            "bright": 28948,
+            "dark": 1047672,
+            "pixels": 1296000,
+            "first": [
+              15,
+              29,
+              32
+            ],
+            "sha256": "55caedf3a8739d78dd440e3ba0a6b063bd782c930e5b69251340c733de61a32a"
+          },
+          "ms": 30700
+        },
+        {
+          "name": "clear",
+          "issues": [],
+          "gl": {
+            "context": true,
+            "vertex": true,
+            "fragment": true,
+            "lost": false,
+            "pixel": [
+              25,
+              89,
+              153,
+              255
+            ]
+          },
+          "readyMs": 153,
+          "shot": {
+            "black": 0,
+            "bright": 0,
+            "dark": 1295999,
+            "pixels": 1296000,
+            "first": [
+              60,
+              113,
+              168
+            ],
+            "different": 1,
+            "examples": [
+              {
+                "x": 0,
+                "y": 0,
+                "rgb": [
+                  60,
+                  113,
+                  168
+                ]
+              }
+            ],
+            "sha256": "6050756ccb3839df19b8664cef8ae5df365d11c705c29ae8e136a54e25a0d8ca"
+          },
+          "ms": 778
+        },
+        {
+          "name": "after",
+          "issues": [],
+          "readyMs": 227,
+          "shot": {
+            "black": 0,
+            "bright": 2519,
+            "dark": 1292959,
+            "pixels": 1296000,
+            "first": [
+              35,
+              73,
+              85
+            ],
+            "sha256": "a745a5c8b56d241000d4ba1a1c14a482288c48de51d00947172500ab7a939008"
+          },
+          "ms": 876
+        }
+      ]
+    }
+  ],
+  "engine": "WebKit 27.2"
+}

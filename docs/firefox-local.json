@@ -1,0 +1,615 @@
+{
+  "physicalDevice": false,
+  "version": "162.0.1",
+  "build": "index-BKWPNtc4.js",
+  "site": "http://127.0.0.1:4308/",
+  "strict": [
+    "127.0.0.1 in temporary Firefox, classification notice (3,600s), final console assertion after all steps.",
+    "127.0.0.1 in temporary Firefox, classification notice (3,600s), final console assertion after all steps.",
+    "PASS. Same console checks and timings."
+  ],
+  "file": {
+    "test": "12 s timeout while clicking resume on the creative save after reload. Snow island visible in failure capture. No page errors.",
+    "sha256": "013ed234b94d32ddd205e07b70314bf03bc1dfc4d040d91e555e1adc872afc34",
+    "retest": "PASS. Same timeout, full game checks complete."
+  },
+  "flow": {
+    "version": "162.0.1",
+    "rows": [
+      {
+        "ms": 4029,
+        "tag": "open"
+      },
+      {
+        "ms": 15598,
+        "tag": "before new:survival"
+      },
+      {
+        "ms": 16025,
+        "tag": "after new:survival"
+      },
+      {
+        "ms": 16112,
+        "tag": "before create"
+      },
+      {
+        "ms": 23636,
+        "tag": "after create"
+      },
+      {
+        "ms": 23692,
+        "tag": "before land"
+      },
+      {
+        "ms": 23941,
+        "tag": "after land"
+      },
+      {
+        "ms": 23944,
+        "tag": "before showMove"
+      },
+      {
+        "ms": 24328,
+        "tag": "after showMove"
+      },
+      {
+        "ms": 24329,
+        "tag": "before travel:start-wood"
+      },
+      {
+        "ms": 24879,
+        "tag": "after travel:start-wood"
+      },
+      {
+        "ms": 24881,
+        "tag": "before gather:start-wood"
+      },
+      {
+        "ms": 26089,
+        "tag": "after gather:start-wood"
+      },
+      {
+        "ms": 26091,
+        "tag": "before axeHelp"
+      },
+      {
+        "ms": 26694,
+        "tag": "after axeHelp"
+      },
+      {
+        "ms": 26696,
+        "tag": "before gather:start-stone"
+      },
+      {
+        "ms": 28406,
+        "tag": "after gather:start-stone"
+      },
+      {
+        "ms": 28408,
+        "tag": "before axeHelp"
+      },
+      {
+        "ms": 29355,
+        "tag": "after axeHelp"
+      },
+      {
+        "ms": 29357,
+        "tag": "before craft:axe"
+      },
+      {
+        "ms": 30856,
+        "tag": "after craft:axe"
+      },
+      {
+        "ms": 30857,
+        "tag": "before back"
+      },
+      {
+        "ms": 32377,
+        "tag": "after back"
+      },
+      {
+        "ms": 32379,
+        "tag": "before rest"
+      },
+      {
+        "ms": 33009,
+        "tag": "after rest"
+      },
+      {
+        "ms": 33010,
+        "tag": "before sleep:2"
+      },
+      {
+        "ms": 34104,
+        "tag": "after sleep:2"
+      },
+      {
+        "ms": 34106,
+        "tag": "before book"
+      },
+      {
+        "ms": 34856,
+        "tag": "after book"
+      },
+      {
+        "ms": 34858,
+        "tag": "before back"
+      },
+      {
+        "ms": 35910,
+        "tag": "after back"
+      },
+      {
+        "ms": 35913,
+        "tag": "before pause"
+      },
+      {
+        "ms": 36477,
+        "tag": "after pause"
+      },
+      {
+        "ms": 36479,
+        "tag": "before save"
+      },
+      {
+        "ms": 37572,
+        "tag": "after save"
+      },
+      {
+        "ms": 46721,
+        "tag": "before resume"
+      },
+      {
+        "ms": 52024,
+        "tag": "after resume"
+      },
+      {
+        "ms": 52514,
+        "tag": "before pause"
+      },
+      {
+        "ms": 52868,
+        "tag": "after pause"
+      },
+      {
+        "ms": 52870,
+        "tag": "before home"
+      },
+      {
+        "ms": 54286,
+        "tag": "after home"
+      },
+      {
+        "ms": 54288,
+        "tag": "before new:creative"
+      },
+      {
+        "ms": 58209,
+        "tag": "after new:creative"
+      },
+      {
+        "ms": 58262,
+        "tag": "before create"
+      },
+      {
+        "ms": 63199,
+        "tag": "after create"
+      },
+      {
+        "ms": 63221,
+        "tag": "before land"
+      },
+      {
+        "ms": 63398,
+        "tag": "after land"
+      },
+      {
+        "ms": 63400,
+        "tag": "before tool:raise"
+      },
+      {
+        "ms": 63685,
+        "tag": "after tool:raise"
+      },
+      {
+        "ms": 63755,
+        "tag": "before undo"
+      },
+      {
+        "ms": 64106,
+        "tag": "after undo"
+      },
+      {
+        "ms": 64108,
+        "tag": "before redo"
+      },
+      {
+        "ms": 64368,
+        "tag": "after redo"
+      },
+      {
+        "ms": 64370,
+        "tag": "before save"
+      },
+      {
+        "ms": 64639,
+        "tag": "after save"
+      },
+      {
+        "ms": 72917,
+        "tag": "before resume"
+      },
+      {
+        "ms": 76041,
+        "tag": "after resume"
+      },
+      {
+        "ms": 76043,
+        "tag": "before undo"
+      },
+      {
+        "ms": 76319,
+        "tag": "after undo"
+      },
+      {
+        "ms": 76362,
+        "tag": "before world"
+      },
+      {
+        "ms": 76614,
+        "tag": "after world"
+      },
+      {
+        "ms": 76616,
+        "tag": "before weather:1"
+      },
+      {
+        "ms": 78001,
+        "tag": "after weather:1"
+      },
+      {
+        "ms": 78003,
+        "tag": "before time:2"
+      },
+      {
+        "ms": 78695,
+        "tag": "after time:2"
+      },
+      {
+        "ms": 78696,
+        "tag": "before back"
+      },
+      {
+        "ms": 79772,
+        "tag": "after back"
+      },
+      {
+        "ms": 80097,
+        "tag": "before toggleWalk"
+      },
+      {
+        "ms": 83510,
+        "tag": "after toggleWalk"
+      },
+      {
+        "ms": 83558,
+        "tag": "before map"
+      },
+      {
+        "ms": 83864,
+        "tag": "after map"
+      },
+      {
+        "ms": 83866,
+        "tag": "before atlas"
+      },
+      {
+        "ms": 84701,
+        "tag": "after atlas"
+      },
+      {
+        "ms": 84703,
+        "tag": "before inspect:8"
+      },
+      {
+        "ms": 86399,
+        "tag": "after inspect:8"
+      },
+      {
+        "ms": 86401,
+        "tag": "before sail:8"
+      },
+      {
+        "ms": 87517,
+        "tag": "after sail:8"
+      },
+      {
+        "ms": 102175,
+        "tag": "before resume"
+      },
+      {
+        "ms": 105941,
+        "tag": "after resume"
+      },
+      {
+        "ms": 106005,
+        "tag": "before map"
+      },
+      {
+        "ms": 106317,
+        "tag": "after map"
+      },
+      {
+        "ms": 106319,
+        "tag": "before atlas"
+      },
+      {
+        "ms": 107155,
+        "tag": "after atlas"
+      },
+      {
+        "ms": 107158,
+        "tag": "before inspect:13"
+      },
+      {
+        "ms": 108878,
+        "tag": "after inspect:13"
+      },
+      {
+        "ms": 108880,
+        "tag": "before sail:13"
+      },
+      {
+        "ms": 109957,
+        "tag": "after sail:13"
+      },
+      {
+        "ms": 115616,
+        "tag": "before toggleWalk"
+      },
+      {
+        "ms": 120901,
+        "tag": "after toggleWalk"
+      },
+      {
+        "ms": 120921,
+        "tag": "before save"
+      },
+      {
+        "ms": 121182,
+        "tag": "after save"
+      },
+      {
+        "ms": 121184,
+        "tag": "before pause"
+      },
+      {
+        "ms": 121415,
+        "tag": "after pause"
+      },
+      {
+        "ms": 121417,
+        "tag": "before home"
+      },
+      {
+        "ms": 122759,
+        "tag": "after home"
+      },
+      {
+        "ms": 131153,
+        "tag": "close",
+        "slots": 2,
+        "profile": "aabcc9f7cf22dd54b2b931108b363c557fce19534b7c7f38174b9a7f226a78f4",
+        "slotSums": [
+          "ab3cda1907ac497f08bdcfa84f40f6d11dd84ec2594a9ec24ef6e9f9c0804c91",
+          "108856851ba3af59eebba0c98083449b4bd5e19fe4270e3e963e8ed8e4a163bd"
+        ]
+      },
+      {
+        "ms": 141107,
+        "tag": "opened again",
+        "slots": 2,
+        "profile": "aabcc9f7cf22dd54b2b931108b363c557fce19534b7c7f38174b9a7f226a78f4",
+        "slotSums": [
+          "ab3cda1907ac497f08bdcfa84f40f6d11dd84ec2594a9ec24ef6e9f9c0804c91",
+          "108856851ba3af59eebba0c98083449b4bd5e19fe4270e3e963e8ed8e4a163bd"
+        ],
+        "elapsed": 9922
+      },
+      {
+        "ms": 144845,
+        "tag": "loaded",
+        "redo": true
+      }
+    ],
+    "problems": [],
+    "pages": [
+      {
+        "ms": 4168,
+        "path": "/",
+        "redirected": false,
+        "other": false
+      },
+      {
+        "ms": 37621,
+        "path": "/",
+        "redirected": false,
+        "other": false
+      },
+      {
+        "ms": 64674,
+        "path": "/",
+        "redirected": false,
+        "other": false
+      },
+      {
+        "ms": 94187,
+        "path": "/",
+        "redirected": false,
+        "other": false
+      },
+      {
+        "ms": 122786,
+        "path": "/",
+        "redirected": false,
+        "other": false
+      }
+    ],
+    "browserName": "Firefox",
+    "mode": "temporary",
+    "wall": "2026-12-27T15:22:52.929Z"
+  },
+  "plain": {
+    "platform": "Windows",
+    "engine": "Playwright Firefox",
+    "purpose": "Static HTML without scripts, storage, canvas or redirects. Wait before first input, then use a button and reload.",
+    "physicalDevice": false,
+    "requests": [
+      {
+        "url": "/",
+        "time": "2026-12-27T15:20:35.893Z"
+      },
+      {
+        "url": "/favicon.ico",
+        "time": "2026-12-27T15:20:36.578Z"
+      },
+      {
+        "url": "/",
+        "time": "2026-12-27T15:20:53.105Z"
+      },
+      {
+        "url": "/",
+        "time": "2026-12-27T15:21:07.330Z"
+      },
+      {
+        "url": "/favicon.ico",
+        "time": "2026-12-27T15:21:07.403Z"
+      },
+      {
+        "url": "/",
+        "time": "2026-12-27T15:21:23.581Z"
+      }
+    ],
+    "runs": [
+      {
+        "host": "127.0.0.1",
+        "notices": [],
+        "errors": [],
+        "loads": [
+          {
+            "ms": 944,
+            "path": "/",
+            "redirected": false
+          },
+          {
+            "ms": 18052,
+            "path": "/",
+            "redirected": false
+          }
+        ],
+        "loaded": 1494,
+        "firstInput": 17432,
+        "closed": 30507
+      },
+      {
+        "host": "localhost",
+        "notices": [],
+        "errors": [],
+        "loads": [
+          {
+            "ms": 19,
+            "path": "/",
+            "redirected": false
+          },
+          {
+            "ms": 16272,
+            "path": "/",
+            "redirected": false
+          }
+        ],
+        "loaded": 102,
+        "firstInput": 16016,
+        "closed": 28669
+      }
+    ],
+    "utc": "2026-12-27T15:20:27.020Z",
+    "browser": "162.0.1"
+  },
+  "reads": {
+    "platform": "Windows",
+    "engine": "Playwright Firefox",
+    "purpose": "Static HTML reading only the absence of a localStorage key on this new test origin, no external scripts, game code, storage writes, canvas or redirects. Wait before first input, then use a button and reload.",
+    "physicalDevice": false,
+    "requests": [
+      {
+        "url": "/",
+        "time": "2026-12-27T15:22:26.322Z"
+      },
+      {
+        "url": "/favicon.ico",
+        "time": "2026-12-27T15:22:27.074Z"
+      },
+      {
+        "url": "/",
+        "time": "2026-12-27T15:22:43.220Z"
+      },
+      {
+        "url": "/",
+        "time": "2026-12-27T15:22:56.489Z"
+      },
+      {
+        "url": "/favicon.ico",
+        "time": "2026-12-27T15:22:56.586Z"
+      },
+      {
+        "url": "/",
+        "time": "2026-12-27T15:23:12.741Z"
+      }
+    ],
+    "runs": [
+      {
+        "host": "127.0.0.1",
+        "notices": [],
+        "errors": [],
+        "loads": [
+          {
+            "ms": 90,
+            "path": "/",
+            "redirected": false
+          },
+          {
+            "ms": 17004,
+            "path": "/",
+            "redirected": false
+          }
+        ],
+        "loaded": 835,
+        "firstInput": 16765,
+        "closed": 29418
+      },
+      {
+        "host": "localhost",
+        "notices": [],
+        "errors": [],
+        "loads": [
+          {
+            "ms": 31,
+            "path": "/",
+            "redirected": false
+          },
+          {
+            "ms": 16286,
+            "path": "/",
+            "redirected": false
+          }
+        ],
+        "loaded": 121,
+        "firstInput": 16038,
+        "closed": 28697
+      }
+    ],
+    "utc": "2026-12-27T15:22:20.803Z",
+    "browser": "162.0.1"
+  }
+}

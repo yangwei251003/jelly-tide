@@ -1,0 +1,1412 @@
+{
+  "browser": "161.0.8219.4",
+  "physicalDevice": false,
+  "fixture": true,
+  "build": "./assets/index-BTXskbo6.js",
+  "statistic": "For each text line, P90 of the observed light/dark luminance ratio over pixels lightened by at least 60 levels in one channel. Compared with same frame with transparent glyphs and no text shadows. Includes anti-aliasing. Not a compliance rating.",
+  "views": [
+    {
+      "id": "393-681-normal",
+      "width": 393,
+      "height": 681,
+      "dpr": 2.75,
+      "large": false,
+      "shade": 0.764233,
+      "sha256": "88cc3ad3a4dca7f3924b23339705817b35c946e187b2c7b78bee7cb86a5e7127",
+      "checks": [
+        {
+          "selector": ".meter strong",
+          "key": "hp",
+          "label": "26",
+          "font": 12,
+          "inkPixels": 608,
+          "p50": 12.75,
+          "p90": 13.56
+        },
+        {
+          "selector": ".meter strong",
+          "key": "food",
+          "label": "94",
+          "font": 12,
+          "inkPixels": 598,
+          "p50": 13.84,
+          "p90": 14.77
+        },
+        {
+          "selector": ".meter strong",
+          "key": "water",
+          "label": "92",
+          "font": 12,
+          "inkPixels": 604,
+          "p50": 12.74,
+          "p90": 13.74
+        },
+        {
+          "selector": ".meter strong",
+          "key": "mind",
+          "label": "90",
+          "font": 12,
+          "inkPixels": 659,
+          "p50": 13.97,
+          "p90": 14.94
+        },
+        {
+          "selector": ".meter strong",
+          "key": "tired",
+          "label": "9",
+          "font": 12,
+          "inkPixels": 320,
+          "p50": 12.91,
+          "p90": 13.92
+        },
+        {
+          "selector": ".meter strong",
+          "key": "temp",
+          "label": "36.6°",
+          "font": 12,
+          "inkPixels": 1045,
+          "p50": 13.98,
+          "p90": 14.88
+        },
+        {
+          "selector": "#clock b",
+          "key": "",
+          "label": "第 1 天　22:02",
+          "font": 12,
+          "inkPixels": 2816,
+          "p50": 12.01,
+          "p90": 13.51
+        },
+        {
+          "selector": "#clock small",
+          "key": "",
+          "label": "泊舟营地 · 风暴",
+          "font": 11.36,
+          "inkPixels": 2549,
+          "p50": 9.03,
+          "p90": 10.75
+        },
+        {
+          "selector": "#weather-note .forecast span",
+          "key": "status",
+          "label": "失血危险 · 使用绷带",
+          "font": 12.16,
+          "inkPixels": 5793,
+          "p50": 12.17,
+          "p90": 12.39
+        },
+        {
+          "selector": "#weather-note .forecast small",
+          "key": "status",
+          "label": "外伤 28　内伤 33",
+          "font": 11.5,
+          "inkPixels": 3238,
+          "p50": 9.25,
+          "p90": 9.32
+        },
+        {
+          "selector": "#stride span",
+          "key": "run",
+          "label": "步行 100",
+          "font": 13,
+          "inkPixels": 2316,
+          "p50": 9.42,
+          "p90": 10.9
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "bag",
+          "label": "背包",
+          "font": 12.16,
+          "inkPixels": 973,
+          "p50": 12.21,
+          "p90": 13.93
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "craft",
+          "label": "制作",
+          "font": 12.16,
+          "inkPixels": 993,
+          "p50": 11.78,
+          "p90": 13.65
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "buildMenu",
+          "label": "建造",
+          "font": 12.16,
+          "inkPixels": 1147,
+          "p50": 12.07,
+          "p90": 13.81
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "map",
+          "label": "地图",
+          "font": 12.16,
+          "inkPixels": 1181,
+          "p50": 11.59,
+          "p90": 13.81
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "book",
+          "label": "手记",
+          "font": 12.16,
+          "inkPixels": 783,
+          "p50": 12.35,
+          "p90": 13.82
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "rest",
+          "label": "休息",
+          "font": 12.16,
+          "inkPixels": 986,
+          "p50": 11.61,
+          "p90": 13.87
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "log",
+          "label": "日志",
+          "font": 12.16,
+          "inkPixels": 832,
+          "p50": 11.67,
+          "p90": 13.87
+        }
+      ]
+    },
+    {
+      "id": "393-681-large",
+      "width": 393,
+      "height": 681,
+      "dpr": 2.75,
+      "large": true,
+      "shade": 0.764523,
+      "sha256": "77d27caafb93b7be2ec8817e5d2e0954e2359a36fb8be5af23378bf68f1f9fef",
+      "checks": [
+        {
+          "selector": ".meter strong",
+          "key": "hp",
+          "label": "26",
+          "font": 13.5,
+          "inkPixels": 737,
+          "p50": 12.78,
+          "p90": 13.71
+        },
+        {
+          "selector": ".meter strong",
+          "key": "food",
+          "label": "94",
+          "font": 13.5,
+          "inkPixels": 741,
+          "p50": 13.97,
+          "p90": 14.76
+        },
+        {
+          "selector": ".meter strong",
+          "key": "water",
+          "label": "92",
+          "font": 13.5,
+          "inkPixels": 742,
+          "p50": 12.98,
+          "p90": 13.76
+        },
+        {
+          "selector": ".meter strong",
+          "key": "mind",
+          "label": "90",
+          "font": 13.5,
+          "inkPixels": 814,
+          "p50": 14.23,
+          "p90": 14.96
+        },
+        {
+          "selector": ".meter strong",
+          "key": "tired",
+          "label": "9",
+          "font": 13.5,
+          "inkPixels": 397,
+          "p50": 13.19,
+          "p90": 13.92
+        },
+        {
+          "selector": ".meter strong",
+          "key": "temp",
+          "label": "36.6°",
+          "font": 13.5,
+          "inkPixels": 1274,
+          "p50": 14.06,
+          "p90": 14.92
+        },
+        {
+          "selector": "#clock b",
+          "key": "",
+          "label": "第 1 天　22:02",
+          "font": 12,
+          "inkPixels": 2821,
+          "p50": 11.9,
+          "p90": 13.46
+        },
+        {
+          "selector": "#clock small",
+          "key": "",
+          "label": "泊舟营地 · 风暴",
+          "font": 12.78,
+          "inkPixels": 3044,
+          "p50": 9.51,
+          "p90": 10.98
+        },
+        {
+          "selector": "#weather-note .forecast span",
+          "key": "status",
+          "label": "失血危险 · 使用绷带",
+          "font": 13.68,
+          "inkPixels": 7481,
+          "p50": 12.3,
+          "p90": 12.39
+        },
+        {
+          "selector": "#weather-note .forecast small",
+          "key": "status",
+          "label": "外伤 28　内伤 33",
+          "font": 12.7224,
+          "inkPixels": 3871,
+          "p50": 9.28,
+          "p90": 9.33
+        },
+        {
+          "selector": "#stride span",
+          "key": "run",
+          "label": "步行 100",
+          "font": 13,
+          "inkPixels": 2316,
+          "p50": 9.42,
+          "p90": 10.77
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "bag",
+          "label": "背包",
+          "font": 13.68,
+          "inkPixels": 1261,
+          "p50": 12.52,
+          "p90": 13.93
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "craft",
+          "label": "制作",
+          "font": 13.68,
+          "inkPixels": 1249,
+          "p50": 12.15,
+          "p90": 13.83
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "buildMenu",
+          "label": "建造",
+          "font": 13.68,
+          "inkPixels": 1415,
+          "p50": 12.49,
+          "p90": 14.02
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "map",
+          "label": "地图",
+          "font": 13.68,
+          "inkPixels": 1442,
+          "p50": 12.52,
+          "p90": 13.86
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "book",
+          "label": "手记",
+          "font": 13.68,
+          "inkPixels": 1021,
+          "p50": 12.69,
+          "p90": 13.93
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "rest",
+          "label": "休息",
+          "font": 13.68,
+          "inkPixels": 1227,
+          "p50": 12.47,
+          "p90": 13.98
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "log",
+          "label": "日志",
+          "font": 13.68,
+          "inkPixels": 992,
+          "p50": 12.7,
+          "p90": 13.98
+        }
+      ]
+    },
+    {
+      "id": "754-296-normal",
+      "width": 754,
+      "height": 296,
+      "dpr": 2.75,
+      "large": false,
+      "shade": 0.765182,
+      "sha256": "691170af6f003ae7318c458e5439b98a6bf77e4529bd50f52775216261bdc2be",
+      "checks": [
+        {
+          "selector": ".meter strong",
+          "key": "hp",
+          "label": "26",
+          "font": 12.32,
+          "inkPixels": 629,
+          "p50": 12.92,
+          "p90": 13.73
+        },
+        {
+          "selector": ".meter strong",
+          "key": "food",
+          "label": "94",
+          "font": 12.32,
+          "inkPixels": 634,
+          "p50": 14.07,
+          "p90": 14.92
+        },
+        {
+          "selector": ".meter strong",
+          "key": "water",
+          "label": "92",
+          "font": 12.32,
+          "inkPixels": 633,
+          "p50": 12.82,
+          "p90": 13.73
+        },
+        {
+          "selector": ".meter strong",
+          "key": "mind",
+          "label": "90",
+          "font": 12.32,
+          "inkPixels": 695,
+          "p50": 14.14,
+          "p90": 15.08
+        },
+        {
+          "selector": ".meter strong",
+          "key": "tired",
+          "label": "9",
+          "font": 12.32,
+          "inkPixels": 339,
+          "p50": 12.74,
+          "p90": 13.89
+        },
+        {
+          "selector": ".meter strong",
+          "key": "temp",
+          "label": "36.6°",
+          "font": 12.32,
+          "inkPixels": 1091,
+          "p50": 14.07,
+          "p90": 14.95
+        },
+        {
+          "selector": "#clock b",
+          "key": "",
+          "label": "第 1 天　22:02",
+          "font": 12.64,
+          "inkPixels": 3170,
+          "p50": 12.51,
+          "p90": 13.85
+        },
+        {
+          "selector": "#clock small",
+          "key": "",
+          "label": "泊舟营地 · 风暴",
+          "font": 11.36,
+          "inkPixels": 2523,
+          "p50": 9.22,
+          "p90": 11.04
+        },
+        {
+          "selector": "#weather-note .forecast span",
+          "key": "status",
+          "label": "失血危险 · 使用绷带",
+          "font": 12.16,
+          "inkPixels": 5796,
+          "p50": 12.23,
+          "p90": 12.34
+        },
+        {
+          "selector": "#weather-note .forecast small",
+          "key": "status",
+          "label": "外伤 28　内伤 33",
+          "font": 11.5,
+          "inkPixels": 3271,
+          "p50": 9.05,
+          "p90": 9.32
+        },
+        {
+          "selector": "#stride span",
+          "key": "run",
+          "label": "步行 100",
+          "font": 13,
+          "inkPixels": 2316,
+          "p50": 9.47,
+          "p90": 10.9
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "bag",
+          "label": "背包",
+          "font": 12.16,
+          "inkPixels": 977,
+          "p50": 12.17,
+          "p90": 13.86
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "craft",
+          "label": "制作",
+          "font": 12.16,
+          "inkPixels": 980,
+          "p50": 11.67,
+          "p90": 13.69
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "buildMenu",
+          "label": "建造",
+          "font": 12.16,
+          "inkPixels": 1142,
+          "p50": 12.17,
+          "p90": 13.92
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "map",
+          "label": "地图",
+          "font": 12.16,
+          "inkPixels": 1181,
+          "p50": 11.54,
+          "p90": 13.76
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "book",
+          "label": "手记",
+          "font": 12.16,
+          "inkPixels": 801,
+          "p50": 12.33,
+          "p90": 13.7
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "rest",
+          "label": "休息",
+          "font": 12.16,
+          "inkPixels": 991,
+          "p50": 11.63,
+          "p90": 13.65
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "log",
+          "label": "日志",
+          "font": 12.16,
+          "inkPixels": 840,
+          "p50": 11.97,
+          "p90": 13.65
+        }
+      ]
+    },
+    {
+      "id": "754-296-large",
+      "width": 754,
+      "height": 296,
+      "dpr": 2.75,
+      "large": true,
+      "shade": 0.764359,
+      "sha256": "ee56b7bb53ba0f54edd8de32d46b8a419c561878501ae87d20f08f068b259b06",
+      "checks": [
+        {
+          "selector": ".meter strong",
+          "key": "hp",
+          "label": "26",
+          "font": 13.86,
+          "inkPixels": 768,
+          "p50": 12.92,
+          "p90": 13.71
+        },
+        {
+          "selector": ".meter strong",
+          "key": "food",
+          "label": "94",
+          "font": 13.86,
+          "inkPixels": 780,
+          "p50": 13.98,
+          "p90": 14.92
+        },
+        {
+          "selector": ".meter strong",
+          "key": "water",
+          "label": "92",
+          "font": 13.86,
+          "inkPixels": 779,
+          "p50": 13.08,
+          "p90": 13.87
+        },
+        {
+          "selector": ".meter strong",
+          "key": "mind",
+          "label": "90",
+          "font": 13.86,
+          "inkPixels": 858,
+          "p50": 14.25,
+          "p90": 14.94
+        },
+        {
+          "selector": ".meter strong",
+          "key": "tired",
+          "label": "9",
+          "font": 13.86,
+          "inkPixels": 420,
+          "p50": 12.88,
+          "p90": 13.89
+        },
+        {
+          "selector": ".meter strong",
+          "key": "temp",
+          "label": "36.6°",
+          "font": 13.86,
+          "inkPixels": 1340,
+          "p50": 14.12,
+          "p90": 14.94
+        },
+        {
+          "selector": "#clock b",
+          "key": "",
+          "label": "第 1 天　22:02",
+          "font": 14.22,
+          "inkPixels": 3828,
+          "p50": 12.53,
+          "p90": 13.85
+        },
+        {
+          "selector": "#clock small",
+          "key": "",
+          "label": "泊舟营地 · 风暴",
+          "font": 12.78,
+          "inkPixels": 3092,
+          "p50": 9.74,
+          "p90": 11.04
+        },
+        {
+          "selector": "#weather-note .forecast span",
+          "key": "status",
+          "label": "失血危险 · 使用绷带",
+          "font": 13.68,
+          "inkPixels": 7453,
+          "p50": 12.3,
+          "p90": 12.34
+        },
+        {
+          "selector": "#weather-note .forecast small",
+          "key": "status",
+          "label": "外伤 28　内伤 33",
+          "font": 12.7224,
+          "inkPixels": 3867,
+          "p50": 9.05,
+          "p90": 9.28
+        },
+        {
+          "selector": "#stride span",
+          "key": "run",
+          "label": "步行 100",
+          "font": 13,
+          "inkPixels": 2316,
+          "p50": 9.47,
+          "p90": 10.9
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "bag",
+          "label": "背包",
+          "font": 13.68,
+          "inkPixels": 1273,
+          "p50": 12.36,
+          "p90": 13.86
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "craft",
+          "label": "制作",
+          "font": 13.68,
+          "inkPixels": 1214,
+          "p50": 12.51,
+          "p90": 13.92
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "buildMenu",
+          "label": "建造",
+          "font": 13.68,
+          "inkPixels": 1406,
+          "p50": 12.54,
+          "p90": 13.98
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "map",
+          "label": "地图",
+          "font": 13.68,
+          "inkPixels": 1422,
+          "p50": 12.19,
+          "p90": 13.86
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "book",
+          "label": "手记",
+          "font": 13.68,
+          "inkPixels": 1008,
+          "p50": 12.62,
+          "p90": 13.82
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "rest",
+          "label": "休息",
+          "font": 13.68,
+          "inkPixels": 1230,
+          "p50": 12.4,
+          "p90": 13.7
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "log",
+          "label": "日志",
+          "font": 13.68,
+          "inkPixels": 1004,
+          "p50": 12.41,
+          "p90": 13.81
+        }
+      ]
+    },
+    {
+      "id": "320-480-normal",
+      "width": 320,
+      "height": 480,
+      "dpr": 2,
+      "large": false,
+      "shade": 0.764864,
+      "sha256": "12500a719bafb1b91dfdc6c3f4eb0fe7bef6abc6cc2da224ab2a9cc8e30e510d",
+      "checks": [
+        {
+          "selector": ".meter strong",
+          "key": "hp",
+          "label": "26",
+          "font": 12,
+          "inkPixels": 343,
+          "p50": 12.39,
+          "p90": 13.55
+        },
+        {
+          "selector": ".meter strong",
+          "key": "food",
+          "label": "94",
+          "font": 12,
+          "inkPixels": 351,
+          "p50": 13.55,
+          "p90": 14.6
+        },
+        {
+          "selector": ".meter strong",
+          "key": "water",
+          "label": "92",
+          "font": 12,
+          "inkPixels": 342,
+          "p50": 12.56,
+          "p90": 13.48
+        },
+        {
+          "selector": ".meter strong",
+          "key": "mind",
+          "label": "90",
+          "font": 12,
+          "inkPixels": 375,
+          "p50": 13.72,
+          "p90": 14.67
+        },
+        {
+          "selector": ".meter strong",
+          "key": "tired",
+          "label": "9",
+          "font": 12,
+          "inkPixels": 183,
+          "p50": 12.73,
+          "p90": 13.61
+        },
+        {
+          "selector": ".meter strong",
+          "key": "temp",
+          "label": "36.6°",
+          "font": 12,
+          "inkPixels": 602,
+          "p50": 13.27,
+          "p90": 14.75
+        },
+        {
+          "selector": "#clock b",
+          "key": "",
+          "label": "第 1 天　22:02",
+          "font": 10.8,
+          "inkPixels": 1338,
+          "p50": 11.68,
+          "p90": 13.31
+        },
+        {
+          "selector": "#clock small",
+          "key": "",
+          "label": "泊舟营地 · 风暴",
+          "font": 10.8,
+          "inkPixels": 1398,
+          "p50": 7.69,
+          "p90": 10.5
+        },
+        {
+          "selector": "#weather-note .forecast span",
+          "key": "status",
+          "label": "失血危险 · 使用绷带",
+          "font": 12.16,
+          "inkPixels": 3163,
+          "p50": 11.75,
+          "p90": 12.35
+        },
+        {
+          "selector": "#weather-note .forecast small",
+          "key": "status",
+          "label": "外伤 28　内伤 33",
+          "font": 11.5,
+          "inkPixels": 1791,
+          "p50": 8.83,
+          "p90": 9.37
+        },
+        {
+          "selector": "#stride span",
+          "key": "run",
+          "label": "步行 100",
+          "font": 13,
+          "inkPixels": 1274,
+          "p50": 9.18,
+          "p90": 10.92
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "bag",
+          "label": "背包",
+          "font": 12.16,
+          "inkPixels": 586,
+          "p50": 9.89,
+          "p90": 13.82
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "craft",
+          "label": "制作",
+          "font": 12.16,
+          "inkPixels": 603,
+          "p50": 9.77,
+          "p90": 13.59
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "buildMenu",
+          "label": "建造",
+          "font": 12.16,
+          "inkPixels": 678,
+          "p50": 9.61,
+          "p90": 13.69
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "map",
+          "label": "地图",
+          "font": 12.16,
+          "inkPixels": 644,
+          "p50": 10.12,
+          "p90": 13.73
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "book",
+          "label": "手记",
+          "font": 12.16,
+          "inkPixels": 478,
+          "p50": 10.82,
+          "p90": 13.7
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "rest",
+          "label": "休息",
+          "font": 12.16,
+          "inkPixels": 568,
+          "p50": 10.12,
+          "p90": 13.7
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "log",
+          "label": "日志",
+          "font": 12.16,
+          "inkPixels": 523,
+          "p50": 9.6,
+          "p90": 13.65
+        }
+      ]
+    },
+    {
+      "id": "480-320-normal",
+      "width": 480,
+      "height": 320,
+      "dpr": 2,
+      "large": false,
+      "shade": 0.765187,
+      "sha256": "328e669ccfbbcc588a3577017cd44c83f6708dd73000c5a676b16db669302d99",
+      "checks": [
+        {
+          "selector": ".meter strong",
+          "key": "hp",
+          "label": "26",
+          "font": 12,
+          "inkPixels": 343,
+          "p50": 12.41,
+          "p90": 13.37
+        },
+        {
+          "selector": ".meter strong",
+          "key": "food",
+          "label": "94",
+          "font": 12,
+          "inkPixels": 351,
+          "p50": 13.67,
+          "p90": 14.66
+        },
+        {
+          "selector": ".meter strong",
+          "key": "water",
+          "label": "92",
+          "font": 12,
+          "inkPixels": 341,
+          "p50": 12.55,
+          "p90": 13.54
+        },
+        {
+          "selector": ".meter strong",
+          "key": "mind",
+          "label": "90",
+          "font": 12,
+          "inkPixels": 375,
+          "p50": 13.69,
+          "p90": 14.76
+        },
+        {
+          "selector": ".meter strong",
+          "key": "tired",
+          "label": "9",
+          "font": 12,
+          "inkPixels": 183,
+          "p50": 12.43,
+          "p90": 13.89
+        },
+        {
+          "selector": ".meter strong",
+          "key": "temp",
+          "label": "36.6°",
+          "font": 12,
+          "inkPixels": 603,
+          "p50": 13.27,
+          "p90": 14.67
+        },
+        {
+          "selector": "#clock b",
+          "key": "",
+          "label": "第 1 天　22:02",
+          "font": 12,
+          "inkPixels": 1603,
+          "p50": 11.7,
+          "p90": 13.42
+        },
+        {
+          "selector": "#clock small",
+          "key": "",
+          "label": "泊舟营地 · 风暴",
+          "font": 11.5,
+          "inkPixels": 1503,
+          "p50": 8.38,
+          "p90": 10.52
+        },
+        {
+          "selector": "#weather-note .forecast span",
+          "key": "status",
+          "label": "失血危险 · 使用绷带",
+          "font": 11.84,
+          "inkPixels": 1553,
+          "p50": 11.81,
+          "p90": 12.34
+        },
+        {
+          "selector": "#weather-note .forecast span",
+          "key": "status",
+          "label": "失血危险 · 使用绷带",
+          "font": 11.84,
+          "inkPixels": 1641,
+          "p50": 11.69,
+          "p90": 12.39
+        },
+        {
+          "selector": "#weather-note .forecast small",
+          "key": "status",
+          "label": "外伤 28　内伤 33",
+          "font": 11.5,
+          "inkPixels": 908,
+          "p50": 8.83,
+          "p90": 9.25
+        },
+        {
+          "selector": "#weather-note .forecast small",
+          "key": "status",
+          "label": "外伤 28　内伤 33",
+          "font": 11.5,
+          "inkPixels": 880,
+          "p50": 8.73,
+          "p90": 9.24
+        },
+        {
+          "selector": "#stride span",
+          "key": "run",
+          "label": "步行 100",
+          "font": 13,
+          "inkPixels": 1274,
+          "p50": 9.17,
+          "p90": 10.93
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "bag",
+          "label": "背包",
+          "font": 12.16,
+          "inkPixels": 588,
+          "p50": 10.19,
+          "p90": 13.82
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "craft",
+          "label": "制作",
+          "font": 12.16,
+          "inkPixels": 593,
+          "p50": 8.98,
+          "p90": 13.63
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "buildMenu",
+          "label": "建造",
+          "font": 12.16,
+          "inkPixels": 669,
+          "p50": 10.14,
+          "p90": 13.6
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "map",
+          "label": "地图",
+          "font": 12.16,
+          "inkPixels": 646,
+          "p50": 10.03,
+          "p90": 13.7
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "book",
+          "label": "手记",
+          "font": 12.16,
+          "inkPixels": 478,
+          "p50": 9.84,
+          "p90": 13.82
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "rest",
+          "label": "休息",
+          "font": 12.16,
+          "inkPixels": 559,
+          "p50": 9.87,
+          "p90": 13.53
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "log",
+          "label": "日志",
+          "font": 12.16,
+          "inkPixels": 523,
+          "p50": 9.54,
+          "p90": 13.64
+        }
+      ]
+    },
+    {
+      "id": "390-844-normal",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "large": false,
+      "shade": 0.764359,
+      "sha256": "ac7cfed2acb8e0df95adad91c57090ea7618ab446e5c445ec18538644ea6b7d5",
+      "checks": [
+        {
+          "selector": ".meter strong",
+          "key": "hp",
+          "label": "26",
+          "font": 12,
+          "inkPixels": 698,
+          "p50": 12.87,
+          "p90": 13.88
+        },
+        {
+          "selector": ".meter strong",
+          "key": "food",
+          "label": "94",
+          "font": 12,
+          "inkPixels": 700,
+          "p50": 14.16,
+          "p90": 14.92
+        },
+        {
+          "selector": ".meter strong",
+          "key": "water",
+          "label": "92",
+          "font": 12,
+          "inkPixels": 704,
+          "p50": 12.79,
+          "p90": 13.76
+        },
+        {
+          "selector": ".meter strong",
+          "key": "mind",
+          "label": "90",
+          "font": 12,
+          "inkPixels": 776,
+          "p50": 14.02,
+          "p90": 14.92
+        },
+        {
+          "selector": ".meter strong",
+          "key": "tired",
+          "label": "9",
+          "font": 12,
+          "inkPixels": 371,
+          "p50": 13.02,
+          "p90": 13.94
+        },
+        {
+          "selector": ".meter strong",
+          "key": "temp",
+          "label": "36.6°",
+          "font": 12,
+          "inkPixels": 1216,
+          "p50": 14.07,
+          "p90": 14.92
+        },
+        {
+          "selector": "#clock b",
+          "key": "",
+          "label": "第 1 天　22:02",
+          "font": 12,
+          "inkPixels": 3257,
+          "p50": 12.11,
+          "p90": 13.53
+        },
+        {
+          "selector": "#clock small",
+          "key": "",
+          "label": "泊舟营地 · 风暴",
+          "font": 11.36,
+          "inkPixels": 2928,
+          "p50": 9.36,
+          "p90": 10.92
+        },
+        {
+          "selector": "#weather-note .forecast span",
+          "key": "status",
+          "label": "失血危险 · 使用绷带",
+          "font": 12.16,
+          "inkPixels": 6704,
+          "p50": 12.34,
+          "p90": 12.39
+        },
+        {
+          "selector": "#weather-note .forecast small",
+          "key": "status",
+          "label": "外伤 28　内伤 33",
+          "font": 11.5,
+          "inkPixels": 3840,
+          "p50": 9.28,
+          "p90": 9.32
+        },
+        {
+          "selector": "#stride span",
+          "key": "run",
+          "label": "步行 100",
+          "font": 13,
+          "inkPixels": 2665,
+          "p50": 9.63,
+          "p90": 11.03
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "bag",
+          "label": "背包",
+          "font": 12.16,
+          "inkPixels": 1164,
+          "p50": 12.32,
+          "p90": 13.87
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "craft",
+          "label": "制作",
+          "font": 12.16,
+          "inkPixels": 1128,
+          "p50": 12.24,
+          "p90": 13.76
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "buildMenu",
+          "label": "建造",
+          "font": 12.16,
+          "inkPixels": 1293,
+          "p50": 12.4,
+          "p90": 13.92
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "map",
+          "label": "地图",
+          "font": 12.16,
+          "inkPixels": 1277,
+          "p50": 12.09,
+          "p90": 13.89
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "book",
+          "label": "手记",
+          "font": 12.16,
+          "inkPixels": 984,
+          "p50": 12.09,
+          "p90": 13.93
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "rest",
+          "label": "休息",
+          "font": 12.16,
+          "inkPixels": 1138,
+          "p50": 12.52,
+          "p90": 13.82
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "log",
+          "label": "日志",
+          "font": 12.16,
+          "inkPixels": 949,
+          "p50": 12.57,
+          "p90": 13.82
+        }
+      ]
+    },
+    {
+      "id": "844-390-normal",
+      "width": 844,
+      "height": 390,
+      "dpr": 3,
+      "large": false,
+      "shade": 0.765035,
+      "sha256": "4693631d2435adab5b78140ade348be35f61ec8d221cbe89bf969f0a55dee073",
+      "checks": [
+        {
+          "selector": ".meter strong",
+          "key": "hp",
+          "label": "26",
+          "font": 12.32,
+          "inkPixels": 738,
+          "p50": 12.94,
+          "p90": 13.73
+        },
+        {
+          "selector": ".meter strong",
+          "key": "food",
+          "label": "94",
+          "font": 12.32,
+          "inkPixels": 728,
+          "p50": 14.26,
+          "p90": 14.96
+        },
+        {
+          "selector": ".meter strong",
+          "key": "water",
+          "label": "92",
+          "font": 12.32,
+          "inkPixels": 742,
+          "p50": 12.95,
+          "p90": 13.71
+        },
+        {
+          "selector": ".meter strong",
+          "key": "mind",
+          "label": "90",
+          "font": 12.32,
+          "inkPixels": 814,
+          "p50": 14.26,
+          "p90": 15.11
+        },
+        {
+          "selector": ".meter strong",
+          "key": "tired",
+          "label": "9",
+          "font": 12.32,
+          "inkPixels": 396,
+          "p50": 13.05,
+          "p90": 13.89
+        },
+        {
+          "selector": ".meter strong",
+          "key": "temp",
+          "label": "36.6°",
+          "font": 12.32,
+          "inkPixels": 1282,
+          "p50": 14.14,
+          "p90": 15.09
+        },
+        {
+          "selector": "#clock b",
+          "key": "",
+          "label": "第 1 天　22:02",
+          "font": 12.64,
+          "inkPixels": 3654,
+          "p50": 12.58,
+          "p90": 13.85
+        },
+        {
+          "selector": "#clock small",
+          "key": "",
+          "label": "泊舟营地 · 风暴",
+          "font": 11.36,
+          "inkPixels": 2907,
+          "p50": 9.65,
+          "p90": 11.05
+        },
+        {
+          "selector": "#weather-note .forecast span",
+          "key": "status",
+          "label": "失血危险 · 使用绷带",
+          "font": 12.16,
+          "inkPixels": 6704,
+          "p50": 12.34,
+          "p90": 12.34
+        },
+        {
+          "selector": "#weather-note .forecast small",
+          "key": "status",
+          "label": "外伤 28　内伤 33",
+          "font": 11.5,
+          "inkPixels": 3840,
+          "p50": 9.28,
+          "p90": 9.28
+        },
+        {
+          "selector": "#stride span",
+          "key": "run",
+          "label": "步行 100",
+          "font": 13,
+          "inkPixels": 2666,
+          "p50": 9.71,
+          "p90": 11.15
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "bag",
+          "label": "背包",
+          "font": 12.16,
+          "inkPixels": 1141,
+          "p50": 12.15,
+          "p90": 13.94
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "craft",
+          "label": "制作",
+          "font": 12.16,
+          "inkPixels": 1110,
+          "p50": 12.01,
+          "p90": 13.76
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "buildMenu",
+          "label": "建造",
+          "font": 12.16,
+          "inkPixels": 1291,
+          "p50": 12.32,
+          "p90": 13.87
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "map",
+          "label": "地图",
+          "font": 12.16,
+          "inkPixels": 1286,
+          "p50": 12.2,
+          "p90": 13.65
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "book",
+          "label": "手记",
+          "font": 12.16,
+          "inkPixels": 997,
+          "p50": 12.18,
+          "p90": 13.87
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "rest",
+          "label": "休息",
+          "font": 12.16,
+          "inkPixels": 1109,
+          "p50": 12.33,
+          "p90": 13.7
+        },
+        {
+          "selector": ".belt-item span",
+          "key": "log",
+          "label": "日志",
+          "font": 12.16,
+          "inkPixels": 934,
+          "p50": 12.43,
+          "p90": 13.81
+        }
+      ]
+    }
+  ],
+  "issues": []
+}

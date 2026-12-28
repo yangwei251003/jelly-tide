@@ -1,0 +1,77 @@
+{
+  "physicalDevice": false,
+  "fixture": true,
+  "browser": "161.0.8219.4",
+  "build": "index-BTXskbo6.js",
+  "scenarios": [
+    "external and internal injury",
+    "external wound only"
+  ],
+  "checks": [
+    {
+      "large": false,
+      "slot": 1,
+      "before": {
+        "title": "失血危险 · 使用绷带外伤 28　内伤 33",
+        "stats": "生26饱94水92神90累9温36.6°",
+        "alpha": 0.761905,
+        "hit": true
+      },
+      "after": {
+        "title": "内伤发作 · 服用药汤内伤 33",
+        "stats": "生33饱94水92神90累9温36.6°",
+        "alpha": 0.674823,
+        "hit": true
+      }
+    },
+    {
+      "large": false,
+      "slot": 2,
+      "before": {
+        "title": "失血危险 · 使用绷带外伤 28",
+        "stats": "生26饱94水92神90累9温36.6°",
+        "alpha": 0.762828,
+        "hit": true
+      },
+      "after": {
+        "title": "风暴 · 行走减慢，野兽更警觉",
+        "stats": "生34饱94水92神90累9温36.6°",
+        "alpha": 0.672143,
+        "hit": true
+      }
+    },
+    {
+      "large": true,
+      "slot": 1,
+      "before": {
+        "title": "失血危险 · 使用绷带外伤 28　内伤 33",
+        "stats": "生26饱94水92神90累9温36.6°",
+        "alpha": 0.764347,
+        "hit": true
+      },
+      "after": {
+        "title": "内伤发作 · 服用药汤内伤 33",
+        "stats": "生33饱94水92神90累9温36.6°",
+        "alpha": 0.680739,
+        "hit": true
+      }
+    },
+    {
+      "large": true,
+      "slot": 2,
+      "before": {
+        "title": "失血危险 · 使用绷带外伤 28",
+        "stats": "生26饱94水92神90累9温36.6°",
+        "alpha": 0.762903,
+        "hit": true
+      },
+      "after": {
+        "title": "风暴 · 行走减慢，野兽更警觉",
+        "stats": "生34饱94水92神90累9温36.6°",
+        "alpha": 0.672143,
+        "hit": true
+      }
+    }
+  ],
+  "issues": []
+}

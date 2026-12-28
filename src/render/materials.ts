@@ -4,7 +4,7 @@ import { extent, N, spacing } from '../game/terrain'
 
 const shared = `
 uniform vec3 sunDir, skyTint, lightTint, haze;
-uniform float uTime, mist, darkness, sea, roughSea, cave;
+uniform float uTime, mist, darkness, sea, roughSea, cave, unease;
 uniform mat4 lightSpace;
 uniform vec2 screen;
 uniform sampler2D depths;
@@ -36,7 +36,12 @@ vec3 air(vec3 c,vec3 p) {
   float d=length(p.xz-vec2(0.,9.));
   vec3 result=mix(c,haze,mist*(progress*.68+sat(d*.018)*.32));
   float shadeEdge=smoothstep(.12,.68,length(gl_FragCoord.xy/screen-.5));
-  return result*mix(vec3(1.),vec3(.26,.29,.56),cave*(.31+shadeEdge*.56));
+  // Ink-blue peripheral falloff, with room for the paths, hands and
+  // telegraphs at the centre even during a blizzard in a cave.
+  float gray=dot(result,vec3(.23,.6,.17));
+  result=mix(result,vec3(gray)*vec3(.7,.97,1.04),unease*(.052+.235*shadeEdge));
+  result*=mix(vec3(1.),vec3(.49,.61,.739),shadeEdge*unease);
+  return result*mix(vec3(1.),vec3(.33,.4,.59),cave*(.24+shadeEdge*.51));
 }
 vec3 sky(vec3 r){
   // Procedural light tent with a warm strip and cool reflected horizon.
@@ -72,6 +77,13 @@ uniform float uTime;
 uniform vec4 dent;
 uniform vec3 drag;
 uniform float breeze;
+#ifdef FUR
+ attribute vec4 joint;
+ uniform vec4 stride;
+#endif
+#ifdef FRY
+ uniform float marineTime;
+#endif
 uniform float blink;
 void main(){
   vec3 p=position,n=normal;
@@ -90,6 +102,45 @@ void main(){
     p+=weight*delta;
     n=normalize(n+10.6*weight*dot(n,delta)*toDent);
   #endif
+  #ifdef FUR
+    vec3 a=p-joint.xyz;
+    float family=abs(joint.w);
+    float phase=stride.x;
+    float speed=stride.y;
+    float aim=stride.z;
+    float rush=stride.w;
+    float side=sign(joint.w);
+    float angle=0.;
+    if(family==1.){
+      angle=side*sin(phase)*speed*.57;
+      float lift=max(0.,-side*cos(phase))*speed;
+      p.y+=max(.0,-a.y)*lift*.197;
+    }else if(family==2.){
+      float flap=side*((.49+.31*speed)*sin(uTime*8.52+phase)-.17+aim*.66-.15*rush);
+      float c=cos(flap),s=sin(flap);
+      mat2 r=mat2(c,s,-s,c);
+      p.xy=joint.xy+r*a.xy;
+      n.xy=r*n.xy;
+    }else if(family==3.){
+      float q=-a.z;
+      p.x+=q*(.21+.096*speed)*sin(q*3.21-uTime*4.23);
+    }else if(family==4.)angle=.046*sin(uTime*3.93)+.21*aim-.167*rush;
+    else if(family==5.){
+      p.x+=(.04+.178*speed)*sin(p.z*6.3+uTime*(3.+5.*speed));
+      p.y*=1.+.176*aim-.253*rush;
+      p.z+=smoothstep(.32,.68,p.y)*(.044*sin(uTime*3.6)-.083*aim+.18*rush);
+    }else if(family==6.)angle=.14*sin(uTime*4.17)-.39*aim+.48*rush;
+    if(angle!=0.){
+      float c=cos(angle),s=sin(angle);
+      mat2 r=mat2(c,s,-s,c);
+      p.yz=joint.yz+r*(p.yz-joint.yz);
+      n.yz=r*n.yz;
+    }
+  #endif
+  #ifdef FRY
+    float flex=1.-smoothstep(-.38,.087,p.z);
+    p.x+=.078*flex*sin(marineTime*12.5+p.z*7.6+instanceMatrix[3].x*2.);
+  #endif
   vec4 w=vec4(p,1.);
   #ifdef USE_INSTANCING
     w=instanceMatrix*w;
@@ -107,6 +158,9 @@ void main(){
   w=modelMatrix*w;
   Norm=normalize(mat3(modelMatrix)*n);
   P=w.xyz; Albedo=color;Coat=coat;
+  #ifdef USE_INSTANCING_COLOR
+    Albedo*=instanceColor;
+  #endif
   gl_Position=projectionMatrix*viewMatrix*w;
 }
 `
@@ -233,7 +287,12 @@ void main() {
     float submerged=1.-smoothstep(-.21,.08,P.y-sea);
     float reef=smoothstep(.32,.77,patches+.09*noise(P.xz*3.7));
     detail=mix(detail,stone*mix(vec3(.68,.81,.77),vec3(.42,.58,.34),patches),submerged*(.29+.68*reef));
-    detail=mix(detail,stone,wall*.92);
+    if(wall>.04){
+      vec2 slopeWeight=n.xz*n.xz;
+      float seam=slopeWeight.x/max(.001,slopeWeight.x+slopeWeight.y);
+      vec3 crag=mix(fiber(P.xy*vec2(.257,.354),vec2(0.,1.)),fiber(P.zy*vec2(.257,.354),vec2(0.,1.)),seam);
+      detail=mix(detail,crag,wall*.947);
+    }
     float light=dot(detail,vec3(.27,.57,.16));
     float luma=dot(tint,vec3(.27,.57,.16));
     float grain=sat(.5+1.98*(light-.195));
@@ -262,6 +321,11 @@ void main() {
   }
   c+=firePower*vec3(1.,.38,.1)*min(glowFire,.98)*(.22+tint);
   c+=lampPower*vec3(.82,.75,.44)*pow(max(0.,1.-distance(P,lampPos)*.216),2.)*(.22+tint);
+  float stressLight=unease*(.27+.73*darkness);
+  float silhouette=max(1.-smoothstep(.05,1.86,distance(P,heroClear.xyz)),1.-smoothstep(.44,2.25,distance(P,rivalClear.xyz))*step(.15,rivalClear.w));
+  c+=stressLight*silhouette*(.039+rim*.187)*vec3(.82,.96,1.12);
+  float lanternEdge=1.-smoothstep(.32,1.9,distance(P,heroClear.xyz));
+  c+=lanternEdge*darkness*(.116+.175*cave)*tint*vec3(1.45,1.18,.82)*step(.1,heroClear.w);
   c=air(c+spec+flash,P);
   c=mix(vec3(dot(c,vec3(.27,.57,.16))),c,.891);
   gl_FragColor=vec4(c,alpha);
@@ -279,8 +343,16 @@ export class Palette {
     soilAtlas: { value: this.soil },
     isCover: { value: 0 },
     cave: { value: 0 },
+    unease: { value: 0 },
     uTime: { value: 0 },
     sea: { value: 0 },
+    cameraDepth: { value: null as T.DepthTexture | null },
+    settingSun: { value: 0 },
+    marineTime: { value: 0 },
+    current: { value: new T.Vector4() },
+    keel: { value: new T.Vector4() },
+    jewel: { value: new T.Vector4() },
+    seaView: { value: new T.Vector2() },
     roughSea: { value: 0 },
     darkness: { value: 0 },
     breeze: { value: 0.052 },
@@ -303,7 +375,9 @@ export class Palette {
     lampPos: { value: new T.Vector3() },
     lampPower: { value: 0 },
   }
-  solid(kind: 'plain' | 'scenery' | 'plant' | 'land' | 'gel' | 'face' | 'preview' = 'plain') {
+  solid(
+    kind: 'plain' | 'scenery' | 'plant' | 'land' | 'gel' | 'fry' | 'fur' | 'face' | 'preview' = 'plain',
+  ) {
     const gel = kind === 'gel',
       living = gel || kind === 'face',
       ghost = kind === 'preview'
@@ -312,10 +386,13 @@ export class Palette {
         ...(kind === 'scenery' ? { SCENERY: 1 } : kind === 'plant' ? { SCENERY: 1, CANOPY: 1 } : {}),
         ...(living ? { LIVING: 1 } : {}),
         ...(gel ? { GEL: 1 } : {}),
+        ...(kind === 'fry' ? { FRY: 1 } : {}),
+        ...(kind === 'fur' ? { FUR: 1 } : {}),
         ...(kind === 'land' ? { TERRAIN: 1 } : {}),
       },
       uniforms: {
         ...this.shared,
+        stride: { value: new T.Vector4() },
         dent: { value: new T.Vector4(0, 1, 0, 0) },
         drag: { value: new T.Vector3() },
         blink: { value: 0 },
@@ -338,7 +415,10 @@ export class Palette {
   }
 }
 const waterFrag = `${shared}
-uniform sampler2D field,glass;
+uniform sampler2D field,glass,cameraDepth;
+uniform vec4 current,keel,jewel;
+uniform vec2 seaView;
+uniform float marineTime,settingSun;
 uniform vec3 eye;
 uniform float title;
 varying vec3 P;
@@ -357,46 +437,107 @@ float caustic(vec2 x,float t) {
 void main() {
   vec2 uv=gl_FragCoord.xy/screen;
   vec2 p=P.xz;
-  float t=uTime*(.72+roughSea*.53);
+  if(jewel.x>.0){
+    vec2 border=abs(p)/jewel.x;
+    if(max(border.x,border.y)>29.18)discard;
+  }
+  float t=marineTime*(.86+roughSea*.46);
   float chop=1.+roughSea*.68;
   vec2 ocean=vec2(.94*p.x-.33*p.y,.33*p.x+.94*p.y);
   float swell=noise(ocean*vec2(.86,1.26)+vec2(.25,-.31)*t);
   // Reduce sub-pixel glitter as the camera pulls up to the archipelago view.
-  float farView=smoothstep(.024,.103,max(length(dFdx(p)),length(dFdy(p))));
+  float farView=smoothstep(.024,.087,max(length(dFdx(p)),length(dFdy(p))));
   float broad=noise(ocean*vec2(.161,.249)+vec2(.06,-.09)*t);
-  vec2 q=ocean*vec2(1.23,3.08)+swell*.77;
+  vec2 q=ocean*vec2(1.41,3.32)+vec2(swell*.77,swell*1.43);
   float a=noise(q+vec2(.46,-.83)*t);
   float b=noise(q*1.8+vec2(-.75,.47)*t);
   float l=noise(q*3.94+vec2(t,-.5*t));
-  float d=max(.0,sea-terrain(p+.073*vec2(a-.5,swell-.5))+.126*(swell-.5));
-  vec2 rip=vec2(a+b*.51-.75,b+l*.63-.81)*chop*(1.-.52*farView);
-  vec3 n=normalize(vec3(.219*rip.x,1.,.266*rip.y));
+  float edge=sea-terrain(p+.073*vec2(a-.5,swell-.5))+.126*(swell-.5);
+  vec2 rip=vec2(a+b*.51-.75,b+l*.63-.81)*chop*(1.-.56*farView);
+  float froth=0.;
+  // Froth and the two oblique waves of the bow share the hull's heading.
+  // Keep the fast branch uniform over an entire draw when the coast is dry.
+  if(current.w+keel.w>.01){
+    vec4 track=keel.w>.01?keel:current;
+    float hull=step(.01,keel.w);
+    vec2 ahead=vec2(sin(track.z),cos(track.z));
+    vec2 delta=p-track.xy;
+    vec2 course=vec2(dot(delta,vec2(ahead.y,-ahead.x)),dot(delta,ahead));
+    if(hull>.5&&abs(course.y)<1.928){
+      float u=clamp(.5+course.y/3.944,.0,1.);
+      float beam=(.716+.24*sin(3.14159*u))*pow(1.-pow(u,4.),.687);
+      if(abs(course.x)<.619*beam)discard;
+    }
+    course/=mix(1.,2.,hull);
+    float aft=-course.y;
+    float lane=mix(.24,.42,hull)+mix(.32,.214,hull)*aft+.058*(b-.5);
+    float r=abs(course.x)-lane;
+    float fade=smoothstep(-.83,-.15,aft)*(1.-smoothstep(.2,2.76,aft));
+    float bow=(1.-smoothstep(.008,mix(.097,.048,hull),abs(r)))*fade;
+    float side=sin(r*27.+t*2.)*exp(-abs(r)*6.6)*fade;
+    float wave=length(course*vec2(1.,.8)+vec2(.0,-.15))-.31;
+    float ring=1.-smoothstep(.015,.056,abs(wave));
+    float plume=(1.-smoothstep(.08,max(.12,.5+.21*aft),abs(course.x)))*
+      smoothstep(-.4,.14,aft)*(1.-smoothstep(.4,2.5,aft));
+    float bob=sin(wave*19.-marineTime*6.5)*exp(-abs(wave)*2.85);
+    rip+=track.w*(side*vec2(sign(course.x),.45)+bob*.73*course+plume*rip*.54);
+    froth=track.w*(bow*(.28+.85*a)+ring*.57+pow(l,3.)*plume);
+  }
+  vec3 n=normalize(vec3(.268*rip.x,1.,.304*rip.y));
   float fres=pow(1.-sat(dot(n,eye)),3.);
   vec2 shift=(mat3(viewMatrix)*vec3(rip.x,0.,rip.y)).xy;
-  vec3 bottom=texture2D(glass,clamp(uv+shift*(.004+.011*smoothstep(.07,1.3,d)),.002,.998)).rgb;
-  float nets=caustic(p*1.34,t*.66)*.68+caustic(p*.83,-t*.47)*.32;
-  float shadow=.8+.2*shade(P,n);
-  bottom*=.78+.22*swell+nets*.49*shadow*(1.-farView*.69);
-  float turb=smoothstep(.14,.91,broad*.74+swell*.29+.07*a);
-  vec3 deep=mix(vec3(.004,.018,.029),vec3(.012,.067,.079),turb);
-  vec3 jade=mix(vec3(.019,.142,.122),vec3(.055,.282,.249),turb);
-  vec3 medium=mix(jade,deep,smoothstep(.31,2.39,d));
-  vec3 path=exp(-vec3(1.86,.99,.91)*d);
-  path*=1.-smoothstep(1.2,2.48,d);
-  vec3 skyLight=mix(skyTint,lightTint,.25);
-  vec3 c=path*bottom+(1.-path)*medium*skyLight*shadow;
-  vec3 reflection=vec3(.39,.54,.61)*skyLight;
-  float horizon=smoothstep(.48,1.,uv.y);
-  c=mix(c,reflection,sat(.028+.129*horizon+.46*fres+.086*(a-.5)*(1.-.86*farView)));
+  // Both passes share an orthographic camera. The z difference gives the
+  // path down to the first actual surface, including a fin or the player's
+  // sleeve above a deep bottom. Never smear a dry object across the water.
+  float s0=(texture2D(cameraDepth,uv).r-gl_FragCoord.z)*seaView.x;
+  vec2 refracted=clamp(uv+shift*(.0029+.008*smoothstep(.03,1.35,s0))*(1.-.63*farView),.001,.999);
+  float s1=(texture2D(cameraDepth,refracted).r-gl_FragCoord.z)*seaView.x;
+  float wet=smoothstep(.0,.08,s1);
+  float visible=mix(s0,s1,wet);
+  float d=max(.0,visible*mix(eye.y,1.,.27));
+  // Feather the submerged grid into open sea along the *refracted* ray.
+  // The visible coast is independent of the rectangular simulation border.
+  vec2 bedXY=abs(p-eye.xz*visible);
+  float radius=mix(max(bedXY.x,bedXY.y),length(bedXY),.56);
+  float slope=smoothstep(15.27,27.5,radius+3.1*(broad-.5)+.82*(swell-.5));
+  if(keel.w<.01)d+=slope*2.48*smoothstep(.15,1.17,d)+smoothstep(.87,1.98,d)*.52;
+  vec3 bottom=texture2D(glass,mix(uv,refracted,wet)).rgb;
+  float nets=caustic(p*1.52,t*.66)*.62+caustic(p*.86,-t*.47)*.38;
+  float shadow=.51+.49*shade(P,n);
+  bottom*=.78+.26*swell+nets*.69*shadow*(1.-farView*.69);
+  float turb=smoothstep(.14,.91,broad*.71+swell*.25+.095*a);
+  vec3 deep=mix(vec3(.001,.036,.060),vec3(.006,.089,.138),turb);
+  vec3 jade=mix(vec3(.003,.119,.157),vec3(.006,.235,.257),turb);
+  vec3 medium=mix(jade,deep,smoothstep(.32,2.52,d));
+  vec3 path=exp(-vec3(1.52,.83,.72)*d);
+  path*=1.-smoothstep(1.34,2.8,d);
+  vec3 skyLight=mix(skyTint,lightTint,.2);
+  vec3 c=path*bottom*mix(vec3(1.),vec3(.70,.97,1.),smoothstep(.03,.7,d))+(1.-path)*medium*skyLight*shadow;
+  vec3 reflection=vec3(.27,.44,.52)*skyLight;
+  float horizon=smoothstep(.44,1.,uv.y);
+  c=mix(c,reflection,sat(.033+.079*horizon+.58*fres+.119*(a-.5)*(1.-.86*farView)));
   float foamNoise=clamp(l*.62+b*.34+swell*.24,0.,1.);
-  float curl=.101+.081*sin(t*1.39+p.x*1.46+p.y*.49+swell*1.8)+.11*(swell-.45);
-  float lace=1.-smoothstep(.017,.105,abs(d-curl));
-  float strip=1.-smoothstep(.016,.061,abs(d-.177-curl*.86));
-  float foam=(lace+.57*strip)*smoothstep(.25,.89,foamNoise);
-  foam+=smoothstep(.68,.94,foamNoise)*(1.-smoothstep(.0,.59,d))*.76;
-  float spar=pow(sat(dot(n,normalize(eye+sunDir))),214.)*smoothstep(.17,.86,broad+.18*a);
-  float flicker=smoothstep(.78,.977,l)*smoothstep(.64,.94,a);
-  c+=vec3(1.,.898,.699)*lightTint*(spar*.232+flicker*.41)*shadow*(1.-.93*farView);
+  float curl=.09+.076*sin(t*1.39+p.x*1.46+p.y*.49+swell*1.8)+.09*(swell-.45);
+  float lace=1.-smoothstep(.017,.105,abs(edge-curl));
+  float strip=1.-smoothstep(.016,.061,abs(edge-.177-curl*.86));
+  float foam=(lace+.54*strip)*smoothstep(.25,.89,foamNoise);
+  foam+=smoothstep(.68,.94,foamNoise)*(1.-smoothstep(.0,.59,max(0.,edge)))*.76;
+  foam+=min(froth,1.)*(.7+.6*foamNoise);
+  // The sun breaks up on ridges whose crest is close to the specular
+  // slope. A second, narrower patch picks up the changing evening sky.
+  float spar=pow(sat(dot(n,normalize(eye+sunDir))),168.)*smoothstep(.17,.86,broad+.18*a);
+  float channel=dot(uv-.5,vec2(.85,-.23))-.21*sunDir.x;
+  float band=exp(-channel*channel*31.);
+  float sunPatch=smoothstep(.47,.86,.54*swell+.41*broad+.29*band);
+  float ridge=.46*a+.4*b+.26*l+.11*rip.y;
+  float cut=.984-.124*sunPatch;
+  float spark=smoothstep(cut-.034,cut+.062,ridge)*sunPatch;
+  float glitter=smoothstep(.91,.988,l)*smoothstep(.58,.86,a);
+  float glitterStrength=shadow*(1.-.94*farView)*(1.-.81*sat(roughSea))*(1.-.91*darkness)*seaView.y;
+  vec3 flares=mix(vec3(1.09,1.35,1.39),vec3(1.86,1.07,.366),settingSun);
+  float blaze=pow(sat(ridge/cut),12.)*.105*sunPatch;
+  c+=glitterStrength*mix(flares,lightTint,.23)*(spar*.69+spark*2.26+glitter+.63*blaze);
+  c+=settingSun*shadow*(.031+.25*band)*vec3(1.,.46,.112)*(.38+.62*sunPatch);
   if(roughSea>.68){
     float crest=noise(q*.78+vec2(-.63,.96)*t);
     foam+=smoothstep(.73,.96,crest)*smoothstep(.45,1.,d)*roughSea*.69;

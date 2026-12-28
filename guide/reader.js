@@ -1,5 +1,10 @@
+import { activate } from '../src/ui/contact'
+import { Sound } from '../src/assets/audio'
+import { VoyageMusic } from '../src/assets/ensemble'
 const get = (id) => document.getElementById(id)
-const { places, tools, shots, samples, journeys } = JSON.parse(get('logbook').textContent)
+const { places, tools, shots, samples, journeys, pocket, gallery, pairs } = JSON.parse(
+  get('logbook').textContent,
+)
 let current = 0
 let media = 0
 let tab = 'pack'
@@ -28,7 +33,184 @@ function choices(container, labels, run) {
   )
 }
 
+const canSynth = typeof window.AudioContext === 'function'
+const canStream =
+  typeof Audio === 'function' &&
+  !!new Audio().canPlayType('audio/mpeg') &&
+  (canSynth || location.protocol !== 'file:')
+const audition = get('audition'),
+  caption = get('listen')
+let live = null,
+  track = ''
+function position(seconds, playing) {
+  audition.dataset.seconds = seconds.toFixed(2)
+  audition.setAttribute('aria-pressed', String(playing))
+  audition.setAttribute('aria-label', `${playing ? '暂停' : '试听'}${places[current].name}配乐`)
+  caption.textContent =
+    playing || seconds > 0
+      ? `${playing ? '播放中' : '继续试听'} · ${Math.floor(seconds)} / 12 秒`
+      : '试听 12 秒'
+  audition.style.setProperty('--at', `${Math.min(100, (seconds / 12) * 100)}%`)
+}
+function stopSong() {
+  const old = live
+  live = null
+  if (old?.audio) {
+    old.audio.pause()
+    old.audio.onended = old.audio.ontimeupdate = old.audio.onerror = null
+    old.audio.removeAttribute('src')
+    old.audio.load()
+  } else if (old) {
+    clearInterval(old.timer)
+    old.mix.gain.cancelScheduledValues(old.ctx.currentTime)
+    old.mix.gain.setTargetAtTime(0, old.ctx.currentTime, 0.009)
+    setTimeout(() => void old.ctx.close().catch(() => {}), 75)
+  }
+  position(0, false)
+}
+function selectSong(c) {
+  if (c.n === track) return
+  track = c.n
+  stopSong()
+  get('theme').textContent = c.song
+  const clip = get('clip')
+  clip.href = `music/${c.n}.mp3`
+  clip.setAttribute('aria-label', `打开${c.name}的音乐片段`)
+  const supported = canSynth || canStream
+  audition.hidden = !supported
+  clip.hidden = supported
+  if (!supported) caption.textContent = '此浏览器没有实时音频功能'
+}
+function previewFile() {
+  const audio = new Audio()
+  const part = { audio, playing: false, elapsed: () => audio.currentTime }
+  audio.onended = () => {
+    if (live === part) stopSong()
+  }
+  audio.ontimeupdate = () => {
+    if (live === part && part.playing) position(part.elapsed(), true)
+  }
+  audio.onerror = () => {
+    if (live === part) {
+      stopSong()
+      get('clip').hidden = false
+      caption.textContent = '未能播放，点按重试'
+    }
+  }
+  audio.src = get('clip').href
+  return part
+}
+function playPart() {
+  if (!canSynth) return previewFile()
+  const ctx = new AudioContext()
+  const mix = ctx.createGain()
+  mix.gain.value = 0.72
+  mix.connect(ctx.destination)
+  const noise = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate)
+  const air = noise.getChannelData(0)
+  let seed = 98212
+  for (let i = 0; i < air.length; i++) {
+    seed = (seed * 16807) % 2147483647
+    air[i] = seed / 1073741824 - 1
+  }
+  const instrument = new VoyageMusic(ctx, noise, mix)
+  const start = ctx.currentTime
+  mix.gain.setValueAtTime(0.72, start + 10.6)
+  mix.gain.linearRampToValueAtTime(0, start + 12)
+  const piece = { ctx, mix, playing: false, timer: 0, elapsed: () => ctx.currentTime - start }
+  piece.timer = setInterval(() => {
+    if (live !== piece || !piece.playing) return
+    const t = piece.elapsed()
+    if (t >= 12) return stopSong()
+    instrument.update(current, false, 0)
+    position(t, true)
+  }, 50)
+  return piece
+}
+function pauseSong() {
+  if (!live?.playing) return
+  live.playing = false
+  if (live.audio) live.audio.pause()
+  else void live.ctx.suspend().catch(() => {})
+  position(live.elapsed(), false)
+}
+audition.onclick = async () => {
+  if (live?.playing) return pauseSong()
+  const n = track
+  try {
+    live ??= playPart()
+    const here = live
+    here.playing = true
+    if (here.audio) await here.audio.play()
+    else await here.ctx.resume()
+    if (live === here && here.playing) position(here.elapsed(), true)
+  } catch {
+    if (n === track && (!live || live.playing)) {
+      stopSong()
+      caption.textContent = '未能播放，点按重试'
+      get('clip').hidden = false
+    }
+  }
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) pauseSong()
+})
+window.addEventListener('pagehide', stopSong)
+
 const captions = ['实景', '大地图', '小地图']
+function setupFieldbook() {
+  const frame = get('entryShot')
+  const root = get('fieldbook')
+  const keys = get('entryKeys')
+  const tryButton = get('tapGel')
+  const intro = get('tapExplain')
+  const options = { volume: 0.63, effects: 0.78, music: 0, haptic: true, muted: false, reduced: false }
+  const sample = new Sound(options, (name) => (name === 'gel' ? 'music/gel.mp3' : ''))
+  let freeze = 0
+  const soundOff = () => {
+    clearTimeout(freeze)
+    sample.hide()
+  }
+  const visual = { duang: () => {}, play: () => {} }
+  const available = canSynth || canStream
+  if (!available) {
+    tryButton.querySelector('span').textContent = '按一下试回弹'
+    intro.textContent = '当前浏览器不支持声音，仍可试按回弹。'
+  } else if (!navigator.vibrate) intro.textContent = '和游戏里相同的双响。这台设备的浏览器没有开放震动。'
+  tryButton.onclick = () => {
+    pauseSong()
+    if (available) sample.unlock()
+    activate(root, tryButton, options, available ? sample : visual, () => {})
+    clearTimeout(freeze)
+    freeze = setTimeout(soundOff, 720)
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) soundOff()
+  })
+  window.addEventListener('pagehide', soundOff)
+  const pick = (index) => {
+    const v = gallery[index]
+    mark(keys, keys.children[index])
+    frame.src = v.src
+    frame.alt = `${v.name} · ${v.title}`
+    get('entryImage').href = v.src
+    get('entryTitle').textContent = v.title
+    get('entryText').textContent = v.detail
+    get('entryLink').href = v.href
+    get('entryLink').textContent = `${v.link} →`
+  }
+  for (const [i, v] of gallery.entries()) {
+    const key = document.createElement('button')
+    key.type = 'button'
+    key.textContent = v.name
+    key.className = 'bind-tab'
+    key.onclick = () => activate(root, key, { ...options, haptic: false }, visual, () => pick(i))
+    keys.append(key)
+  }
+  pick(0)
+}
+setupFieldbook()
+
 const photo = (isle, index) => `images/${isle.n}${['.jpg', '-chart.webp', '-mini.webp'][index]}`
 function showMedia() {
   const c = places[current]
@@ -56,6 +238,9 @@ function showNotes() {
         note('装备', c.gear.join('、') || '此岛没有特定装备建议') +
         note('交料', c.goods || '无需交付材料')
     }
+    content +=
+      note('水道', c.swim.map((id) => `<a href="#sea-${places[id].n}">${places[id].name}</a>`).join('、')) +
+      note('出没', c.wildlife.join('、') || '无')
     content += '<small>自由创造无需解锁或消耗材料。手册展示初访用量，游戏内会扣除已完成项。</small>'
   }
   if (tab === 'tasks') {
@@ -66,8 +251,9 @@ function showNotes() {
       : `<ol class="tasks">${[
           ['沿岸收集', '拾漂流木和燧石，做出石刃斧'],
           ['安顿营地', '休息，打开手记，储备淡水和绷带'],
-          ['从群岛航图出发', '在白沫浅湾找回第一枚引航浮标'],
-          ['回港', '修桥入林，为修船或点亮信标准备材料'],
+          ['修桥', '制作石尖长矛，修复西北侧的断桥'],
+          ['从群岛航图出发', '到白沫浅湾完成三项调查'],
+          ['回港', '入林寻找硬木，为修船或点亮信标准备材料'],
         ]
           .map((row) => task(...row))
           .join('')}</ol>`
@@ -76,7 +262,7 @@ function showNotes() {
     content =
       note('采集点', c.locations.join('、')) +
       note('可获得', c.yields.join('、')) +
-      '<small>留意采集所需的工具、可用次数和再生时间，背包满了可以回港整理。</small>'
+      '<small>留意采集所需的工具、次数和再生时间。<a href="#provisions">翻查物资与配方</a></small>'
   }
   get('facts').innerHTML = content
 }
@@ -98,9 +284,112 @@ function linkSailings(index) {
     links.append(link)
   }
 }
+const shelf = get('objects'),
+  search = get('qItem'),
+  leaf = get('leaf')
+const all = Object.keys(pocket)
+let picked = 'clamSoup',
+  group = '全部'
+const related = (id, n) =>
+  `<button type="button" class="part" data-open="${id}">${pocket[id].art}${pocket[id].name}${n ? ` × ${n}` : ''}</button>`
+function drawLeaf() {
+  const it = pocket[picked]
+  if (!it) {
+    leaf.innerHTML = '<h3>这次没有找到</h3><p>试试“鱼”“炖”或“潜水”。也可以点重置查看全部物资。</p>'
+    return
+  }
+  const make = it.plans
+    .map(
+      (r) =>
+        `<div class="recipe"><h4>${r.place} · 约 ${r.minutes} 分钟 · 产出 ${r.count} 份</h4><div class="related">${Object.entries(
+          r.cost,
+        )
+          .map(([id, n]) => related(id, n))
+          .join('')}</div></div>`,
+    )
+    .join('')
+  const uses = it.applied.length
+    ? `<h4>还能用来做</h4><div class="related">${it.applied.map((id) => related(id)).join('')}</div>`
+    : ''
+  const locations = Object.entries(it.sources)
+  const source = locations.length
+    ? `<h4>哪里能找到</h4>${locations.map(([k, list]) => `<div class="source"><b>${k}</b><div>${list.map((i) => `<a href="#sea-${places[i].n}">${places[i].name}</a>`).join('')}</div></div>`).join('')}`
+    : ''
+  leaf.innerHTML = `<div class="specimen">${it.art}<div><small>${it.type}　/　负重 ${it.weight}${it.life > 1 ? ` · 耐久 ${it.life}` : ''}</small><h3>${it.name}</h3></div></div>
+    <p>${it.info}</p>
+    ${it.effect.length ? `<div class="effect-list">${it.effect.map((x) => `<strong>${x}</strong>`).join('')}</div>` : ''}
+    ${make}${uses}${source}
+    <a class="more" href="#islands">回到航图 ↑</a>`
+  for (const b of leaf.querySelectorAll('[data-open]'))
+    b.onclick = () => openSupply(b.dataset.open, true, true)
+  for (const link of leaf.querySelectorAll('[href^="#sea-"]'))
+    link.onclick = () => {
+      if (link.hash === location.hash) readAnchor()
+    }
+}
+function listPocket(reveal = false) {
+  const query = search.value.trim().toLowerCase()
+  const found = all.filter((id) => {
+    const it = pocket[id]
+    if (group !== '全部' && group !== it.type) return false
+    if (!query) return true
+    return [
+      it.name,
+      it.info,
+      ...it.effect,
+      ...Object.keys(it.sources),
+      ...it.plans.flatMap((r) => Object.keys(r.cost).map((k) => pocket[k].name)),
+    ].some((t) => t.toLowerCase().includes(query))
+  })
+  if (!found.includes(picked)) picked = found[0]
+  get('found').textContent = `${found.length} / ${all.length}`
+  shelf.replaceChildren(
+    ...found.map((id) => {
+      const b = document.createElement('button')
+      b.type = 'button'
+      b.dataset.id = id
+      b.setAttribute('aria-pressed', String(id === picked))
+      b.innerHTML = `${pocket[id].art}<span>${pocket[id].name}</span>`
+      b.onclick = () => openSupply(id)
+      return b
+    }),
+  )
+  const target = shelf.querySelector('[aria-pressed=true]')
+  shelf.scrollTop = reveal && target ? Math.max(0, target.offsetTop - 4) : 0
+  drawLeaf()
+}
+function openSupply(id, reset = false, returnToList = false) {
+  if (!Object.hasOwn(pocket, id)) return
+  picked = id
+  if (reset) {
+    search.value = ''
+    group = '全部'
+    mark('shelves', get('shelves').firstChild)
+    listPocket(true)
+  } else {
+    mark(shelf, shelf.querySelector(`[data-id="${id}"]`))
+    drawLeaf()
+  }
+  const anchor = get('provisions')
+  if (returnToList) anchor.scrollIntoView({ block: 'start' })
+  else if (leaf.getBoundingClientRect().top > innerHeight - 154) leaf.scrollIntoView({ block: 'nearest' })
+  if (location.protocol !== 'file:' && location.hash !== `#item-${id}`)
+    history.replaceState(null, '', `#item-${id}`)
+}
+const groups = ['全部', '材料', '饮食', '药品', '装备', '加工']
+choices('shelves', groups, (i) => {
+  group = groups[i]
+  listPocket()
+})
+search.oninput = () => listPocket()
+get('wipe').onclick = () => openSupply('clamSoup', true)
+listPocket(true)
+
 function show(id, permalink = true) {
   current = (id + places.length) % places.length
   const c = places[current]
+  selectSong(c)
+  get('isle').dataset.ready = 'true'
   get('isle').textContent = c.name
   get('counter').textContent = `${c.n} / ${places.length}`
   get('route').textContent = `第 ${c.n} 海域　/　${c.sector}`
@@ -119,6 +408,12 @@ function show(id, permalink = true) {
   if (permalink && location.protocol !== 'file:') history.replaceState(null, '', `#sea-${c.n}`)
 }
 function readAnchor() {
+  const object = /^#item-([A-Za-z]+)$/.exec(location.hash)
+  if (object && Object.hasOwn(pocket, object[1])) {
+    if (!get('isle').dataset.ready) show(current, false)
+    openSupply(object[1], true, true)
+    return
+  }
   const leg = /^#(boat|signal)-(\d\d)$/.exec(location.hash)
   if (leg) {
     const index = routeKeys.indexOf(leg[1])
@@ -136,7 +431,7 @@ function readAnchor() {
       return
     }
   }
-  if (['#contact', '#transfer', '#trips'].includes(location.hash)) {
+  if (['#contact', '#transfer', '#trips', '#screens'].includes(location.hash)) {
     const panel = get(location.hash.slice(1))
     panel.open = true
     requestAnimationFrame(() => panel.scrollIntoView({ block: 'start' }))
@@ -144,6 +439,7 @@ function readAnchor() {
   const match = /^#sea-(\d\d)$/.exec(location.hash)
   const id = match ? Number(match[1]) - 1 : current
   show(places[id] ? id : 0, false)
+  if (match) requestAnimationFrame(() => get('islands').scrollIntoView({ block: 'start' }))
 }
 get('next').onclick = () => show(current + 1)
 get('prev').onclick = () => show(current - 1)
@@ -197,10 +493,55 @@ get('showIndex').onclick = () => {
   get('drawer').showModal()
 }
 get('lookup').oninput = catalog
-get('enlarge').onclick = () => {
-  get('bigScene').alt = get('scene').alt
-  get('bigScene').src = get('scene').src
+function magnify(source) {
+  get('bigScene').alt = source.alt
+  get('bigScene').src = source.src
+  get('magnify').classList.toggle('portrait-frame', source.id !== 'scene')
   get('magnify').showModal()
+}
+get('enlarge').onclick = () => magnify(get('scene'))
+// Keep every portrait off the network until the reader opens the comparison.
+function screenPairs() {
+  const panel = get('screens')
+  const picker = get('pairChoice')
+  let current = 0
+  for (const [i, item] of pairs.entries())
+    picker.add(new Option(`${String(i + 1).padStart(2, '0')}　${item.label}`, String(i)))
+  function paint(i) {
+    current = (i + pairs.length) % pairs.length
+    const item = pairs[current]
+    picker.selectedIndex = current
+    get('pairTitle').textContent = item.title
+    get('pairNote').textContent = item.note
+    for (const [id, prefix, src] of [
+      ['wasPic', '2.0', item.old],
+      ['nowPic', '3.0', item.now],
+    ]) {
+      const img = get(id)
+      img.alt = `${prefix} · ${item.label}`
+      img.parentElement.setAttribute('aria-label', `放大 ${img.alt}`)
+      img.parentElement.href = src
+      img.src = src
+    }
+  }
+  panel.ontoggle = () => {
+    if (panel.open && !get('wasPic').hasAttribute('src')) paint(0)
+  }
+  get('pairPrev').onclick = () => paint(current - 1)
+  get('pairNext').onclick = () => paint(current + 1)
+  picker.onchange = () => paint(picker.selectedIndex)
+}
+screenPairs()
+for (const [anchor, picture] of [
+  ['entryImage', 'entryShot'],
+  ['pairOld', 'wasPic'],
+  ['pairNew', 'nowPic'],
+]) {
+  get(anchor).onclick = (e) => {
+    if (e.ctrlKey || e.shiftKey || e.metaKey) return
+    e.preventDefault()
+    magnify(get(picture))
+  }
 }
 for (const d of document.querySelectorAll('dialog')) {
   d.querySelector('.close').onclick = () => d.close()

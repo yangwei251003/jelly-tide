@@ -1,0 +1,199 @@
+{
+  "engine": "webkit",
+  "version": "27.2",
+  "method": "Headless, isolated and non-persistent context, mocked page origin. Actual browser localStorage for six generated saves. No WebGL or game UI. No browser settings changed.",
+  "errors": [],
+  "steps": [
+    {
+      "step": "v2 after reload and in-memory migration",
+      "usage": {
+        "keys": 86,
+        "characters": 2174878,
+        "pending": 0
+      },
+      "snapshots": {
+        "1": {
+          "mode": "survival",
+          "version": 4,
+          "seed": 842719,
+          "sha256": "78fab2e6e6f8f8ab499b1d5cfa37c6b88d32a1e640914e7c94c0ee01cedadbe3"
+        },
+        "2": {
+          "mode": "survival",
+          "version": 4,
+          "seed": 472046,
+          "sha256": "b83f56ee47cd363a21729f48472e2e39c00597bf9b05f76e137b89f174c3e839"
+        },
+        "3": {
+          "mode": "creative",
+          "version": 4,
+          "seed": 86404,
+          "sha256": "6b737612b1ce30fa7e3ef816b42ea2068219a636513387e6be7b15ebc84f2053"
+        },
+        "4": {
+          "mode": "creative",
+          "version": 4,
+          "seed": 76411,
+          "sha256": "4a45b1b0e1067b62313eab5cc4b3789dac5316d7bb3e34a1cd6d0f5410104310"
+        },
+        "5": {
+          "mode": "creative",
+          "version": 4,
+          "seed": 44187,
+          "sha256": "626694dc049df4803ffde7821782a41e8845c52b92ef8cd5c19a81be25514eb9"
+        },
+        "6": {
+          "mode": "creative",
+          "version": 4,
+          "seed": 63234,
+          "sha256": "d2b60147c37d09debf177eef76134122ee3a16613c6f0fc2bc56e5381f19ab7b"
+        }
+      }
+    },
+    {
+      "step": "read again after quota failure",
+      "usage": {
+        "keys": 86,
+        "characters": 2174878,
+        "pending": 0
+      },
+      "snapshots": {
+        "1": {
+          "mode": "survival",
+          "version": 4,
+          "seed": 842719,
+          "sha256": "78fab2e6e6f8f8ab499b1d5cfa37c6b88d32a1e640914e7c94c0ee01cedadbe3"
+        },
+        "2": {
+          "mode": "survival",
+          "version": 4,
+          "seed": 472046,
+          "sha256": "b83f56ee47cd363a21729f48472e2e39c00597bf9b05f76e137b89f174c3e839"
+        },
+        "3": {
+          "mode": "creative",
+          "version": 4,
+          "seed": 86404,
+          "sha256": "6b737612b1ce30fa7e3ef816b42ea2068219a636513387e6be7b15ebc84f2053"
+        },
+        "4": {
+          "mode": "creative",
+          "version": 4,
+          "seed": 76411,
+          "sha256": "4a45b1b0e1067b62313eab5cc4b3789dac5316d7bb3e34a1cd6d0f5410104310"
+        },
+        "5": {
+          "mode": "creative",
+          "version": 4,
+          "seed": 44187,
+          "sha256": "626694dc049df4803ffde7821782a41e8845c52b92ef8cd5c19a81be25514eb9"
+        },
+        "6": {
+          "mode": "creative",
+          "version": 4,
+          "seed": 63234,
+          "sha256": "d2b60147c37d09debf177eef76134122ee3a16613c6f0fc2bc56e5381f19ab7b"
+        }
+      }
+    },
+    {
+      "step": "all six slots migrated and reloaded",
+      "usage": {
+        "keys": 88,
+        "characters": 2249400,
+        "pending": 0
+      },
+      "snapshots": {
+        "1": {
+          "mode": "survival",
+          "version": 4,
+          "seed": 842719,
+          "sha256": "78fab2e6e6f8f8ab499b1d5cfa37c6b88d32a1e640914e7c94c0ee01cedadbe3"
+        },
+        "2": {
+          "mode": "survival",
+          "version": 4,
+          "seed": 472046,
+          "sha256": "b83f56ee47cd363a21729f48472e2e39c00597bf9b05f76e137b89f174c3e839"
+        },
+        "3": {
+          "mode": "creative",
+          "version": 4,
+          "seed": 86404,
+          "sha256": "6b737612b1ce30fa7e3ef816b42ea2068219a636513387e6be7b15ebc84f2053"
+        },
+        "4": {
+          "mode": "creative",
+          "version": 4,
+          "seed": 76411,
+          "sha256": "4a45b1b0e1067b62313eab5cc4b3789dac5316d7bb3e34a1cd6d0f5410104310"
+        },
+        "5": {
+          "mode": "creative",
+          "version": 4,
+          "seed": 44187,
+          "sha256": "626694dc049df4803ffde7821782a41e8845c52b92ef8cd5c19a81be25514eb9"
+        },
+        "6": {
+          "mode": "creative",
+          "version": 4,
+          "seed": 63234,
+          "sha256": "d2b60147c37d09debf177eef76134122ee3a16613c6f0fc2bc56e5381f19ab7b"
+        }
+      }
+    },
+    {
+      "step": "second save and reload",
+      "usage": {
+        "keys": 88,
+        "characters": 2249400,
+        "pending": 0
+      },
+      "snapshots": {
+        "1": {
+          "mode": "survival",
+          "version": 4,
+          "seed": 842719,
+          "sha256": "78fab2e6e6f8f8ab499b1d5cfa37c6b88d32a1e640914e7c94c0ee01cedadbe3"
+        },
+        "2": {
+          "mode": "survival",
+          "version": 4,
+          "seed": 472046,
+          "sha256": "b83f56ee47cd363a21729f48472e2e39c00597bf9b05f76e137b89f174c3e839"
+        },
+        "3": {
+          "mode": "creative",
+          "version": 4,
+          "seed": 86404,
+          "sha256": "6b737612b1ce30fa7e3ef816b42ea2068219a636513387e6be7b15ebc84f2053"
+        },
+        "4": {
+          "mode": "creative",
+          "version": 4,
+          "seed": 76411,
+          "sha256": "4a45b1b0e1067b62313eab5cc4b3789dac5316d7bb3e34a1cd6d0f5410104310"
+        },
+        "5": {
+          "mode": "creative",
+          "version": 4,
+          "seed": 44187,
+          "sha256": "626694dc049df4803ffde7821782a41e8845c52b92ef8cd5c19a81be25514eb9"
+        },
+        "6": {
+          "mode": "creative",
+          "version": 4,
+          "seed": 63234,
+          "sha256": "d2b60147c37d09debf177eef76134122ee3a16613c6f0fc2bc56e5381f19ab7b"
+        }
+      }
+    }
+  ],
+  "probe": {
+    "pad": 3067904,
+    "attempted": true,
+    "error": "QuotaExceededError",
+    "status": "本机空间不足或浏览器禁止保存，请导出 JSON 备份",
+    "unchanged": true
+  }
+}

@@ -377,7 +377,7 @@ h4,
 }
 .pencils .btn.tool {
   min-width: 52px;
-  scroll-snap-align: center;
+  scroll-snap-align: start;
   touch-action: pan-x;
 }
 .edit-tools .tool.wide-tool {
@@ -826,6 +826,12 @@ h4,
 .tile[data-picture] .supply {
   background-image: var(--inventory-sheet, url("../art/inventory-preview.webp?inline"));
 }
+.tile[data-picture] .supply.forage {
+  background-image: var(--forage-sheet, url("../art/forage-preview.webp?inline"));
+}
+.tile[data-picture] .supply.galley {
+  background-image: var(--galley-sheet, url("../art/galley-preview.webp?inline"));
+}
 .tile[data-picture] .supply.arrows {
   background-image: url("../art/arrows.svg");
   background-size: contain;
@@ -897,12 +903,15 @@ h4,
   color: #f1ce88;
   background: linear-gradient(90deg, #d2af7026, #c0ab6f0d);
   box-shadow: none;
-  min-width: 38px;
+  min-width: 44px;
   padding: 2px;
   align-self: stretch;
 }
 .edit-tools .more-tools svg {
-  width: 18px;
+  width: 20px;
+}
+.more-tools.rewind svg {
+  rotate: 180deg;
 }
 .btn.fold svg {
   rotate: 90deg;
@@ -990,12 +999,12 @@ h4,
 @media (max-width: 355px) {
   .edit-tools .pencils .btn {
     flex-basis: 25cqw;
-    min-width: 25cqw;
+    min-width: max(44px, 25cqw);
   }
 }
 @media (min-width: 356px) and (max-width: 540px) {
   .edit-tools .pencils .btn {
-    min-width: max(41px, 20cqw);
+    min-width: max(44px, 20cqw);
   }
 }
 @media (min-width: 541px) and (max-width: 790px) {
@@ -1004,6 +1013,16 @@ h4,
   }
   .edit-tools .pencils .btn {
     flex-basis: 12.5cqw;
-    min-width: 12.5cqw;
+    min-width: max(44px, 12.5cqw);
+  }
+}
+
+@media (max-width: 620px) and (max-height: 530px) and (orientation: landscape) {
+  #ui:has(#base:not(.in-combat)):not(:has(.veil)) ~ #notice:not(:empty) {
+    top: max(27dvh, calc(var(--top) + 76px));
+    left: calc(50vw + min(17.5vw, 103px) - 35px);
+    max-width: calc(100vw - var(--left) - var(--right) - min(35vw, 206px) - 90px);
+    font-size: 0.78rem;
+    padding: 4px 8px;
   }
 }

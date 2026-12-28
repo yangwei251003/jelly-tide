@@ -28,6 +28,7 @@ export class Panels {
     public root: HTMLElement,
     private db: Shelf,
     private options: Options,
+    private audioNote: () => string,
   ) {
     this.draft = newDraft('survival', db)
   }
@@ -71,7 +72,7 @@ export class Panels {
       case 'slots':
         return slotsScreen(this.db, m.task, m.task === 'copy' ? this.source : slot, this.importing)
       case 'settings':
-        return settings(this.options)
+        return settings(this.options, world, this.audioNote())
       case 'pause':
         return pauseScreen(w, slot)
       case 'help':
@@ -121,6 +122,7 @@ export class Panels {
   }
   draw(world: World | undefined, slot: number, preserve = false) {
     const node = this.root
+    const oldTab = node.querySelector('.stash-tabs .selected')?.getAttribute('data-act')
     const pos = preserve
       ? Array.from(node.querySelectorAll<HTMLElement>('.scroll,.item-list,.routes,.tabs,.catalog')).map(
           (v) => [v.scrollTop, v.scrollLeft],
@@ -135,6 +137,7 @@ export class Panels {
     const body = node.querySelector<HTMLElement>('[role="dialog"]')
     if (!body) return
     body.tabIndex = -1
+    body.dataset.screen = this.active?.screen ?? ''
     const focused =
       was &&
       Array.from(node.querySelectorAll<HTMLElement>('[data-act]')).find(
@@ -148,6 +151,19 @@ export class Panels {
           v.scrollLeft = pos[i][1]
         }
       })
+    // Focus stays on the user's toolbar button. Scroll only the inner pockets
+    // for recipe deep links and for selection changes after sorting.
+    const scroller = body.querySelector<HTMLElement>('.item-list')
+    if (!scroller) return
+    if (oldTab !== body.querySelector('.stash-tabs .selected')?.getAttribute('data-act'))
+      scroller.scrollTop = 0
+    const selected = scroller.querySelector<HTMLElement>('.is-selected')
+    if (selected) {
+      const view = scroller.getBoundingClientRect(),
+        item = selected.getBoundingClientRect()
+      if (item.top < view.top || item.bottom > view.bottom)
+        scroller.scrollTop += item.top - view.top - Math.max(0, (view.height - item.height) / 2)
+    }
   }
   trap(e: KeyboardEvent) {
     if (e.key !== 'Tab' || !this.active) return

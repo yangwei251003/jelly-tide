@@ -1,0 +1,87 @@
+{
+  "engine": "chromium",
+  "physicalDevice": false,
+  "fault": "Three unavailable vertex precision responses on one navigation before controls are bound",
+  "runs": [
+    {
+      "version": "161.0.8219.4",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": false,
+      "pictures": {
+        "prompt": {
+          "bright": 150,
+          "nonBlack": 16384,
+          "tones": 145,
+          "points": 16384,
+          "sha256": "cdcefa706f1a4d5978152413763ab271736b177f6d8642cf5fee031073e9e681"
+        },
+        "title": {
+          "bright": 3122,
+          "nonBlack": 16384,
+          "tones": 222,
+          "points": 16384,
+          "sha256": "512c860c621827e79ab0ab098d91db9ba5ba65a939ed6d938729e04172a28409"
+        },
+        "camp": {
+          "bright": 12591,
+          "nonBlack": 16384,
+          "tones": 229,
+          "points": 16384,
+          "sha256": "5fe32b4a1a7f4633261b4a5a756aa3a970de72c5179d6a6c237f05f8e7ab029b"
+        }
+      },
+      "issues": [],
+      "build": "./assets/index-BTXskbo6.js",
+      "failureCount": 3,
+      "worldSlotHashes": {
+        "baseline": "b4469be2bfd52047dbad2d523c73b8a18be8ac9689242c52b45e3983cafe2164",
+        "stopped": "b4469be2bfd52047dbad2d523c73b8a18be8ac9689242c52b45e3983cafe2164",
+        "restored": "b4469be2bfd52047dbad2d523c73b8a18be8ac9689242c52b45e3983cafe2164"
+      },
+      "gear": "石刃斧 · 26\nQ"
+    },
+    {
+      "version": "161.0.8219.4",
+      "viewport": {
+        "width": 393,
+        "height": 681
+      },
+      "mobile": true,
+      "pictures": {
+        "prompt": {
+          "bright": 782,
+          "nonBlack": 16384,
+          "tones": 199,
+          "points": 16384,
+          "sha256": "275c395f84b6b8bc646005bc19e4c45815068696c97eccdb3e1a75958b534bb5"
+        },
+        "title": {
+          "bright": 3658,
+          "nonBlack": 16384,
+          "tones": 218,
+          "points": 16384,
+          "sha256": "c407bd79c064dcadc19bf0b4991c04e32272b869e4e0d7e9cc810b372ba9f68b"
+        },
+        "camp": {
+          "bright": 9387,
+          "nonBlack": 16384,
+          "tones": 230,
+          "points": 16384,
+          "sha256": "d07905a9a86426573701fcda270daece96b0c04fd44c153955f95e2d299ed665"
+        }
+      },
+      "issues": [],
+      "build": "./assets/index-BTXskbo6.js",
+      "failureCount": 3,
+      "worldSlotHashes": {
+        "baseline": "b4469be2bfd52047dbad2d523c73b8a18be8ac9689242c52b45e3983cafe2164",
+        "stopped": "b4469be2bfd52047dbad2d523c73b8a18be8ac9689242c52b45e3983cafe2164",
+        "restored": "b4469be2bfd52047dbad2d523c73b8a18be8ac9689242c52b45e3983cafe2164"
+      },
+      "gear": "石刃斧 · 26"
+    }
+  ]
+}

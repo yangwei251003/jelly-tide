@@ -1,6 +1,6 @@
-import { type World, findBy, level, minute, day, formatTime } from '../game/state'
+import { type World, findBy, level, minute, day, formatTime, atCamp, capacity } from '../game/state'
 import { gates } from '../data/regions'
-import { type Bag, itemName, bagText } from '../data/catalog'
+import { type Bag, itemName, bagText, mass } from '../data/catalog'
 import {
   assetName,
   boatSteps,
@@ -12,7 +12,7 @@ import {
   chargeCost,
   weatherNames,
 } from '../data/world'
-import { collectPlan } from '../game/actions'
+import { collectPlan, load, storeCapacity } from '../game/actions'
 import { nearest } from '../game/navigation'
 import { barrierError, bellNames, sailError, songText, towerError } from '../game/journey'
 import { raidDay, duration } from '../game/time'
@@ -193,13 +193,15 @@ export function interactScreen(w: World, id: string): string {
        ${errAction('采集', `gather:${id}`, 'hand', plan.error)}
        ${btn('toggleWalk', '返回塑形', 'brush', 'soft wide')}`,
       )
+    const full = plan.error.startsWith('背包满了')
     return panel(
       iconFor(o.kind),
       `<div class="intro seafoam">${tile(o.kind, 32, true)}<div><strong>${bagText(plan.goods)}</strong>
       <p>每 ${res.regen / 60} 小时恢复一次 · 目前 ${o.stock} / ${res.stock}</p></div></div>
       ${line('工具', plan.tool ? `${itemName(plan.tool)} · 耐久 ${w.player.tools[plan.tool] ?? 0}` : '徒手')}
+      ${line('负重', `本次 +${mass(plan.goods)} · 还可装 ${capacity(w) - load(w)}`)}
       ${errAction(`采集 · ${plan.time} 分钟`, `gather:${id}`, 'hand', plan.error)}
-      ${btn('bag', '整理行囊', 'bag', 'plain')}`,
+      ${full ? btn('lighten', '按重量整理', 'bag', 'soft wide') + (atCamp(w) && storeCapacity(w) ? btn('store', '存放物资', 'box', 'soft wide') : '') : btn('bag', '整理行囊', 'bag', 'plain')}`,
     )
   }
   return panel('island', notes(`这是一处${assetName(o.kind)}。`))

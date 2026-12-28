@@ -159,8 +159,8 @@ export const charts: Chart[] = [
       [8, 3.5],
     ],
     creatures: [
-      [5, 'crab'],
-      [9, 'crab'],
+      [5, 'croc'],
+      [9, 'viper'],
     ],
     jobs: [
       task(3, 'survey', '试取水样', '潮沟的水尝起来发咸。上游的滤井只接雨水。'),
@@ -214,8 +214,8 @@ export const charts: Chart[] = [
       [7, 3.8],
     ],
     creatures: [
-      [6, 'thorn'],
-      [5, 'crab'],
+      [6, 'tiger'],
+      [5, 'thorn'],
     ],
     jobs: [
       task(1, 'shack', '查看伐木账', '账页夹着旧锯片。西北山背的倒木下压住了车轮。'),
@@ -264,8 +264,8 @@ export const charts: Chart[] = [
       [8, 3.6],
     ],
     creatures: [
-      [3, 'crab'],
-      [10, 'crab'],
+      [3, 'monitor'],
+      [10, 'scorpion'],
     ],
     jobs: [
       task(2, 'well', '量取卤水', '三池从北向南，按浓度依次标了 1、2、3。'),
@@ -321,9 +321,9 @@ export const charts: Chart[] = [
       [9, 4.3],
     ],
     creatures: [
-      [3, 'crab'],
+      [3, 'ram'],
       [6, 'thorn'],
-      [8, 'crab'],
+      [8, 'hawk'],
     ],
     jobs: [
       task(2, 'survey', '取西岬方位', '西风会把无帆的船送往红礁。'),
@@ -373,9 +373,9 @@ export const charts: Chart[] = [
       [8, 4.2],
     ],
     creatures: [
-      [7, 'puff'],
+      [7, 'tern'],
       [5, 'crab'],
-      [8, 'crab'],
+      [8, 'rat'],
     ],
     jobs: [
       task(3, 'mast', '擦亮船厂号', '甲板下方有一枚残缺的铜印，印上是外海的船厂。'),
@@ -425,10 +425,10 @@ export const charts: Chart[] = [
       [7, 3.6],
     ],
     creatures: [
-      [3, 'crab'],
+      [3, 'krait'],
       [4, 'puff'],
       [10, 'crab'],
-      [7, 'crab'],
+      [7, 'tern'],
     ],
     jobs: [
       task(2, 'buoy', '点亮西标', '红漆下一排数字指向内环北侧。'),
@@ -476,8 +476,8 @@ export const charts: Chart[] = [
       [7, 3],
     ],
     creatures: [
-      [3, 'thorn'],
-      [5, 'puff'],
+      [3, 'jackal'],
+      [5, 'bat'],
       [7, 'thorn'],
     ],
     jobs: [
@@ -533,9 +533,9 @@ export const charts: Chart[] = [
       [10, 3.8],
     ],
     creatures: [
-      [7, 'thorn'],
-      [3, 'puff'],
-      [11, 'crab'],
+      [7, 'eagle'],
+      [3, 'ram'],
+      [11, 'wolf'],
     ],
     jobs: [
       task(6, 'post', '识读风旗', '山风从西北来，朝东南去。'),
@@ -598,7 +598,7 @@ export const charts: Chart[] = [
       [2, 'crab'],
       [7, 'puff'],
       [5, 'warden'],
-      [9, 'thorn'],
+      [9, 'croc'],
     ],
     jobs: [
       task(2, 'winch', '卸下左闩', '取一把斧头，砍开泡胀的木栓。', { gear: 'axe' }),
@@ -646,9 +646,9 @@ export const charts: Chart[] = [
       [10, 4],
     ],
     creatures: [
-      [1, 'crab'],
-      [4, 'thorn'],
-      [9, 'puff'],
+      [1, 'rat'],
+      [4, 'badger'],
+      [9, 'bat'],
     ],
     jobs: [
       task(2, 'shack', '查找轮班表', '夜班矿工把照明器和线圈留在下层。'),
@@ -696,9 +696,9 @@ export const charts: Chart[] = [
       [9, 3],
     ],
     creatures: [
-      [2, 'puff'],
-      [5, 'crab'],
-      [8, 'thorn'],
+      [2, 'hawk'],
+      [5, 'scorpion'],
+      [8, 'lynx'],
     ],
     jobs: [
       task(2, 'lensstand', '装上原石', '带镐到石林开采两枚星晶，固定在镜框上。', { cost: { star: 2 } }),
@@ -751,9 +751,9 @@ export const charts: Chart[] = [
       [8, 4.3],
     ],
     creatures: [
-      [3, 'thorn'],
-      [7, 'crab'],
-      [9, 'puff'],
+      [3, 'snowcat'],
+      [7, 'ram'],
+      [9, 'wolf'],
     ],
     jobs: [
       task(1, 'kiln', '点燃山脚炉', '投入两段木料，靠近炉膛暖身。', { cost: { wood: 2 } }),
@@ -803,9 +803,9 @@ export const charts: Chart[] = [
       [10, 3.7],
     ],
     creatures: [
-      [4, 'puff'],
-      [9, 'thorn'],
-      [10, 'puff'],
+      [4, 'bat'],
+      [9, 'jackal'],
+      [10, 'monitor'],
     ],
     jobs: [
       task(3, 'mast', '拆下绝缘瓷', '检查塔上的瓷环。缆线向西南断开。'),
@@ -856,9 +856,9 @@ export const charts: Chart[] = [
       [5, 5],
     ],
     creatures: [
-      [1, 'thorn'],
-      [7, 'puff'],
-      [4, 'crab'],
+      [1, 'bear'],
+      [7, 'owl'],
+      [4, 'wolf'],
       [5, 'warden'],
     ],
     jobs: [
@@ -917,8 +917,8 @@ export const charts: Chart[] = [
       [8, 3],
     ],
     creatures: [
-      [4, 'crab'],
-      [7, 'crab'],
+      [4, 'viper'],
+      [7, 'mongoose'],
     ],
     jobs: [
       task(2, 'shack', '读配药单', '老药师每天在日落前将叶片洗净。'),
@@ -965,8 +965,8 @@ export const charts: Chart[] = [
       [11, 3],
     ],
     creatures: [
-      [1, 'crab'],
-      [6, 'thorn'],
+      [1, 'rat'],
+      [6, 'tern'],
       [11, 'puff'],
     ],
     jobs: [
@@ -1014,9 +1014,9 @@ export const charts: Chart[] = [
       [10, 3.3],
     ],
     creatures: [
-      [2, 'thorn'],
-      [5, 'puff'],
-      [9, 'thorn'],
+      [2, 'wolf'],
+      [5, 'owl'],
+      [9, 'tiger'],
     ],
     jobs: [
       task(1, 'survey', '重置风速盘', '每圈代表两格。清晨转了三圈，日出后又转两圈。'),

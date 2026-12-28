@@ -10,7 +10,7 @@ export function homeScreen(muted: boolean, canResume: boolean) {
    ${round('help', 'help', '操作帮助')}
    ${round('settings', 'gear', '设置')}
  </div>
- <div class="masthead">${rose()}<span>JELLY TIDE</span><i></i><small>第二卷</small></div>
+ <div class="masthead">${rose()}<span>JELLY TIDE</span><i></i><small>第三卷</small></div>
  <div class="start-wrap">
   <div class="wordmark">
     <h1>${titleLogo()}</h1>
@@ -23,7 +23,7 @@ export function homeScreen(muted: boolean, canResume: boolean) {
     <div class="start-links">${btn('slots', '我的存档', 'folder', 'link')}<i></i>${btn('album', '图鉴', 'book', 'link')}</div>
   </div>
  </div>
- <div class="version">潮汐手记 <i></i> 2.0</div>
+ <div class="version">雾海航记 <i></i> 3.0</div>
  <div class="pet-hint">${icon('hand', 17)} 按住潮团，拖动后松开</div>
  </section>`
 }

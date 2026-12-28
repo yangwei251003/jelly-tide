@@ -1,7 +1,7 @@
 import { clamp, point, dist, type Point } from './core/math'
 import { builds } from './data/world'
 import { regions, home } from './data/regions'
-import { bagText, canPay, missing, itemName, weaponStats } from './data/catalog'
+import { items, bagText, canPay, missing, itemName, weaponStats } from './data/catalog'
 import {
   type World,
   type Mode,
@@ -16,17 +16,25 @@ import {
 import { type Options, errorText, prefix } from './game/save'
 import type { Result, Cue } from './game/events'
 import { Game, type Command } from './game/game'
+import { firstSail, supplyHint } from './game/guide'
 import { threat } from './game/actions'
+import { sleepPlan } from './game/rest'
+import { nearestBuoy, moorings } from './game/swimming'
 import { findSite, interactable, nearest, siteError } from './game/navigation'
 import { Editor, type Tool, isBrush } from './game/editor'
 import { Sound } from './assets/audio'
+import { recording } from './assets/radio'
 import type { Stage } from './render/scene'
 import { WorldView } from './render/world'
 import { Hud, hud } from './ui/hud'
+import { Encounter, prepareAlarm } from './ui/encounter'
+import { activate } from './ui/contact'
+import { btn } from './ui/parts'
 import { type Screen, type MenuState, newDraft } from './ui/system'
 import { preparePictures } from './ui/pictures'
 import { Panels } from './ui/panels'
 import { homeScreen } from './ui/home'
+import { redrawDial } from './ui/almanac'
 import { cameraMode, editorHud, builder, labels } from './ui/workshop'
 import { localShelf, exportFile, importFile, download } from './ui/files'
 import { objectName } from './ui/parts'
@@ -40,23 +48,40 @@ import {
   setExploring,
   missionAt,
   currentChart,
+  unlocked,
   cleared,
 } from './game/voyage'
 import { pointOnChart } from './ui/cartography'
-import { throughClouds } from './ui/crossing'
+import { throughClouds, prepareClouds } from './ui/crossing'
 
 import { touchDevice as coarse } from './core/device'
 const eById = (id: string) => document.getElementById(id)!
 const saveName = (n: number) => `${n} 号存档`
 const short = (v: string) => v.trim().slice(0, 20)
-const flags = ['muted', 'large', 'touch', 'reduced'] as const
+const flags = ['muted', 'large', 'touch', 'reduced', 'haptic'] as const
 const ranges = ['volume', 'music', 'effects'] as const
+// These pages already pause the simulation. Keep the current WebGL image
+// behind the paper and let the compositor animate the controls by itself.
+const reading = new Set<Screen>([
+  'map',
+  'atlas',
+  'departure',
+  'bag',
+  'book',
+  'log',
+  'album',
+  'craft',
+  'store',
+  'source',
+  'status',
+  'help',
+])
 type Flow = 'close' | 'refresh' | 'none'
 export class App {
   storage = localShelf()
   db = this.storage.db
   options = this.db.options()
-  sound = new Sound(this.options)
+  sound = new Sound(this.options, recording)
   root = eById('ui')
   screen!: HTMLElement
   overlays!: Panels
@@ -69,6 +94,8 @@ export class App {
   site?: Placed
   photo = false
   crossing = false
+  private pauseAtDock = false
+  encounter = new Encounter(this)
   private capture = false
   private hidePhoto = 0
   private toastTimer = 0
@@ -86,10 +113,11 @@ export class App {
   }
   constructor(public stage: Stage) {
     this.root.innerHTML =
-      '<div id="tags"></div><div id="base"></div><div id="flashes"></div><div id="hover" class="world-hint"></div><div id="dialogs"></div>'
+      '<div id="tags"></div><div id="base"></div><div id="survey"></div><div id="flashes"></div><div id="hover" class="world-hint"></div><div id="dialogs"></div>'
     this.screen = eById('base')
-    this.overlays = new Panels(eById('dialogs'), this.db, this.options)
+    this.overlays = new Panels(eById('dialogs'), this.db, this.options, () => this.sound.audioNote)
     this.view = new WorldView(stage)
+    this.view.fx.onStroke = () => this.sound.paddle()
     if (coarse() || matchMedia('(prefers-reduced-motion:reduce)').matches) {
       try {
         if (!localStorage.getItem(`${prefix}settings`)) {
@@ -117,8 +145,8 @@ export class App {
       const target = (e.target as Element).closest<HTMLElement>('[data-act]')
       if (!target || target.matches(':disabled') || !target.isConnected || !target.dataset.act) return
       if (this.overlays.active && !this.overlays.root.contains(target)) return
-      this.sound.play('tap')
-      this.run(target.dataset.act)
+      const action = target.dataset.act
+      activate(this.root, target, this.options, this.sound, () => this.run(action))
     })
     this.root.addEventListener('input', (e) => this.field(e.target as HTMLInputElement))
     this.root.addEventListener('change', (e) => {
@@ -132,7 +160,9 @@ export class App {
     this.paintBase()
     if (this.storage.volatile) this.toast('浏览器禁止本地存储。关闭前请到“我的存档”导出 JSON。', 7000)
     window.addEventListener('resize', () => {
+      this.last = 0
       stage.resize()
+      if (this.editor) this.shelfArrow()
       this.view.reframeIfCentered()
       this.hud.dirty = true
     })
@@ -161,16 +191,33 @@ export class App {
   }
   get playing() {
     return (
-      !this.crossing && !this.hidden && !this.lost && !this.overlays.active && !this.photo && !this.site
+      !this.game?.alarm &&
+      !this.view.islet.mode &&
+      !this.crossing &&
+      !this.hidden &&
+      !this.lost &&
+      !this.overlays.active &&
+      !this.photo &&
+      !this.site
     )
   }
   private background(hide: boolean) {
     this.last = 0
     if (hide && !this.hidden) {
+      if (this.crossing) this.pauseAtDock = true
+      this.leaveIsland()
       this.sound.hide()
       this.input.clear()
       this.game?.stop()
-      if (this.game && !this.overlays.active && !this.site && !this.photo) this.open('pause')
+      if (
+        this.game &&
+        !this.crossing &&
+        !this.game.alarm &&
+        !this.overlays.active &&
+        !this.site &&
+        !this.photo
+      )
+        this.open('pause')
       if (this.game && !threat(this.game.w) && !this.recentWrite) this.save(false)
     }
     this.hidden = hide
@@ -237,6 +284,7 @@ export class App {
           this.changed()
           e.lighting('time', n)
           eById('edit-time').textContent = formatTime(n)
+          redrawDial(e.w)
         }
       }
     }
@@ -286,11 +334,24 @@ export class App {
     eById('flashes').append(el)
     window.setTimeout(() => el.remove(), 980)
   }
+  private shelfArrow() {
+    const shelf = this.screen.querySelector<HTMLElement>('.pencils')
+    const arrow = this.screen.querySelector<HTMLButtonElement>('.more-tools')
+    if (!shelf || !arrow) return
+    const last = shelf.scrollLeft + shelf.clientWidth >= shelf.scrollWidth - 5
+    arrow.classList.toggle('rewind', last)
+    const name = last ? '回到第一组工具' : '浏览更多工具'
+    if (arrow.title !== name) {
+      arrow.title = name
+      arrow.setAttribute('aria-label', name)
+    }
+  }
   paintBase() {
     const g = this.game,
       slot = this.db.last()
     const play = g && !this.photo && !g.w.ending && !this.site
     if (!play) eById('tags').replaceChildren()
+    if (!play || this.editor) this.screen.classList.remove('in-combat')
     const survival = g && !this.editor
     if (this.photo) this.screen.innerHTML = cameraMode()
     else if (!g)
@@ -307,6 +368,8 @@ export class App {
         if (r.right > parent.right || r.left < parent.left)
           shelf.scrollLeft += r.left - parent.left - parent.width * 0.5 + r.width * 0.5
       }
+      shelf.onscroll = () => this.shelfArrow()
+      this.shelfArrow()
     } else if (this.site) this.updateSite()
     else if (g.w.ending) this.screen.replaceChildren()
     else if (survival) {
@@ -325,6 +388,13 @@ export class App {
     this.toast('')
     this.overlays.push(screen, props)
     this.drawMenu()
+    if (
+      this.game &&
+      (screen === 'atlas' || screen === 'departure') &&
+      !this.options.reduced &&
+      !matchMedia('(prefers-reduced-motion:reduce)').matches
+    )
+      prepareClouds()
   }
   private ask(title: string, message: string, label: string, callback: () => void) {
     this.overlays.ask(title, message, label, callback)
@@ -379,6 +449,7 @@ export class App {
     this.site = undefined
     this.photo = false
     this.game = new Game(w)
+    prepareAlarm(this.game)
     this.editor = !exploring(w) ? new Editor(w) : undefined
     this.view.preview = null
     this.view.brushPoint = null
@@ -418,12 +489,53 @@ export class App {
       return false
     }
   }
-  private put(slot: number, w: World) {
+  private showIsland(mode: 'high' | 'intro' | 'cube') {
+    if (!this.game || this.game.w.ending || this.photo || this.site) return
+    this.finishStroke()
+    this.input.clear()
+    this.close()
+    this.hint()
+    this.view.brushPoint = null
+    this.view.preview = null
+    this.view.islet.enter(mode)
+    const w = this.game.w,
+      chart = charts[w.atlas.current]
+    const root = eById('survey')
+    this.root.dataset.lens = mode
+    this.screen.inert = true
+    const intro = mode === 'intro'
+    const actions = intro
+      ? btn('land', '跳过开场', 'play', 'soft small')
+      : btn(
+          mode === 'high' ? 'cube' : 'overview',
+          mode === 'high' ? '果冻海' : '俯瞰全岛',
+          mode === 'high' ? 'wave' : 'island',
+          'soft',
+        ) + btn('land', this.editor ? '继续塑形' : '回到身边', 'back', 'primary')
+    root.innerHTML = `<div class="survey-heading"><small>第 ${String(chart.id + 1).padStart(2, '0')} 海域　·　${chart.coast}</small><strong>${chart.name}</strong></div>
+     <div class="survey-actions"><p>${intro ? '' : mode === 'high' ? '拖动旋转　·　双指缩放' : '长按压缩　·　松手回弹　·　拖动旋转'}</p>
+     <div>${actions}</div></div>`
+    if (!intro) root.querySelector('button')?.focus({ preventScroll: true })
+  }
+  leaveIsland() {
+    if (!this.view.islet.mode) return
+    this.view.islet.leave()
+    this.last = 0
+    delete this.root.dataset.lens
+    eById('survey').replaceChildren()
+    this.screen.inert = false
+    this.hud.dirty = true
+    this.view.reframeIfCentered()
+    this.stage.canvas.focus({ preventScroll: true })
+  }
+  private put(slot: number, w: World, opening = false) {
     const write = () => {
       try {
         this.db.write(slot, w)
         this.db.register(w)
         this.start(w, slot)
+        if (opening && !this.options.reduced && !matchMedia('(prefers-reduced-motion:reduce)').matches)
+          this.showIsland('intro')
       } catch (e) {
         this.toast(errorText(e), 5400)
         this.drawMenu()
@@ -475,6 +587,9 @@ export class App {
     let save = false
     for (const ev of game.flush()) {
       switch (ev.type) {
+        case 'alarm':
+          this.encounter.begin(game)
+          break
         case 'notice':
           this.toast(ev.text, 3350)
           if (ev.cue) this.sound.play(ev.cue)
@@ -540,9 +655,12 @@ export class App {
   command(c: Command, flow: Flow = 'none') {
     const game = this.game
     if (!game) return
+    const before = game.w.clock
     const r = game.act(c)
+    if (r.ok && game.w.clock > before) this.hud.lapse(game.w.clock - before, this.options.reduced)
     this.recentWrite = false
     if (r.ok) {
+      if (c.cmd === 'gate') prepareAlarm(game)
       if (c.cmd === 'sleep') game.prev = point(game.w.player.x, game.w.player.z)
       if (flow === 'close') this.close()
       this.hud.dirty = true
@@ -565,7 +683,34 @@ export class App {
     this.editor?.bed.clear()
     this.game?.stop()
   }
-  private async sail(id: number) {
+  private skipRow?: () => void
+  private async depart(from: number, to: number) {
+    this.view.castOff()
+    const screen = eById('survey')
+    this.root.dataset.lens = 'sail'
+    this.screen.inert = true
+    screen.innerHTML = `<div class="survey-heading"><small>${charts[from].name}　·　驶往</small><strong>${charts[to].name}</strong></div>
+       <div class="survey-actions">${btn('skipRow', '跳过航行', 'boat', 'soft small')}</div>`
+    screen.querySelector('button')?.focus({ preventScroll: true })
+    await new Promise<void>((done) => {
+      const end = () => {
+        window.clearTimeout(timeout)
+        this.skipRow = undefined
+        done()
+      }
+      const timeout = window.setTimeout(end, 2740)
+      this.skipRow = end
+    })
+    screen.replaceChildren()
+  }
+  private disembark() {
+    if (!this.view.skiff?.active) return
+    this.view.skiff.end()
+    delete this.root.dataset.lens
+    eById('survey').replaceChildren()
+    this.screen.inert = !!this.overlays.active
+  }
+  private async sail(id: number, swimming = false) {
     const g = this.game
     if (!g || this.crossing) return
     const w = g.w,
@@ -576,8 +721,11 @@ export class App {
     this.close()
     this.sound.play('wake')
     try {
-      await throughClouds(charts[id], this.options.reduced, () => {
-        const r = voyage(w, id, g.send)
+      const reduced = this.options.reduced || matchMedia('(prefers-reduced-motion:reduce)').matches
+      if (!swimming && !reduced) await this.depart(w.atlas.current, id)
+      await throughClouds(charts[id], reduced, () => {
+        this.disembark()
+        const r = voyage(w, id, g.send, swimming)
         if (!r.ok) {
           this.events()
           this.result(r)
@@ -588,8 +736,15 @@ export class App {
         return true
       })
     } finally {
+      this.disembark()
       this.crossing = false
       this.last = 0
+      const pause = this.hidden || this.pauseAtDock
+      this.pauseAtDock = false
+      if (pause && this.game && !this.overlays.active) this.open('pause')
+      // Opening pause cancels old walking paths. Queue the final step onto dry
+      // land only for a successful crossing and only after the stop.
+      if (swimming && this.game !== g && this.game?.w.atlas.current === id) this.game.approachShore()
     }
   }
   private locate(p: Point) {
@@ -604,6 +759,8 @@ export class App {
     if (!g) return
     const w = g.w
     if (this.editor) return this.locate(p)
+    const buoy = moorings(w).find((b) => dist(b.p, p) < 1.46 && unlocked(w, b.id))
+    if (buoy) return this.open('departure', { id: String(buoy.id) })
     if (w.atlas.current) {
       const candidates = ['landing', cacheId, ...currentChart(w).jobs.map((_, i) => goalId(i))]
       const closest = candidates.map((id) => missionAt(w, id)!).sort((a, b) => dist(a, p) - dist(b, p))[0]
@@ -652,6 +809,11 @@ export class App {
     }
     if (this.overlays.screen === 'near') this.overlays.pop()
     if (id === 'landing') return this.open('atlas')
+    if ('kind' in item && item.kind === 'bench' && w.mode === 'survival')
+      return this.open('craft', {
+        id,
+        selected: w.lesson === 2 ? 'axe' : firstSail(w)?.target === item.id ? 'spear' : '',
+      })
     this.open('interact', { id })
   }
   tap(x: number, y: number, body = '') {
@@ -691,6 +853,7 @@ export class App {
       return
     }
     const o = s.pick(x, y)
+    if (o?.id.startsWith('swim-')) return this.open('departure', { id: o.id.slice(5) })
     if (o) {
       this.view.fx.effect('tap', o, o.id)
       this.sound.play('bubble', o.scale, ['stone', 'ore', 'rock', 'crystal'].includes(o.kind) ? 0.87 : 0.28)
@@ -705,7 +868,6 @@ export class App {
     this.previousZoom = this.stage.zoom
     this.stage.zoom =
       clamp(this.stage.zoom, 14, 17) * Math.max(1, (0.91 * this.stage.height) / this.stage.width)
-    this.view.overview = false
     this.close()
     this.paintBase()
   }
@@ -856,7 +1018,15 @@ export class App {
     if (cursor && ['rotate', 'grow', 'shrink'].includes(action)) this.preview(point(cursor.x, cursor.z))
   }
   run(action: string) {
-    if (this.crossing) return
+    if (this.game?.alarm) {
+      this.encounter.resolve(action)
+      this.last = 0
+      return
+    }
+    if (this.crossing) {
+      if (action === 'skipRow') this.skipRow?.()
+      return
+    }
     const [a, id = '', extra = '', count = ''] = action.split(':')
     const menu = this.overlays,
       m = menu.active,
@@ -886,6 +1056,7 @@ export class App {
         return open(a)
       case 'atlas':
         return open('atlas', { selected: m?.screen === 'new' ? 'new' : '' })
+      case 'plot':
       case 'inspect':
         return open('departure', { id, selected: m?.selected })
       case 'chooseStart':
@@ -902,6 +1073,12 @@ export class App {
         return
       case 'startSlot':
         return this.newWorld('survival', Number(id))
+      case 'tide':
+        if (m?.screen === 'new' && d.mode === 'survival' && /^[0-2]$/.test(id)) {
+          d.level = Number(id) as typeof d.level
+          this.drawMenu(true)
+        }
+        return
       case 'shuffle':
         d.seed = newDraft(d.mode, this.db).seed
         this.drawMenu(true)
@@ -912,9 +1089,16 @@ export class App {
         return this.put(
           d.slot,
           startAt(
-            makeWorld(d.mode, d.seed, d.mode === 'creative' ? 0 : d.legacy, short(d.name)),
+            makeWorld(
+              d.mode,
+              d.seed,
+              d.mode === 'creative' ? 0 : d.legacy,
+              short(d.name),
+              d.mode === 'creative' ? 1 : d.level,
+            ),
             d.mode === 'creative' ? d.chart : 0,
           ),
+          true,
         )
       case 'load':
       case 'resume':
@@ -974,6 +1158,40 @@ export class App {
     }
     if (!g || !w) return
     switch (a) {
+      case 'land':
+        return this.leaveIsland()
+      case 'overview':
+      case 'cube':
+        if (a === 'overview' && this.view.islet.mode === 'high') return this.leaveIsland()
+        return this.showIsland(a === 'overview' ? 'high' : 'cube')
+      case 'pinItem': {
+        if (!Object.hasOwn(items, id)) return
+        const pins = w.passage.pinned,
+          i = pins.indexOf(id)
+        if (i >= 0) pins.splice(i, 1)
+        else if (pins.length >= 12) return this.toast('最多收藏 12 项，先取消一项再试')
+        else pins.unshift(id)
+        this.drawMenu(true)
+        this.changed()
+        return
+      }
+      case 'lighten':
+        return open('bag', { id: 'bulk' })
+      case 'weightSort':
+        if (m?.id === 'bulk') {
+          m.id = ''
+          w.passage.byWeight = false
+        } else w.passage.byWeight = !w.passage.byWeight
+        this.changed()
+        this.drawMenu(true)
+        return
+      case 'swim': {
+        if (!exploring(w)) return this.toast('请先进入探索')
+        this.close()
+        this.input.clear()
+        this.result(g.swimTo(Number(id)))
+        return
+      }
       case 'sail':
         void this.sail(Number(id))
         return
@@ -1033,9 +1251,9 @@ export class App {
     const cmd = (c: Command, flow: Flow = 'close') => {
       this.command(c, flow)
     }
-    const bag = w.player.bag
     switch (a) {
       case 'skip':
+      case 'guide':
       case 'review':
       case 'watch':
       case 'signal':
@@ -1062,8 +1280,11 @@ export class App {
         return open('book')
       case 'buildMenu':
         return open('build', { selected: id })
+      case 'traceCost':
       case 'source':
         return open('source', { id, selected: extra })
+      case 'restPack':
+        return open('bag', { selected: id })
       case 'recipe':
         return open('craft', { selected: id })
       case 'facility':
@@ -1090,11 +1311,25 @@ export class App {
       }
       case 'showMove':
         return this.travel('', point(-0.93, 10.04))
-      case 'axeHelp':
-        if (!bag.wood || bag.wood < 2) return travel('start-wood')
-        if (!bag.stone) return travel('start-stone')
+      case 'axeHelp': {
+        const need = supplyHint(w, { wood: 2, stone: 1 }, 3)
+        if (need) {
+          this.run(need.action)
+          return
+        }
         return open('craft', { selected: 'axe' })
+      }
+      case 'benchManage':
+        if (w.objects.some((a) => a.id === id && a.kind === 'bench' && near(w, a)))
+          return open('interact', { id })
+        return
+      case 'run':
+        g.runToggle = !g.runToggle
+        this.hud.dirty = true
+        return
       case 'use': {
+        const buoy = nearestBuoy(w)
+        if (buoy && !g.buoy) return open('departure', { id: String(buoy.id) })
         const choices = nearest(w)
         if (choices.length === 1) return this.interact(choices[0].id)
         if (choices.length) return open('near')
@@ -1142,8 +1377,19 @@ export class App {
         return this.ask(`拆回${objectName(w, id)}`, '耗时 10 分钟，全部建材会回到背包。', '拆回', () =>
           cmd({ cmd: 'salvage', id }),
         )
-      case 'sleep':
-        return cmd({ cmd: a, hours: Number(id) })
+      case 'sleep': {
+        const hours = Number(id)
+        const rest = () => cmd({ cmd: 'sleep', hours })
+        if (!threat(w) && sleepPlan(w)?.options.find((choice) => choice.hours === hours)?.collapse) {
+          return this.ask(
+            '可能在睡梦中昏迷',
+            `按当前状态睡 ${hours} 小时，生命会降到零。潮团会把你送回营地，但可能丢失物资。取消后可先处理伤病或补给。`,
+            '仍要入睡',
+            rest,
+          )
+        }
+        return rest()
+      }
       case 'build':
         return this.beginBuild(id)
       case 'cancelBuild':
@@ -1183,11 +1429,12 @@ export class App {
     }
     const alpha = g?.update(dt, active) ?? 1
     this.events()
-    if (g && active) {
+    if (g && active && !g.alarm) {
       if (g.arrived) {
         const id = g.arrived
         g.arrived = ''
-        this.interact(id)
+        if (id.startsWith('swim-')) void this.sail(Number(id.slice(5)), true)
+        else this.interact(id)
       }
       if (this.elapsed >= this.nextAuto && !this.editor?.painting && !threat(g.w)) {
         this.nextAuto = this.elapsed + 45
@@ -1195,7 +1442,19 @@ export class App {
       }
     }
     this.sound.update(g?.w, !!g && !this.editor && threat(g.w))
-    this.view.draw(dt, alpha, this.photo ? null : this.editor)
+    const menu = this.overlays.screen
+    const still =
+      menu &&
+      reading.has(menu) &&
+      dt > 0 &&
+      !this.editor &&
+      !this.capture &&
+      !this.crossing &&
+      !this.view.islet.mode &&
+      !g?.alarm &&
+      !g?.w.ending
+    if (!still) this.view.draw(dt, alpha, this.photo ? null : this.editor)
+    if (this.view.islet.mode === 'intro' && this.view.islet.progress >= 1) this.leaveIsland()
     if (g && !this.editor && this.playing) this.hud.update(g, this.stage, now)
     if (this.capture) {
       this.capture = false
