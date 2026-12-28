@@ -1,4 +1,4 @@
-Jelly Tide | 果冻屿 · 孤岛求生 2.0.0
+Jelly Tide | 果冻屿 · 孤岛求生 3.0.0
 MIT License
 
 Copyright (c) 2026 yangwei251003
