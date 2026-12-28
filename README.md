@@ -142,7 +142,8 @@ npm run preview
 - `verify:insets` 模拟刘海屏和底部手势区。`verify:transfer` 在 WebKit 触屏和 Chromium 桌面环境之间导入和导出创造档。`verify:stamps` 检查航图的 19 张缩略图。`verify:network` 限速后打开制作工坊，并主动拦截物品和摆件的高清图集，检查内嵌缩略图能否继续显示。`verify:trails` 按通路实际三角面检查岸线，`verify:march` 以固定步长让角色沿路往返。详见[测试数据与适用范围](docs/testing-v3.md)。
 - `npm run verify:bridges` 测三座桥的正反向行走，`npm run verify:crossfire` 复查洞窟桥头后退、停止与直接攻击时的脱战和到达情况。[修正前后](docs/testing-v3.md#洞窟桥头会不会打不完)
 - `npm run verify:pockets` 检查全部物品和配方的按钮、栏目、描述与负重。`npm run verify:watch`、`npm run verify:care` 叠加风暴、失血、内伤与包扎，检查危险提醒和手指触点。`npm run verify:bedside` 使用休息页面与打包样式，检查 9 种视口、两档字号、3 种伤病和药物配置。`npm run verify:media` 检查录制音频在切岛、切后台和调整音量时的表现。`npm run render:media` 供更改配乐或音效之后重新导出录制版本，需 Chromium 和 FFmpeg。现有 MP3 已随源码提供。
-- 航行手册为独立静态页面。构建手册需 Playwright Chromium、FFmpeg（开发时使用 8.1.2，启用 libwebp 和 libmp3lame）以及仓库内的游戏截屏。运行 `npm run guide`、`npm run verify:guide`，将生成的 `releases/guide/` 作为 `guide/` 目录放到网站根目录。网页 ZIP 含手册。游戏本身不依赖手册或 FFmpeg。
+- 航行手册为独立静态页面。常规构建使用 FFmpeg（开发时使用 8.1.2，启用 libwebp）、仓库内的游戏截屏和 19 段已校验的试听。运行 `npm run guide`、`npm run verify:guide`，将生成的 `releases/guide/` 作为 `guide/` 目录放到网站根目录。网页 ZIP 含手册。游戏本身不依赖手册或 FFmpeg。
+- 修改乐谱、乐器、渲染器或导出参数后，构建手册会调用 Playwright Chromium 和 FFmpeg 的 libmp3lame，临时重录试听。确认效果后将环境变量 `TIDE_RECORD_GUIDE` 设为 `1` 再运行一次 `npm run guide`，就会更新 `guide/previews/` 和校验表。仅在本次录制时设置。详见[试听与构建验证](docs/testing-v3.md#手册试听与源码重建)。
 - `main` 包含源码、锁文件、测试、素材和文档。`gh-pages` 保存网页静态构建。单文件与 ZIP 放在 [Releases](https://github.com/yangwei251003/jelly-tide/releases)。依赖目录、浏览器档案、测试追踪与个人存档不提交。
 
 ## 工程目录

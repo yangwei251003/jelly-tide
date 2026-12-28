@@ -5,6 +5,7 @@ import { strict as assert } from 'node:assert'
 import { execFileSync } from 'node:child_process'
 import { copyFile, mkdir, readFile, stat, writeFile } from 'node:fs/promises'
 import { build, createServer } from 'vite'
+import { prepareGuideAudio } from './guide-audio.mjs'
 
 const output = 'releases/guide'
 await mkdir(`${output}/images`, { recursive: true })
@@ -46,17 +47,7 @@ try {
     if (!list.includes(place)) list.push(place)
   }
   assert.equal(songs.length, charts.length)
-  // If Web Audio is absent, link to a standalone rendering of the same theme.
-  const previewFile = '.local/soundcheck/themes.json'
-  const checkTime = (await stat(previewFile).catch(() => null))?.mtimeMs ?? 0
-  for (const file of ['scripts/soundcheck.mjs', 'src/assets/ensemble.ts', 'src/assets/score.ts']) {
-    if (checkTime < (await stat(file)).mtimeMs) {
-      execFileSync(process.execPath, ['scripts/soundcheck.mjs'], { stdio: 'inherit', windowsHide: true })
-      break
-    }
-  }
-  const soundcheck = JSON.parse(await text(previewFile))
-  await mkdir(`${output}/music`, { recursive: true })
+  await prepareGuideAudio(output, songs)
 
   for (const id of ['inventory.webp', 'forage.webp', 'galley.webp', 'arrows.svg']) {
     await copyFile(`src/art/${id}`, `${output}/images/${id}`)
@@ -94,43 +85,6 @@ try {
       for (const [id, count] of Object.entries(enemies[k].loot ?? {}))
         from(id, `击退${foeName(k)} × ${count}`, c.id)
     for (const [id, count] of Object.entries(c.reward)) from(id, `调查奖励 × ${count}`, c.id)
-    const tuneFile = `${output}/music/${n}.mp3`
-    assert.equal(soundcheck[c.id].title, songs[c.id].title)
-    const raw = `.local/soundcheck/${c.id}.pcm`
-    const built = (await stat(tuneFile).catch(() => null))?.mtimeMs ?? 0
-    if (built < (await stat(raw)).mtimeMs || process.env.TIDE_REPACK) {
-      execFileSync(
-        'ffmpeg',
-        [
-          '-hide_banner',
-          '-loglevel',
-          'error',
-          '-y',
-          '-f',
-          's16le',
-          '-ar',
-          '24000',
-          '-ac',
-          '1',
-          '-i',
-          raw,
-          '-map_metadata',
-          '-1',
-          '-af',
-          'afade=t=in:st=0:d=0.025,afade=t=out:st=10.6:d=1.4',
-          '-t',
-          '12',
-          '-c:a',
-          'libmp3lame',
-          '-b:a',
-          '64k',
-          '-threads',
-          '1',
-          tuneFile,
-        ],
-        { windowsHide: true },
-      )
-    }
     const yields = [...new Set(highlights.flatMap((k) => Object.keys(nodes[k]?.yield ?? {})).map(itemName))]
     places.push({
       n,
