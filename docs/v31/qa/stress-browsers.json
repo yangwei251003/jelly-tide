@@ -1,0 +1,285 @@
+{
+  "script": "index-Bu9m4GRA.js",
+  "physicalDevice": false,
+  "jobs": {
+    "chromium": [
+      {
+        "status": "PASS",
+        "task": "first-frame",
+        "elapsedSeconds": 62.2
+      },
+      {
+        "status": "PASS",
+        "task": "compact",
+        "elapsedSeconds": 21.6
+      },
+      {
+        "status": "PASS",
+        "task": "draw",
+        "elapsedSeconds": 37.1
+      },
+      {
+        "status": "PASS",
+        "task": "restore-turn",
+        "elapsedSeconds": 26.6
+      },
+      {
+        "status": "PASS",
+        "task": "present",
+        "elapsedSeconds": 46.2
+      },
+      {
+        "status": "PASS",
+        "task": "soil",
+        "elapsedSeconds": 19.3
+      },
+      {
+        "status": "PASS",
+        "task": "gel",
+        "elapsedSeconds": 16.6
+      },
+      {
+        "status": "PASS",
+        "task": "supplies",
+        "elapsedSeconds": 4.6
+      },
+      {
+        "status": "PASS",
+        "task": "sample",
+        "elapsedSeconds": 12.2
+      },
+      {
+        "status": "PASS",
+        "task": "viewport",
+        "elapsedSeconds": 15.4
+      },
+      {
+        "status": "PASS",
+        "task": "release",
+        "elapsedSeconds": 71.9
+      },
+      {
+        "status": "PASS",
+        "task": "restart",
+        "elapsedSeconds": 53.4
+      },
+      {
+        "status": "PASS",
+        "task": "touch",
+        "elapsedSeconds": 49.0
+      },
+      {
+        "status": "PASS",
+        "task": "notice",
+        "elapsedSeconds": 3.4
+      },
+      {
+        "status": "PASS",
+        "task": "power",
+        "elapsedSeconds": 40.2
+      },
+      {
+        "status": "PASS",
+        "task": "menus",
+        "elapsedSeconds": 45.2
+      },
+      {
+        "status": "PASS",
+        "task": "upgrade",
+        "elapsedSeconds": 43.0
+      },
+      {
+        "status": "PASS",
+        "task": "media",
+        "elapsedSeconds": 45.9
+      }
+    ],
+    "firefox": [
+      {
+        "status": "PASS",
+        "task": "first-frame",
+        "elapsedSeconds": 109.7
+      },
+      {
+        "status": "PASS",
+        "task": "compact",
+        "elapsedSeconds": 31.0
+      },
+      {
+        "status": "PASS",
+        "task": "draw",
+        "elapsedSeconds": 99.6
+      },
+      {
+        "status": "PASS",
+        "task": "restore-turn",
+        "elapsedSeconds": 124.4
+      },
+      {
+        "status": "PASS",
+        "task": "present",
+        "elapsedSeconds": 116.7
+      },
+      {
+        "status": "PASS",
+        "task": "soil",
+        "elapsedSeconds": 30.3
+      },
+      {
+        "status": "PASS",
+        "task": "gel",
+        "elapsedSeconds": 48.3
+      },
+      {
+        "status": "PASS",
+        "task": "supplies",
+        "elapsedSeconds": 24.5
+      },
+      {
+        "status": "PASS",
+        "task": "sample",
+        "elapsedSeconds": 55.0
+      },
+      {
+        "status": "PASS",
+        "task": "viewport",
+        "elapsedSeconds": 62.8
+      },
+      {
+        "status": "FAIL",
+        "task": "release",
+        "elapsedSeconds": 59.0
+      },
+      {
+        "status": "PASS",
+        "task": "notice",
+        "elapsedSeconds": 26.1
+      },
+      {
+        "status": "PASS",
+        "task": "power",
+        "elapsedSeconds": 109.3
+      },
+      {
+        "status": "PASS",
+        "task": "menus",
+        "elapsedSeconds": 100.7
+      },
+      {
+        "status": "PASS",
+        "task": "upgrade",
+        "elapsedSeconds": 269.0
+      },
+      {
+        "status": "PASS",
+        "task": "media",
+        "elapsedSeconds": 244.6
+      }
+    ],
+    "webkit": [
+      {
+        "status": "FAIL",
+        "task": "startup",
+        "elapsedSeconds": 504.2
+      },
+      {
+        "status": "PASS",
+        "task": "first-frame",
+        "elapsedSeconds": 427.4
+      },
+      {
+        "status": "FAIL",
+        "task": "compact",
+        "elapsedSeconds": 214.9
+      },
+      {
+        "status": "PASS",
+        "task": "draw",
+        "elapsedSeconds": 203.1
+      },
+      {
+        "status": "PASS",
+        "task": "restore-turn",
+        "elapsedSeconds": 196.1
+      },
+      {
+        "status": "PASS",
+        "task": "present",
+        "elapsedSeconds": 241.3
+      },
+      {
+        "status": "PASS",
+        "task": "soil",
+        "elapsedSeconds": 102.7
+      },
+      {
+        "status": "PASS",
+        "task": "gel",
+        "elapsedSeconds": 104.6
+      },
+      {
+        "status": "PASS",
+        "task": "supplies",
+        "elapsedSeconds": 85.1
+      },
+      {
+        "status": "PASS",
+        "task": "sample",
+        "elapsedSeconds": 118.0
+      },
+      {
+        "status": "PASS",
+        "task": "viewport",
+        "elapsedSeconds": 198.7
+      },
+      {
+        "status": "FAIL",
+        "task": "release",
+        "elapsedSeconds": 201.9
+      },
+      {
+        "status": "PASS",
+        "task": "restart",
+        "elapsedSeconds": 312.5
+      },
+      {
+        "status": "PASS",
+        "task": "touch",
+        "elapsedSeconds": 275.7
+      },
+      {
+        "status": "PASS",
+        "task": "notice",
+        "elapsedSeconds": 55.2
+      },
+      {
+        "status": "PASS",
+        "task": "power",
+        "elapsedSeconds": 274.3
+      },
+      {
+        "status": "FAIL",
+        "task": "menus",
+        "elapsedSeconds": 258.5
+      },
+      {
+        "status": "PASS",
+        "task": "upgrade",
+        "elapsedSeconds": 331.5
+      },
+      {
+        "status": "FAIL",
+        "task": "media",
+        "elapsedSeconds": 344.7
+      }
+    ]
+  },
+  "notes": {
+    "firefox-release": "12 s create action timed out, screenshot shows introduction with land button.",
+    "webkit-startup": "0/5 within all title and landfall checks. Fault-injection step later timed out during navigation (30 s).",
+    "webkit-compact": "A WebGL context lost message remained in the log after short-screen checks.",
+    "webkit-release": "12 s new:creative action timed out, creation form already visible.",
+    "webkit-menus": "Compatibility click on atlas after opening map with the minimap.",
+    "webkit-media": "22 s waiting for the fallback track during the tower alarm."
+  }
+}

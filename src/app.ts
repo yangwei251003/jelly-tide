@@ -6,6 +6,7 @@ import {
   type World,
   type Mode,
   type Placed,
+  origin,
   makeWorld,
   toCreative,
   near,
@@ -16,6 +17,8 @@ import {
 import { type Options, errorText, prefix } from './game/save'
 import type { Result, Cue } from './game/events'
 import { Game, type Command } from './game/game'
+import { Plunge } from './ui/plunge'
+import { divingError, upgradeDiveKit } from './game/diving'
 import { firstSail, supplyHint } from './game/guide'
 import { threat } from './game/actions'
 import { sleepPlan } from './game/rest'
@@ -39,6 +42,7 @@ import { cameraMode, editorHud, builder, labels } from './ui/workshop'
 import { localShelf, exportFile, importFile, download } from './ui/files'
 import { objectName } from './ui/parts'
 import { Inputs } from './input'
+import { postIssue, postQuestion, thisPost } from './game/tideposts'
 import { charts, goalId, cacheId } from './data/charts'
 import { exploring } from './game/state'
 import {
@@ -54,11 +58,12 @@ import {
 import { pointOnChart } from './ui/cartography'
 import { throughClouds, prepareClouds } from './ui/crossing'
 
+import { FramePacer } from './render/pacing'
 import { touchDevice as coarse } from './core/device'
 const eById = (id: string) => document.getElementById(id)!
 const saveName = (n: number) => `${n} 号存档`
 const short = (v: string) => v.trim().slice(0, 20)
-const flags = ['muted', 'large', 'touch', 'reduced', 'haptic'] as const
+const flags = ['muted', 'large', 'touch', 'reduced', 'haptic', 'saver'] as const
 const ranges = ['volume', 'music', 'effects'] as const
 // These pages already pause the simulation. Keep the current WebGL image
 // behind the paper and let the compositor animate the controls by itself.
@@ -74,7 +79,10 @@ const reading = new Set<Screen>([
   'store',
   'source',
   'status',
+  'reef',
   'help',
+  'pause',
+  'settings',
 ])
 type Flow = 'close' | 'refresh' | 'none'
 export class App {
@@ -96,10 +104,13 @@ export class App {
   crossing = false
   private pauseAtDock = false
   encounter = new Encounter(this)
+  plunge?: Plunge
+  private boot = document.getElementById('boot')
   private capture = false
   private hidePhoto = 0
   private toastTimer = 0
   private last = 0
+  private readonly pacer = new FramePacer()
   private hidden = false
   private lost = false
   private elapsed = 0
@@ -112,6 +123,7 @@ export class App {
     this.recentWrite = false
   }
   constructor(public stage: Stage) {
+    this.root.inert = !!this.boot
     this.root.innerHTML =
       '<div id="tags"></div><div id="base"></div><div id="survey"></div><div id="flashes"></div><div id="hover" class="world-hint"></div><div id="dialogs"></div>'
     this.screen = eById('base')
@@ -162,12 +174,17 @@ export class App {
     window.addEventListener('resize', () => {
       this.last = 0
       stage.resize()
-      if (this.editor) this.shelfArrow()
+      if (this.editor) {
+        this.showMaterial()
+        this.shelfArrow()
+      }
       this.view.reframeIfCentered()
+      this.plunge?.refit()
       this.hud.dirty = true
     })
     document.addEventListener('visibilitychange', () => this.background(document.hidden))
     window.addEventListener('blur', () => {
+      this.plunge?.pause()
       this.input.clear()
       this.game?.stop()
     })
@@ -182,15 +199,21 @@ export class App {
     stage.canvas.addEventListener('webglcontextrestored', () => {
       this.lost = false
       stage.resize()
+      this.plunge?.refit()
       stage.shadowDirty = true
       if (this.game) this.view.sync()
       this.background(document.hidden)
       this.toast('画面已恢复，可以继续游戏')
     })
-    stage.renderer.setAnimationLoop(this.frame)
+    // Give the browser a paint opportunity before the first GPU shader compilation.
+    // Registration after a context retry should not wait an additional frame.
+    const animate = () => stage.renderer.setAnimationLoop(this.frame)
+    if (document.readyState === 'complete') animate()
+    else requestAnimationFrame(animate)
   }
   get playing() {
     return (
+      !this.plunge &&
       !this.game?.alarm &&
       !this.view.islet.mode &&
       !this.crossing &&
@@ -205,12 +228,14 @@ export class App {
     this.last = 0
     if (hide && !this.hidden) {
       if (this.crossing) this.pauseAtDock = true
+      this.plunge?.pause()
       this.leaveIsland()
       this.sound.hide()
       this.input.clear()
       this.game?.stop()
       if (
         this.game &&
+        !this.plunge &&
         !this.crossing &&
         !this.game.alarm &&
         !this.overlays.active &&
@@ -227,7 +252,10 @@ export class App {
       s = this.stage,
       root = document.documentElement
     s.reduced = o.reduced
-    if (o.quality !== s.quality) s.setQuality(o.quality)
+    if (o.quality !== s.quality) {
+      s.setQuality(o.quality)
+      this.last = 0
+    }
     for (const k of ['large', 'reduced', 'touch'] as const)
       root.classList.toggle(k, o[k] || (k === 'touch' && coarse()))
     this.sound.apply()
@@ -334,16 +362,30 @@ export class App {
     eById('flashes').append(el)
     window.setTimeout(() => el.remove(), 980)
   }
+  private showMaterial(materials = this.screen.querySelector<HTMLElement>('.soils')) {
+    if (!materials || materials.scrollWidth <= materials.clientWidth) return
+    const chosen = materials.querySelector<HTMLElement>('.chosen')
+    if (!chosen) return
+    const selected = chosen.getBoundingClientRect()
+    const view = materials.getBoundingClientRect()
+    if (selected.left < view.left - 1 || selected.right > view.right + 1)
+      materials.scrollLeft += selected.left - view.left
+  }
   private shelfArrow() {
-    const shelf = this.screen.querySelector<HTMLElement>('.pencils')
-    const arrow = this.screen.querySelector<HTMLButtonElement>('.more-tools')
-    if (!shelf || !arrow) return
-    const last = shelf.scrollLeft + shelf.clientWidth >= shelf.scrollWidth - 5
-    arrow.classList.toggle('rewind', last)
-    const name = last ? '回到第一组工具' : '浏览更多工具'
-    if (arrow.title !== name) {
-      arrow.title = name
-      arrow.setAttribute('aria-label', name)
+    for (const [row, button, label] of [
+      ['.pencils', '.more-tools', '工具'],
+      ['.soils', '.soil-next', '材质'],
+    ]) {
+      const shelf = this.screen.querySelector<HTMLElement>(row)
+      const arrow = this.screen.querySelector<HTMLButtonElement>(button)
+      if (!shelf || !arrow) continue
+      const last = shelf.scrollLeft + shelf.clientWidth >= shelf.scrollWidth - 5
+      arrow.classList.toggle('rewind', last)
+      const name = last ? `回到第一组${label}` : `浏览更多${label}`
+      if (arrow.title !== name) {
+        arrow.title = name
+        arrow.setAttribute('aria-label', name)
+      }
     }
   }
   paintBase() {
@@ -358,7 +400,18 @@ export class App {
       this.screen.innerHTML = homeScreen(this.options.muted, !!slot && !!this.db.read(slot).world)
     else if (this.editor) {
       const pos = this.screen.querySelector('.pencils')?.scrollLeft || 0
+      const oldCard = this.screen.querySelector<HTMLElement>('.editor-panel[data-brush]')
+      const scroll = oldCard?.dataset.brush === this.editor.tool ? oldCard.scrollTop : 0
+      const palette = oldCard?.querySelector('.soils')?.scrollLeft ?? 0
       this.screen.innerHTML = editorHud(this.editor)
+      const card = this.screen.querySelector<HTMLElement>('.editor-panel[data-brush]')
+      if (scroll && card) card.scrollTop = scroll
+      const materials = card?.querySelector<HTMLElement>('.soils')
+      if (materials) {
+        materials.scrollLeft = palette
+        this.showMaterial(materials)
+        materials.onscroll = () => this.shelfArrow()
+      }
       const shelf = this.screen.querySelector<HTMLElement>('.pencils')!
       const target = shelf.querySelector<HTMLElement>('.selected')
       shelf.scrollLeft = pos
@@ -927,13 +980,15 @@ export class App {
         e.folded = !e.folded
         this.paintBase()
         return
+      case 'soilMore':
       case 'brushMore': {
-        const shelf = this.screen.querySelector<HTMLElement>('.pencils')
+        const palette = action === 'soilMore'
+        const shelf = this.screen.querySelector<HTMLElement>(palette ? '.soils' : '.pencils')
         if (shelf) {
           const next =
             shelf.scrollLeft + shelf.clientWidth >= shelf.scrollWidth - 5
               ? 0
-              : shelf.scrollLeft + shelf.clientWidth - 42
+              : shelf.scrollLeft + shelf.clientWidth - (palette ? 0 : 42)
           shelf.scrollTo({ left: next, behavior: this.options.reduced ? 'instant' : 'smooth' })
         }
         return
@@ -1017,7 +1072,45 @@ export class App {
     this.afterEdit(rebuild)
     if (cursor && ['rotate', 'grow', 'shrink'].includes(action)) this.preview(point(cursor.x, cursor.z))
   }
+  private submerge(w: World) {
+    const error = divingError(w)
+    if (error) return this.toast(error)
+    this.input.clear()
+    this.game?.stop()
+    this.close()
+    this.save(false)
+    this.root.dataset.lens = 'dive'
+    this.screen.inert = true
+    this.plunge = new Plunge(eById('survey'), w, (cue) => this.sound.play(cue))
+    this.sound.play('splash')
+    this.last = 0
+  }
+  private returnFromDive(g: Game, session: Plunge) {
+    session.dispose()
+    this.plunge = undefined
+    delete this.root.dataset.lens
+    this.screen.inert = false
+    this.input.clear()
+    this.last = 0
+    this.changed()
+    const d = session.d,
+      result = d.settle(g.send)
+    this.sound.play(result.ok ? 'wake' : 'warn')
+    this.events()
+    this.hud.dirty = true
+    this.paintBase()
+    this.view.draw(0, 1, null)
+    if (!this.overlays.active && !g.alarm) {
+      const time = d.minutes ? `${d.minutes} 分钟 · ` : ''
+      this.open('reef', {
+        id: time + result.message,
+        selected: result.ok && d.recovered.has(2) ? 'note' : '',
+      })
+    }
+    if (!this.recentWrite) this.save(false)
+  }
   run(action: string) {
+    if (this.plunge) return this.plunge.actionKey(action)
     if (this.game?.alarm) {
       this.encounter.resolve(action)
       this.last = 0
@@ -1146,6 +1239,7 @@ export class App {
       case 'bookTab':
       case 'choose':
         if (!m) return
+        if (a === 'choose' && w && menu.choose(w, id)) return
         if (a === 'tab') {
           m.tab = Number(id)
           m.selected = ''
@@ -1185,6 +1279,26 @@ export class App {
         this.changed()
         this.drawMenu(true)
         return
+      case 'reef':
+        if (exploring(w)) return open('reef')
+        return this.toast('先切换到无敌探索')
+      case 'submerge':
+        if (m?.screen === 'reef') return this.submerge(w)
+        return
+      case 'returnDive':
+        return this.travel('', origin(w))
+      case 'fit': {
+        if (m?.screen !== 'reef') return
+        const r = upgradeDiveKit(w, Number(id))
+        this.result(r)
+        if (r.ok) {
+          this.changed()
+          this.sound.play('make')
+          this.drawMenu(true)
+          this.save(false)
+        }
+        return
+      }
       case 'swim': {
         if (!exploring(w)) return this.toast('请先进入探索')
         this.close()
@@ -1299,6 +1413,15 @@ export class App {
         return w.atlas.current ? open('departure', { id: '0' }) : this.travel('', home)
       case 'claim':
         return cmd({ cmd: 'claim' }, 'refresh')
+      case 'post': {
+        if (id !== 'repair' && id !== 'strip' && id !== 'visit' && id !== 'reset') return
+        const issue = postIssue(w, id)
+        if (issue) return this.toast(issue)
+        const apply = () => cmd({ cmd: 'post', choice: id }, 'refresh')
+        if (id === 'visit' || id === 'reset') return apply()
+        const verb = id === 'repair' ? '修复' : '拆取'
+        return this.ask(verb + thisPost(w).name, postQuestion(w, id), verb, apply)
+      }
       case 'survey': {
         const wasClear = cleared(w, w.atlas.current)
         if (
@@ -1415,13 +1538,23 @@ export class App {
     }
   }
 
-  private frame = () => {
+  private frame = (stamp: number) => {
     const now = performance.now()
     if (this.hidden || this.lost) return
+    // A rounded timer can repeat while RAF keeps ticking. Only an explicit
+    // invalidation (last=0) should refresh a paused scene on a zero delta.
+    if (this.last && now <= this.last && !this.capture) return
     const dt = this.last ? clamp((now - this.last) / 1000, 0, 0.1) : 0
     this.last = now
     const g = this.game,
       active = this.playing
+    const drawTime = this.pacer.take(dt, this.options.saver && !this.capture, stamp)
+    if (g && this.plunge) {
+      this.sound.update(g.w, false)
+      this.plunge.draw(this.stage.renderer, dt, this.options.reduced, drawTime)
+      if (this.plunge.d.ended) this.returnFromDive(g, this.plunge)
+      return
+    }
     if (active) {
       this.input.poll(dt)
       this.elapsed += dt
@@ -1453,7 +1586,18 @@ export class App {
       !this.view.islet.mode &&
       !g?.alarm &&
       !g?.w.ending
-    if (!still) this.view.draw(dt, alpha, this.photo ? null : this.editor)
+    if (!still && drawTime >= 0) {
+      // Loss can happen inside the first draw. Its event is delivered after
+      // this callback, so the flag alone cannot protect the recovery button.
+      const first = this.boot && this.stage.renderer.getContext()
+      if (first?.isContextLost()) return
+      this.view.draw(drawTime, alpha, this.photo ? null : this.editor)
+      if (this.boot && first && !first.isContextLost()) {
+        this.root.inert = false
+        this.boot.remove()
+        this.boot = null
+      }
+    }
     if (this.view.islet.mode === 'intro' && this.view.islet.progress >= 1) this.leaveIsland()
     if (g && !this.editor && this.playing) this.hud.update(g, this.stage, now)
     if (this.capture) {
@@ -1465,6 +1609,5 @@ export class App {
       }, 'image/png')
     }
     if (this.uiHint && this.game && dist(this.hintPos, this.input.hoverAt) > 34) this.hint()
-    document.getElementById('boot')?.remove()
   }
 }

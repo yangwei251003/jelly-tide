@@ -1,0 +1,116 @@
+{
+  "engine": "chromium",
+  "base": false,
+  "version": "161.0.8219.4",
+  "physicalDevice": false,
+  "cases": [
+    {
+      "mode": "deferred",
+      "attempts": [
+        [
+          "high-performance",
+          false
+        ],
+        [
+          "default",
+          false
+        ],
+        [
+          "low-power",
+          false
+        ]
+      ],
+      "coarse": true,
+      "touches": 1,
+      "message": "",
+      "choices": 0,
+      "menu": true,
+      "saveUnchanged": true
+    },
+    {
+      "mode": "absent",
+      "attempts": [
+        [
+          "high-performance",
+          false
+        ],
+        [
+          "default",
+          false
+        ],
+        [
+          "low-power",
+          false
+        ]
+      ],
+      "coarse": true,
+      "touches": 1,
+      "message": "当前浏览器没有可用的 WebGL 2。请打开硬件加速，或使用支持 WebGL 2 的浏览器再来。",
+      "choices": 1,
+      "menu": false,
+      "saveUnchanged": true
+    },
+    {
+      "mode": "interrupted",
+      "attempts": [
+        [
+          "high-performance",
+          false
+        ],
+        [
+          "default",
+          false
+        ],
+        [
+          "low-power",
+          false
+        ],
+        [
+          "low-power",
+          false
+        ]
+      ],
+      "coarse": true,
+      "touches": 1,
+      "message": "",
+      "choices": 0,
+      "menu": true,
+      "saveUnchanged": true
+    },
+    {
+      "mode": "restored",
+      "attempts": [
+        [
+          "high-performance",
+          false
+        ]
+      ],
+      "coarse": true,
+      "touches": 1,
+      "message": "",
+      "choices": 0,
+      "menu": true,
+      "saveUnchanged": true
+    },
+    {
+      "mode": "slow",
+      "attempts": [
+        [
+          "high-performance",
+          false
+        ]
+      ],
+      "coarse": true,
+      "touches": 1,
+      "message": "还在等待第一帧画面。可以继续等，也可以重新加载。",
+      "choices": 1,
+      "menu": true,
+      "firstFrameRestored": true,
+      "saveUnchanged": true
+    }
+  ],
+  "problems": [],
+  "entry": "index-Bu9m4GRA.js",
+  "saveHash": "d0d90fb729e20c6b60a4ce3be4a28a04b87f22652f4585c031f59a97ef220e0b",
+  "continued": true
+}

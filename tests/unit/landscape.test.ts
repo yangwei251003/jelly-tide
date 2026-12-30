@@ -7,7 +7,7 @@ import { N } from '../../src/game/terrain'
 import { startAt } from '../../src/game/voyage'
 import { chartTerrain } from '../../src/game/islands'
 import { ElasticBed } from '../../src/game/elastic'
-import { Landscape, pickSurface } from '../../src/render/ground'
+import { Landscape, pickSurface, refreshNormals } from '../../src/render/ground'
 import type { Palette } from '../../src/render/materials'
 
 function materials() {
@@ -107,6 +107,37 @@ describe('地形网格和潮湿带的局部刷新', () => {
     },
     40000,
   )
+})
+
+it('矩形边界上的法线与全量刷新逐位相同，未触及的法线保持原值', () => {
+  const g = chartTerrain(842719, 0),
+    view = new Landscape(materials(), g)
+  const p = view.positions,
+    full = new Float32Array(p.length),
+    partial = new Float32Array(p.length)
+  refreshNormals(p, full, 0, N - 1)
+  for (const [x, z, width, depth] of [
+    [0, 0, 1, 1],
+    [0, N - 1, 1, 1],
+    [N - 1, 0, 1, 1],
+    [N - 1, N - 1, 1, 1],
+    [27, 16, 34, 21],
+    [5, 0, 1, N],
+    [0, 49, N, 1],
+  ]) {
+    partial.fill(-7)
+    refreshNormals(p, partial, z, z + depth - 1, x, x + width - 1)
+    for (let row = 0; row < N; row++)
+      for (let col = 0; col < N; col++) {
+        const inside = col >= x && col < x + width && row >= z && row < z + depth
+        for (let k = 0; k < 3; k++) {
+          const i = (row * N + col) * 3 + k
+          if (!Object.is(partial[i], inside ? full[i] : -7))
+            throw new Error(`更新范围 ${x} ${z} ${width} ${depth} 在 ${col} ${row} 分量 ${k} 不匹配`)
+        }
+      }
+  }
+  view.dispose()
 })
 
 // Keep the original full-mesh query as an oracle. Include clipped and grazing

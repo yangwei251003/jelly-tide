@@ -1,0 +1,400 @@
+{
+  "release": "3.1.0",
+  "platform": "Android 14, API 34, x86_64 emulator",
+  "physicalDevice": false,
+  "concurrentTasks": "Two Chromium WebGL journeys and the emulator. Host CPU reached 100%.",
+  "source": "vibrator_manager filtered to the isolated WebView test activity",
+  "htmlSha256": "dafadb3b78fc0a4c113d36924b30d1396681c2136b91c63513668068e9a69af9",
+  "samples": [
+    {
+      "panel": "bag",
+      "opens": 16,
+      "within58to238ms": 0,
+      "first": 14,
+      "finishedPairs": 5,
+      "medianGapMs": 296,
+      "rangeMs": [
+        262,
+        878
+      ],
+      "events": [
+        {
+          "number": 1,
+          "paired": false,
+          "gapMs": null,
+          "requests": [
+            {
+              "lengthMs": 12,
+              "durationMs": 16,
+              "state": "finished"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "paired": true,
+          "gapMs": 296,
+          "requests": [
+            {
+              "lengthMs": 12,
+              "durationMs": 20,
+              "state": "finished"
+            },
+            {
+              "lengthMs": 8,
+              "durationMs": 11,
+              "state": "finished"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "paired": true,
+          "gapMs": 591,
+          "requests": [
+            {
+              "lengthMs": 12,
+              "durationMs": 20,
+              "state": "finished"
+            },
+            {
+              "lengthMs": 8,
+              "durationMs": 13,
+              "state": "finished"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "paired": true,
+          "gapMs": 262,
+          "requests": [
+            {
+              "lengthMs": 12,
+              "durationMs": 16,
+              "state": "finished"
+            },
+            {
+              "lengthMs": 8,
+              "durationMs": 23,
+              "state": "finished"
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "paired": false,
+          "gapMs": null,
+          "requests": [
+            {
+              "lengthMs": 12,
+              "durationMs": 2,
+              "state": "cancelled_by_user"
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "paired": false,
+          "gapMs": null,
+          "requests": [
+            {
+              "lengthMs": 12,
+              "durationMs": 18,
+              "state": "finished"
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "paired": false,
+          "gapMs": null,
+          "requests": [
+            {
+              "lengthMs": 12,
+              "durationMs": 18,
+              "state": "finished"
+            }
+          ]
+        },
+        {
+          "number": 8,
+          "paired": false,
+          "gapMs": null,
+          "requests": [
+            {
+              "lengthMs": 12,
+              "durationMs": 60,
+              "state": "finished"
+            }
+          ]
+        },
+        {
+          "number": 9,
+          "paired": false,
+          "gapMs": null,
+          "requests": [
+            {
+              "lengthMs": 12,
+              "durationMs": 34,
+              "state": "finished"
+            }
+          ]
+        },
+        {
+          "number": 10,
+          "paired": false,
+          "gapMs": null,
+          "requests": [
+            {
+              "lengthMs": 12,
+              "durationMs": 16,
+              "state": "finished"
+            }
+          ]
+        },
+        {
+          "number": 11,
+          "paired": true,
+          "gapMs": 286,
+          "requests": [
+            {
+              "lengthMs": 12,
+              "durationMs": 47,
+              "state": "finished"
+            },
+            {
+              "lengthMs": 8,
+              "durationMs": 40,
+              "state": "finished"
+            }
+          ]
+        },
+        {
+          "number": 12,
+          "paired": false,
+          "gapMs": null,
+          "requests": [
+            {
+              "lengthMs": 12,
+              "durationMs": 17,
+              "state": "finished"
+            }
+          ]
+        },
+        {
+          "number": 13,
+          "paired": false,
+          "gapMs": null,
+          "requests": [
+            {
+              "lengthMs": 12,
+              "durationMs": 2,
+              "state": "cancelled_by_user"
+            }
+          ]
+        },
+        {
+          "number": 14,
+          "paired": false,
+          "gapMs": null,
+          "requests": [
+            {
+              "lengthMs": 12,
+              "durationMs": 20,
+              "state": "finished"
+            }
+          ]
+        },
+        {
+          "number": 15,
+          "paired": true,
+          "gapMs": 878,
+          "requests": [
+            {
+              "lengthMs": 12,
+              "durationMs": 21,
+              "state": "finished"
+            },
+            {
+              "lengthMs": 8,
+              "durationMs": 83,
+              "state": "finished"
+            }
+          ]
+        },
+        {
+          "number": 16,
+          "paired": false,
+          "gapMs": null,
+          "requests": [
+            {
+              "lengthMs": 12,
+              "durationMs": 18,
+              "state": "finished"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "panel": "craft",
+      "opens": 10,
+      "within58to238ms": 2,
+      "first": 10,
+      "finishedPairs": 5,
+      "medianGapMs": 255,
+      "rangeMs": [
+        73,
+        1754
+      ],
+      "events": [
+        {
+          "number": 1,
+          "paired": false,
+          "gapMs": null,
+          "requests": [
+            {
+              "lengthMs": 12,
+              "durationMs": 19,
+              "state": "finished"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "paired": true,
+          "gapMs": 140,
+          "requests": [
+            {
+              "lengthMs": 12,
+              "durationMs": 17,
+              "state": "finished"
+            },
+            {
+              "lengthMs": 8,
+              "durationMs": 14,
+              "state": "finished"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "paired": true,
+          "gapMs": 1754,
+          "requests": [
+            {
+              "lengthMs": 12,
+              "durationMs": 15,
+              "state": "finished"
+            },
+            {
+              "lengthMs": 8,
+              "durationMs": 20,
+              "state": "finished"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "paired": false,
+          "gapMs": null,
+          "requests": [
+            {
+              "lengthMs": 12,
+              "durationMs": 51,
+              "state": "finished"
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "paired": true,
+          "gapMs": 361,
+          "requests": [
+            {
+              "lengthMs": 12,
+              "durationMs": 16,
+              "state": "finished"
+            },
+            {
+              "lengthMs": 8,
+              "durationMs": 17,
+              "state": "finished"
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "paired": true,
+          "gapMs": 255,
+          "requests": [
+            {
+              "lengthMs": 12,
+              "durationMs": 15,
+              "state": "finished"
+            },
+            {
+              "lengthMs": 8,
+              "durationMs": 14,
+              "state": "finished"
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "paired": false,
+          "gapMs": null,
+          "requests": [
+            {
+              "lengthMs": 12,
+              "durationMs": 24,
+              "state": "finished"
+            }
+          ]
+        },
+        {
+          "number": 8,
+          "paired": false,
+          "gapMs": null,
+          "requests": [
+            {
+              "lengthMs": 12,
+              "durationMs": 37,
+              "state": "finished"
+            }
+          ]
+        },
+        {
+          "number": 9,
+          "paired": true,
+          "gapMs": 73,
+          "requests": [
+            {
+              "lengthMs": 12,
+              "durationMs": 23,
+              "state": "finished"
+            },
+            {
+              "lengthMs": 8,
+              "durationMs": 29,
+              "state": "finished"
+            }
+          ]
+        },
+        {
+          "number": 10,
+          "paired": false,
+          "gapMs": null,
+          "requests": [
+            {
+              "lengthMs": 12,
+              "durationMs": 17,
+              "state": "finished"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

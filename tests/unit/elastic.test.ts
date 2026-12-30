@@ -9,6 +9,55 @@ import { decode } from '../../src/game/save'
 import { startAt } from '../../src/game/voyage'
 
 describe('可塑地表与弹性响应', () => {
+  it.each(['raise', 'lower'] as const)('%s 首个微小时间片保留压力余数，只有地形变化才刷新高度', (tool) => {
+    const w = makeWorld('creative', 842719)
+    const editor = new Editor(w)
+    const g = w.ground
+    const initial = g.height.slice()
+    const revision = g.revision
+    editor.setTool(tool)
+    editor.begin(point(0, 0), 0.65)
+    editor.advance(0.1)
+    editor.advance(0.1)
+    // Cross the stationary hold threshold by just one microsecond. The
+    // initial dose is below the terrain's 0.001 quantisation.
+    editor.advance(0.016001)
+    expect(editor.painting).toBe(true)
+    expect(editor.bed.moving).toBe(true)
+    expect(g.height).toEqual(initial)
+    expect(g.revision).toBe(revision)
+    editor.advance(0.018)
+    expect(g.height).not.toEqual(initial)
+    expect(g.revision).toBe(revision + 1)
+    editor.finishGesture()
+    expect(g.height).toEqual(initial)
+    expect(g.revision).toBe(revision + 2)
+    expect(editor.history.undo).toHaveLength(0)
+  })
+
+  it('重复绘制相同材质和重复潮位采样不会触发空更新', () => {
+    const w = makeWorld('creative', 842719)
+    const e = new Editor(w)
+    const g = w.ground
+    g.paint.fill(4)
+    const rev = g.revision
+    e.setTool('paint')
+    e.soil = 4
+    e.begin(point(0, 0))
+    for (let i = 0; i < 90; i++) e.advance(1 / 30)
+    e.end()
+    expect(g.revision).toBe(rev)
+    expect(e.history.undo).toHaveLength(0)
+    e.sea(g.sea)
+    e.sea(g.sea + 0.0001)
+    expect(g.revision).toBe(rev)
+    e.sea(0.31)
+    e.sea(0.31)
+    e.end()
+    expect(g.revision).toBe(rev + 1)
+    expect(e.history.undo).toHaveLength(1)
+  })
+
   it.each([30, 60, 120])('%i Hz 连压、松开、阻尼回弹与贴地接触', (fps) => {
     const w = makeWorld('creative', 834)
     const e = new Editor(w),
@@ -156,6 +205,48 @@ describe('可塑地表与弹性响应', () => {
     expect(at(2.4)).toBeCloseTo(before, 4)
     expect(decode(JSON.stringify(w)).ground.paint).toEqual(g.paint)
   })
+})
+
+it.each(['raise', 'paint'] as const)('长按 %s 后改用双指或取消，不应写入孤立笔点', (tool) => {
+  const w = makeWorld('creative', 834)
+  const e = new Editor(w)
+  const p = point(0, 9.6)
+  const snapshot = () => JSON.stringify([w.ground.height, w.ground.paint, w.ground.sea, e.history])
+  e.setTool('lower')
+  e.begin(point(-3, 9))
+  e.end()
+  e.begin(point(3, 9))
+  e.end()
+  expect(e.back().ok).toBe(true)
+  expect(e.history.redo).toHaveLength(1)
+  e.setTool(tool)
+  e.soil = 11
+  const before = snapshot()
+  e.begin(p)
+  for (let i = 0; i < 9; i++) e.advance(0.09)
+  e.drag(point(0.08, 9.6))
+  expect(e.changes.size).toBeGreaterThan(0)
+  const revision = w.ground.revision
+  e.finishGesture()
+  expect(snapshot() === before, '还原地形和材质，同时保留已有撤销与重做').toBe(true)
+  expect(w.ground.revision).toBeGreaterThan(revision)
+  expect(e.painting).toBe(false)
+  expect(e.changes.size).toBe(0)
+  e.finishGesture()
+  expect(snapshot() === before).toBe(true)
+
+  // A deliberate drag already travelled a full brush interval. Keep its history.
+  e.begin(p)
+  e.drag(point(4, 9.6))
+  e.finishGesture()
+  expect(e.history.undo).toHaveLength(2)
+  expect(e.history.redo).toHaveLength(0)
+  expect(e.history.undo.at(-1)?.cells?.length).toBeGreaterThan(1)
+  expect(e.back().ok).toBe(true)
+  expect(e.back(true).ok).toBe(true)
+  e.begin(point(-4, 10))
+  e.end()
+  expect(e.history.undo).toHaveLength(3)
 })
 
 it('按住抬高和降低时每帧连续累积，30/60/120 Hz 下的结果一致，短按只改一次', () => {

@@ -3,7 +3,15 @@ import models from '../art/models.webp'
 
 import forage from '../art/forage.webp'
 import galley from '../art/galley.webp'
-const sheets = { inventory, models, forage, galley }
+import soundings from '../art/soundings.webp'
+const sheets = { inventory, models, forage, galley, soundings }
+const selector = {
+  inventory: '.supply:not(.arrows,.forage,.galley)',
+  models: '.model',
+  soundings: '.relic-art',
+  forage: '.supply.forage',
+  galley: '.supply.galley',
+}
 type Sheet = keyof typeof sheets
 const pending = new Set<Sheet>()
 const nextTry = new Map<Sheet, number>()
@@ -16,7 +24,15 @@ export function preparePictures(key: Sheet) {
   pending.add(key)
   const img = new Image()
   img.src = sheets[key]
-  const ready = () => document.documentElement.style.setProperty(`--${key}-sheet`, `url("${img.src}")`)
+  // Resolve each image only once. Passing a 500 kB data URI through a
+  // cascading variable forced WebView to reparse it for each inventory slot
+  // in the offline build. A shared rule leaves all icon dimensions intact.
+  const ready = () => {
+    const style = document.createElement('style')
+    style.dataset.sheet = key
+    style.textContent = `:root .tile[data-picture] ${selector[key]} { background-image: url(${JSON.stringify(img.src)}) }`
+    document.head.append(style)
+  }
   const failed = () => {
     pending.delete(key)
     nextTry.set(key, performance.now() + 30000)

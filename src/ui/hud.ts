@@ -7,7 +7,7 @@ import { nearestBuoy } from '../game/swimming'
 import { inWater, immersion } from '../game/navigation'
 import { clamp, dist } from '../core/math'
 import { type World, day, minute, formatTime, atCamp } from '../game/state'
-import { titles } from '../game/encounter'
+import { enemyName } from '../game/encounter'
 import { warning } from '../game/attacks'
 import { vitals, weaponStats, type Stat } from '../data/catalog'
 import { enemies, weatherNames, spirits } from '../data/world'
@@ -321,7 +321,7 @@ export class Hud {
       if (e.hp === 0 || dist(w.player, e) > 8.9 || (e.intent === 'idle' && dist(w.player, e) > 5.3))
         continue
       const data = enemies[e.kind]
-      const name = e.kind === 'warden' ? (titles[w.atlas.current] ?? data.name) : data.name
+      const name = enemyName(w, e.kind)
       const spot = s.project(
         e,
         e.kind === 'warden'

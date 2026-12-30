@@ -1,3 +1,6 @@
+import { freshPosts } from './tideposts'
+import { firstDive } from './reefs'
+
 // The same tide profile drives world generation, encounter decisions, UI
 // forecasts and physical effort. Creative worlds use the middle coastline.
 export type Difficulty = 0 | 1 | 2
@@ -54,6 +57,9 @@ export function freshPassage(level: Difficulty = 1) {
     strokes: 0,
     crossed: [] as number[],
     frights: [] as number[],
+    diving: firstDive(),
+    posts: freshPosts(),
+    fairways: [] as number[],
   }
 }
 export type Passage = ReturnType<typeof freshPassage>

@@ -1,5 +1,6 @@
 import * as T from 'three'
-import { Spring, clamp, stream, tau, pi } from '../core/math'
+import { clamp, stream, tau, pi } from '../core/math'
+import { GelResponse } from '../game/gel'
 import { type V, at } from './sculpt'
 import { Kit, sin, cos, brass } from './field-kit'
 import { Ranger } from './ranger'
@@ -259,17 +260,13 @@ export function shape(type: Creature) {
   bodyCache.set(type, shapes)
   return shapes
 }
-export class Body {
+export class Body extends GelResponse {
   ranger?: Ranger
   root = new T.Group()
   pivot = new T.Group()
-  squish = new Spring(205, 13)
-  dent = new Spring(218, 15)
-  pull = [new Spring(129, 11), new Spring(129, 11), new Spring(129, 11)]
   mats: T.ShaderMaterial[]
   skin: T.Mesh
   centre = new T.Vector3(0, 1, 0)
-  held = false
   phase = 0
   moving = 0
   speed = 0
@@ -280,6 +277,7 @@ export class Body {
     palette: Palette,
     human = false,
   ) {
+    super()
     if (human) {
       this.mats = [palette.solid('plain')]
       this.ranger = new Ranger(this.pivot, this.mats[0])
@@ -312,30 +310,14 @@ export class Body {
     this.pivot.add(this.skin, features, foam)
     this.root.add(this.pivot)
   }
-  down(hit: T.Vector3) {
-    this.held = true
+  down(hit: T.Vector3, pressure = 0.5) {
     this.centre.copy(this.pivot.worldToLocal(hit.clone()))
-    this.dent.target = 0.285
-    this.squish.target = -0.096
-    this.squish.hit(-1.21)
+    this.compress(pressure)
   }
-  drag(delta: T.Vector3) {
+  drag(delta: T.Vector3, pressure = 0.5) {
     const q = this.pivot.getWorldQuaternion(new T.Quaternion()).invert()
-    const v = delta
-      .clone()
-      .applyQuaternion(q)
-      .multiplyScalar(1 / this.root.scale.x)
-      .clampLength(0, 0.64)
-    this.pull.forEach((s, i) => {
-      s.target = v.getComponent(i)
-    })
-    this.dent.target = 0.23 - v.length() * 0.46
-  }
-  release() {
-    this.held = false
-    this.squish.target = this.dent.target = 0
-    for (const s of this.pull) s.target = 0
-    this.squish.hit(1.47)
+    const v = delta.applyQuaternion(q).multiplyScalar(1 / this.root.scale.x)
+    this.stretch(v.x, v.y, v.z, pressure)
   }
   impact(strength: number, from: V = at(0, 0.65, 0.67)) {
     this.centre.set(...from)
@@ -349,9 +331,7 @@ export class Body {
     const last = this.phase
     this.phase = (this.phase + 0.16 * this.moving) % tau
     if (this.phase < last) this.squish.hit(reduce ? -0.29 : -1.1)
-    this.squish.tick()
-    this.dent.tick()
-    for (const s of this.pull) s.tick()
+    this.stepContact()
     this.flash = Math.max(0, this.flash - 0.017)
   }
   update(time: number, reduce = false) {
@@ -375,21 +355,20 @@ export class Body {
     }
     const lift = 0.5 - 0.5 * Math.cos(this.phase)
     const amp = reduce ? 0.28 : 1
-    const k = clamp(
-      1 +
-        this.squish.value * (this.held ? 1 : amp) +
-        (0.013 * Math.sin(time * 2.35 + this.root.id) + lift * this.moving * 0.113) * amp,
-      0.54,
-      1.45,
+    const scale = this.scale(
+      (0.013 * Math.sin(time * 2.35 + this.root.id) + lift * this.moving * 0.113) * amp,
+      reduce,
     )
-    this.pivot.scale.set(1 / Math.sqrt(k), k, 1 / Math.sqrt(k))
+    this.pivot.scale.set(scale.radius, scale.y, scale.radius)
     this.pivot.position.y = lift * this.moving * 0.17 * amp
     this.pivot.rotation.z = Math.sin(this.phase) * this.moving * 0.059 * amp
     const blink = clamp((Math.cos(time * 1.239 + this.root.id * 41) - 0.997) * 340)
     this.mats[1].uniforms.blink.value = blink
     for (const m of this.mats) {
-      m.uniforms.dent.value.set(this.centre.x, this.centre.y, this.centre.z, this.dent.value)
-      m.uniforms.drag.value.set(this.pull[0].value, this.pull[1].value, this.pull[2].value)
+      const q = this.held ? 0.68 + 0.32 * amp : amp
+      m.uniforms.dent.value.set(this.centre.x, this.centre.y, this.centre.z, this.dent.value * q)
+      m.uniforms.flex.value.set(this.elapsed, this.strength * amp, this.rim.value * amp)
+      m.uniforms.drag.value.set(this.pull[0].value * q, this.pull[1].value * q, this.pull[2].value * q)
       m.uniforms.flash.value.setRGB(this.flash * 2.3, this.flash * 0.37, this.flash * 0.23)
     }
   }

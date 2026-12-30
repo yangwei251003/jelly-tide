@@ -4,36 +4,37 @@ import { Kit, brass, iron, hemp, steel, cos, sin } from './field-kit'
 import { clamp, lerp, pi, tau, smooth } from '../core/math'
 import type { V } from './sculpt'
 
-const jacket = '#bd782d',
-  fold = '#93521e',
-  cut = '#db9f47',
+const jacket = '#b66b2c',
+  fold = '#754225',
+  cut = '#d99c56',
   pants = '#485148',
   stitch = '#bd9c69',
   boot = '#422e20',
   rubber = '#221f1a',
   leather = '#58341e',
   cloth = '#6e7052',
-  skin = '#9f6747'
+  skin = '#b57b5c'
 // Heights in metres, pivot at ground. Knee, ankle, elbow and wrist pivots
 // are independent; each limb mesh shares the same baked cloth detail.
 function trunk() {
   const m = new Kit()
   const profile = [
-    [0.805, 0.242, 0.162],
-    [0.852, 0.25, 0.159],
+    [0.817, 0.226, 0.156],
+    [0.852, 0.234, 0.162],
     [0.966, 0.238, 0.177],
     [1.05, 0.211, 0.158],
     [1.147, 0.194, 0.146],
     [1.23, 0.22, 0.169],
-    [1.368, 0.251, 0.174],
-    [1.44, 0.258, 0.152],
+    [1.368, 0.231, 0.162],
+    [1.44, 0.243, 0.15],
     [1.504, 0.166, 0.124],
     [1.558, 0.137, 0.126],
   ]
   const ring = (u: number, j: number): V => {
     const [y, s, t] = profile[j],
       a = u * tau,
-      f = 1 + 0.028 * sin(a * 8 + y * 12) + 0.013 * cos(a * 14 - y * 9)
+      tension = 0.032 + 0.055 * Math.exp(-((j - 4) ** 2) * 0.56),
+      f = 1 + tension * sin(a * 6 + y * 19) + 0.018 * cos(a * 10 - y * 14) + 0.024 * sin(a * 3 + j * 2.18)
     return [sin(a) * s * f, y + 0.014 * sin(a * 6 + j * 1.16), cos(a) * t * f + 0.018]
   }
   m.cloth(jacket, 23, profile.length - 1, (u, v) => ring(u, Math.round(v * (profile.length - 1))), 0.29)
@@ -75,14 +76,90 @@ function trunk() {
     )
     m.slab(steel, [side * 0.156, 1.329, 0.186], [0.062, 0.046, 0.029], [0, 0.235 * side, 0])
   }
-  m.rod('#52463c', [0, 1.437, 0], [0, 1.63, 0], 0.143, 0.103)
-  m.bean('#805136', [0, 1.663, 0.048], [0.104, 0.142, 0.103], [0, 0, 0], 0.136, 0)
-  m.bean(skin, [0, 1.635, 0.088], [0.095, 0.116, 0.093], [0.02, 0, 0], 0.15, 0.04)
-  m.rod('#282527', [0, 1.545, 0.098], [0, 1.61, 0.119], 0.081, 0.079)
-  m.bean('#966244', [0, 1.662, 0.17], [0.024, 0.038, 0.031], [0.27, 0, 0], 0.21)
+  // Torn storm flap, a stitched field patch, map pocket and zip pull.
   for (const side of [-1, 1]) {
-    m.slab('#302c24', [side * 0.044, 1.703, 0.169], [0.051, 0.008, 0.019], [0, 0.22 * side, -0.048 * side])
-    m.dot('#211916', [side * 0.041, 1.686, 0.169], 0.009)
+    m.slab(
+      '#995627',
+      [side * 0.09, 1.271, 0.174],
+      [0.106, 0.151, 0.032],
+      [0.016, side * 0.24, side * 0.052],
+    )
+    m.slab(
+      '#bf8143',
+      [side * 0.089, 1.324, 0.191],
+      [0.111, 0.043, 0.015],
+      [0.018, side * 0.23, side * 0.052],
+    )
+    m.slab(
+      '#d0aa6e',
+      [side * 0.089, 1.342, 0.199],
+      [0.104, 0.004, 0.009],
+      [0.018, side * 0.23, side * 0.052],
+    )
+    m.rod('#71502e', [side * 0.09, 1.32, 0.193], [side * 0.09, 1.32, 0.208], 0.011, 0.009, 0.38, 5)
+    m.rod('#524531', [side * 0.148, 1.225, 0.17], [side * 0.158, 1.425, 0.164], 0.017, 0.019, 0.16, 6)
+    m.slab('#6a5134', [side * 0.149, 0.991, 0.193], [0.028, 0.093, 0.026], [0, side * 0.4, 0])
+  }
+  m.slab('#564732', [-0.104, 1.18, 0.169], [0.087, 0.034, 0.024], [-0.02, -0.29, 0.02])
+  m.slab('#bbaa7c', [-0.105, 1.184, 0.181], [0.049, 0.008, 0.008], [0, -0.29, 0.02])
+  m.rod('#ceb584', [0.012, 1.313, 0.207], [0.025, 1.388, 0.199], 0.006, 0.009, 0.24, 5)
+  m.rod('#52463c', [0, 1.437, 0], [0, 1.63, 0], 0.143, 0.103)
+  // Neck gaiter sits inside the rain shell. Keep its folds on the torso.
+  m.rod('#464938', [0, 1.461, 0.037], [0, 1.555, 0.035], 0.159, 0.129, 0.16, 13)
+  m.wire(
+    '#74755c',
+    [
+      [-0.15, 1.518, 0.074],
+      [-0.044, 1.467, 0.19],
+      [0.127, 1.522, 0.156],
+    ],
+    0.02,
+    0.16,
+    5,
+  )
+  return m.complete()
+}
+
+function head() {
+  const m = new Kit()
+  m.bean('#88543e', [0, 1.66, 0.052], [0.107, 0.142, 0.113], [0, 0, 0], 0.136, 0)
+  m.bean(skin, [0, 1.651, 0.086], [0.096, 0.122, 0.104], [0.033, 0, 0], 0.15, 0.04)
+  m.bean('#92593e', [0, 1.595, 0.144], [0.074, 0.063, 0.044], [0.08, 0, 0], 0.16, 0.036, 0.83, 11)
+  m.bean('#51352a', [0, 1.563, 0.137], [0.068, 0.041, 0.047], [0.124, 0, 0], 0.12, -0.06, 0.79, 10)
+  m.bean('#a7674a', [0, 1.665, 0.182], [0.017, 0.041, 0.022], [0.25, 0, 0], 0.17, 0.01, 0.91, 9)
+  m.bean('#b6754f', [0, 1.636, 0.198], [0.019, 0.013, 0.016], [0, 0, 0], 0.21, 0, 0.78, 8)
+  m.rod('#4e2d23', [-0.031, 1.603, 0.189], [0.028, 1.602, 0.189], 0.0045, 0.003, 0.18, 5)
+  for (const side of [-1, 1]) {
+    m.rod('#442f23', [side * 0.014, 1.696, 0.181], [side * 0.067, 1.704, 0.16], 0.008, 0.006, 0.08, 6)
+    m.rod('#633c2b', [side * 0.021, 1.677, 0.187], [side * 0.059, 1.679, 0.172], 0.009, 0.007, 0.11, 6)
+    m.rod('#d7bd9c', [side * 0.022, 1.675, 0.189], [side * 0.056, 1.678, 0.174], 0.004, 0.003, 0.18, 5)
+    m.bean('#29211d', [side * 0.039, 1.677, 0.186], [0.007, 0.006, 0.006], [0, 0, 0], 0.22, 0, 0.92, 7)
+    m.rod('#513628', [side * 0.079, 1.618, 0.149], [side * 0.056, 1.559, 0.161], 0.012, 0.018, 0.08, 6)
+    m.rod('#644430', [side * 0.01, 1.616, 0.19], [side * 0.04, 1.608, 0.182], 0.006, 0.004, 0.15, 5)
+    // Folded dark lining between cheek and waxed outer hood.
+    m.wire(
+      '#493829',
+      [
+        [side * 0.061, 1.551, 0.138],
+        [side * 0.11, 1.68, 0.128],
+        [side * 0.069, 1.778, 0.15],
+      ],
+      0.025,
+      0.13,
+      5,
+    )
+  }
+  for (let i = 0; i < 6; i++) {
+    const x = -0.067 + i * 0.027
+    m.rod(
+      '#493225',
+      [x - 0.01, 1.774, 0.15],
+      [x + 0.018, 1.724 + 0.008 * cos(i), 0.166 - 0.14 * Math.abs(x)],
+      0.019,
+      0.004,
+      0.16,
+      6,
+    )
   }
   // A broad weather hood shelters the brow without enlarging the skull.
   m.cloth(
@@ -91,7 +168,7 @@ function trunk() {
     9,
     (u, v) => {
       const a = u * tau,
-        r = 0.146 * (1 - 0.17 * v + 0.093 * sin(v * pi))
+        r = 0.146 * (1 - 0.1 * v + 0.14 * sin(v * pi) + 0.033 * sin(5 * a + v * 4) * v)
       return [r * sin(a), 1.673 + r * 1.194 * cos(a) - 0.062 * v ** 6, 0.167 - v * 0.29 + 0.033 * cos(a)]
     },
     0.21,
@@ -125,6 +202,11 @@ function trunk() {
     ],
     0.048,
   )
+  return m.complete().translate(0, -1.512, 0)
+}
+
+function knapsack() {
+  const m = new Kit()
   // Framed pack, bedroll, pockets, webbing, brass catches and enamel flask.
   m.block(cloth, [0, 1.219, -0.245], [0.473, 0.624, 0.268], 0.063, [0.084, 0, 0], 0.093)
   m.block('#53593e', [0, 1.103, -0.398], [0.375, 0.241, 0.118], 0.043, [0.084, 0, 0], 0.08)
@@ -134,13 +216,44 @@ function trunk() {
     m.rod(leather, [0.167 * side, 1.533, -0.312], [0.202 * side, 1.533, -0.312], 0.107)
     m.slab('#4c3927', [0.146 * side, 1.211, -0.465], [0.036, 0.493, 0.019], [0.043, 0, 0])
     m.slab('#af854f', [0.146 * side, 1.308, -0.482], [0.058, 0.052, 0.024])
+    m.slab(leather, [0.146 * side, 1.31, -0.496], [0.034, 0.029, 0.01])
+    m.slab(stitch, [0.146 * side, 1.288, -0.503], [0.008, 0.053, 0.008])
+    m.slab('#4a462c', [side * 0.116, 1.394, -0.43], [0.032, 0.145, 0.024], [0, side * 0.064, 0])
+    m.slab('#877e58', [side * 0.17, 1.038, -0.457], [0.044, 0.052, 0.032], [0, side * 0.05, side * 0.2])
+    // The rolled oilskin is tied down with two leather straps.
+    m.rod(leather, [side * 0.154, 1.534, -0.312], [side * 0.18, 1.534, -0.312], 0.111, 0.111, 0.15, 15)
+    m.rod('#a48656', [side * 0.262, 1.534, -0.312], [side * 0.299, 1.534, -0.312], 0.079, 0.079, 0.12, 14)
+    m.rod('#514734', [side * 0.298, 1.534, -0.312], [side * 0.302, 1.534, -0.312], 0.045, 0.045, 0.09, 10)
     m.slab(stitch, [side * 0.222, 1.283, -0.354], [0.015, 0.312, 0.013])
   }
   m.rod('#75817e', [-0.292, 1.003, -0.21], [-0.292, 1.243, -0.21], 0.076, 0.071, 0.52, 11)
   m.rod(iron, [-0.292, 1.216, -0.21], [-0.292, 1.264, -0.21], 0.047)
   m.rod(hemp, [0.256, 0.876, -0.239], [0.272, 1.437, -0.23], 0.022)
-  return m.complete()
+  m.slab('#96875e', [0, 1.167, -0.464], [0.252, 0.043, 0.021], [0.069, 0, 0.014])
+  m.slab('#534c34', [0, 1.148, -0.473], [0.246, 0.008, 0.006])
+  m.slab('#b7ab7c', [-0.053, 1.076, -0.467], [0.077, 0.049, 0.013], [0.068, 0, -0.06])
+  for (let i = -4; i <= 4; i++) m.slab('#c9b887', [0.024 * i, 1.178, -0.477], [0.014, 0.003, 0.009])
+  return m.complete().translate(0, -1.431, 0.18)
 }
+
+// Pinch the sleeve at the joint, alternating folds along the inner arm.
+// These rings remain attached to the elbow as the two arm bones turn.
+function sleeveFold(m: Kit, colour: string, start: number, length: number, a: number, b: number) {
+  m.cloth(
+    colour,
+    13,
+    8,
+    (u, v) => {
+      const t = u * tau
+      const cuff = Math.sin(v * pi)
+      const crease = 0.0064 * sin(6 * t + v * 7) + (0.0095 * cuff + 0.002) * sin(t * 2 + v * 18)
+      const r = lerp(a, b, v) + crease
+      return [r * sin(t), start - length * v + 0.01 * cuff * cos(3 * t + v * 7), r * cos(t)]
+    },
+    0.15,
+  )
+}
+
 function parts() {
   const upper = new Kit(),
     lower = new Kit(),
@@ -166,6 +279,38 @@ function parts() {
   wrist.rod(leather, [0, -0.237, 0], [0, -0.284, 0], 0.075)
   wrist.bean('#42382f', [0, -0.321, 0.002], [0.062, 0.092, 0.068], [0, 0, 0], 0.214)
   wrist.dot(boot, [0.045, -0.322, 0.051], 0.029)
+  sleeveFold(sleeve, jacket, -0.051, 0.237, 0.102, 0.089)
+  sleeveFold(wrist, '#ab6227', 0.0, 0.243, 0.09, 0.076)
+  sleeveFold(upper, pants, -0.086, 0.303, 0.117, 0.089)
+  sleeveFold(lower, '#455044', 0.0, 0.226, 0.096, 0.083)
+  lower.slab('#5b5844', [0, -0.049, 0.098], [0.09, 0.046, 0.01], [0.12, 0, 0.13])
+  sleeve.rod('#7d4727', [0, -0.227, 0], [0, -0.242, 0], 0.099, 0.097, 0.17, 10)
+  wrist.rod('#5f4c31', [0, -0.222, 0], [0, -0.235, 0], 0.081, 0.08, 0.09, 10)
+  for (let j = 0; j < 4; j++) {
+    const y = -0.398 + 0.041 * j
+    const sign = j % 2 ? 1 : -1
+    lower.rod('#947558', [-sign * 0.041, y, 0.082], [sign * 0.041, y + 0.039, 0.082], 0.006, 0.005, 0.17, 4)
+    upper.slab('#8c8766', [-0.048 + 0.03 * j, -0.183, 0.132], [0.014, 0.004, 0.01])
+    wrist.rod(
+      '#392e24',
+      [-0.038, -0.346 + 0.016 * j, 0.053],
+      [0.039, -0.346 + 0.016 * j, 0.049],
+      0.006,
+      0.007,
+      0.17,
+      5,
+    )
+    foot.rod(
+      '#8e735b',
+      [-0.05, 0.025 - j * 0.008, 0.071 + j * 0.022],
+      [0.05, 0.026 - j * 0.008, 0.083 + j * 0.022],
+      0.005,
+      0.004,
+      0.16,
+      5,
+    )
+  }
+  foot.rod('#362a1f', [-0.064, -0.046, 0.188], [0.064, -0.046, 0.188], 0.013, 0.009, 0.17, 6)
   const fin = new Kit(),
     lenses = new Kit(),
     belt = new Kit()
@@ -200,6 +345,8 @@ function parts() {
     lenses: lenses.complete(),
     belt: belt.complete(),
     trunk: trunk(),
+    head: head(),
+    pack: knapsack(),
     upper: upper.complete(),
     lower: lower.complete(),
     foot: foot.complete(),
@@ -217,6 +364,8 @@ function link(parent: T.Object3D, g: T.BufferGeometry, m: T.Material, p: V) {
 }
 export class Ranger {
   torso: T.Mesh
+  head: T.Mesh
+  pack: T.Mesh
   lenses: T.Mesh
   belt: T.Mesh
   fins: T.Mesh[] = []
@@ -295,7 +444,9 @@ export class Ranger {
     cached ??= parts()
     const g = cached
     this.torso = link(parent, g.trunk, material, [0, 0, 0])
-    this.lenses = link(this.torso, g.lenses, material, [0, 0, 0])
+    this.head = link(this.torso, g.head, material, [0, 1.512, 0])
+    this.pack = link(this.torso, g.pack, material, [0, 1.431, -0.18])
+    this.lenses = link(this.head, g.lenses, material, [0, -1.512, 0])
     this.lenses.visible = false
     this.belt = link(this.torso, g.belt, material, [0, 0, 0])
     this.belt.visible = false
@@ -306,7 +457,7 @@ export class Ranger {
       const fin = link(ankle, g.fin, material, [0, 0, 0])
       fin.visible = false
       this.fins.push(fin)
-      const shoulder = link(this.torso, g.sleeve, material, [side * 0.267, 1.397, 0.025])
+      const shoulder = link(this.torso, g.sleeve, material, [side * 0.242, 1.397, 0.025])
       const elbow = link(shoulder, g.wrist, material, [0, -0.307, 0])
       const hand = new T.Group()
       hand.position.set(0, -0.322, 0)
@@ -391,6 +542,18 @@ export class Ranger {
       0.118 * walking * turn + this.swing * 0.359 + swim * 0.103 * sin(this.stroke * tau),
       -0.052 * walking * sin(tau * this.phase) - swim * 0.086 * cos(this.stroke * tau),
     )
+    const idleLook = (1 - walking) * (1 - swim) * (this.aim ? 0 : 1)
+    this.head.rotation.set(
+      -0.46 * tilt - 0.154 * swim + 0.026 * idleLook * sin(t * 1.64),
+      0.173 * idleLook * sin(0.85 * t) * cos(0.39 * t) - 0.077 * walking * turn - 0.197 * this.swing,
+      0.019 * walking * sin(tau * this.phase) - 0.013 * idleLook * cos(t * 1.12),
+    )
+    this.pack.rotation.set(
+      -0.025 * walking * sin(2 * tau * this.phase - 0.8),
+      0,
+      0.034 * walking * sin(tau * this.phase - 0.7),
+    )
+    this.pack.position.y = 1.431 + 0.012 * walking * sin(2 * tau * this.phase - 1.15)
     for (const [i, { hip, knee, ankle, shoulder, elbow, side }] of this.legs.entries()) {
       const u = (this.phase + i * 0.5) % 1,
         s = clamp((u - stance) / (1 - stance))

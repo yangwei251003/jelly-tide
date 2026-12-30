@@ -1,0 +1,104 @@
+{
+  "engine": "chromium",
+  "version": "161.0.8219.4",
+  "physicalDevice": false,
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "entries": [
+    {
+      "entry": "index-BTXskbo6.js",
+      "release": "3.0.0"
+    },
+    {
+      "entry": "index-BTXskbo6.js",
+      "release": "3.0.0"
+    },
+    {
+      "entry": "index-Bu9m4GRA.js",
+      "release": "3.1.0"
+    },
+    {
+      "entry": "index-Bu9m4GRA.js",
+      "release": "3.1.0"
+    }
+  ],
+  "checks": [
+    "3.0.0 survival + stone axe",
+    "3.0.0 creative survey + paint",
+    "same origin after upgrade",
+    "creative undo / redo / re-save + cross-slot readback"
+  ],
+  "issues": [],
+  "survival": {
+    "mode": "survival",
+    "seed": 842719,
+    "saveVersion": 4,
+    "current": 0,
+    "visited": [
+      0
+    ],
+    "found": [],
+    "steps": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "level": 1,
+    "terrain": "c4c6e1aa19260161b71ae59f22249530378b1256df7ae21133acf5bd1e43b123",
+    "tools": "74de32bd9560d3b0d35ee38188d6c37f3bdff159cfb4c130f8be94cfcca9d296",
+    "inventory": "ee24aabaf09810b504f5bd4cc81ab410c120ff54ea920102fa3313bb0d511394"
+  },
+  "creative": {
+    "mode": "creative",
+    "seed": 472046,
+    "saveVersion": 4,
+    "current": 18,
+    "visited": [
+      18
+    ],
+    "found": [],
+    "steps": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "level": 1,
+    "terrain": "e82496f93b18ae185dfdcadb6d79e91e9ad0f0664e2bff497f4af1e2ee128391",
+    "tools": "a43cfc463a419655dd954b9f7ab3e615a2bcd5a2d010d172fbd9e1ef5f7eaf89",
+    "inventory": "06b7d75974ec7cbaf48f07297885d9366cf380d432d68bbc225dfd29254248e6"
+  }
+}

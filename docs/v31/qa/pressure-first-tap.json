@@ -1,0 +1,288 @@
+{
+  "script": "index-X1Ej1R4z.js",
+  "physicalDevice": false,
+  "jobs": {
+    "chromium": [
+      {
+        "status": "PASS",
+        "task": "first-frame",
+        "elapsedSeconds": 112.3
+      },
+      {
+        "status": "PASS",
+        "task": "compact",
+        "elapsedSeconds": 58.9
+      },
+      {
+        "status": "PASS",
+        "task": "draw",
+        "elapsedSeconds": 69.2
+      },
+      {
+        "status": "PASS",
+        "task": "restore-turn",
+        "elapsedSeconds": 76.3
+      },
+      {
+        "status": "PASS",
+        "task": "present",
+        "elapsedSeconds": 119.8
+      },
+      {
+        "status": "PASS",
+        "task": "soil",
+        "elapsedSeconds": 60.9
+      },
+      {
+        "status": "PASS",
+        "task": "gel",
+        "elapsedSeconds": 45.0
+      },
+      {
+        "status": "PASS",
+        "task": "supplies",
+        "elapsedSeconds": 29.7
+      },
+      {
+        "status": "PASS",
+        "task": "sample",
+        "elapsedSeconds": 44.3
+      },
+      {
+        "status": "PASS",
+        "task": "viewport",
+        "elapsedSeconds": 43.6
+      },
+      {
+        "status": "PASS",
+        "task": "release",
+        "elapsedSeconds": 130.5
+      },
+      {
+        "status": "PASS",
+        "task": "restart",
+        "elapsedSeconds": 101.3
+      },
+      {
+        "status": "PASS",
+        "task": "touch",
+        "elapsedSeconds": 101.7
+      },
+      {
+        "status": "PASS",
+        "task": "notice",
+        "elapsedSeconds": 23.7
+      },
+      {
+        "status": "PASS",
+        "task": "power",
+        "elapsedSeconds": 62.7
+      },
+      {
+        "status": "PASS",
+        "task": "menus",
+        "elapsedSeconds": 83.2
+      },
+      {
+        "status": "PASS",
+        "task": "upgrade",
+        "elapsedSeconds": 69.4
+      },
+      {
+        "status": "FAIL",
+        "task": "media",
+        "elapsedSeconds": 58.2
+      }
+    ],
+    "firefox": [
+      {
+        "status": "FAIL",
+        "task": "first-frame",
+        "elapsedSeconds": 118.4
+      },
+      {
+        "status": "FAIL",
+        "task": "compact",
+        "elapsedSeconds": 120.6
+      },
+      {
+        "status": "PASS",
+        "task": "draw",
+        "elapsedSeconds": 254.4
+      },
+      {
+        "status": "PASS",
+        "task": "restore-turn",
+        "elapsedSeconds": 215.3
+      },
+      {
+        "status": "FAIL",
+        "task": "present",
+        "elapsedSeconds": 65.5
+      },
+      {
+        "status": "PASS",
+        "task": "soil",
+        "elapsedSeconds": 90.4
+      },
+      {
+        "status": "PASS",
+        "task": "gel",
+        "elapsedSeconds": 62.5
+      },
+      {
+        "status": "PASS",
+        "task": "supplies",
+        "elapsedSeconds": 41.5
+      },
+      {
+        "status": "PASS",
+        "task": "sample",
+        "elapsedSeconds": 77.6
+      },
+      {
+        "status": "PASS",
+        "task": "viewport",
+        "elapsedSeconds": 82.7
+      },
+      {
+        "status": "FAIL",
+        "task": "release",
+        "elapsedSeconds": 69.9
+      },
+      {
+        "status": "PASS",
+        "task": "notice",
+        "elapsedSeconds": 65.1
+      },
+      {
+        "status": "FAIL",
+        "task": "power",
+        "elapsedSeconds": 126.6
+      },
+      {
+        "status": "FAIL",
+        "task": "menus",
+        "elapsedSeconds": 105.1
+      },
+      {
+        "status": "PASS",
+        "task": "upgrade",
+        "elapsedSeconds": 278.1
+      },
+      {
+        "status": "PASS",
+        "task": "media",
+        "elapsedSeconds": 263.9
+      }
+    ],
+    "webkit": [
+      {
+        "status": "FAIL",
+        "task": "startup",
+        "elapsedSeconds": 485.2
+      },
+      {
+        "status": "FAIL",
+        "task": "first-frame",
+        "elapsedSeconds": 420.5
+      },
+      {
+        "status": "PASS",
+        "task": "compact",
+        "elapsedSeconds": 133.0
+      },
+      {
+        "status": "PASS",
+        "task": "draw",
+        "elapsedSeconds": 172.4
+      },
+      {
+        "status": "PASS",
+        "task": "restore-turn",
+        "elapsedSeconds": 147.4
+      },
+      {
+        "status": "PASS",
+        "task": "present",
+        "elapsedSeconds": 132.0
+      },
+      {
+        "status": "PASS",
+        "task": "soil",
+        "elapsedSeconds": 82.0
+      },
+      {
+        "status": "PASS",
+        "task": "gel",
+        "elapsedSeconds": 47.3
+      },
+      {
+        "status": "PASS",
+        "task": "supplies",
+        "elapsedSeconds": 57.8
+      },
+      {
+        "status": "PASS",
+        "task": "sample",
+        "elapsedSeconds": 60.6
+      },
+      {
+        "status": "PASS",
+        "task": "viewport",
+        "elapsedSeconds": 90.4
+      },
+      {
+        "status": "PASS",
+        "task": "release",
+        "elapsedSeconds": 202.0
+      },
+      {
+        "status": "PASS",
+        "task": "restart",
+        "elapsedSeconds": 183.9
+      },
+      {
+        "status": "PASS",
+        "task": "touch",
+        "elapsedSeconds": 208.0
+      },
+      {
+        "status": "PASS",
+        "task": "notice",
+        "elapsedSeconds": 12.0
+      },
+      {
+        "status": "PASS",
+        "task": "power",
+        "elapsedSeconds": 171.8
+      },
+      {
+        "status": "PASS",
+        "task": "menus",
+        "elapsedSeconds": 168.5
+      },
+      {
+        "status": "PASS",
+        "task": "upgrade",
+        "elapsedSeconds": 180.8
+      },
+      {
+        "status": "PASS",
+        "task": "media",
+        "elapsedSeconds": 144.7
+      }
+    ]
+  },
+  "notes": {
+    "chromium-media": "In the HTML media fallback, the first track reported playing and readyState 4, but the playback check timed out after 22 s.",
+    "firefox-first-frame": "Waited for the seed after the first tap on new:creative.",
+    "firefox-compact": "Waited for the seed after the first tap on new:creative.",
+    "firefox-present": "Zero selectable options immediately after the first tap on new:creative, after intentional interruption.",
+    "firefox-release": "Timeout waiting for startup overlay removal (24 s).",
+    "firefox-power": "Waited for the seed after the first tap on new:survival.",
+    "firefox-menus": "Waited for the seed after the first tap on new:survival.",
+    "webkit-startup": "Missed the cold start and reachability deadlines in the 5-load check.",
+    "webkit-first-frame": "58 s waiting to inspect island 18 from the chart."
+  }
+}

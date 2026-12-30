@@ -1,0 +1,1284 @@
+{
+  "simulation": true,
+  "seed": 842719,
+  "rates": [
+    15,
+    30,
+    60,
+    120
+  ],
+  "responseSeconds": 0.85,
+  "nearestFrame": true,
+  "summaries": [
+    {
+      "mode": "stop",
+      "level": "静湾",
+      "count": 524,
+      "leastRemaining": 1.347,
+      "rows": [
+        {
+          "id": 0,
+          "name": "系舟浅滩",
+          "count": 20,
+          "deepestWarning": 7.38,
+          "leastRemaining": 3.811
+        },
+        {
+          "id": 1,
+          "name": "白瓷礁",
+          "count": 24,
+          "deepestWarning": 8.38,
+          "leastRemaining": 3.492
+        },
+        {
+          "id": 2,
+          "name": "倒悬苇荡",
+          "count": 24,
+          "deepestWarning": 9.38,
+          "leastRemaining": 3.252
+        },
+        {
+          "id": 3,
+          "name": "松根暗井",
+          "count": 24,
+          "deepestWarning": 11.38,
+          "leastRemaining": 2.797
+        },
+        {
+          "id": 4,
+          "name": "盐梯",
+          "count": 24,
+          "deepestWarning": 11.38,
+          "leastRemaining": 2.696
+        },
+        {
+          "id": 5,
+          "name": "回声裂谷",
+          "count": 28,
+          "deepestWarning": 13.38,
+          "leastRemaining": 2.011
+        },
+        {
+          "id": 6,
+          "name": "断桅货舱",
+          "count": 28,
+          "deepestWarning": 13.38,
+          "leastRemaining": 2.034
+        },
+        {
+          "id": 7,
+          "name": "三重鲨齿",
+          "count": 28,
+          "deepestWarning": 13.38,
+          "leastRemaining": 2.171
+        },
+        {
+          "id": 8,
+          "name": "炭火黑烟囱",
+          "count": 28,
+          "deepestWarning": 14.38,
+          "leastRemaining": 1.858
+        },
+        {
+          "id": 9,
+          "name": "风向标背面",
+          "count": 32,
+          "deepestWarning": 14.38,
+          "leastRemaining": 1.91
+        },
+        {
+          "id": 10,
+          "name": "深蓝肋廊",
+          "count": 32,
+          "deepestWarning": 15.38,
+          "leastRemaining": 1.347
+        },
+        {
+          "id": 11,
+          "name": "竖井蓝铜",
+          "count": 28,
+          "deepestWarning": 12.38,
+          "leastRemaining": 2.385
+        },
+        {
+          "id": 12,
+          "name": "棱镜隧道",
+          "count": 28,
+          "deepestWarning": 12.38,
+          "leastRemaining": 2.423
+        },
+        {
+          "id": 13,
+          "name": "浮冰下的路牌",
+          "count": 32,
+          "deepestWarning": 14.38,
+          "leastRemaining": 1.917
+        },
+        {
+          "id": 14,
+          "name": "黑缆斜坡",
+          "count": 32,
+          "deepestWarning": 15.38,
+          "leastRemaining": 1.714
+        },
+        {
+          "id": 15,
+          "name": "星台沉钟",
+          "count": 32,
+          "deepestWarning": 16.38,
+          "leastRemaining": 1.386
+        },
+        {
+          "id": 16,
+          "name": "药篮花圃",
+          "count": 24,
+          "deepestWarning": 9.38,
+          "leastRemaining": 3.223
+        },
+        {
+          "id": 17,
+          "name": "灯船的倒影",
+          "count": 28,
+          "deepestWarning": 13.38,
+          "leastRemaining": 1.874
+        },
+        {
+          "id": 18,
+          "name": "测风鲸脊",
+          "count": 28,
+          "deepestWarning": 13.38,
+          "leastRemaining": 2.184
+        }
+      ]
+    },
+    {
+      "mode": "stop",
+      "level": "荒野",
+      "count": 524,
+      "leastRemaining": 1.073,
+      "rows": [
+        {
+          "id": 0,
+          "name": "系舟浅滩",
+          "count": 20,
+          "deepestWarning": 7.38,
+          "leastRemaining": 2.977
+        },
+        {
+          "id": 1,
+          "name": "白瓷礁",
+          "count": 24,
+          "deepestWarning": 8.38,
+          "leastRemaining": 2.532
+        },
+        {
+          "id": 2,
+          "name": "倒悬苇荡",
+          "count": 24,
+          "deepestWarning": 9.38,
+          "leastRemaining": 2.129
+        },
+        {
+          "id": 3,
+          "name": "松根暗井",
+          "count": 24,
+          "deepestWarning": 11.38,
+          "leastRemaining": 1.538
+        },
+        {
+          "id": 4,
+          "name": "盐梯",
+          "count": 24,
+          "deepestWarning": 11.38,
+          "leastRemaining": 1.427
+        },
+        {
+          "id": 5,
+          "name": "回声裂谷",
+          "count": 28,
+          "deepestWarning": 13.38,
+          "leastRemaining": 1.354
+        },
+        {
+          "id": 6,
+          "name": "断桅货舱",
+          "count": 28,
+          "deepestWarning": 13.38,
+          "leastRemaining": 1.339
+        },
+        {
+          "id": 7,
+          "name": "三重鲨齿",
+          "count": 28,
+          "deepestWarning": 13.38,
+          "leastRemaining": 1.725
+        },
+        {
+          "id": 8,
+          "name": "炭火黑烟囱",
+          "count": 28,
+          "deepestWarning": 14.38,
+          "leastRemaining": 1.402
+        },
+        {
+          "id": 9,
+          "name": "风向标背面",
+          "count": 32,
+          "deepestWarning": 14.38,
+          "leastRemaining": 1.269
+        },
+        {
+          "id": 10,
+          "name": "深蓝肋廊",
+          "count": 32,
+          "deepestWarning": 15.38,
+          "leastRemaining": 1.401
+        },
+        {
+          "id": 11,
+          "name": "竖井蓝铜",
+          "count": 28,
+          "deepestWarning": 12.38,
+          "leastRemaining": 1.436
+        },
+        {
+          "id": 12,
+          "name": "棱镜隧道",
+          "count": 28,
+          "deepestWarning": 12.38,
+          "leastRemaining": 1.085
+        },
+        {
+          "id": 13,
+          "name": "浮冰下的路牌",
+          "count": 32,
+          "deepestWarning": 14.38,
+          "leastRemaining": 1.328
+        },
+        {
+          "id": 14,
+          "name": "黑缆斜坡",
+          "count": 32,
+          "deepestWarning": 15.38,
+          "leastRemaining": 2.084
+        },
+        {
+          "id": 15,
+          "name": "星台沉钟",
+          "count": 32,
+          "deepestWarning": 16.38,
+          "leastRemaining": 1.073
+        },
+        {
+          "id": 16,
+          "name": "药篮花圃",
+          "count": 24,
+          "deepestWarning": 9.38,
+          "leastRemaining": 2.129
+        },
+        {
+          "id": 17,
+          "name": "灯船的倒影",
+          "count": 28,
+          "deepestWarning": 13.38,
+          "leastRemaining": 1.272
+        },
+        {
+          "id": 18,
+          "name": "测风鲸脊",
+          "count": 28,
+          "deepestWarning": 13.38,
+          "leastRemaining": 1.826
+        }
+      ]
+    },
+    {
+      "mode": "stop",
+      "level": "逆潮",
+      "count": 524,
+      "leastRemaining": 1.237,
+      "rows": [
+        {
+          "id": 0,
+          "name": "系舟浅滩",
+          "count": 20,
+          "deepestWarning": 7.38,
+          "leastRemaining": 2.366
+        },
+        {
+          "id": 1,
+          "name": "白瓷礁",
+          "count": 24,
+          "deepestWarning": 8.38,
+          "leastRemaining": 1.852
+        },
+        {
+          "id": 2,
+          "name": "倒悬苇荡",
+          "count": 24,
+          "deepestWarning": 9.38,
+          "leastRemaining": 1.491
+        },
+        {
+          "id": 3,
+          "name": "松根暗井",
+          "count": 24,
+          "deepestWarning": 11.38,
+          "leastRemaining": 1.315
+        },
+        {
+          "id": 4,
+          "name": "盐梯",
+          "count": 24,
+          "deepestWarning": 11.38,
+          "leastRemaining": 1.286
+        },
+        {
+          "id": 5,
+          "name": "回声裂谷",
+          "count": 28,
+          "deepestWarning": 13.38,
+          "leastRemaining": 1.292
+        },
+        {
+          "id": 6,
+          "name": "断桅货舱",
+          "count": 28,
+          "deepestWarning": 13.38,
+          "leastRemaining": 1.461
+        },
+        {
+          "id": 7,
+          "name": "三重鲨齿",
+          "count": 28,
+          "deepestWarning": 13.38,
+          "leastRemaining": 1.237
+        },
+        {
+          "id": 8,
+          "name": "炭火黑烟囱",
+          "count": 28,
+          "deepestWarning": 14.38,
+          "leastRemaining": 1.25
+        },
+        {
+          "id": 9,
+          "name": "风向标背面",
+          "count": 32,
+          "deepestWarning": 14.38,
+          "leastRemaining": 1.26
+        },
+        {
+          "id": 10,
+          "name": "深蓝肋廊",
+          "count": 32,
+          "deepestWarning": 15.38,
+          "leastRemaining": 1.288
+        },
+        {
+          "id": 11,
+          "name": "竖井蓝铜",
+          "count": 28,
+          "deepestWarning": 12.38,
+          "leastRemaining": 1.708
+        },
+        {
+          "id": 12,
+          "name": "棱镜隧道",
+          "count": 28,
+          "deepestWarning": 12.38,
+          "leastRemaining": 1.289
+        },
+        {
+          "id": 13,
+          "name": "浮冰下的路牌",
+          "count": 32,
+          "deepestWarning": 14.38,
+          "leastRemaining": 1.403
+        },
+        {
+          "id": 14,
+          "name": "黑缆斜坡",
+          "count": 32,
+          "deepestWarning": 15.38,
+          "leastRemaining": 1.55
+        },
+        {
+          "id": 15,
+          "name": "星台沉钟",
+          "count": 32,
+          "deepestWarning": 16.38,
+          "leastRemaining": 1.242
+        },
+        {
+          "id": 16,
+          "name": "药篮花圃",
+          "count": 24,
+          "deepestWarning": 9.38,
+          "leastRemaining": 1.403
+        },
+        {
+          "id": 17,
+          "name": "灯船的倒影",
+          "count": 28,
+          "deepestWarning": 13.38,
+          "leastRemaining": 1.57
+        },
+        {
+          "id": 18,
+          "name": "测风鲸脊",
+          "count": 28,
+          "deepestWarning": 13.38,
+          "leastRemaining": 2.095
+        }
+      ]
+    },
+    {
+      "mode": "hold",
+      "level": "静湾",
+      "count": 524,
+      "leastRemaining": 1.216,
+      "rows": [
+        {
+          "id": 0,
+          "name": "系舟浅滩",
+          "count": 20,
+          "deepestWarning": 7.38,
+          "leastRemaining": 3.68
+        },
+        {
+          "id": 1,
+          "name": "白瓷礁",
+          "count": 24,
+          "deepestWarning": 8.38,
+          "leastRemaining": 3.361
+        },
+        {
+          "id": 2,
+          "name": "倒悬苇荡",
+          "count": 24,
+          "deepestWarning": 9.38,
+          "leastRemaining": 3.121
+        },
+        {
+          "id": 3,
+          "name": "松根暗井",
+          "count": 24,
+          "deepestWarning": 11.38,
+          "leastRemaining": 2.666
+        },
+        {
+          "id": 4,
+          "name": "盐梯",
+          "count": 24,
+          "deepestWarning": 11.38,
+          "leastRemaining": 2.565
+        },
+        {
+          "id": 5,
+          "name": "回声裂谷",
+          "count": 28,
+          "deepestWarning": 13.38,
+          "leastRemaining": 1.88
+        },
+        {
+          "id": 6,
+          "name": "断桅货舱",
+          "count": 28,
+          "deepestWarning": 13.38,
+          "leastRemaining": 1.903
+        },
+        {
+          "id": 7,
+          "name": "三重鲨齿",
+          "count": 28,
+          "deepestWarning": 13.38,
+          "leastRemaining": 2.04
+        },
+        {
+          "id": 8,
+          "name": "炭火黑烟囱",
+          "count": 28,
+          "deepestWarning": 14.38,
+          "leastRemaining": 1.727
+        },
+        {
+          "id": 9,
+          "name": "风向标背面",
+          "count": 32,
+          "deepestWarning": 14.38,
+          "leastRemaining": 1.779
+        },
+        {
+          "id": 10,
+          "name": "深蓝肋廊",
+          "count": 32,
+          "deepestWarning": 15.38,
+          "leastRemaining": 1.216
+        },
+        {
+          "id": 11,
+          "name": "竖井蓝铜",
+          "count": 28,
+          "deepestWarning": 12.38,
+          "leastRemaining": 2.256
+        },
+        {
+          "id": 12,
+          "name": "棱镜隧道",
+          "count": 28,
+          "deepestWarning": 12.38,
+          "leastRemaining": 2.292
+        },
+        {
+          "id": 13,
+          "name": "浮冰下的路牌",
+          "count": 32,
+          "deepestWarning": 14.38,
+          "leastRemaining": 1.786
+        },
+        {
+          "id": 14,
+          "name": "黑缆斜坡",
+          "count": 32,
+          "deepestWarning": 15.38,
+          "leastRemaining": 1.583
+        },
+        {
+          "id": 15,
+          "name": "星台沉钟",
+          "count": 32,
+          "deepestWarning": 16.38,
+          "leastRemaining": 1.254
+        },
+        {
+          "id": 16,
+          "name": "药篮花圃",
+          "count": 24,
+          "deepestWarning": 9.38,
+          "leastRemaining": 3.092
+        },
+        {
+          "id": 17,
+          "name": "灯船的倒影",
+          "count": 28,
+          "deepestWarning": 13.38,
+          "leastRemaining": 1.743
+        },
+        {
+          "id": 18,
+          "name": "测风鲸脊",
+          "count": 28,
+          "deepestWarning": 13.38,
+          "leastRemaining": 2.053
+        }
+      ]
+    },
+    {
+      "mode": "hold",
+      "level": "荒野",
+      "count": 524,
+      "leastRemaining": 0.891,
+      "rows": [
+        {
+          "id": 0,
+          "name": "系舟浅滩",
+          "count": 20,
+          "deepestWarning": 7.38,
+          "leastRemaining": 2.795
+        },
+        {
+          "id": 1,
+          "name": "白瓷礁",
+          "count": 24,
+          "deepestWarning": 8.38,
+          "leastRemaining": 2.35
+        },
+        {
+          "id": 2,
+          "name": "倒悬苇荡",
+          "count": 24,
+          "deepestWarning": 9.38,
+          "leastRemaining": 1.947
+        },
+        {
+          "id": 3,
+          "name": "松根暗井",
+          "count": 24,
+          "deepestWarning": 11.38,
+          "leastRemaining": 1.356
+        },
+        {
+          "id": 4,
+          "name": "盐梯",
+          "count": 24,
+          "deepestWarning": 11.38,
+          "leastRemaining": 1.245
+        },
+        {
+          "id": 5,
+          "name": "回声裂谷",
+          "count": 28,
+          "deepestWarning": 13.38,
+          "leastRemaining": 1.176
+        },
+        {
+          "id": 6,
+          "name": "断桅货舱",
+          "count": 28,
+          "deepestWarning": 13.38,
+          "leastRemaining": 1.157
+        },
+        {
+          "id": 7,
+          "name": "三重鲨齿",
+          "count": 28,
+          "deepestWarning": 13.38,
+          "leastRemaining": 1.543
+        },
+        {
+          "id": 8,
+          "name": "炭火黑烟囱",
+          "count": 28,
+          "deepestWarning": 14.38,
+          "leastRemaining": 1.223
+        },
+        {
+          "id": 9,
+          "name": "风向标背面",
+          "count": 32,
+          "deepestWarning": 14.38,
+          "leastRemaining": 1.091
+        },
+        {
+          "id": 10,
+          "name": "深蓝肋廊",
+          "count": 32,
+          "deepestWarning": 15.38,
+          "leastRemaining": 1.222
+        },
+        {
+          "id": 11,
+          "name": "竖井蓝铜",
+          "count": 28,
+          "deepestWarning": 12.38,
+          "leastRemaining": 1.254
+        },
+        {
+          "id": 12,
+          "name": "棱镜隧道",
+          "count": 28,
+          "deepestWarning": 12.38,
+          "leastRemaining": 0.903
+        },
+        {
+          "id": 13,
+          "name": "浮冰下的路牌",
+          "count": 32,
+          "deepestWarning": 14.38,
+          "leastRemaining": 1.146
+        },
+        {
+          "id": 14,
+          "name": "黑缆斜坡",
+          "count": 32,
+          "deepestWarning": 15.38,
+          "leastRemaining": 1.905
+        },
+        {
+          "id": 15,
+          "name": "星台沉钟",
+          "count": 32,
+          "deepestWarning": 16.38,
+          "leastRemaining": 0.891
+        },
+        {
+          "id": 16,
+          "name": "药篮花圃",
+          "count": 24,
+          "deepestWarning": 9.38,
+          "leastRemaining": 1.947
+        },
+        {
+          "id": 17,
+          "name": "灯船的倒影",
+          "count": 28,
+          "deepestWarning": 13.38,
+          "leastRemaining": 1.09
+        },
+        {
+          "id": 18,
+          "name": "测风鲸脊",
+          "count": 28,
+          "deepestWarning": 13.38,
+          "leastRemaining": 1.644
+        }
+      ]
+    },
+    {
+      "mode": "hold",
+      "level": "逆潮",
+      "count": 524,
+      "leastRemaining": 1.02,
+      "rows": [
+        {
+          "id": 0,
+          "name": "系舟浅滩",
+          "count": 20,
+          "deepestWarning": 7.38,
+          "leastRemaining": 2.15
+        },
+        {
+          "id": 1,
+          "name": "白瓷礁",
+          "count": 24,
+          "deepestWarning": 8.38,
+          "leastRemaining": 1.636
+        },
+        {
+          "id": 2,
+          "name": "倒悬苇荡",
+          "count": 24,
+          "deepestWarning": 9.38,
+          "leastRemaining": 1.275
+        },
+        {
+          "id": 3,
+          "name": "松根暗井",
+          "count": 24,
+          "deepestWarning": 11.38,
+          "leastRemaining": 1.098
+        },
+        {
+          "id": 4,
+          "name": "盐梯",
+          "count": 24,
+          "deepestWarning": 11.38,
+          "leastRemaining": 1.069
+        },
+        {
+          "id": 5,
+          "name": "回声裂谷",
+          "count": 28,
+          "deepestWarning": 13.38,
+          "leastRemaining": 1.075
+        },
+        {
+          "id": 6,
+          "name": "断桅货舱",
+          "count": 28,
+          "deepestWarning": 13.38,
+          "leastRemaining": 1.245
+        },
+        {
+          "id": 7,
+          "name": "三重鲨齿",
+          "count": 28,
+          "deepestWarning": 13.38,
+          "leastRemaining": 1.02
+        },
+        {
+          "id": 8,
+          "name": "炭火黑烟囱",
+          "count": 28,
+          "deepestWarning": 14.38,
+          "leastRemaining": 1.033
+        },
+        {
+          "id": 9,
+          "name": "风向标背面",
+          "count": 32,
+          "deepestWarning": 14.38,
+          "leastRemaining": 1.044
+        },
+        {
+          "id": 10,
+          "name": "深蓝肋廊",
+          "count": 32,
+          "deepestWarning": 15.38,
+          "leastRemaining": 1.071
+        },
+        {
+          "id": 11,
+          "name": "竖井蓝铜",
+          "count": 28,
+          "deepestWarning": 12.38,
+          "leastRemaining": 1.492
+        },
+        {
+          "id": 12,
+          "name": "棱镜隧道",
+          "count": 28,
+          "deepestWarning": 12.38,
+          "leastRemaining": 1.073
+        },
+        {
+          "id": 13,
+          "name": "浮冰下的路牌",
+          "count": 32,
+          "deepestWarning": 14.38,
+          "leastRemaining": 1.186
+        },
+        {
+          "id": 14,
+          "name": "黑缆斜坡",
+          "count": 32,
+          "deepestWarning": 15.38,
+          "leastRemaining": 1.334
+        },
+        {
+          "id": 15,
+          "name": "星台沉钟",
+          "count": 32,
+          "deepestWarning": 16.38,
+          "leastRemaining": 1.026
+        },
+        {
+          "id": 16,
+          "name": "药篮花圃",
+          "count": 24,
+          "deepestWarning": 9.38,
+          "leastRemaining": 1.186
+        },
+        {
+          "id": 17,
+          "name": "灯船的倒影",
+          "count": 28,
+          "deepestWarning": 13.38,
+          "leastRemaining": 1.354
+        },
+        {
+          "id": 18,
+          "name": "测风鲸脊",
+          "count": 28,
+          "deepestWarning": 13.38,
+          "leastRemaining": 1.878
+        }
+      ]
+    },
+    {
+      "mode": "late",
+      "level": "静湾",
+      "count": 524,
+      "leastRemaining": 1.225,
+      "rows": [
+        {
+          "id": 0,
+          "name": "系舟浅滩",
+          "count": 20,
+          "deepestWarning": 7.38,
+          "leastRemaining": 3.677
+        },
+        {
+          "id": 1,
+          "name": "白瓷礁",
+          "count": 24,
+          "deepestWarning": 8.38,
+          "leastRemaining": 3.381
+        },
+        {
+          "id": 2,
+          "name": "倒悬苇荡",
+          "count": 24,
+          "deepestWarning": 9.38,
+          "leastRemaining": 3.107
+        },
+        {
+          "id": 3,
+          "name": "松根暗井",
+          "count": 24,
+          "deepestWarning": 11.38,
+          "leastRemaining": 2.635
+        },
+        {
+          "id": 4,
+          "name": "盐梯",
+          "count": 24,
+          "deepestWarning": 11.38,
+          "leastRemaining": 2.572
+        },
+        {
+          "id": 5,
+          "name": "回声裂谷",
+          "count": 28,
+          "deepestWarning": 13.38,
+          "leastRemaining": 1.913
+        },
+        {
+          "id": 6,
+          "name": "断桅货舱",
+          "count": 28,
+          "deepestWarning": 13.38,
+          "leastRemaining": 1.869
+        },
+        {
+          "id": 7,
+          "name": "三重鲨齿",
+          "count": 28,
+          "deepestWarning": 13.38,
+          "leastRemaining": 2.027
+        },
+        {
+          "id": 8,
+          "name": "炭火黑烟囱",
+          "count": 28,
+          "deepestWarning": 14.38,
+          "leastRemaining": 1.74
+        },
+        {
+          "id": 9,
+          "name": "风向标背面",
+          "count": 32,
+          "deepestWarning": 14.078,
+          "leastRemaining": 1.813
+        },
+        {
+          "id": 10,
+          "name": "深蓝肋廊",
+          "count": 32,
+          "deepestWarning": 13.427,
+          "leastRemaining": 1.344
+        },
+        {
+          "id": 11,
+          "name": "竖井蓝铜",
+          "count": 28,
+          "deepestWarning": 12.38,
+          "leastRemaining": 2.248
+        },
+        {
+          "id": 12,
+          "name": "棱镜隧道",
+          "count": 28,
+          "deepestWarning": 12.38,
+          "leastRemaining": 2.299
+        },
+        {
+          "id": 13,
+          "name": "浮冰下的路牌",
+          "count": 32,
+          "deepestWarning": 14.38,
+          "leastRemaining": 1.787
+        },
+        {
+          "id": 14,
+          "name": "黑缆斜坡",
+          "count": 32,
+          "deepestWarning": 15.38,
+          "leastRemaining": 1.764
+        },
+        {
+          "id": 15,
+          "name": "星台沉钟",
+          "count": 32,
+          "deepestWarning": 14.125,
+          "leastRemaining": 1.225
+        },
+        {
+          "id": 16,
+          "name": "药篮花圃",
+          "count": 24,
+          "deepestWarning": 9.38,
+          "leastRemaining": 3.107
+        },
+        {
+          "id": 17,
+          "name": "灯船的倒影",
+          "count": 28,
+          "deepestWarning": 13.38,
+          "leastRemaining": 1.778
+        },
+        {
+          "id": 18,
+          "name": "测风鲸脊",
+          "count": 28,
+          "deepestWarning": 13.38,
+          "leastRemaining": 2.026
+        }
+      ]
+    },
+    {
+      "mode": "late",
+      "level": "荒野",
+      "count": 524,
+      "leastRemaining": 1.018,
+      "rows": [
+        {
+          "id": 0,
+          "name": "系舟浅滩",
+          "count": 20,
+          "deepestWarning": 7.38,
+          "leastRemaining": 2.795
+        },
+        {
+          "id": 1,
+          "name": "白瓷礁",
+          "count": 24,
+          "deepestWarning": 8.38,
+          "leastRemaining": 2.332
+        },
+        {
+          "id": 2,
+          "name": "倒悬苇荡",
+          "count": 24,
+          "deepestWarning": 9.38,
+          "leastRemaining": 1.966
+        },
+        {
+          "id": 3,
+          "name": "松根暗井",
+          "count": 24,
+          "deepestWarning": 11.38,
+          "leastRemaining": 1.644
+        },
+        {
+          "id": 4,
+          "name": "盐梯",
+          "count": 24,
+          "deepestWarning": 10.029,
+          "leastRemaining": 1.563
+        },
+        {
+          "id": 5,
+          "name": "回声裂谷",
+          "count": 28,
+          "deepestWarning": 12.17,
+          "leastRemaining": 1.307
+        },
+        {
+          "id": 6,
+          "name": "断桅货舱",
+          "count": 28,
+          "deepestWarning": 9.413,
+          "leastRemaining": 1.151
+        },
+        {
+          "id": 7,
+          "name": "三重鲨齿",
+          "count": 28,
+          "deepestWarning": 11.937,
+          "leastRemaining": 1.845
+        },
+        {
+          "id": 8,
+          "name": "炭火黑烟囱",
+          "count": 28,
+          "deepestWarning": 11.984,
+          "leastRemaining": 1.124
+        },
+        {
+          "id": 9,
+          "name": "风向标背面",
+          "count": 32,
+          "deepestWarning": 11.625,
+          "leastRemaining": 1.28
+        },
+        {
+          "id": 10,
+          "name": "深蓝肋廊",
+          "count": 32,
+          "deepestWarning": 10.029,
+          "leastRemaining": 1.018
+        },
+        {
+          "id": 11,
+          "name": "竖井蓝铜",
+          "count": 28,
+          "deepestWarning": 12.362,
+          "leastRemaining": 1.44
+        },
+        {
+          "id": 12,
+          "name": "棱镜隧道",
+          "count": 28,
+          "deepestWarning": 10.029,
+          "leastRemaining": 1.201
+        },
+        {
+          "id": 13,
+          "name": "浮冰下的路牌",
+          "count": 32,
+          "deepestWarning": 9.38,
+          "leastRemaining": 1.294
+        },
+        {
+          "id": 14,
+          "name": "黑缆斜坡",
+          "count": 32,
+          "deepestWarning": 9.602,
+          "leastRemaining": 1.556
+        },
+        {
+          "id": 15,
+          "name": "星台沉钟",
+          "count": 32,
+          "deepestWarning": 10.029,
+          "leastRemaining": 1.062
+        },
+        {
+          "id": 16,
+          "name": "药篮花圃",
+          "count": 24,
+          "deepestWarning": 9.38,
+          "leastRemaining": 1.966
+        },
+        {
+          "id": 17,
+          "name": "灯船的倒影",
+          "count": 28,
+          "deepestWarning": 9.044,
+          "leastRemaining": 1.233
+        },
+        {
+          "id": 18,
+          "name": "测风鲸脊",
+          "count": 28,
+          "deepestWarning": 11.773,
+          "leastRemaining": 1.8
+        }
+      ]
+    },
+    {
+      "mode": "late",
+      "level": "逆潮",
+      "count": 524,
+      "leastRemaining": 1.143,
+      "rows": [
+        {
+          "id": 0,
+          "name": "系舟浅滩",
+          "count": 20,
+          "deepestWarning": 7.38,
+          "leastRemaining": 2.172
+        },
+        {
+          "id": 1,
+          "name": "白瓷礁",
+          "count": 24,
+          "deepestWarning": 8.028,
+          "leastRemaining": 1.853
+        },
+        {
+          "id": 2,
+          "name": "倒悬苇荡",
+          "count": 24,
+          "deepestWarning": 8.028,
+          "leastRemaining": 1.82
+        },
+        {
+          "id": 3,
+          "name": "松根暗井",
+          "count": 24,
+          "deepestWarning": 10.634,
+          "leastRemaining": 1.165
+        },
+        {
+          "id": 4,
+          "name": "盐梯",
+          "count": 24,
+          "deepestWarning": 8.028,
+          "leastRemaining": 1.165
+        },
+        {
+          "id": 5,
+          "name": "回声裂谷",
+          "count": 28,
+          "deepestWarning": 8.028,
+          "leastRemaining": 1.346
+        },
+        {
+          "id": 6,
+          "name": "断桅货舱",
+          "count": 28,
+          "deepestWarning": 8.028,
+          "leastRemaining": 1.264
+        },
+        {
+          "id": 7,
+          "name": "三重鲨齿",
+          "count": 28,
+          "deepestWarning": 9.563,
+          "leastRemaining": 1.234
+        },
+        {
+          "id": 8,
+          "name": "炭火黑烟囱",
+          "count": 28,
+          "deepestWarning": 8.028,
+          "leastRemaining": 1.165
+        },
+        {
+          "id": 9,
+          "name": "风向标背面",
+          "count": 32,
+          "deepestWarning": 9.036,
+          "leastRemaining": 1.317
+        },
+        {
+          "id": 10,
+          "name": "深蓝肋廊",
+          "count": 32,
+          "deepestWarning": 8.028,
+          "leastRemaining": 1.288
+        },
+        {
+          "id": 11,
+          "name": "竖井蓝铜",
+          "count": 28,
+          "deepestWarning": 9.67,
+          "leastRemaining": 1.555
+        },
+        {
+          "id": 12,
+          "name": "棱镜隧道",
+          "count": 28,
+          "deepestWarning": 8.028,
+          "leastRemaining": 1.165
+        },
+        {
+          "id": 13,
+          "name": "浮冰下的路牌",
+          "count": 32,
+          "deepestWarning": 8.028,
+          "leastRemaining": 1.342
+        },
+        {
+          "id": 14,
+          "name": "黑缆斜坡",
+          "count": 32,
+          "deepestWarning": 9.299,
+          "leastRemaining": 1.303
+        },
+        {
+          "id": 15,
+          "name": "星台沉钟",
+          "count": 32,
+          "deepestWarning": 8.028,
+          "leastRemaining": 1.164
+        },
+        {
+          "id": 16,
+          "name": "药篮花圃",
+          "count": 24,
+          "deepestWarning": 8.028,
+          "leastRemaining": 1.75
+        },
+        {
+          "id": 17,
+          "name": "灯船的倒影",
+          "count": 28,
+          "deepestWarning": 7.283,
+          "leastRemaining": 1.143
+        },
+        {
+          "id": 18,
+          "name": "测风鲸脊",
+          "count": 28,
+          "deepestWarning": 9.252,
+          "leastRemaining": 1.455
+        }
+      ]
+    }
+  ],
+  "issues": []
+}

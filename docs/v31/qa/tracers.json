@@ -1,0 +1,382 @@
+{
+  "test": "scripts/check-tracers.mjs",
+  "browser": "161.0.8219.4",
+  "physicalDevice": false,
+  "source": "isolated WorldView draw, positions and colours read back from WebGL2 using getBufferSubData at draw time",
+  "cycles": [
+    {
+      "capture": "before",
+      "steps": 21,
+      "instances": 426,
+      "framesWithMismatches": 18,
+      "wrongMatrix": 213,
+      "wrongColour": 213,
+      "records": [
+        {
+          "quality": "low",
+          "test": "warm",
+          "extra": 0,
+          "count": 11,
+          "wrongMatrix": 0,
+          "wrongColour": 0
+        },
+        {
+          "quality": "low",
+          "test": "trail-40",
+          "extra": 13,
+          "count": 24,
+          "wrongMatrix": 13,
+          "wrongColour": 13
+        },
+        {
+          "quality": "low",
+          "test": "trail-10",
+          "extra": 3,
+          "count": 14,
+          "wrongMatrix": 3,
+          "wrongColour": 3
+        },
+        {
+          "quality": "low",
+          "test": "trail-61",
+          "extra": 20,
+          "count": 31,
+          "wrongMatrix": 20,
+          "wrongColour": 20
+        },
+        {
+          "quality": "low",
+          "test": "trail-4",
+          "extra": 1,
+          "count": 12,
+          "wrongMatrix": 1,
+          "wrongColour": 1
+        },
+        {
+          "quality": "low",
+          "test": "signal",
+          "extra": 26,
+          "count": 37,
+          "wrongMatrix": 26,
+          "wrongColour": 26
+        },
+        {
+          "quality": "low",
+          "test": "signal-reduced",
+          "extra": 8,
+          "count": 13,
+          "wrongMatrix": 8,
+          "wrongColour": 8
+        },
+        {
+          "quality": "medium",
+          "test": "warm",
+          "extra": 0,
+          "count": 11,
+          "wrongMatrix": 0,
+          "wrongColour": 0
+        },
+        {
+          "quality": "medium",
+          "test": "trail-40",
+          "extra": 13,
+          "count": 24,
+          "wrongMatrix": 13,
+          "wrongColour": 13
+        },
+        {
+          "quality": "medium",
+          "test": "trail-10",
+          "extra": 3,
+          "count": 14,
+          "wrongMatrix": 3,
+          "wrongColour": 3
+        },
+        {
+          "quality": "medium",
+          "test": "trail-61",
+          "extra": 20,
+          "count": 31,
+          "wrongMatrix": 20,
+          "wrongColour": 20
+        },
+        {
+          "quality": "medium",
+          "test": "trail-4",
+          "extra": 1,
+          "count": 12,
+          "wrongMatrix": 1,
+          "wrongColour": 1
+        },
+        {
+          "quality": "medium",
+          "test": "signal",
+          "extra": 26,
+          "count": 37,
+          "wrongMatrix": 26,
+          "wrongColour": 26
+        },
+        {
+          "quality": "medium",
+          "test": "signal-reduced",
+          "extra": 8,
+          "count": 13,
+          "wrongMatrix": 8,
+          "wrongColour": 8
+        },
+        {
+          "quality": "high",
+          "test": "warm",
+          "extra": 0,
+          "count": 11,
+          "wrongMatrix": 0,
+          "wrongColour": 0
+        },
+        {
+          "quality": "high",
+          "test": "trail-40",
+          "extra": 13,
+          "count": 24,
+          "wrongMatrix": 13,
+          "wrongColour": 13
+        },
+        {
+          "quality": "high",
+          "test": "trail-10",
+          "extra": 3,
+          "count": 14,
+          "wrongMatrix": 3,
+          "wrongColour": 3
+        },
+        {
+          "quality": "high",
+          "test": "trail-61",
+          "extra": 20,
+          "count": 31,
+          "wrongMatrix": 20,
+          "wrongColour": 20
+        },
+        {
+          "quality": "high",
+          "test": "trail-4",
+          "extra": 1,
+          "count": 12,
+          "wrongMatrix": 1,
+          "wrongColour": 1
+        },
+        {
+          "quality": "high",
+          "test": "signal",
+          "extra": 26,
+          "count": 37,
+          "wrongMatrix": 26,
+          "wrongColour": 26
+        },
+        {
+          "quality": "high",
+          "test": "signal-reduced",
+          "extra": 8,
+          "count": 13,
+          "wrongMatrix": 8,
+          "wrongColour": 8
+        }
+      ]
+    },
+    {
+      "capture": "after",
+      "steps": 21,
+      "instances": 426,
+      "framesWithMismatches": 0,
+      "wrongMatrix": 0,
+      "wrongColour": 0,
+      "records": [
+        {
+          "quality": "low",
+          "test": "warm",
+          "extra": 0,
+          "count": 11,
+          "wrongMatrix": 0,
+          "wrongColour": 0
+        },
+        {
+          "quality": "low",
+          "test": "trail-40",
+          "extra": 13,
+          "count": 24,
+          "wrongMatrix": 0,
+          "wrongColour": 0
+        },
+        {
+          "quality": "low",
+          "test": "trail-10",
+          "extra": 3,
+          "count": 14,
+          "wrongMatrix": 0,
+          "wrongColour": 0
+        },
+        {
+          "quality": "low",
+          "test": "trail-61",
+          "extra": 20,
+          "count": 31,
+          "wrongMatrix": 0,
+          "wrongColour": 0
+        },
+        {
+          "quality": "low",
+          "test": "trail-4",
+          "extra": 1,
+          "count": 12,
+          "wrongMatrix": 0,
+          "wrongColour": 0
+        },
+        {
+          "quality": "low",
+          "test": "signal",
+          "extra": 26,
+          "count": 37,
+          "wrongMatrix": 0,
+          "wrongColour": 0
+        },
+        {
+          "quality": "low",
+          "test": "signal-reduced",
+          "extra": 8,
+          "count": 13,
+          "wrongMatrix": 0,
+          "wrongColour": 0
+        },
+        {
+          "quality": "medium",
+          "test": "warm",
+          "extra": 0,
+          "count": 11,
+          "wrongMatrix": 0,
+          "wrongColour": 0
+        },
+        {
+          "quality": "medium",
+          "test": "trail-40",
+          "extra": 13,
+          "count": 24,
+          "wrongMatrix": 0,
+          "wrongColour": 0
+        },
+        {
+          "quality": "medium",
+          "test": "trail-10",
+          "extra": 3,
+          "count": 14,
+          "wrongMatrix": 0,
+          "wrongColour": 0
+        },
+        {
+          "quality": "medium",
+          "test": "trail-61",
+          "extra": 20,
+          "count": 31,
+          "wrongMatrix": 0,
+          "wrongColour": 0
+        },
+        {
+          "quality": "medium",
+          "test": "trail-4",
+          "extra": 1,
+          "count": 12,
+          "wrongMatrix": 0,
+          "wrongColour": 0
+        },
+        {
+          "quality": "medium",
+          "test": "signal",
+          "extra": 26,
+          "count": 37,
+          "wrongMatrix": 0,
+          "wrongColour": 0
+        },
+        {
+          "quality": "medium",
+          "test": "signal-reduced",
+          "extra": 8,
+          "count": 13,
+          "wrongMatrix": 0,
+          "wrongColour": 0
+        },
+        {
+          "quality": "high",
+          "test": "warm",
+          "extra": 0,
+          "count": 11,
+          "wrongMatrix": 0,
+          "wrongColour": 0
+        },
+        {
+          "quality": "high",
+          "test": "trail-40",
+          "extra": 13,
+          "count": 24,
+          "wrongMatrix": 0,
+          "wrongColour": 0
+        },
+        {
+          "quality": "high",
+          "test": "trail-10",
+          "extra": 3,
+          "count": 14,
+          "wrongMatrix": 0,
+          "wrongColour": 0
+        },
+        {
+          "quality": "high",
+          "test": "trail-61",
+          "extra": 20,
+          "count": 31,
+          "wrongMatrix": 0,
+          "wrongColour": 0
+        },
+        {
+          "quality": "high",
+          "test": "trail-4",
+          "extra": 1,
+          "count": 12,
+          "wrongMatrix": 0,
+          "wrongColour": 0
+        },
+        {
+          "quality": "high",
+          "test": "signal",
+          "extra": 26,
+          "count": 37,
+          "wrongMatrix": 0,
+          "wrongColour": 0
+        },
+        {
+          "quality": "high",
+          "test": "signal-reduced",
+          "extra": 8,
+          "count": 13,
+          "wrongMatrix": 0,
+          "wrongColour": 0
+        }
+      ]
+    }
+  ],
+  "shoreTest": {
+    "seed": 842719,
+    "camera": [
+      2,
+      18,
+      16,
+      0.336,
+      -0.4,
+      0.12
+    ],
+    "action": "tap from camp, dusk, storm, midday. Count pixels above 228 in all RGB channels in the same [238,103,316,144) observation window.",
+    "size": [
+      1456,
+      818
+    ],
+    "before": 1924,
+    "after": 0
+  }
+}

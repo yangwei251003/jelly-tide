@@ -27,15 +27,26 @@ const brightness = Float64Array.from({ length: N * N }, () => 0.94 + randomTone(
 
 // The grid uses (a,b,c) and (c,b,d). Accumulate area-weighted face normals
 // in the same order as BufferGeometry.computeVertexNormals(), including the
-// faces that straddle a boundary of the changed strip.
-export function refreshNormals(p: Float32Array, out: Float32Array, first: number, last: number) {
+// faces that straddle a boundary of the changed rectangle. Read one face
+// beyond every edge, but never accumulate into a clean neighbouring vertex.
+export function refreshNormals(
+  p: Float32Array,
+  out: Float32Array,
+  first: number,
+  last: number,
+  left = 0,
+  right = N - 1,
+) {
   const row = 3 * N
-  out.fill(0, first * row, (last + 1) * row)
+  for (let z = first; z <= last; z++) out.fill(0, z * row + 3 * left, z * row + 3 * (right + 1))
   for (let z = Math.max(first - 1, 0); z <= Math.min(last, N - 2); z++) {
     const front = z >= first,
       back = z < last
-    for (let a = z * row; a < (z + 1) * row - 3; a += 3) {
-      const b = a + row,
+    const start = Math.max(left - 1, 0),
+      end = Math.min(right, N - 2)
+    for (let x = start; x <= end; x++) {
+      const a = z * row + 3 * x,
+        b = a + row,
         c = a + 3,
         d = b + 3
       const dx = p[c] - p[a],
@@ -45,26 +56,28 @@ export function refreshNormals(p: Float32Array, out: Float32Array, first: number
         az = (p[a + 1] - p[b + 1]) * dx
       const bx = (p[b + 1] - p[d + 1]) * dz,
         bz = (p[c + 1] - p[d + 1]) * dx
-      if (front) {
-        accumulate(out, a, ax, area, az)
+      if (front && x >= left) accumulate(out, a, ax, area, az)
+      if (front && x < right) {
         accumulate(out, c, ax, area, az)
         accumulate(out, c, bx, area, bz)
       }
-      if (back) {
+      if (back && x >= left) {
         accumulate(out, b, ax, area, az)
         accumulate(out, b, bx, area, bz)
-        accumulate(out, d, bx, area, bz)
       }
+      if (back && x < right) accumulate(out, d, bx, area, bz)
     }
   }
-  for (let i = first * row; i < (last + 1) * row; i += 3) {
-    const x = out[i],
-      y = out[i + 1],
-      z = out[i + 2]
-    const inv = 1 / Math.sqrt(x * x + y * y + z * z)
-    out[i] = x * inv
-    out[i + 1] = y * inv
-    out[i + 2] = z * inv
+  for (let r = first; r <= last; r++) {
+    for (let i = r * row + 3 * left; i <= r * row + 3 * right; i += 3) {
+      const x = out[i],
+        y = out[i + 1],
+        z = out[i + 2]
+      const inv = 1 / Math.sqrt(x * x + y * y + z * z)
+      out[i] = x * inv
+      out[i + 1] = y * inv
+      out[i + 2] = z * inv
+    }
   }
 }
 function accumulate(a: Float32Array, i: number, x: number, y: number, z: number) {
@@ -78,6 +91,9 @@ export class Landscape {
   private raw = new Float32Array(N * N * 3)
   private previousSoil = new Uint8Array(N * N)
   private wet = new Float64Array(N * N)
+  // A height change smaller than a float vertex can still cross a shoreline
+  // texel threshold. Test against the original value before skipping a point.
+  private previousHeight = new Float64Array(N * N)
   private temp = new T.Color()
   geometry = new T.BufferGeometry()
   positions = new Float32Array(N * N * 3)
@@ -89,6 +105,7 @@ export class Landscape {
   land: T.Mesh<T.BufferGeometry, T.ShaderMaterial>
   sea: T.Mesh<T.PlaneGeometry, T.ShaderMaterial>
   last = -1
+  private waveEpoch = -1
   lastWave = -1
   constructor(
     public palette: Palette,
@@ -134,23 +151,39 @@ export class Landscape {
     const bed = elastic(g)
     const first = this.last < 0
     if (g.revision === this.last && this.lastWave === (bed?.revision ?? 0)) return false
+    // Persisted edits invalidate the full range. A decaying wave only
+    // changes its live rows. Always include the final zero-displacement frame.
+    const crop = bed?.moving && this.last === g.revision && this.waveEpoch === bed.epoch
+    const from = crop ? bed.firstRow * N : 0,
+      endRow = crop ? (bed.lastRow + 1) * N : N * N
+    this.waveEpoch = bed?.epoch ?? -1
     this.lastWave = bed?.revision ?? 0
     const raw = this.raw,
-      colour = this.temp
+      colour = this.temp,
+      sameTide = !first && this.sea.position.y === g.sea,
+      previous = this.previousHeight,
+      displacement = bed?.y
     let top = N * N,
       bottom = -1,
+      left = N,
+      right = -1,
       tintStart = N * N,
       tintEnd = -1
     let mapDirty = false,
       paintDirty = false
-    for (let i = 0; i < N * N; i++) {
-      const y = g.height[i] + (bed?.y[i] ?? 0)
-      const s = g.paint[i],
-        pos = i * 3 + 1
+    for (let i = from; i < endRow; i++) {
+      const y = g.height[i] + (displacement ? displacement[i] : 0)
+      const s = g.paint[i]
+      if (sameTide && y === previous[i] && s === this.previousSoil[i]) continue
+      previous[i] = y
+      const pos = i * 3 + 1
       if (first || this.positions[pos] !== Math.fround(y)) {
         this.positions[pos] = y
         if (i < top) top = i
         bottom = i
+        const x = i % N
+        if (x < left) left = x
+        if (x > right) right = x
       }
       const height = clamp(Math.round(((y + 4) * 255) / 12), 0, 255)
       if (this.texels[i * 4] !== height) {
@@ -179,9 +212,11 @@ export class Landscape {
     if (bottom >= top) {
       const start = Math.max(0, Math.floor(top / N) - 1),
         end = Math.min(N - 1, Math.floor(bottom / N) + 1)
-      refreshNormals(this.positions, this.normals, start, end)
+      left = Math.max(left - 1, 0)
+      right = Math.min(right + 1, N - 1)
+      refreshNormals(this.positions, this.normals, start, end, left, right)
       this.upload('position', top, bottom)
-      this.upload('normal', start * N, (end + 1) * N - 1)
+      this.upload('normal', start * N + left, end * N + right)
     }
     if (tintEnd >= tintStart) {
       // Smooth the painted colours one sample beyond the modified strip.

@@ -15,11 +15,12 @@ export function strandModel(m: Kit, id: string) {
     for (let i = 0; i < 4; i++) {
       const r = i ? 0.15 + m.random() * 0.24 : 0,
         s = (i ? 0.043 : 0.112) * (1.1 + m.random())
-      m.stone(
+      m.pebble(
         [r * sin(i * 2.4), -0.013, r * cos(i * 2.4)],
         [1.25 * s, 0.57 * s, s * 0.74],
         palette[i],
         i % 2 ? -0.28 : 0.29,
+        i === 0,
       )
     }
   } else if (id === 'detail-fescue' || id === 'detail-sedge') {

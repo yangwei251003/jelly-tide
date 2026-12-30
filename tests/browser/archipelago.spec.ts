@@ -4,7 +4,7 @@ import { charts, goalId, site } from '../../src/data/charts'
 import { makeWorld } from '../../src/game/state'
 import { explored, investigate, travel, unlocked } from '../../src/game/voyage'
 import { prefix, Shelf } from '../../src/game/save'
-import { test, expect, type Pilot } from './pilot'
+import { test, expect, slowHost, type Pilot } from './pilot'
 
 test.use({
   viewport: { width: 390, height: 844 },
@@ -56,7 +56,7 @@ for (const existing of [false, true]) {
     page,
     pilot: p,
   }) => {
-    test.setTimeout(360000)
+    test.setTimeout(slowHost ? 1440000 : 360000)
     const start: Record<string, string> = existing ? partial() : {}
     const slot = existing ? 2 : 1
     for (const c of charts) {

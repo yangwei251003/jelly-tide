@@ -1,0 +1,419 @@
+{
+  "command": "playwright test --config docs/standby/playwright.config.ts --reporter=list,json",
+  "browser": "Chromium 161.0.8219.4",
+  "runner": "Playwright 1.66.1",
+  "workers": 1,
+  "passed": 50,
+  "batches": [
+    {
+      "startTime": "2026-12-29T15:07:56.755Z",
+      "durationMs": 2674672.452,
+      "expected": 50,
+      "unexpected": 0,
+      "skipped": 0,
+      "flaky": 0
+    }
+  ],
+  "cases": [
+    {
+      "index": 1,
+      "file": "tests/browser/archipelago.spec.ts",
+      "title": "首次创造可直达 19 岛并独立回读 · 无生存存档",
+      "status": "passed",
+      "durationMs": 61342,
+      "retry": 0
+    },
+    {
+      "index": 2,
+      "file": "tests/browser/archipelago.spec.ts",
+      "title": "首次创造可直达 19 岛并独立回读 · 部分解锁",
+      "status": "passed",
+      "durationMs": 54141,
+      "retry": 0
+    },
+    {
+      "index": 3,
+      "file": "tests/browser/archipelago.spec.ts",
+      "title": "原发布版生成的两个样本能读入、再保存、跨岛并读回",
+      "status": "passed",
+      "durationMs": 22114,
+      "retry": 0
+    },
+    {
+      "index": 4,
+      "file": "tests/browser/audio.spec.ts",
+      "title": "只在手势后启动音频，分析最终输出的电平、静音和两个独立音量",
+      "status": "passed",
+      "durationMs": 12783,
+      "retry": 0
+    },
+    {
+      "index": 5,
+      "file": "tests/browser/compact.spec.ts",
+      "title": "窄屏和旋转时可触达主操作，地形镜头按屏幕尺寸重排",
+      "status": "passed",
+      "durationMs": 20845,
+      "retry": 0
+    },
+    {
+      "index": 6,
+      "file": "tests/browser/creative.spec.ts",
+      "title": "造岛、笔刷、物体变换与历史、天气、照片及再读取",
+      "status": "passed",
+      "durationMs": 19357,
+      "retry": 0
+    },
+    {
+      "index": 7,
+      "file": "tests/browser/creative.spec.ts",
+      "title": "转创造副本、另存和 JSON，损坏文件隔离与备份恢复",
+      "status": "passed",
+      "durationMs": 11013,
+      "retry": 0
+    },
+    {
+      "index": 8,
+      "file": "tests/browser/danger.spec.ts",
+      "title": "武器射程、攻击冷却、战斗中禁止保存、受伤、闪避、撤回营地",
+      "status": "passed",
+      "durationMs": 18718,
+      "retry": 0
+    },
+    {
+      "index": 9,
+      "file": "tests/browser/danger.spec.ts",
+      "title": "真实战败、潮团救援与小继承，开新岛保留旧档",
+      "status": "passed",
+      "durationMs": 26806,
+      "retry": 0
+    },
+    {
+      "index": 10,
+      "file": "tests/browser/decisions.spec.ts",
+      "title": "修船前采藤丝差 0.25 负重，保留修理用料，腾出一条鱼的空间后继续",
+      "status": "passed",
+      "durationMs": 5568,
+      "retry": 0
+    },
+    {
+      "index": 11,
+      "file": "tests/browser/decisions.spec.ts",
+      "title": "背包超重给出确切缺口，临时排序、减重和再次采集",
+      "status": "passed",
+      "durationMs": 9030,
+      "retry": 0
+    },
+    {
+      "index": 12,
+      "file": "tests/browser/decisions.spec.ts",
+      "title": "首领惊惧只触发一次，战退决定前暂停，撤退记录随存档恢复",
+      "status": "passed",
+      "durationMs": 8483,
+      "retry": 0
+    },
+    {
+      "index": 13,
+      "file": "tests/browser/decisions.spec.ts",
+      "title": "正午海里提示余力、散热与疲劳，触控查看体征后脱险，重载回到岸边",
+      "status": "passed",
+      "durationMs": 20539,
+      "retry": 0
+    },
+    {
+      "index": 14,
+      "file": "tests/browser/departures.spec.ts",
+      "title": "按钮换页后的两次回弹、双脉冲、触感和独立关闭",
+      "status": "passed",
+      "durationMs": 8611,
+      "retry": 0
+    },
+    {
+      "index": 15,
+      "file": "tests/browser/departures.spec.ts",
+      "title": "水线、船桨、全岛视角和回落后的地形记录",
+      "status": "passed",
+      "durationMs": 26389,
+      "retry": 0
+    },
+    {
+      "index": 16,
+      "file": "tests/browser/departures.spec.ts",
+      "title": "直接点营地工位，再下水采青口，存档保留库存和体温",
+      "status": "passed",
+      "durationMs": 29791,
+      "retry": 0
+    },
+    {
+      "index": 17,
+      "file": "tests/browser/departures.spec.ts",
+      "title": "游向浮标时海产与航线标识避开角色头部、躯干和双脚",
+      "status": "passed",
+      "durationMs": 14652,
+      "retry": 0
+    },
+    {
+      "index": 18,
+      "file": "tests/browser/departures.spec.ts",
+      "title": "云中短暂切后台，抵岸先暂停，继续后游回干地并能划船返程",
+      "status": "passed",
+      "durationMs": 23356,
+      "retry": 0
+    },
+    {
+      "index": 19,
+      "file": "tests/browser/departures.spec.ts",
+      "title": "延迟的第二次触感不会追到下一步操作、切后台或长帧之后",
+      "status": "passed",
+      "durationMs": 4895,
+      "retry": 0
+    },
+    {
+      "index": 20,
+      "file": "tests/browser/diving.spec.ts",
+      "title": "键盘浅潜 · 三处打捞、改装、背景暂停与重读",
+      "status": "passed",
+      "durationMs": 22603,
+      "retry": 0
+    },
+    {
+      "index": 21,
+      "file": "tests/browser/diving.spec.ts",
+      "title": "窄屏游向可由手动操作或暂停中断，到点后需亲自打捞",
+      "status": "passed",
+      "durationMs": 10201,
+      "retry": 0
+    },
+    {
+      "index": 22,
+      "file": "tests/browser/diving.spec.ts",
+      "title": "推杆同时攻击或闪避只触发一次，滑出按键再返回也能取消",
+      "status": "passed",
+      "durationMs": 4508,
+      "retry": 0
+    },
+    {
+      "index": 23,
+      "file": "tests/browser/diving.spec.ts",
+      "title": "竖屏触点、两指同时动摇杆和打捞、横屏回切、创造直达最远海域",
+      "status": "passed",
+      "durationMs": 11815,
+      "retry": 0
+    },
+    {
+      "index": 24,
+      "file": "tests/browser/field.spec.ts",
+      "title": "手指按压、快速划过、双指缩放、取消和 11 项塑形的撤销重做",
+      "status": "passed",
+      "durationMs": 30016,
+      "retry": 0
+    },
+    {
+      "index": 25,
+      "file": "tests/browser/field.spec.ts",
+      "title": "风暴深夜失血、雨丝与落地溅水，包扎后暗角恢复，控件保持可用",
+      "status": "passed",
+      "durationMs": 10227,
+      "retry": 0
+    },
+    {
+      "index": 26,
+      "file": "tests/browser/field.spec.ts",
+      "title": "塑形、海平面与撤销会刷新海岸线，读图时转屏不丢地图",
+      "status": "passed",
+      "durationMs": 15305,
+      "retry": 0
+    },
+    {
+      "index": 27,
+      "file": "tests/browser/field.spec.ts",
+      "title": "窄屏工具栏逐组点开所有笔刷并能从末组回到开头",
+      "status": "passed",
+      "durationMs": 13732,
+      "retry": 0
+    },
+    {
+      "index": 28,
+      "file": "tests/browser/lifecycle.spec.ts",
+      "title": "真实切换 Chromium 标签页，战斗中自动暂停且不离线扣血",
+      "status": "passed",
+      "durationMs": 12011,
+      "retry": 0
+    },
+    {
+      "index": 29,
+      "file": "tests/browser/light.spec.ts",
+      "title": "旋转到求生者和潮团相叠的角度，三档画质都保留形变和材质",
+      "status": "passed",
+      "durationMs": 11230,
+      "retry": 0
+    },
+    {
+      "index": 30,
+      "file": "tests/browser/light.spec.ts",
+      "title": "创造模式按同一构图对照清晨、正午、黄昏、夜晚和风暴",
+      "status": "passed",
+      "durationMs": 19377,
+      "retry": 0
+    },
+    {
+      "index": 31,
+      "file": "tests/browser/maiden.spec.ts",
+      "title": "首航旗标串起营地、断桥、渡海和三座调查点，完成后停用",
+      "status": "passed",
+      "durationMs": 50481,
+      "retry": 0
+    },
+    {
+      "index": 32,
+      "file": "tests/browser/mobile.spec.ts",
+      "title": "竖屏触控，拖摇杆、旋转、捏合、教学与战斗按钮",
+      "status": "passed",
+      "durationMs": 13046,
+      "retry": 0
+    },
+    {
+      "index": 33,
+      "file": "tests/browser/mobile.spec.ts",
+      "title": "竖屏造岛、切换工具、海面、天气与宽高变化",
+      "status": "passed",
+      "durationMs": 5985,
+      "retry": 0
+    },
+    {
+      "index": 34,
+      "file": "tests/browser/mobile.spec.ts",
+      "title": "竖屏查缺料、已知采集点、配方跳转和拍照唤回",
+      "status": "passed",
+      "durationMs": 11277,
+      "retry": 0
+    },
+    {
+      "index": 35,
+      "file": "tests/browser/outposts.spec.ts",
+      "title": "外岛遗址 · 触屏前往、确认前取消、修复、复原、拆取和重载",
+      "status": "passed",
+      "durationMs": 16815,
+      "retry": 0
+    },
+    {
+      "index": 36,
+      "file": "tests/browser/pockets.spec.ts",
+      "title": "键盘行囊和制作 · 切换格子与分类、焦点保持、空收藏和末页滚动",
+      "status": "passed",
+      "durationMs": 4021,
+      "retry": 0
+    },
+    {
+      "index": 37,
+      "file": "tests/browser/rest.spec.ts",
+      "title": "内伤时先看睡眠预警，取消不耗时，查配方、服药与坚持入睡分开结算",
+      "status": "passed",
+      "durationMs": 15824,
+      "retry": 0
+    },
+    {
+      "index": 38,
+      "file": "tests/browser/storage.spec.ts",
+      "title": "19 岛各 20 道大型笔迹，移动端本地存储、刷新、跨岛、文件导出和再次导入",
+      "status": "passed",
+      "durationMs": 32842,
+      "retry": 0
+    },
+    {
+      "index": 39,
+      "file": "tests/browser/stress.spec.ts",
+      "title": "快速重复按键和连击不会重复领取或透支材料",
+      "status": "passed",
+      "durationMs": 7161,
+      "retry": 0
+    },
+    {
+      "index": 40,
+      "file": "tests/browser/stress.spec.ts",
+      "title": "潮团的局部拖曳能恢复，心愿完成后跟随并保留羁绊",
+      "status": "passed",
+      "durationMs": 13937,
+      "retry": 0
+    },
+    {
+      "index": 41,
+      "file": "tests/browser/stress.spec.ts",
+      "title": "笔刷连续越过海岸，拒绝水边和陡坡建房，撤销到起点并刷新恢复",
+      "status": "passed",
+      "durationMs": 12009,
+      "retry": 0
+    },
+    {
+      "index": 42,
+      "file": "tests/browser/stress.spec.ts",
+      "title": "真实 WebGL 上下文丢失时冻结和提示，恢复后继续游戏",
+      "status": "passed",
+      "durationMs": 4427,
+      "retry": 0
+    },
+    {
+      "index": 43,
+      "file": "tests/browser/stress.spec.ts",
+      "title": "无 WebGL 2 时有提示和重新加载入口，恢复支持后能回到首页",
+      "status": "passed",
+      "durationMs": 5065,
+      "retry": 0
+    },
+    {
+      "index": 44,
+      "file": "tests/browser/stress.spec.ts",
+      "title": "图形精度暂不可读时有界重试，恢复或停止后原存档保持不变",
+      "status": "passed",
+      "durationMs": 8859,
+      "retry": 0
+    },
+    {
+      "index": 45,
+      "file": "tests/browser/survival.spec.ts",
+      "title": "首屏、软体触感和完整营地循环，保存后连续刷新",
+      "status": "passed",
+      "durationMs": 28423,
+      "retry": 0
+    },
+    {
+      "index": 46,
+      "file": "tests/browser/survival.spec.ts",
+      "title": "设置、音量、切换画质，帮助与图鉴，强制覆盖要确认",
+      "status": "passed",
+      "durationMs": 5545,
+      "retry": 0
+    },
+    {
+      "index": 47,
+      "file": "tests/browser/touch-trip.spec.ts",
+      "title": "摇杆松手后立即切手记与腰带，浏览器漏发点击时仍执行一次，滑走则取消",
+      "status": "passed",
+      "durationMs": 9228,
+      "retry": 0
+    },
+    {
+      "index": 48,
+      "file": "tests/browser/touch-trip.spec.ts",
+      "title": "手机新生存档，仅触屏采集、制斧、战斗、解锁下一岛与刷新后重航",
+      "status": "passed",
+      "durationMs": 54067,
+      "retry": 0
+    },
+    {
+      "index": 49,
+      "file": "tests/browser/voyage.spec.ts",
+      "title": "只用页面操作达成 signal",
+      "status": "passed",
+      "durationMs": 872224,
+      "retry": 0
+    },
+    {
+      "index": 50,
+      "file": "tests/browser/voyage.spec.ts",
+      "title": "只用页面操作达成 boat",
+      "status": "passed",
+      "durationMs": 928750,
+      "retry": 0
+    }
+  ]
+}

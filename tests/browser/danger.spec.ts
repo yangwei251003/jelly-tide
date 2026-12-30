@@ -1,4 +1,4 @@
-import { test, expect } from './pilot'
+import { test, expect, slowHost } from './pilot'
 import { dist } from '../../src/core/math'
 import { weaponStats } from '../../src/data/catalog'
 import { home } from '../../src/data/regions'
@@ -26,20 +26,23 @@ test('武器射程、攻击冷却、战斗中禁止保存、受伤、闪避、�
   await page.waitForFunction(() => window.tide.state().player!.stats.hp < 100)
   const before = await p.world()
   expect(before.player.stats.wound).toBeGreaterThan(0)
-  await page.waitForFunction(
+  // The axe winds up for 220 ms. Act in the same telegraph we observed.
+  // Reading all island and terrain arrays between the frame and F can take
+  // hundreds of ms, by which time the crab has already knocked us back.
+  const aiming = await page.waitForFunction(
     () => {
       const w = window.tide.world()!,
         e = w.enemies.find((e) => e.id === 'red1')!
-      return e.intent === 'aim' && e.timer > 0.3 && Math.hypot(w.player.x - e.x, w.player.z - e.z) < 1.68
+      const range = Math.hypot(w.player.x - e.x, w.player.z - e.z)
+      return e.intent === 'aim' && e.timer > 0.44 && range < 1.68 ? { range, enemy: e.id } : null
     },
     undefined,
-    { timeout: 12500 },
+    { timeout: slowHost ? 45000 : 12500 },
   )
-  const aiming = await p.world()
-  const foe = aiming.enemies.find((e) => e.id === 'red1')!
-  const range = dist(aiming.player, foe)
-  expect(range).toBeLessThan(weaponStats.axe.range)
   await p.press('f')
+  const { range, enemy } = (await aiming.jsonValue())!
+  expect(enemy).toBe('red1')
+  expect(range).toBeLessThan(weaponStats.axe.range)
   await page.waitForFunction(() => window.tide.world()!.enemies.some((e) => e.id === 'red1' && e.hp < 43))
   const hit = await p.world()
   console.log(
@@ -67,7 +70,9 @@ test('真实战败、潮团救援与小继承，开新岛保留旧档', async ({
   await p.newGame()
   await p.click('skip')
   await p.chart({ x: -10.67, z: 9.74 })
-  await page.waitForFunction(() => window.tide.state().screen === 'rescue', undefined, { timeout: 65000 })
+  await page.waitForFunction(() => window.tide.state().screen === 'rescue', undefined, {
+    timeout: slowHost ? 310000 : 65000,
+  })
   const rescued = await p.world()
   expect(rescued.rescueCount).toBe(1)
   expect(rescued.player.stats.hp).toBe(65)

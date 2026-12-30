@@ -23,7 +23,7 @@ export function homeScreen(muted: boolean, canResume: boolean) {
     <div class="start-links">${btn('slots', '我的存档', 'folder', 'link')}<i></i>${btn('album', '图鉴', 'book', 'link')}</div>
   </div>
  </div>
- <div class="version">雾海航记 <i></i> 3.0</div>
+ <div class="version">雾海航记 <i></i> 3.1.0</div>
  <div class="pet-hint">${icon('hand', 17)} 按住潮团，拖动后松开</div>
  </section>`
 }

@@ -58,6 +58,9 @@ test('窄屏和旋转时可触达主操作，地形镜头按屏幕尺寸重排',
   await tap('skip')
   await check('camp', 'bag craft map pause .joystick dodge attack use .minimap')
   await tap('craft')
+  // The belt clasp lets the haptic echo finish before mounting the item grid.
+  // Bound the transition in real time, then probe the actual button at each size.
+  await expect(p.button('back')).toBeVisible({ timeout: 1200 })
   await check('craft', 'back', layouts.slice(0, 4))
   await tap('back')
   await tap('pause')

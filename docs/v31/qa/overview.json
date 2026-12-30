@@ -1,0 +1,48 @@
+{
+  "test": "tests/browser/field.spec.ts",
+  "developmentProbe": "src/probe.ts / terrainDelta",
+  "physicalDevice": false,
+  "viewport": [
+    390,
+    844
+  ],
+  "dpr": 2,
+  "sequence": "raise, touchend, Z overview, 6 frames, land, 6 frames, undo, 6 frames",
+  "metric": "max absolute difference between all 9409 vertices and the float32 height field with current elastic displacement, world units",
+  "before": [
+    {
+      "moving": false,
+      "maxHeightError": 0.24436900299042463,
+      "rendered": 16,
+      "simulated": 17
+    }
+  ],
+  "after": [
+    {
+      "moving": false,
+      "maxHeightError": 0.0,
+      "rendered": 17,
+      "simulated": 17
+    },
+    {
+      "moving": false,
+      "maxHeightError": 0.0,
+      "rendered": 19,
+      "simulated": 19
+    },
+    {
+      "moving": false,
+      "maxHeightError": 0.0,
+      "rendered": 16,
+      "simulated": 16
+    }
+  ],
+  "suite": [
+    {
+      "moving": false,
+      "maxHeightError": 0.0,
+      "rendered": 19,
+      "simulated": 19
+    }
+  ]
+}

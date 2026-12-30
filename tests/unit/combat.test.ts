@@ -20,6 +20,74 @@ function run(g: Game, n: number) {
   for (let i = 0; i < n; i++) g.tick()
 }
 describe('实时战斗与暂停', () => {
+  it.each([
+    { island: 0, title: '铃塔守卫' },
+    { island: 10, title: '鲸骨守卫' },
+    { island: 15, title: '守夜者' },
+  ])('迎战、受伤、命中和击退都使用当前岛的首领名称 · $title', ({ island, title }) => {
+    const { g, w } = encounter()
+    w.atlas.current = island
+    const p = w.player
+    const boss = enemy('warden', 'test-warden', p.x - 1.2, p.z)
+    w.enemies = [boss]
+    g.tick()
+    expect(g.alarm).toBe(true)
+    expect(g.act({ cmd: 'face' }).ok).toBe(true)
+    // Set up one incoming sweep and an outgoing lethal arrow.
+    p.invuln = 0
+    Object.assign(boss, { pattern: 1, intent: 'aim', timer: 0, hp: 20 })
+    g.tick()
+    expect(p.stats.hp).toBeLessThan(100)
+    p.bag.ammo = 1
+    expect(g.act({ cmd: 'equip', id: 'bow' }).ok).toBe(true)
+    expect(g.act({ cmd: 'attack' }).ok).toBe(true)
+    run(g, 40)
+    expect(boss.hp).toBe(0)
+    const rows = w.journal.map((line) => line.text).join('\n')
+    expect(rows).toContain(`迎战·${title}`)
+    expect(rows).toContain(`${title}袭击`)
+    expect(rows).toContain(`石箭击中${title}`)
+    expect(rows).toContain(`击退${title}`)
+    if (island) expect(rows).not.toContain('铃塔守卫')
+  })
+  it('正好叠在一起或相距不足瞄准精度时，长矛命中且击退方向有效', () => {
+    for (const gap of [0, 0.005]) {
+      const { g, w, e } = encounter()
+      const p = w.player
+      Object.assign(p, { x: e.x + gap, z: e.z, facing: Math.PI / 2 })
+      expect(g.act({ cmd: 'equip', id: 'spear' }).ok).toBe(true)
+      const before = e.hp
+      expect(g.act({ cmd: 'attack' }).ok).toBe(true)
+      run(g, 20)
+      expect(e.hp).toBeLessThan(before)
+      expect(Number.isFinite(e.x + e.z)).toBe(true)
+      expect(dist(p, e)).toBeGreaterThan(0.01)
+    }
+  })
+  it('近战完全重叠时仍可受击，处于无敌时间内则免伤', () => {
+    for (const shield of [false, true]) {
+      const { g, w, e } = encounter()
+      const p = w.player
+      Object.assign(p, { x: e.x, z: e.z, invuln: shield ? 3 : 0 })
+      const hp = p.stats.hp
+      run(g, 63)
+      if (shield) expect(p.stats.hp).toBe(hp)
+      else {
+        expect(p.stats.hp).toBeLessThan(hp)
+        expect(dist(p, e)).toBeGreaterThan(0.01)
+      }
+      expect(Number.isFinite(p.x + p.z)).toBe(true)
+    }
+  })
+  it('刚过贴身界限，刺向前方不会命中身后的敌人', () => {
+    const { g, w, e } = encounter()
+    Object.assign(w.player, { x: e.x + 0.0101, z: e.z })
+    expect(g.act({ cmd: 'equip', id: 'spear' }).ok).toBe(true)
+    const before = e.hp
+    expect(g.act({ cmd: 'attack', target: point(e.x + 2, e.z) }).ok).toBe(true)
+    run(g, 20)
+    expect(e.hp).toBe(before)
+  })
   it('猎弓起手时停止自动前进，未出手时不取消路线，手动输入仍可移动', () => {
     const { g, w } = encounter()
     g.act({ cmd: 'equip', id: 'bow' })
@@ -95,6 +163,7 @@ describe('实时战斗与暂停', () => {
     expect(w.bolts.length).toBe(1)
     run(g, 25)
     expect(e.hp).toBe(14)
+    expect(w.journal.some((line) => line.text.includes('石箭击中礁岸蟹'))).toBe(true)
     expect(w.player.tools.bow).toBe(3)
   })
   it('战斗中切后台暂停，闪避躲伤害，回营后脱战', () => {

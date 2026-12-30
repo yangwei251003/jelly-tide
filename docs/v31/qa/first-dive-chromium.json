@@ -1,0 +1,68 @@
+{
+  "engine": "chromium",
+  "physicalDevice": false,
+  "viewport": {
+    "width": 360,
+    "height": 623
+  },
+  "dpr": 3,
+  "live": false,
+  "actions": [
+    "new:survival",
+    "create",
+    "land",
+    "skip",
+    "map",
+    "reef",
+    "submerge",
+    "aimDive",
+    "takeDive",
+    "aimDive",
+    "takeDive",
+    "takeDive",
+    "takeDive",
+    "aimDive",
+    "takeDive",
+    "aimDive",
+    "riseDive",
+    "tab:1",
+    "fit:0",
+    "back",
+    "resume",
+    "map",
+    "reef",
+    "tab:1",
+    "tab:2"
+  ],
+  "positions": [
+    {
+      "step": "catch",
+      "air": "潜息 20",
+      "found": "0 / 3"
+    },
+    {
+      "step": "rope",
+      "air": "潜息 16",
+      "found": "1 / 3"
+    },
+    {
+      "step": "logbook",
+      "air": "潜息 12",
+      "found": "2 / 3"
+    },
+    {
+      "step": "buoy",
+      "air": "潜息 9",
+      "found": "3 / 3"
+    }
+  ],
+  "issues": [],
+  "version": "161.0.8219.4",
+  "entry": "index-Bu9m4GRA.js",
+  "tank": 21,
+  "landed": "12 分钟 · 获得 贻贝 ×2、海珠 ×1 · 勘探点 +3 · 顺潮航线已绘制\n\n铃舌缠着小块油布。针脚朝外，里面藏着一张没画完的海图。右下角签着「小满」。",
+  "balance": "1 点",
+  "afterReload": 26,
+  "fairway": "白沫浅湾 · 11 分",
+  "completed": true
+}

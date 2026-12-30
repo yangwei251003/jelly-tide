@@ -2,6 +2,25 @@ import type { CDPSession } from '@playwright/test'
 import type { Point } from '../../src/core/math'
 import { Pilot, expect } from './pilot'
 
+// A fixed HUD target is often ready long before the next Playwright stability
+// sample on software WebGL. Verify its actual hit point before sending a trusted
+// touch. Keep the locator's normal scrolling and retry behaviour for panels.
+export async function tapHud(p: Pilot, act: string): Promise<void> {
+  const target = await p.page.evaluate((action) => {
+    for (const el of document.querySelectorAll<HTMLButtonElement>(
+      `button[data-act="${action}"]:enabled:not([inert] *)`,
+    )) {
+      if (el.closest('#dialogs')) continue
+      const rect = el.getBoundingClientRect()
+      const x = rect.x + rect.width / 2
+      const y = rect.y + rect.height / 2
+      if (rect.width > 0 && rect.height > 0 && el.contains(document.elementFromPoint(x, y))) return { x, y }
+    }
+  }, act)
+  if (target) return p.page.touchscreen.tap(target.x, target.y)
+  await p.button(act).tap()
+}
+
 // The same itinerary can be replayed through the portrait HUD. The planner keeps
 // its existing action names, but no mouse/keyboard fallback exists on this path.
 export class PhonePilot extends Pilot {
@@ -52,13 +71,15 @@ export class PhonePilot extends Pilot {
       await this.cdp?.detach()
     }
   }
-  override async click(act: string) {
+  override async click(act: string): Promise<void> {
+    if (['attack', 'map', 'bag', 'use', 'craft', 'rest', 'book', 'buildMenu'].includes(act))
+      return tapHud(this, act)
     await this.button(act).tap()
   }
   override async snap(name: string) {
     await super.snap(`touch-${name}`)
   }
-  override async press(key: string) {
+  override async press(key: string): Promise<void> {
     if (key === 'g') {
       await this.click('map')
       return this.click('atlas')

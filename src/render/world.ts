@@ -159,7 +159,7 @@ export class WorldView {
   }
   // A brush changes support heights, never the membership of model batches.
   // Creation, deletion, rotation and loading still go through the full sync.
-  private resettle(w: World) {
+  private resettle(w: World, editor?: Editor) {
     const s = this.stage
     s.ground.update()
     this.lastGround = w.ground.revision
@@ -173,7 +173,7 @@ export class WorldView {
         s.lift(o.id, pose.fixedY, pose.pitch, pose.stretch)
       } else s.lift(o.id, baseY(w, o))
     }
-    s.shadowDirty = true
+    s.terrainShadow(!!editor?.bed.moving, !!editor?.painting)
   }
   private fitted?: { x: number; z: number; span: number }
   fitIsland() {
@@ -405,9 +405,12 @@ export class WorldView {
   draw(dt: number, alpha: number, editor?: Editor | null) {
     const s = this.stage,
       w = this.game?.w
-    const wave = editor?.advance(dt, s.reduced)
-    if (w && (w.ground.revision !== this.lastGround || wave)) {
-      if (editor && !exploring(w) && (w.atlas.current || !w.gates.some(Boolean))) this.resettle(w)
+    editor?.advance(dt, s.reduced)
+    // Overview, undo and travel may clear the spring between draws. The
+    // now-stationary bed won't advance, but its final flat frame is still due.
+    const waveChanged = editor && editor.bed.revision !== s.ground.lastWave
+    if (w && (w.ground.revision !== this.lastGround || waveChanged)) {
+      if (editor && !exploring(w) && (w.atlas.current || !w.gates.some(Boolean))) this.resettle(w, editor)
       else this.sync()
     }
     if (this.game) this.animate(this.game, alpha, dt)
@@ -450,6 +453,7 @@ export class WorldView {
     }
     if (this.skiff?.active) this.skiff.row(dt)
     this.islet.draw(dt)
+    this.fx.commitBeads()
     s.draw(dt)
   }
 }

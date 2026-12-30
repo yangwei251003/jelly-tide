@@ -25,7 +25,7 @@ try {
     })
     const pairRequests = new Set()
     page.on('request', (r) => {
-      if (/\/images\/same[23]-\w+\.webp$/.test(r.url())) pairRequests.add(r.url())
+      if (/\/images\/same(?:2|3|30|31)-\w+\.webp$/.test(r.url())) pairRequests.add(r.url())
     })
     page.on('pageerror', (e) => errors.push(e.message))
     page.on('console', (m) => {
@@ -64,6 +64,7 @@ try {
     await capture('cover')
     assert.equal(await el('#isle').textContent(), '泊舟岛')
     const phoneLog = JSON.parse(await el('#logbook').textContent())
+    const profiles = new Set()
     const seen = new Set()
     let totalLinks = 0
     for (let i = 0; i < 19; i++) {
@@ -86,13 +87,38 @@ try {
           .evaluateAll((items) => items.map((a) => ({ href: a.hash, name: a.textContent }))),
         rows,
       )
+      const { reef, post } = phoneLog.places[i]
+      assert.equal(await el('#reefName').textContent(), `近海浅潜 · ${reef.name}`)
+      const entry = await el('#reefEntry').textContent()
+      assert(!/undefined|NaN|null/.test(entry), entry)
+      assert(entry.includes(reef.tip) && entry.includes(reef.sample))
+      assert.equal(await page.locator('#reefEntry .reef-mark').count(), 3)
+      if (i) assert(entry.includes(post.name) && entry.includes(post.needs) && entry.includes(post.salvage))
+      else assert(!post)
+      profiles.add(await el('#reefEntry .depth-ink').getAttribute('points'))
+      if (i === 1 || i === 13) {
+        await press('#reefName')
+        await el('#reefEntry').scrollIntoViewIfNeeded()
+        assert(await el('#reefEntry svg').isVisible())
+        await bounds()
+        if (i === 1) await capture('reef')
+        await press('#reefName')
+      }
       totalLinks += rows.length
       assert.equal(await el('#crossings').isVisible(), i !== 0)
       if (i === 13 || mobile) {
-        for (const k of [1, 2, 0]) {
+        for (const k of [1, 2, 3, 0]) {
           await press(`[data-m="${k}"]`)
           await decode('#scene')
           assert((await el('#scene').getAttribute('alt')).includes(name))
+          assert.equal(await el('#reefPreview').isVisible(), k === 3)
+          if (k === 3) {
+            assert((await el('#scene').getAttribute('src')).endsWith('-dive.webp'))
+            assert((await el('#scene').getAttribute('alt')).includes(reef.salvage))
+            assert(await el(`#reefPreview [data-picture="relic-${i}"] i`).isVisible())
+            assert(await el('#reefPreview').evaluate((e) => e.scrollHeight <= e.clientHeight + 2))
+            if (i === 13) await capture('seabed')
+          }
         }
         await press('[data-t="tasks"]')
         assert((await page.locator('#facts li').count()) >= 3)
@@ -103,6 +129,7 @@ try {
       }
       await press('#next')
     }
+    assert.equal(profiles.size, 19)
     assert.equal(seen.size, 19)
     assert.equal(await el('#isle').textContent(), '泊舟岛')
     await press('#prev')
@@ -196,9 +223,15 @@ try {
     }
     await press('#contact summary')
     await el('#changes').scrollIntoViewIfNeeded()
-    for (const i of [2, 3, 1]) {
-      await press(`#viewButtons button:nth-child(${i})`)
-      await Promise.all(['#newImage', '#oldImage'].map(decode))
+    for (const v of [2, 1]) {
+      await press(`#versions button:nth-child(${v})`)
+      for (const i of [2, 3, 4, 5, 1]) {
+        await press(`#viewButtons button:nth-child(${i})`)
+        await Promise.all(['#newImage', '#oldImage'].map(decode))
+        assert.equal(await el('#newNum').textContent(), v === 1 ? '3.1' : '3.0')
+        assert.equal(await el('#oldNum').textContent(), v === 1 ? '3.0' : '2.0')
+        assert((await el('#sceneText').textContent()).length > 12)
+      }
     }
     await el('#divider').focus()
     await page.keyboard.press('ArrowRight')
@@ -208,7 +241,7 @@ try {
     assert(Number(await el('#divider').inputValue()) > 65)
     await capture('comparison')
     assert.equal(await el('#wasPic').getAttribute('src'), null)
-    assert.equal(phoneLog.pairs.length, 11)
+    assert.equal(phoneLog.pairs.length, 14)
     assert.equal(pairRequests.size, 0)
     await page.goto(`${url}#screens`)
     await el('#screens[open] #wasPic[src]').waitFor()
@@ -223,7 +256,10 @@ try {
       ]) {
         assert.equal(await el(id).getAttribute('src'), src)
         await decode(id)
-        assert.deepEqual(await el(id).evaluate((img) => [img.naturalWidth, img.naturalHeight]), [780, 1688])
+        assert.deepEqual(
+          await el(id).evaluate((img) => [img.naturalWidth, img.naturalHeight]),
+          item.current ? [360, 748] : [780, 1688],
+        )
       }
       await bounds()
     }
@@ -241,14 +277,14 @@ try {
     )
     if (process.env.TIDE_GUIDE) assert.equal(pairRequests.size, 2)
     await press('#pairPrev')
-    await pair(10)
+    await pair(13)
     await press('#pairNext')
     await pair(0)
-    for (let i = 1; i < 10; i++) {
+    for (let i = 1; i < 13; i++) {
       await el('#pairChoice').selectOption(String(i))
       await pair(i)
     }
-    if (process.env.TIDE_GUIDE) assert.equal(pairRequests.size, 22)
+    if (process.env.TIDE_GUIDE) assert.equal(pairRequests.size, 28)
     await el('#pairChoice').selectOption('0')
     for (const width of mobile ? [320, 390, 740, 754, 844, 390] : [741, 1024, 1440]) {
       await page.setViewportSize({ width, height: mobile ? (width >= 700 ? 320 : 844) : 950 })
@@ -274,7 +310,7 @@ try {
     }
     await press('#screens summary')
     await el('#pairChoice').waitFor({ state: 'hidden' })
-    console.log('Checked 11 pairs, deep link, 22 images and magnified views')
+    console.log('Checked 14 pairs, deep link, 28 images and magnified views')
     await press('#routeHelp summary')
     await press('a[href="#trips"]')
     await el('#trips[open]').waitFor()

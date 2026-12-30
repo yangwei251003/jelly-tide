@@ -1,0 +1,746 @@
+{
+  "physicalDevice": false,
+  "before": "index-X1Ej1R4z.js",
+  "after": "index-B8cNGj_I.js",
+  "experiments": {
+    "suppressed": {
+      "before": {
+        "engine": "chromium",
+        "mode": "creative",
+        "physicalDevice": false,
+        "suppressedClick": true,
+        "samples": [
+          {
+            "entry": "index-X1Ej1R4z.js",
+            "commandMs": 3488,
+            "opened": false,
+            "events": [
+              {
+                "type": "pointerdown",
+                "target": "new:creative",
+                "ms": 0,
+                "id": 2,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "audio-connected",
+                "ms": 3112
+              },
+              {
+                "type": "touchstart",
+                "target": "new:creative",
+                "ms": 3123,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "pointerup",
+                "target": "new:creative",
+                "ms": 3126,
+                "id": 2,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "lostpointercapture",
+                "target": "new:creative",
+                "ms": 3126,
+                "id": 2,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "touchend",
+                "target": "new:creative",
+                "ms": 3126,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "mousedown",
+                "target": "new:creative",
+                "ms": 3154,
+                "detail": 1,
+                "trusted": true
+              },
+              {
+                "type": "mouseup",
+                "target": "new:creative",
+                "ms": 3157,
+                "detail": 1,
+                "trusted": true
+              },
+              {
+                "type": "click",
+                "target": "new:creative",
+                "ms": 3158,
+                "id": 2,
+                "detail": 1,
+                "trusted": true
+              }
+            ],
+            "visibility": "visible",
+            "cover": true,
+            "form": false,
+            "lost": false,
+            "hostCpuPercent": 100
+          }
+        ],
+        "issues": [
+          "AssertionError"
+        ],
+        "version": "161.0.8219.4"
+      },
+      "after": {
+        "engine": "chromium",
+        "mode": "creative",
+        "physicalDevice": false,
+        "suppressedClick": true,
+        "samples": [
+          {
+            "entry": "index-B8cNGj_I.js",
+            "commandMs": 1094,
+            "opened": true,
+            "events": [
+              {
+                "type": "pointerdown",
+                "target": "new:creative",
+                "ms": 0,
+                "id": 2,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "touchstart",
+                "target": "new:creative",
+                "ms": 1,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "pointerup",
+                "target": "new:creative",
+                "ms": 2,
+                "id": 2,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "audio-connected",
+                "ms": 808
+              },
+              {
+                "type": "click",
+                "target": "new:creative",
+                "ms": 814,
+                "id": -1,
+                "detail": 0,
+                "trusted": false
+              },
+              {
+                "type": "lostpointercapture",
+                "target": "new:creative",
+                "ms": 928,
+                "id": 2,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "touchend",
+                "target": "new:creative",
+                "ms": 928,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "mousedown",
+                "ms": 938,
+                "detail": 1,
+                "trusted": true
+              },
+              {
+                "type": "blur",
+                "ms": 938,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "mouseup",
+                "ms": 939,
+                "detail": 1,
+                "trusted": true
+              },
+              {
+                "type": "click",
+                "ms": 939,
+                "id": 2,
+                "detail": 1,
+                "trusted": true
+              }
+            ],
+            "visibility": "visible",
+            "cover": true,
+            "form": true,
+            "lost": false,
+            "filled": true,
+            "enabled": 19,
+            "hostCpuPercent": 100
+          }
+        ],
+        "issues": [],
+        "version": "161.0.8219.4"
+      }
+    },
+    "unmodified": {
+      "before": {
+        "engine": "firefox",
+        "mode": "creative",
+        "physicalDevice": false,
+        "suppressedClick": false,
+        "samples": [
+          {
+            "entry": "index-X1Ej1R4z.js",
+            "commandMs": 411,
+            "opened": true,
+            "events": [
+              {
+                "type": "pointerdown",
+                "target": "new:creative",
+                "ms": 0,
+                "id": 0,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "audio-connected",
+                "ms": 139
+              },
+              {
+                "type": "touchstart",
+                "target": "new:creative",
+                "ms": 143,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "pointerup",
+                "target": "new:creative",
+                "ms": 143,
+                "id": 0,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "lostpointercapture",
+                "target": "new:creative",
+                "ms": 143,
+                "id": 0,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "touchend",
+                "target": "new:creative",
+                "ms": 144,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "mousedown",
+                "target": "new:creative",
+                "ms": 145,
+                "detail": 1,
+                "trusted": true
+              },
+              {
+                "type": "mouseup",
+                "target": "new:creative",
+                "ms": 161,
+                "detail": 1,
+                "trusted": true
+              },
+              {
+                "type": "click",
+                "target": "new:creative",
+                "ms": 161,
+                "id": 0,
+                "detail": 1,
+                "trusted": true
+              },
+              {
+                "type": "blur",
+                "target": "new:creative",
+                "ms": 202,
+                "detail": 0,
+                "trusted": true
+              }
+            ],
+            "visibility": "visible",
+            "cover": true,
+            "form": true,
+            "lost": false,
+            "filled": true,
+            "enabled": 19,
+            "hostCpuPercent": 100
+          },
+          {
+            "entry": "index-X1Ej1R4z.js",
+            "commandMs": 370,
+            "opened": true,
+            "events": [
+              {
+                "type": "pointerdown",
+                "target": "new:creative",
+                "ms": 0,
+                "id": 0,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "audio-connected",
+                "ms": 146
+              },
+              {
+                "type": "touchstart",
+                "target": "new:creative",
+                "ms": 149,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "pointerup",
+                "target": "new:creative",
+                "ms": 150,
+                "id": 0,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "lostpointercapture",
+                "target": "new:creative",
+                "ms": 150,
+                "id": 0,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "touchend",
+                "target": "new:creative",
+                "ms": 150,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "mousedown",
+                "target": "new:creative",
+                "ms": 151,
+                "detail": 1,
+                "trusted": true
+              },
+              {
+                "type": "mouseup",
+                "target": "new:creative",
+                "ms": 173,
+                "detail": 1,
+                "trusted": true
+              },
+              {
+                "type": "click",
+                "target": "new:creative",
+                "ms": 174,
+                "id": 0,
+                "detail": 1,
+                "trusted": true
+              },
+              {
+                "type": "blur",
+                "target": "new:creative",
+                "ms": 200,
+                "detail": 0,
+                "trusted": true
+              }
+            ],
+            "visibility": "visible",
+            "cover": true,
+            "form": true,
+            "lost": false,
+            "filled": true,
+            "enabled": 19,
+            "hostCpuPercent": 100
+          }
+        ],
+        "issues": [],
+        "version": "162.0.1"
+      },
+      "after": {
+        "engine": "firefox",
+        "mode": "creative",
+        "physicalDevice": false,
+        "suppressedClick": false,
+        "samples": [
+          {
+            "entry": "index-B8cNGj_I.js",
+            "commandMs": 681,
+            "opened": true,
+            "events": [
+              {
+                "type": "pointerdown",
+                "target": "new:creative",
+                "ms": 0,
+                "id": 0,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "touchstart",
+                "target": "new:creative",
+                "ms": 2,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "pointerup",
+                "target": "new:creative",
+                "ms": 2,
+                "id": 0,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "audio-connected",
+                "ms": 131
+              },
+              {
+                "type": "click",
+                "target": "new:creative",
+                "ms": 133,
+                "id": -1,
+                "detail": 0,
+                "trusted": false
+              },
+              {
+                "type": "lostpointercapture",
+                "target": "new:creative",
+                "ms": 204,
+                "id": 0,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "touchend",
+                "target": "new:creative",
+                "ms": 204,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "mousedown",
+                "ms": 214,
+                "detail": 1,
+                "trusted": true
+              },
+              {
+                "type": "blur",
+                "ms": 262,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "mouseup",
+                "ms": 263,
+                "detail": 1,
+                "trusted": true
+              },
+              {
+                "type": "click",
+                "ms": 263,
+                "id": 0,
+                "detail": 1,
+                "trusted": true
+              }
+            ],
+            "visibility": "visible",
+            "cover": true,
+            "form": true,
+            "lost": false,
+            "filled": true,
+            "enabled": 19,
+            "hostCpuPercent": 100
+          },
+          {
+            "entry": "index-B8cNGj_I.js",
+            "commandMs": 517,
+            "opened": true,
+            "events": [
+              {
+                "type": "pointerdown",
+                "target": "new:creative",
+                "ms": 0,
+                "id": 0,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "touchstart",
+                "target": "new:creative",
+                "ms": 1,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "pointerup",
+                "target": "new:creative",
+                "ms": 2,
+                "id": 0,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "audio-connected",
+                "ms": 167
+              },
+              {
+                "type": "click",
+                "target": "new:creative",
+                "ms": 171,
+                "id": -1,
+                "detail": 0,
+                "trusted": false
+              },
+              {
+                "type": "lostpointercapture",
+                "target": "new:creative",
+                "ms": 197,
+                "id": 0,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "touchend",
+                "target": "new:creative",
+                "ms": 197,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "mousedown",
+                "ms": 229,
+                "detail": 1,
+                "trusted": true
+              },
+              {
+                "type": "blur",
+                "ms": 248,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "mouseup",
+                "ms": 250,
+                "detail": 1,
+                "trusted": true
+              },
+              {
+                "type": "click",
+                "ms": 251,
+                "id": 0,
+                "detail": 1,
+                "trusted": true
+              }
+            ],
+            "visibility": "visible",
+            "cover": true,
+            "form": true,
+            "lost": false,
+            "filled": true,
+            "enabled": 19,
+            "hostCpuPercent": 100
+          }
+        ],
+        "issues": [],
+        "version": "162.0.1"
+      }
+    },
+    "delay810": {
+      "before": {
+        "engine": "firefox",
+        "mode": "creative",
+        "physicalDevice": false,
+        "suppressedClick": false,
+        "simulatedConnectionDelayMs": 810,
+        "samples": [
+          {
+            "entry": "index-X1Ej1R4z.js",
+            "commandMs": 1098,
+            "opened": false,
+            "events": [
+              {
+                "type": "pointerdown",
+                "target": "new:creative",
+                "ms": 0,
+                "id": 0,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "audio-stall",
+                "ms": 146
+              },
+              {
+                "type": "audio-connected",
+                "ms": 956
+              },
+              {
+                "type": "touchstart",
+                "target": "new:creative",
+                "ms": 959,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "pointerup",
+                "target": "new:creative",
+                "ms": 960,
+                "id": 0,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "lostpointercapture",
+                "target": "new:creative",
+                "ms": 960,
+                "id": 0,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "touchend",
+                "target": "new:creative",
+                "ms": 960,
+                "detail": 0,
+                "trusted": true
+              }
+            ],
+            "visibility": "visible",
+            "cover": true,
+            "form": false,
+            "focused": "BODY",
+            "lost": false,
+            "nextOpened": true,
+            "hostCpuPercent": 99.8
+          }
+        ],
+        "issues": [
+          "AssertionError"
+        ],
+        "version": "162.0.1"
+      },
+      "after": {
+        "engine": "firefox",
+        "mode": "creative",
+        "physicalDevice": false,
+        "suppressedClick": false,
+        "simulatedConnectionDelayMs": 810,
+        "samples": [
+          {
+            "entry": "index-B8cNGj_I.js",
+            "commandMs": 1144,
+            "opened": true,
+            "events": [
+              {
+                "type": "pointerdown",
+                "target": "new:creative",
+                "ms": 0,
+                "id": 0,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "touchstart",
+                "target": "new:creative",
+                "ms": 1,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "pointerup",
+                "target": "new:creative",
+                "ms": 2,
+                "id": 0,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "audio-stall",
+                "ms": 79
+              },
+              {
+                "type": "audio-connected",
+                "ms": 892
+              },
+              {
+                "type": "click",
+                "target": "new:creative",
+                "ms": 896,
+                "id": -1,
+                "detail": 0,
+                "trusted": false
+              },
+              {
+                "type": "lostpointercapture",
+                "target": "new:creative",
+                "ms": 960,
+                "id": 0,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "touchend",
+                "target": "new:creative",
+                "ms": 960,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "mousedown",
+                "ms": 966,
+                "detail": 1,
+                "trusted": true
+              },
+              {
+                "type": "blur",
+                "ms": 1006,
+                "detail": 0,
+                "trusted": true
+              },
+              {
+                "type": "mouseup",
+                "ms": 1007,
+                "detail": 1,
+                "trusted": true
+              },
+              {
+                "type": "click",
+                "ms": 1008,
+                "id": 0,
+                "detail": 1,
+                "trusted": true
+              }
+            ],
+            "visibility": "visible",
+            "cover": true,
+            "form": true,
+            "focused": "BODY",
+            "lost": false,
+            "filled": true,
+            "enabled": 19,
+            "hostCpuPercent": 100
+          }
+        ],
+        "issues": [],
+        "version": "162.0.1"
+      }
+    }
+  }
+}

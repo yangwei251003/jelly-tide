@@ -90,8 +90,10 @@ describe('坏档隔离', () => {
   })
 })
 describe('两种模式共享世界', () => {
-  it('全部 83 种海岸变化均有可达的地标，初始生物或装饰无需整理', () => {
-    for (let seed = 1; seed <= 83; seed++) {
+  // Report a failing coast independently so the other seeds still get checked.
+  it.each(Array.from({ length: 83 }, (_, i) => i + 1))(
+    '海岸种子 %i 的地标可达，初始生物或装饰无需整理',
+    (seed) => {
       const s = makeWorld('survival', seed)
       const c = toCreative(s, '副本')
       const warnings = c.objects.filter((o) => adjustment(c, o)).map((o) => o.id)
@@ -114,8 +116,9 @@ describe('两种模式共享世界', () => {
         expect(path.length, `seed ${seed} > ${id}`).toBeGreaterThan(0)
         expect(dist(path.at(-1)!, obj)).toBeLessThan(tune.reach)
       }
-    }
-  }, 30000)
+    },
+    30000,
+  )
   it('复制修复过的桥，端点吻合旧路面，每座都能编辑，原生存档保持不变', () => {
     const w = makeWorld('survival', 470)
     w.gates = [true, true, true]

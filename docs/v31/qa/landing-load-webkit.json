@@ -1,0 +1,51 @@
+{
+  "engine": "webkit",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "live": false,
+  "physicalDevice": false,
+  "measuredIn": "ms",
+  "samples": [
+    {
+      "entry": "index-X1Ej1R4z.js",
+      "downToClick": 6,
+      "mounted": 5171,
+      "eventComplete": 5171,
+      "firstFrame": 13842,
+      "control": "land",
+      "secondFrame": 14234,
+      "command": 17968,
+      "hostObserved": 18137,
+      "withinOriginalClickTimeout": false,
+      "mapOpened": true,
+      "mapOpenedMs": 2360,
+      "hostCpuPercent": 100,
+      "boot": {
+        "lost": 0,
+        "overlay": 5309,
+        "reloadOffered": 24078,
+        "script": 60887,
+        "domReady": 60888,
+        "loaded": 61245,
+        "firstDraw": 72751,
+        "scriptArrived": 24249,
+        "hostObserved": 74357,
+        "within45Seconds": false,
+        "hostCpuPercent": 100
+      },
+      "touch": true,
+      "creationMenu": {
+        "firstFrame": 1298,
+        "secondFrame": 4238,
+        "command": 2715,
+        "withinOriginalClickTimeout": true,
+        "enabled": 19,
+        "hostCpuPercent": 100
+      }
+    }
+  ],
+  "issues": [],
+  "version": "27.2"
+}

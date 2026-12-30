@@ -516,6 +516,11 @@ export class Effects {
         }
       }
     }
+  }
+  // Routes and signal flares append to the weather and camp particles.
+  // Upload the final count before the first render pass, including those
+  // late additions even on a frame with no ambient particles.
+  commitBeads() {
     activeRange(this.beads.instanceMatrix, this.beads.count)
     activeRange(this.beads.instanceColor, this.beads.count)
   }

@@ -90,7 +90,7 @@ function stashTabs(w: World, m: MenuState, craft: boolean) {
     )
     .join('')}</div>`
 }
-export function bagScreen(w: World, m: MenuState, crafting = false) {
+export function bagScreen(w: World, m: MenuState, crafting = false, detailOnly = false) {
   const p = w.player,
     passage = w.passage
   const list = crafting ? recipes.map((r) => r.out) : [...Object.keys(p.tools), ...Object.keys(p.bag)]
@@ -172,19 +172,21 @@ export function bagScreen(w: World, m: MenuState, crafting = false) {
          ${!t ? btn(`drop:${k}`, '', 'trash', 'discard', '', '丢弃一份') : ''}
         </footer>`
   }
+  if (detailOnly) return info()
   const table = crafting && m.id && w.objects.some((o) => o.kind === 'bench' && o.id === m.id)
   const weightNow = quantity(load(w))
+  const percent = Math.min(100, (weightNow * 100) / capacity(w))
   return heading(
     crafting ? '制作工坊' : '随身行囊',
     crafting ? 'hammer' : 'bag',
     `<div class="stash-main">
     <div class="pack-line">
-     <div class="pack-load" style="--load:${Math.min(100, (weightNow * 100) / capacity(w))}%">${icon('bag', 18)}<span>负重 ${weightNow} / ${capacity(w)}</span></div>
+     <div class="pack-load ${percent >= 95 ? 'almost-full' : ''}" title="还能携带 ${quantity(capacity(w) - load(w))}" style="--load:${percent}%">${icon('bag', 18)}<span>负重 ${weightNow} / ${capacity(w)}</span></div>
      ${table ? btn(`benchManage:${m.id}`, '工作台', 'raise', 'bench-menu') : ''}
      ${btn('weightSort', '', 'sort', 'sorter', `aria-pressed="${sorted}"`, sorted ? '恢复原顺序' : crafting ? '按单件重量排序' : '按负重排序')}
      ${btn('toggleBag', crafting ? '行囊' : '制作', crafting ? 'bag' : 'hammer', 'cross-link')}</div>
     ${stashTabs(w, m, crafting)}
-    <div class="split"><div class="item-list">${itemGrid(w, keys, k, crafting ? 'craft' : 'inventory', m.tab === 6)}</div>
+    <div class="split"><div class="item-list" aria-label="${crafting ? '工坊配方' : '背包物品'}，方向键切换，回车选择">${itemGrid(w, keys, k, crafting ? 'craft' : 'inventory', m.tab === 6)}</div>
       <article class="detail">${info()}</article></div>
     </div>`,
     `wide-panel satchel ${crafting ? 'making' : 'carrying'}`,

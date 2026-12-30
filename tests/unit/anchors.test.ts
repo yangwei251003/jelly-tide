@@ -14,6 +14,8 @@ function fixture(w: World) {
     camera,
     frustum: new T.Frustum(),
     projectionView: new T.Matrix4(),
+    culledView: new T.Matrix4(),
+    boundsChanged: true,
     bounds: new T.Sphere(),
     pose: new T.Matrix4(),
     swap: new T.Matrix4(),
@@ -52,6 +54,35 @@ function state(view: WorldView) {
     }
   })
 }
+
+it('连续塑形只间隔更新太阳投影，按下、释放和静止帧立即刷新', () => {
+  for (const quality of ['low', 'medium', 'high'] as const) {
+    const stage = Object.assign(Object.create(Stage.prototype), {
+      quality,
+      time: 0,
+      shadowTime: 0,
+      sculpting: false,
+      shadowDirty: false,
+    }) as Stage
+    const frame = (time: number, moving: boolean, down: boolean) => {
+      stage.time = time
+      stage.terrainShadow(moving, down)
+      const changed = stage.shadowDirty
+      stage.shadowDirty = false
+      return changed
+    }
+    expect(frame(0, true, true)).toBe(true)
+    let count = 0
+    for (let i = 1; i <= 120; i++) if (frame(i / 120, true, true)) count++
+    expect(count).toBe(quality === 'high' ? 30 : 12)
+    expect(frame(1.001, true, false)).toBe(true)
+    expect(frame(1.003, true, false)).toBe(false)
+    stage.shadowDirty = true
+    expect(frame(1.004, true, false)).toBe(true)
+    expect(frame(1.005, false, false)).toBe(true)
+    expect(frame(1.007, true, true)).toBe(true)
+  }
+})
 
 it('笔刷下的桥面、浮舟、火焰和接触阴影在视野重排后仍与全量重建一致', () => {
   const w = makeWorld('creative', 842719)
@@ -97,6 +128,15 @@ it('笔刷下的桥面、浮舟、火焰和接触阴影在视野重排后仍与�
   }
   compare()
   expect(stage.overrides.get('prop1')?.index).toBe(0)
+  const visible = () => Array.from(stage.batches.values(), ({ mesh }) => mesh.count)
+  const initial = visible()
+  // The cached frame is safe until the next repack, even if the camera has not moved.
+  Reflect.get(stage, 'visibleInstances').call(stage)
+  expect(visible()).toEqual(initial)
+  view.sync()
+  expect(Reflect.get(stage, 'boundsChanged')).toBe(true)
+  Reflect.get(stage, 'visibleInstances').call(stage)
+  expect(visible()).toEqual(initial)
   e.setTool('raise')
   e.begin(point(0.15, 2.55), 0.85)
   for (let k = 0; k < 12; k++) {

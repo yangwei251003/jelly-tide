@@ -1,0 +1,33 @@
+{
+  "type": "Playwright, clean context per case, local test build",
+  "physicalDevice": false,
+  "stats": {
+    "startTime": "2026-12-29T22:02:18.538Z",
+    "duration": 234140.716,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  },
+  "cases": [
+    {
+      "title": "只在手势后启动音频，分析最终输出的电平、静音和两个独立音量",
+      "status": "failed",
+      "file": "audio.spec.ts",
+      "durationMs": 30638,
+      "errorBrief": "Error: expect(received).toBeGreaterThan(expected)"
+    },
+    {
+      "title": "真实战败、潮团救援与小继承，开新岛保留旧档",
+      "status": "passed",
+      "file": "danger.spec.ts",
+      "durationMs": 55489
+    },
+    {
+      "title": "内伤时先看睡眠预警，取消不耗时，查配方、服药与坚持入睡分开结算",
+      "status": "passed",
+      "file": "rest.spec.ts",
+      "durationMs": 37099
+    }
+  ]
+}

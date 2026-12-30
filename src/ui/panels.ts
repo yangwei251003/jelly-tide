@@ -1,4 +1,7 @@
 import type { World } from '../game/state'
+import { reefScreen } from './soundings'
+import { openAfterClasp } from './contact'
+import { icon } from './icons'
 import type { Options, Shelf } from '../game/save'
 import {
   newDraft,
@@ -83,6 +86,8 @@ export class Panels {
         return bookScreen(w, m)
       case 'log':
         return logScreen(w, m)
+      case 'reef':
+        return reefScreen(w, m)
       case 'landfall':
         return landfall(w)
       case 'atlas':
@@ -122,6 +127,22 @@ export class Panels {
   }
   draw(world: World | undefined, slot: number, preserve = false) {
     const node = this.root
+    const state = this.active
+    if (!preserve && state && (state.screen === 'bag' || state.screen === 'craft')) {
+      const craft = state.screen === 'craft'
+      const clasp = document.createElement('div')
+      if (
+        openAfterClasp(() => {
+          if (this.active === state && node.firstElementChild === clasp) this.draw(world, slot)
+        })
+      ) {
+        clasp.className = 'open-clasp'
+        clasp.setAttribute('aria-hidden', 'true')
+        clasp.innerHTML = `<span>${icon(craft ? 'hammer' : 'bag', 26)}${craft ? '制作工坊' : '随身行囊'}</span>`
+        node.replaceChildren(clasp)
+        return
+      }
+    }
     const oldTab = node.querySelector('.stash-tabs .selected')?.getAttribute('data-act')
     const pos = preserve
       ? Array.from(node.querySelectorAll<HTMLElement>('.scroll,.item-list,.routes,.tabs,.catalog')).map(
@@ -158,12 +179,74 @@ export class Panels {
     if (oldTab !== body.querySelector('.stash-tabs .selected')?.getAttribute('data-act'))
       scroller.scrollTop = 0
     const selected = scroller.querySelector<HTMLElement>('.is-selected')
-    if (selected) {
-      const view = scroller.getBoundingClientRect(),
-        item = selected.getBoundingClientRect()
-      if (item.top < view.top || item.bottom > view.bottom)
-        scroller.scrollTop += item.top - view.top - Math.max(0, (view.height - item.height) / 2)
+    if (selected) this.scrollPocket(scroller, selected)
+  }
+  // Replacing the entire dialog for a single tap discards the painted icon
+  // layers and scroll anchors. Inventory is paused here. Anything that can
+  // change stock, capacity, favourites or recipes still calls draw().
+  choose(world: World, id: string) {
+    const m = this.active
+    if (!m || (m.screen !== 'bag' && m.screen !== 'craft')) return false
+    const scroller = this.root.querySelector<HTMLElement>('.satchel .item-list')
+    const label = this.root.querySelector<HTMLElement>('.satchel .split .detail')
+    const next = scroller?.querySelector<HTMLButtonElement>(`button[data-act="choose:${CSS.escape(id)}"]`)
+    if (!scroller || !label || !next) return false
+    const previous = scroller.querySelector<HTMLElement>('.is-selected')
+    m.selected = id
+    if (previous !== next) {
+      previous?.classList.remove('is-selected')
+      previous?.setAttribute('aria-pressed', 'false')
+      next.classList.add('is-selected')
+      next.setAttribute('aria-pressed', 'true')
+      label.innerHTML = bagScreen(world, m, m.screen === 'craft', true)
+      this.scrollPocket(scroller, next)
+    } else label.querySelector('.inspection')?.scrollTo(0, 0)
+    return true
+  }
+  private scrollPocket(scroller: HTMLElement, selected: HTMLElement) {
+    const view = scroller.getBoundingClientRect(),
+      item = selected.getBoundingClientRect()
+    if (item.top < view.top || item.bottom > view.bottom)
+      scroller.scrollTop += item.top - view.top - Math.max(0, (view.height - item.height) / 2)
+  }
+  pocketKey(e: KeyboardEvent) {
+    if (this.screen !== 'bag' && this.screen !== 'craft') return false
+    if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.code)) return false
+    const focus = document.activeElement
+    if (!focus?.matches('[role=dialog],.item-cell,.bind-tab')) return false
+    const tabs = focus.matches('.bind-tab') && e.code !== 'ArrowDown'
+    const grid = this.root.querySelector<HTMLElement>(tabs ? '.stash-tabs' : '.satchel .inventory-grid')
+    if (!grid) return false
+    const keys = Array.from(grid.querySelectorAll<HTMLButtonElement>('button:enabled'))
+    if (!keys.length) return false
+    const cols = tabs
+      ? keys.length
+      : Math.max(1, getComputedStyle(grid).gridTemplateColumns.split(' ').length)
+    const here = focus instanceof HTMLButtonElement ? keys.indexOf(focus) : -1
+    const delta =
+      e.code === 'ArrowUp' ? -cols : e.code === 'ArrowDown' ? cols : e.code === 'ArrowRight' ? 1 : -1
+    if (!tabs && e.code === 'ArrowUp' && here >= 0 && here < cols) {
+      const tab = this.root.querySelector<HTMLButtonElement>('.stash-tabs .bind-tab.selected')
+      if (tab) {
+        e.preventDefault()
+        tab.focus({ preventScroll: true })
+        tab.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+        return true
+      }
     }
+    const at =
+      e.code === 'Home'
+        ? 0
+        : e.code === 'End'
+          ? keys.length - 1
+          : here < 0
+            ? keys.findIndex((b) => b.matches('.selected,.is-selected'))
+            : here + delta
+    e.preventDefault()
+    const next = keys[Math.max(0, Math.min(at, keys.length - 1))]
+    next.focus({ preventScroll: true })
+    next.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+    return true
   }
   trap(e: KeyboardEvent) {
     if (e.key !== 'Tab' || !this.active) return

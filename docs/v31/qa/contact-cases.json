@@ -1,0 +1,251 @@
+{
+  "productionDiagnostics": true,
+  "physicalDevice": false,
+  "firstDraw": [
+    {
+      "engine": "chromium",
+      "version": "161.0.8219.4",
+      "script": "index-DB3tUChi.js",
+      "injectedDuringFirstDraw": true,
+      "events": [
+        {
+          "what": "overlay",
+          "at": 62,
+          "more": "waiting"
+        },
+        {
+          "what": "overlay",
+          "at": 63,
+          "more": "正在展开航图…"
+        },
+        {
+          "what": "inject",
+          "at": 1497,
+          "more": {
+            "overlay": true,
+            "view": true
+          }
+        },
+        {
+          "what": "overlay",
+          "at": 1512,
+          "more": "gone"
+        },
+        {
+          "what": "webglcontextlost",
+          "at": 1522,
+          "more": ""
+        },
+        {
+          "what": "handled",
+          "at": 1525,
+          "more": true
+        }
+      ],
+      "recoveryButton": false
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "script": "index-DB3tUChi.js",
+      "injectedDuringFirstDraw": true,
+      "events": [
+        {
+          "what": "overlay",
+          "at": 27,
+          "more": "waiting"
+        },
+        {
+          "what": "overlay",
+          "at": 30,
+          "more": "正在展开航图…"
+        },
+        {
+          "what": "inject",
+          "at": 5303,
+          "more": {
+            "overlay": true,
+            "view": true
+          }
+        },
+        {
+          "what": "overlay",
+          "at": 5325,
+          "more": "gone"
+        },
+        {
+          "what": "webglcontextlost",
+          "at": 5339,
+          "more": ""
+        },
+        {
+          "what": "handled",
+          "at": 5346,
+          "more": true
+        }
+      ],
+      "recoveryButton": false
+    },
+    {
+      "engine": "chromium",
+      "version": "161.0.8219.4",
+      "script": "index-CBvTBuDg.js",
+      "injectedDuringFirstDraw": true,
+      "events": [
+        {
+          "what": "overlay",
+          "at": 88,
+          "more": "waiting"
+        },
+        {
+          "what": "overlay",
+          "at": 90,
+          "more": "正在展开航图…"
+        },
+        {
+          "what": "inject",
+          "at": 1965,
+          "more": {
+            "overlay": true,
+            "view": true
+          }
+        },
+        {
+          "what": "webglcontextlost",
+          "at": 1997,
+          "more": ""
+        },
+        {
+          "what": "overlay",
+          "at": 1999,
+          "more": "画面连接中断，正在恢复第一帧…"
+        },
+        {
+          "what": "handled",
+          "at": 1999,
+          "more": true
+        },
+        {
+          "what": "overlay",
+          "at": 5002,
+          "more": "仍在等待图形设备恢复。可以重新加载，已有存档会保留。"
+        }
+      ],
+      "recoveryButton": true
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "script": "index-CBvTBuDg.js",
+      "injectedDuringFirstDraw": true,
+      "events": [
+        {
+          "what": "overlay",
+          "at": 37,
+          "more": "waiting"
+        },
+        {
+          "what": "overlay",
+          "at": 41,
+          "more": "正在展开航图…"
+        },
+        {
+          "what": "inject",
+          "at": 5444,
+          "more": {
+            "overlay": true,
+            "view": true
+          }
+        },
+        {
+          "what": "webglcontextlost",
+          "at": 5506,
+          "more": ""
+        },
+        {
+          "what": "overlay",
+          "at": 5515,
+          "more": "画面连接中断，正在恢复第一帧…"
+        },
+        {
+          "what": "handled",
+          "at": 5515,
+          "more": true
+        },
+        {
+          "what": "overlay",
+          "at": 8525,
+          "more": "仍在等待图形设备恢复。可以重新加载，已有存档会保留。"
+        }
+      ],
+      "recoveryButton": true
+    },
+    {
+      "engine": "firefox",
+      "version": "162.0.1",
+      "script": "index-CBvTBuDg.js",
+      "injectedDuringFirstDraw": true,
+      "events": [
+        {
+          "what": "overlay",
+          "at": 293,
+          "more": "waiting"
+        },
+        {
+          "what": "overlay",
+          "at": 295,
+          "more": "正在展开航图…"
+        },
+        {
+          "what": "inject",
+          "at": 1588,
+          "more": {
+            "overlay": true,
+            "view": true
+          }
+        },
+        {
+          "what": "webglcontextlost",
+          "at": 1689,
+          "more": ""
+        },
+        {
+          "what": "overlay",
+          "at": 1692,
+          "more": "画面连接中断，正在恢复第一帧…"
+        },
+        {
+          "what": "handled",
+          "at": 1692,
+          "more": true
+        },
+        {
+          "what": "overlay",
+          "at": 4700,
+          "more": "仍在等待图形设备恢复。可以重新加载，已有存档会保留。"
+        }
+      ],
+      "recoveryButton": true
+    }
+  ],
+  "field": {
+    "suite": "tests/browser/field.spec.ts",
+    "condition": "CDP TouchEvent at 390 × 844, DPR 2, development build",
+    "trials": {
+      "startTime": "2026-12-29T16:52:22.162Z",
+      "duration": 120594.20899999999,
+      "expected": 3,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "displacement": [
+      -0.23083776235580444,
+      -0.23563961684703827,
+      -0.22804032266139984
+    ],
+    "initialRed": "raise +1 empty revision, lower +1, same material +26",
+    "corrected": "no empty revision in any of the three cases",
+    "toolsPerTrial": 11
+  }
+}

@@ -1,6 +1,7 @@
 import { test, expect } from './pilot'
 declare global {
   interface Window {
+    readonly soundClock: number
     pressLog: { haptics: (number | number[])[]; clock: number[]; scale: number[][]; duet: number[] }
   }
 }
@@ -30,6 +31,15 @@ test('按钮换页后的两次回弹、双脉冲、触感和独立关闭', async
         }
         return Reflect.apply(target, el, args)
       },
+    })
+    const callback = AudioContext.prototype.createOscillator
+    let observed: AudioContext | undefined
+    AudioContext.prototype.createOscillator = function () {
+      observed = this
+      return callback.call(this)
+    }
+    Object.defineProperty(window, 'soundClock', {
+      get: () => (observed?.state === 'running' ? observed.currentTime : -1),
     })
     const sweeps = new WeakMap<AudioParam, number[]>()
     // We want the spring's four-point pitch envelope, not the score or the wind.
@@ -89,7 +99,11 @@ test('按钮换页后的两次回弹、双脉冲、触感和独立关闭', async
   expect((await p.world()).passage.level).toBe(2)
   await tap('skip')
   await tap('bag')
-  await page.waitForTimeout(370)
+  // The fast-repeat gate uses the audio device clock. It can stall while
+  // layout and the browser clock have already advanced on a loaded host.
+  await page.waitForFunction(() => window.soundClock >= 0)
+  const opened = await page.evaluate(() => window.soundClock)
+  await page.waitForFunction((t) => window.soundClock - t >= 0.23, opened)
   const before = await read()
   await tap('choose:water')
   const b = await read()

@@ -369,7 +369,20 @@ try {
         return {
           plays: plays.slice(-4),
           errors,
-          nodes: nodes.slice(-4).map((n) => [n.readyState, n.error?.code, n.paused]),
+          visibility: document.visibilityState,
+          nodes: nodes.slice(-6).map((n) => ({
+            loop: n.loop,
+            layer: n.dataset.layer,
+            ready: n.readyState,
+            network: n.networkState,
+            paused: n.paused,
+            muted: n.muted,
+            ended: n.ended,
+            volume: n.volume,
+            seconds: n.currentTime,
+            duration: n.duration,
+            error: n.error?.code,
+          })),
         }
       }),
     )

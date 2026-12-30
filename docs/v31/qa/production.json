@@ -1,0 +1,1411 @@
+{
+  "release": "3.1.0",
+  "pages": "ef097bec5b8377b4a44f18d35b28adf41b3ab084",
+  "physicalPhone": false,
+  "browser": "Chromium",
+  "status": {
+    "verifiedSHA256": 164,
+    "audioHEAD": 64
+  },
+  "checks": [
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/",
+      "entry": "index-B8cNGj_I.js",
+      "phoneSimulation": true,
+      "mode": "creative",
+      "enabled": 19,
+      "profile": "系舟浅滩，全长 24 米，最深 8 米",
+      "live": {
+        "lost": false,
+        "probe": false,
+        "dive": true,
+        "air": "无限潜息"
+      },
+      "problems": []
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/",
+      "entry": "index-B8cNGj_I.js",
+      "phoneSimulation": false,
+      "mode": "survival",
+      "profile": "系舟浅滩，全长 24 米，最深 8 米",
+      "live": {
+        "lost": false,
+        "probe": false,
+        "dive": true,
+        "air": "潜息 21"
+      },
+      "problems": []
+    }
+  ],
+  "responses": [
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/NOTICE.txt",
+      "status": 200,
+      "bytes": 3667,
+      "sha256": "b8e7c0daed22e938e2b8609dcbd51266278c64f73fc0f983ae9c5e47024439b5"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/air-cavern-CKxxR3K_.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 54336
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/air-night-BnuFh8d7.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 56256
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/air-pulse-E-mAX2mo.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 27456
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/air-rain-DlO5grfr.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 46656
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/air-surf-DoRTsVND.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 50496
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/alarm-Cs8b1xw9.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 9822
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/alarm-Dg3ITwcg.webp",
+      "status": 200,
+      "bytes": 268860,
+      "sha256": "fc62f55bf200ec1c79e51a496f1a928a5c747bfb6d72ba2dc3e92e6eafdb7032"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/archipelago-D7DPeQVh.js",
+      "status": 200,
+      "bytes": 69648,
+      "sha256": "f2c0a00dc03e93a749982b1bc38d9850c076d787c63375b7619bd05f3104b494"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/arrow-DYHGpwvt.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 4800
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/bay-BE8T09EK.webp",
+      "status": 200,
+      "bytes": 408326,
+      "sha256": "78c92f9bacf94cb553b215a48526dd93e2a6f07f65baa65f041c694d7bb6d6e4"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/bubble-BnDmmK-J.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 4800
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/chime-s5oLjJw2.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 9408
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/error-BD75zcSV.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 4800
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/forage-CbyrobDz.webp",
+      "status": 200,
+      "bytes": 388132,
+      "sha256": "65d394f4bbc46bd29bc8f81cc0c6d36a11bb344955dbb53c7c416d0ea58fd41c"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/friend-BWfWYrrq.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 4800
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/galley-BOkyIlXG.webp",
+      "status": 200,
+      "bytes": 387782,
+      "sha256": "c4f046371f271c098a8c82ac4dced4520c3699f7fd3f56abd550be4b8c72d61f"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/gel-CBRZzUVx.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 4800
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/gel-deep-Ccoe8HDv.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 4800
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/gel-small-B1CWWxrG.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 4800
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/guard-N76TWt1s.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 7872
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/hit-Bb8j1kZu.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 5184
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/hurt-qOF7genG.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 5184
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/index-B8cNGj_I.js",
+      "status": 200,
+      "bytes": 443418,
+      "sha256": "6712429916851ea1d59396e7e57a7047c96bef49d792fc15ae490aed950f89f3"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/index-D9QQBNmd.css",
+      "status": 200,
+      "bytes": 362233,
+      "sha256": "d26fab19cb88eb32a30d4c5744e638f5104e3da85e06e5ad88975128b6e65081"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/inventory-DIKmUzxb.webp",
+      "status": 200,
+      "bytes": 388018,
+      "sha256": "3042984ccf0067f0f4afd6f093cadb04ef3448c98b77c7b2284a1749ac40bf06"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/isle-00-BtYqQcSU.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 121992
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/isle-01-OaNyA-zr.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 140640
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/isle-02-CyrWy5q3.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 148872
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/isle-03-C5cNn5db.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 144000
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/isle-04-CoSjF_ef.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 187344
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/isle-05-CZUX7qi1.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 170712
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/isle-06-CVPVYcVr.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 131904
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/isle-07-Ckcizbgc.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 97464
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/isle-08-BoSWAI7o.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 220944
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/isle-09-CpKlCcGD.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 107544
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/isle-10-CWHyG0pT.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 144672
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/isle-11-CagEnTZO.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 240600
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/isle-12-egbBkuaR.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 181296
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/isle-13-BdgQr_ow.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 153408
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/isle-14-CWIlsGDj.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 157608
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/isle-15-DBPJx7kD.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 196584
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/isle-16-CpapB8Zo.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 155088
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/isle-17-C1suKavM.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 89904
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/isle-18-C5_9IPT9.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 177432
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/make-CDJEzSGd.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 10944
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/models-CDHcT08X.webp",
+      "status": 200,
+      "bytes": 409924,
+      "sha256": "f6e2e7e7b7cd82e603cb853f967ceb6e8e313ba6fa6bac31f27bab063d521aee"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/paddle-B6mAbCNc.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 5184
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/pickup-C6deQ8N3.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 4800
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/satchel-GyLpePhs.webp",
+      "status": 200,
+      "bytes": 217514,
+      "sha256": "28ec739c409b316dd1946f080b29b62f183152a53005eee29fa9e820d120f010"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/sleep-Cpcwjdvi.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 14016
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/soundings-DZPHTNY5.webp",
+      "status": 200,
+      "bytes": 376878,
+      "sha256": "c81058c2db664d937244cc631de695476f0e644997aefce3288a805f2cc3af34"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/splash-DRxNyWTk.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 5376
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/survival-BvYwKwsZ.js",
+      "status": 200,
+      "bytes": 142397,
+      "sha256": "31b6635e814343c4650ad896808b03c3171a1f09d1df36f210c2945aa1e59ed5"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/swing-Btd4Ss5A.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 4800
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/tap-TwBwpj8P.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 4800
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/terrain-rsLrC4u8.webp",
+      "status": 200,
+      "bytes": 508516,
+      "sha256": "de42a9dd046b0691ec4c487525488d2ff33d84bdded75727580b781de78a9377"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/three-core-ByUWZ3PM.js",
+      "status": 200,
+      "bytes": 231138,
+      "sha256": "e81b57dac7894e8a984a71afafe47102e9aaf43a4932405685d09c77d662e96f"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/three-renderer-nru2vFBi.js",
+      "status": 200,
+      "bytes": 360999,
+      "sha256": "c2db5c009abe2d51f2c9e848dfa3fe990f147ce2105bcc790440dead45a04b1e"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/vellum-2G4bhVf1.webp",
+      "status": 200,
+      "bytes": 88318,
+      "sha256": "d4d05724fd5ee46f1fcea96e6a16e1fe171a3fe74f5c6aff9527d3d9e996ad53"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/assets/wake-DCURR8DM.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 10560
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/01-chart.webp",
+      "status": 200,
+      "bytes": 94772,
+      "sha256": "1c8fb88b9157263ab18cd60d16c745938db95ee575c58c5882cc015c6e4048ab"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/01-dive.webp",
+      "status": 200,
+      "bytes": 126004,
+      "sha256": "f0629fc8893b77bfc9cba229d6d901211147de4cd4455b66a94c1eb121936da4"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/01-mini.webp",
+      "status": 200,
+      "bytes": 14802,
+      "sha256": "6577416f683602e5e23c8eb36817038f271a78933ecb1743343ec3a37ff78291"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/01.jpg",
+      "status": 200,
+      "bytes": 94809,
+      "sha256": "57eee2015d42b30bc45766cfebfe2ead7fafad4ac4f06e1a171119de69fca506"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/02-chart.webp",
+      "status": 200,
+      "bytes": 89626,
+      "sha256": "2bfcf098b1abbd1f6d15d9b01b87802b1a275989993e50522ef471c67a1bae69"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/02-dive.webp",
+      "status": 200,
+      "bytes": 130028,
+      "sha256": "860689b8e1bb11bcca926147e6b93470f91d6d9125dafe05363cee33fc0fbb75"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/02-mini.webp",
+      "status": 200,
+      "bytes": 13888,
+      "sha256": "078076be16ce32e21d20584c980d1e6b6d0a06609b9e12967ac82a291f617572"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/02.jpg",
+      "status": 200,
+      "bytes": 103679,
+      "sha256": "639591de90e00b559063e382b593f2de5417e1c97537f4c41e49e91196913c4a"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/03-chart.webp",
+      "status": 200,
+      "bytes": 94302,
+      "sha256": "5794d938f15a7c8eaaf05d50ca50a44639524ef113e3cc49d21faa87e87d5e1e"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/03-dive.webp",
+      "status": 200,
+      "bytes": 125046,
+      "sha256": "048fb45d15f7c76c6e59920a41db940ac9436974747ba8e026a44839249ae947"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/03-mini.webp",
+      "status": 200,
+      "bytes": 16990,
+      "sha256": "8f09e4c2cf41779d0cdc425aa1525b65682817c0c33995a4ab5f2a7d48ff39fe"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/03.jpg",
+      "status": 200,
+      "bytes": 86831,
+      "sha256": "09f710d0fc001d2a1aa5ff0f522ddec4d4a59165a3c3e7c4a8766da688f5bf65"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/04-chart.webp",
+      "status": 200,
+      "bytes": 97006,
+      "sha256": "113d677c8d0eccd57fc67ceae7d3a148693f9c1b0faff2083aeb75d15d12f300"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/04-dive.webp",
+      "status": 200,
+      "bytes": 115808,
+      "sha256": "b36cb7eadcb599d8acc00d8c61996958af056c3da1f65fc10885d19d36d9356a"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/04-mini.webp",
+      "status": 200,
+      "bytes": 18116,
+      "sha256": "6c0a00fec5bce03f8731ad4246412129ee8c6e46a2d22ddaea331dbb46d34025"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/04.jpg",
+      "status": 200,
+      "bytes": 103672,
+      "sha256": "661880f68177be4834653e9ecaaee0517768f8aacd74f72aaebd6b205005777a"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/05-chart.webp",
+      "status": 200,
+      "bytes": 95606,
+      "sha256": "430613ece21a844cf6dc88f5a454f01371701c5d50bd8c6e0acbbbae8b628310"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/05-dive.webp",
+      "status": 200,
+      "bytes": 113268,
+      "sha256": "04ba4526469b4d54d1cc06473a5ef98cdedd958e6e10c6687c01bcfa0ee1968a"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/05-mini.webp",
+      "status": 200,
+      "bytes": 18954,
+      "sha256": "90104c660ea6e7b45aa7599157304a3c85c9ed57feeb21f5774d358b3ae854fd"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/05.jpg",
+      "status": 200,
+      "bytes": 101323,
+      "sha256": "b2656eb6270ce1f841d10bbf8825a59d13392e54a8fcd30bdeb4a0e1fa37c76e"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/06-chart.webp",
+      "status": 200,
+      "bytes": 96896,
+      "sha256": "983e88e701f32061d93143b424d05a23039a873d6634e4307f9be6d72e8ed845"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/06-dive.webp",
+      "status": 200,
+      "bytes": 124820,
+      "sha256": "a42f27bae6f22cee8ff832ffe50bfc211f424563eeba995f58d01658aaae7782"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/06-mini.webp",
+      "status": 200,
+      "bytes": 17978,
+      "sha256": "8ef4c85b1fae6af8e49919ed9ec53e43ae9f27c7cd0218995c643bdf2f166bbc"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/06.jpg",
+      "status": 200,
+      "bytes": 93485,
+      "sha256": "61e4c7ff4edbabf85455741bc63bb2bf212359eda8b2812cf4c077fe251337a0"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/07-chart.webp",
+      "status": 200,
+      "bytes": 94678,
+      "sha256": "958d780b04d46ce83c0fe1f2b3cd562b55687241284455c48e412023d04c63da"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/07-dive.webp",
+      "status": 200,
+      "bytes": 121726,
+      "sha256": "c9ccf8741eba9d230349e68ee659892b2928e23be598bf194d121cec2e54e87a"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/07-mini.webp",
+      "status": 200,
+      "bytes": 16460,
+      "sha256": "d2b7d57d7f24bbf41575f95d6e102de1dcf8824d377764bd166b2284133ec3fc"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/07.jpg",
+      "status": 200,
+      "bytes": 99163,
+      "sha256": "e40b6a7c4ccd2fac67b1773b1fbc2b1d9ce53b0168b760b2c7349e0e1c3d1160"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/08-chart.webp",
+      "status": 200,
+      "bytes": 98832,
+      "sha256": "37ffc0b34302f7666bb180dfc6cab74d3fce2556df8d4f66f6ddee9a53b58138"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/08-dive.webp",
+      "status": 200,
+      "bytes": 121744,
+      "sha256": "260a59f6e0f89d615856214918929799555f3cc0036714f4ab4a88cb5e3e16ec"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/08-mini.webp",
+      "status": 200,
+      "bytes": 19740,
+      "sha256": "99215723b135f4b6beb694f4d2d22f5069dcd77823d6a57da94d7ec2939d8464"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/08.jpg",
+      "status": 200,
+      "bytes": 111548,
+      "sha256": "b77558ab2a5725c42c8fb22b8976b524bc6fafbb696a8c4132b36921b3953d25"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/09-chart.webp",
+      "status": 200,
+      "bytes": 96004,
+      "sha256": "39342dda2e1ab8e579e39f9199e0366bb6ce6f0cce25ff268dafa906df8bf138"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/09-dive.webp",
+      "status": 200,
+      "bytes": 122026,
+      "sha256": "7026186feede43f987f8b3bcd3e5d09211fb713467eeaea63841d86d6e2a258e"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/09-mini.webp",
+      "status": 200,
+      "bytes": 17780,
+      "sha256": "4dc85465f58e89e1813123696b8db735b0ffe42c5c14837933a340ca9efa5619"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/09.jpg",
+      "status": 200,
+      "bytes": 98272,
+      "sha256": "f942a52eb42ac8a1e70ff92d3f2da238f5a27fc1f3b7343d59951628a83a3332"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/10-chart.webp",
+      "status": 200,
+      "bytes": 98584,
+      "sha256": "99190cd90a78cf0f0f8d3b51c1d997e8e117edd3cfc56244efd8c16d85503b5b"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/10-dive.webp",
+      "status": 200,
+      "bytes": 121626,
+      "sha256": "a864efabbca375e11549d4de299fe3b2d84fa83d582a614ac6581152634b8e60"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/10-mini.webp",
+      "status": 200,
+      "bytes": 18924,
+      "sha256": "18040b12a5a842a4bdd4b9fec7308bdd69d3702bf4e2ed7f23e9f43a5a086418"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/10.jpg",
+      "status": 200,
+      "bytes": 127406,
+      "sha256": "95fdbbe378c4d919068c067082f3378c02c655a79902e3bf5d02ac0068aa23d4"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/11-chart.webp",
+      "status": 200,
+      "bytes": 96590,
+      "sha256": "314bf3a8b11c6ab191344f3adbbe1474ca000de9a641b2035114e5cd27774260"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/11-dive.webp",
+      "status": 200,
+      "bytes": 127920,
+      "sha256": "8ea666758c49674568fa0c1d4485f2f04043cb253ee988a3878ac5472a9d7be4"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/11-mini.webp",
+      "status": 200,
+      "bytes": 18122,
+      "sha256": "971b9e136111fa547ae5267b6d94a5b42c83bd10d8404b35085850728dd71d29"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/11.jpg",
+      "status": 200,
+      "bytes": 95854,
+      "sha256": "480515b0852a8d85b712eb3f2b485079fd86d614131efea115980d78266231b7"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/12-chart.webp",
+      "status": 200,
+      "bytes": 99858,
+      "sha256": "9926eefaf01f9d425b87b5557a8ce90a70e50e8dd8f30cbcab18937a6ce842f1"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/12-dive.webp",
+      "status": 200,
+      "bytes": 121498,
+      "sha256": "927ec65be9bf1d6c3acb20015a10cb7ee42f92e2e9fc1eb0918c8fa4befb7de9"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/12-mini.webp",
+      "status": 200,
+      "bytes": 19694,
+      "sha256": "53682399365439e544d90089825daa2ba56a6eb42d16d552ce795c61f9535f57"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/12.jpg",
+      "status": 200,
+      "bytes": 110029,
+      "sha256": "daa0157ad52e7797946e41f722bd622fda22ab1463b824916fe48c456425a4c6"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/13-chart.webp",
+      "status": 200,
+      "bytes": 98948,
+      "sha256": "66ddb05313328a699ff5efe6374f134c3d9d1b97ea86d41219a9846a5413f01c"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/13-dive.webp",
+      "status": 200,
+      "bytes": 124774,
+      "sha256": "bbd0573bd38a595e01dc4738e32c203d4d6b10d369cab8574442494aec1c133a"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/13-mini.webp",
+      "status": 200,
+      "bytes": 18702,
+      "sha256": "04398408fa556387bebb958c203380d01fea74d7c0c929e0da8190faf919a394"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/13.jpg",
+      "status": 200,
+      "bytes": 92689,
+      "sha256": "13a62f611c40e261dfeaa267b69ebe2da7a068c62f18c5d2d2bcac3020a5a981"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/14-chart.webp",
+      "status": 200,
+      "bytes": 102254,
+      "sha256": "596aecd511cab9a404a0646df1d690c94e8aad4838af086c8813beb925ff0ee2"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/14-dive.webp",
+      "status": 200,
+      "bytes": 115772,
+      "sha256": "29aa1a1df8503d4851deba380897d44cd14b73f55bd1885ec7dfa7a22b70d74b"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/14-mini.webp",
+      "status": 200,
+      "bytes": 20078,
+      "sha256": "70ce1f7bd99ea1a4ddbf71ce33823408ccc3c10e059a74854fbca8ab5210cfa3"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/14.jpg",
+      "status": 200,
+      "bytes": 97960,
+      "sha256": "083fac84267eb235cfd25ff8a0d93a1d578677f7d9a49bb4d1ad1d146bbbf632"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/15-chart.webp",
+      "status": 200,
+      "bytes": 98294,
+      "sha256": "a2afd41f2d3e96d1a611da5c9963e02d01271218e26f847da63522537a4d100f"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/15-dive.webp",
+      "status": 200,
+      "bytes": 120414,
+      "sha256": "fc936d9541427604b39400154c0dc443f6266145168eef50fac23c8006c7e908"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/15-mini.webp",
+      "status": 200,
+      "bytes": 18922,
+      "sha256": "d656bdcf0daed2e95e637bbc2f169239349dda2934948bd49a626e65988291e9"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/15.jpg",
+      "status": 200,
+      "bytes": 125257,
+      "sha256": "de4d6fdb2e38aa24a1409fbcb73f85718f35d149f651e3da36e53e598b06c03c"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/16-chart.webp",
+      "status": 200,
+      "bytes": 102592,
+      "sha256": "f4cafbcefd43199c14f7b9cdfe21c160c4ca3ee56091f4a845f23660a089414e"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/16-dive.webp",
+      "status": 200,
+      "bytes": 119120,
+      "sha256": "2896ad8b423ded9299e6d9ddc7a23e3b2eb93d7e5e2ea921bea907c254e568c2"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/16-mini.webp",
+      "status": 200,
+      "bytes": 20422,
+      "sha256": "d4ad83e04476ae20119afe8693684d8bc1bd8bf47aa3d1eb0a7124f519878687"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/16.jpg",
+      "status": 200,
+      "bytes": 105243,
+      "sha256": "86f4f60498ae792b0a64637e4570d46e3fb6fb51401661838e997a8a7bebdde0"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/17-chart.webp",
+      "status": 200,
+      "bytes": 92414,
+      "sha256": "0479a56c6dfcf1a22fbef04c97c4d7d53ea826d8a94ec0368b41151eafa4d290"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/17-dive.webp",
+      "status": 200,
+      "bytes": 122454,
+      "sha256": "8fcaad1b2078a31a3b016bb2a1f2523f981f1c4caaf8ea752ba8de766447f774"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/17-mini.webp",
+      "status": 200,
+      "bytes": 15910,
+      "sha256": "06f009da7b3d0ca3be9b462d078664453cbb032d51e837ba563c6c6705fdfb47"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/17.jpg",
+      "status": 200,
+      "bytes": 89255,
+      "sha256": "5e1ddfe51c2d603968a34e7aa1515e38d8891b1f2f84f675ffa37b57b2496f2d"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/18-chart.webp",
+      "status": 200,
+      "bytes": 97906,
+      "sha256": "1ca9c787b94c0575e0d204edd899b9bb0cbb223b5b628fa269c7a323ba23c965"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/18-dive.webp",
+      "status": 200,
+      "bytes": 134880,
+      "sha256": "70509f54755657fb5cc7f2b63cec130bc49e58783999ab80982ec5d64d21f4e9"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/18-mini.webp",
+      "status": 200,
+      "bytes": 18248,
+      "sha256": "d77be48d307f8d0872f7f615d589f8bfd5b749ac5b557cdabda86e52a572d53c"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/18.jpg",
+      "status": 200,
+      "bytes": 126918,
+      "sha256": "c19aacf376d90c291ed4606270a6c3ef0f250aebadfc074019137d827d604d86"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/19-chart.webp",
+      "status": 200,
+      "bytes": 99038,
+      "sha256": "1a40c6cc7f3ebd29b7ab4eb7b6301cc7301ebb429371bb6be2c72fbb3a76276f"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/19-dive.webp",
+      "status": 200,
+      "bytes": 119516,
+      "sha256": "963259b7679d44e9127f457a71371912f27b207964775ec006a3fd0b088e9bd3"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/19-mini.webp",
+      "status": 200,
+      "bytes": 18688,
+      "sha256": "01934787ea041466b7aaabbe2829f0c39f9b5c589b7209abae29d4c417480d9c"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/19.jpg",
+      "status": 200,
+      "bytes": 90436,
+      "sha256": "9bde38c58836f8f44165e0228070ee3edeb5a5fc3682ebe8a8bc4275b3e8ca44"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/arrows.svg",
+      "status": 200,
+      "bytes": 2441,
+      "sha256": "523a9ae54a9f97eb408a75358dc08672ae09e785f11ef139f0db1280b8391ea4"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/brush.webp",
+      "status": 200,
+      "bytes": 145588,
+      "sha256": "da5e37d7adc2cb7c94c007fc60d1b5807cde9e45e90c39ede1ffcecc161d0bd9"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/contact.svg",
+      "status": 200,
+      "bytes": 12752,
+      "sha256": "7b74391ced83887195ebc6a8c8dcc1e49af20184b4902028a0f37a739f2b9d4f"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/craft.webp",
+      "status": 200,
+      "bytes": 262784,
+      "sha256": "c390f568ecc671822959c1f8ac9710ca6a73fef70df705942d841b5cc5a65ca8"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/folio-0.webp",
+      "status": 200,
+      "bytes": 239400,
+      "sha256": "0079c8d9c7b6c12acccc1917b1ea64cc9e7c78057148097d590505c864a28682"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/folio-1.webp",
+      "status": 200,
+      "bytes": 203970,
+      "sha256": "6fec5cae2ce5f85678942476f7d48a79123046718fe99a21846a575a1fae581c"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/folio-2.webp",
+      "status": 200,
+      "bytes": 99582,
+      "sha256": "d60774332079a7dae489d124a186bdfd37138bdef51affe2bc34a784f00fac8a"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/folio-3.webp",
+      "status": 200,
+      "bytes": 241364,
+      "sha256": "d1742e8a40efdf0ec6f009b065930c51b20887f9237fa160498702e8e3806f60"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/folio-4.webp",
+      "status": 200,
+      "bytes": 61508,
+      "sha256": "792e5167b657ea05646e2624da53cb56bad3f9336b22a5933ac5d8684cc61a7f"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/folio-5.webp",
+      "status": 200,
+      "bytes": 70926,
+      "sha256": "43e7e4e46072ce4972ef67661ac7212c659912805e95f306ac4a614c3a00fa80"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/forage.webp",
+      "status": 200,
+      "bytes": 388132,
+      "sha256": "65d394f4bbc46bd29bc8f81cc0c6d36a11bb344955dbb53c7c416d0ea58fd41c"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/galley.webp",
+      "status": 200,
+      "bytes": 387782,
+      "sha256": "c4f046371f271c098a8c82ac4dced4520c3699f7fd3f56abd550be4b8c72d61f"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/idea.webp",
+      "status": 200,
+      "bytes": 512152,
+      "sha256": "2e981a69447dc211c1ef51f2ccdf7795c5988fdc1f1d92166232ebb0aa4b1437"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/inventory.webp",
+      "status": 200,
+      "bytes": 388018,
+      "sha256": "3042984ccf0067f0f4afd6f093cadb04ef3448c98b77c7b2284a1749ac40bf06"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/mark.svg",
+      "status": 200,
+      "bytes": 572,
+      "sha256": "22e823b2aaf3f21532009ee87a4e4518838d0bc275192e36e58cfa0f4c83f24e"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/play.png",
+      "status": 200,
+      "bytes": 3085,
+      "sha256": "eaf2faafcbe12ed013e13e7a26e6dd8cbe7525c9e24f24fbf42d4be3b1fe3feb"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/same2-atlas.webp",
+      "status": 200,
+      "bytes": 93626,
+      "sha256": "855243d1b38c53ee996d647e2c90a85090a5b86046c6ffe9f18f25403a07095b"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/same2-bag.webp",
+      "status": 200,
+      "bytes": 81654,
+      "sha256": "75f261562bea5f5a05f71199608482e03ed9e4b00fe66ca4dd8e785aedd0f3dd"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/same2-book.webp",
+      "status": 200,
+      "bytes": 87712,
+      "sha256": "cb7a3bd9a77cc6377a42fa21b777c3c7b4c43e98da006a6533d4d84734acb4a2"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/same2-buildMenu.webp",
+      "status": 200,
+      "bytes": 80952,
+      "sha256": "221985835fae2e6a0537bfad977052d89b682dc5aef558c5b0f759f789e507f3"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/same2-camp.webp",
+      "status": 200,
+      "bytes": 191454,
+      "sha256": "7806822845fb42b94fad45e5b6b4476654366dd7a53ff6496652c0e8c61f842d"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/same2-craft.webp",
+      "status": 200,
+      "bytes": 93816,
+      "sha256": "6f878ba76056f15f28329f2a6890dddb1e31dd68942e70a9558764470ea438df"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/same2-log.webp",
+      "status": 200,
+      "bytes": 90636,
+      "sha256": "b8d2317b97a943bce00f867474d10f830505d19b00ead071d9ef5d4ae2109efc"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/same2-map.webp",
+      "status": 200,
+      "bytes": 95046,
+      "sha256": "358e109331ba06b35900d6819e3a3fc4de5dbb15b90ec0a8791cf74ee611317e"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/same2-pause.webp",
+      "status": 200,
+      "bytes": 57858,
+      "sha256": "1f8a48ca567ad74a2f70aaa873afdf7e22506a07abcc777df778ba26b3ed7946"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/same2-rest.webp",
+      "status": 200,
+      "bytes": 61338,
+      "sha256": "51808f83550281f0dc7d1d9ae43dd684f02c68a4ba2cfd04683a313165d8c817"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/same2-status.webp",
+      "status": 200,
+      "bytes": 122002,
+      "sha256": "0dc71cef22fa518ced486ae36d49b774ea009de26c774f468333cd2e466b15b2"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/same3-atlas.webp",
+      "status": 200,
+      "bytes": 252716,
+      "sha256": "24431c098ba9103298472882cd5d712699c79a496ed40e2a9a4f1be5e31980d9"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/same3-bag.webp",
+      "status": 200,
+      "bytes": 271592,
+      "sha256": "4fe67656da2c8cdcabf106db0333921264360539346e8c478e3ce82e80dd1e3d"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/same3-book.webp",
+      "status": 200,
+      "bytes": 166772,
+      "sha256": "b207428633cbb7105b4760a5367298f1921e5fcbbfe5f1fa59820cc74aa4cb6d"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/same3-buildMenu.webp",
+      "status": 200,
+      "bytes": 125366,
+      "sha256": "4db1cb9f6cfbdb5d019753420c3502f3a28b5f550be569fa510c25285b612742"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/same3-camp.webp",
+      "status": 200,
+      "bytes": 220580,
+      "sha256": "da3f77c17a99b68e22d4fde9231225e01b8941b05e5cb20e5ecef2cd9a54bad4"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/same3-craft.webp",
+      "status": 200,
+      "bytes": 274866,
+      "sha256": "66cbee9e570a546dc0f9d3b8b92820825c18a307fa696379d2ec669d96c45398"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/same3-log.webp",
+      "status": 200,
+      "bytes": 146652,
+      "sha256": "48c34cc1ec9fda8ce3109e90f6294d4f9ed6efdc8ab89defa5523f4512273fe2"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/same3-map.webp",
+      "status": 200,
+      "bytes": 203344,
+      "sha256": "6178cd4dd3b45bf14d155f3579326d87a2ff62a771db69d549b544a27f95be85"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/same3-pause.webp",
+      "status": 200,
+      "bytes": 100092,
+      "sha256": "39f8b7ff1e1e5129f246a4a9df46a946c148038e11d30b363a4792ff0aa20b16"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/same3-rest.webp",
+      "status": 200,
+      "bytes": 107132,
+      "sha256": "ce6ae44b5b7eb29d8103b7d3897ab337779000828f8419af3ff3518cc8f4b834"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/same3-status.webp",
+      "status": 200,
+      "bytes": 161350,
+      "sha256": "6a07dc677585a463a1ac7cd78d6d6e077eeb95ee3ecd07b64bc97410a623a063"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/same30-bag.webp",
+      "status": 200,
+      "bytes": 75770,
+      "sha256": "1977edd76eaa4b3885019335e633a84d6b5985d4e1127ad31563c29048195e0d"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/same30-camp.webp",
+      "status": 200,
+      "bytes": 89766,
+      "sha256": "92fc11941fd640b9589ac1b7cce63c63d61b4139ea0cab1bd0a2fa687a913f33"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/same30-craft.webp",
+      "status": 200,
+      "bytes": 82058,
+      "sha256": "f9da870e77f564691ccb992657d3a3e50a608886f34d1da1020ab66c31bd9045"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/same31-bag.webp",
+      "status": 200,
+      "bytes": 79834,
+      "sha256": "7d0e07d4f864f1740737910c722a02247b58039b26b7a39a9d9de67503dfff10"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/same31-camp.webp",
+      "status": 200,
+      "bytes": 89800,
+      "sha256": "a627bf4f652ecb0a8709b82d6dd7dc91767b2a5d64769ae64ab9f62ca8827176"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/same31-craft.webp",
+      "status": 200,
+      "bytes": 81398,
+      "sha256": "64b8dfc479097c293b7b371bbcb59c7f45cb80a49cf7be05bc151afc05435d89"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/shore2-0.webp",
+      "status": 200,
+      "bytes": 361580,
+      "sha256": "72782c0d7789d06654bb85cf10a6a8dfa02619b03d1c356b9883cb6307f380d5"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/shore2-1.webp",
+      "status": 200,
+      "bytes": 82274,
+      "sha256": "7ae3d697564f9860e0357c98acce73f07b1f051565b732b3fc0e887a398dfd2c"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/shore2-2.webp",
+      "status": 200,
+      "bytes": 234816,
+      "sha256": "ccdf594f5bab94340e5dd6fb76559cdf058388fae721156665a3d4c7648cd2f5"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/shore2-3.webp",
+      "status": 200,
+      "bytes": 73302,
+      "sha256": "011a18b96a5328db626e22ca181ca30cb8f57664c2657272849dc7de4184a693"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/shore2-4.webp",
+      "status": 200,
+      "bytes": 326872,
+      "sha256": "cfdebcabf7239c12c613113fb0120dcdff5bf0943392db762ea112b1a7b8d03a"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/shore3-0.webp",
+      "status": 200,
+      "bytes": 378088,
+      "sha256": "a078decf393f0bc8fd2066c3850aa2301ee02d9e9ebfd0b4aee69216b6bc2755"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/shore3-1.webp",
+      "status": 200,
+      "bytes": 219328,
+      "sha256": "38cbf22d5deab2cd9e4f55e09e53d3fe387629bbeae572278a35c21b43bcfc57"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/shore3-2.webp",
+      "status": 200,
+      "bytes": 306756,
+      "sha256": "7ba64f08066930175eebcd7b2a51821afd1caea108e5c29fa4b683b5978e62a9"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/shore3-3.webp",
+      "status": 200,
+      "bytes": 157988,
+      "sha256": "fe14569443bf3777fc25a5c824a954b2c18109c54d80b6a2a0298fad7c948061"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/shore3-4.webp",
+      "status": 200,
+      "bytes": 340538,
+      "sha256": "bbe1de42f40aa274f2c6da0321f2ef35953272f15f346dddeef453553393ffaa"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/shore30-clear.webp",
+      "status": 200,
+      "bytes": 270820,
+      "sha256": "4382946dba67aba3d668411ed32b71ea2f9b2259042b5bb4def69ecb3c108fd1"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/shore30-downpour.webp",
+      "status": 200,
+      "bytes": 134860,
+      "sha256": "9ed7ab85340e032b84fe0deaf0ac664d7ba6bfca12e212b78dee7df7ba6982ea"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/shore30-drag.webp",
+      "status": 200,
+      "bytes": 225916,
+      "sha256": "72e17fa75ae2231eb72798f8e5f1e31ee19b3b8a0c3e90aa13252f204eeebc0a"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/shore30-hood.webp",
+      "status": 200,
+      "bytes": 78686,
+      "sha256": "9ae5243fe4328abd274c08b40c0d0bd9b7b340bf23eb635ba59149add87c8aca"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/shore30-ocean.webp",
+      "status": 200,
+      "bytes": 242994,
+      "sha256": "1ca588bb2907b2f7e3c134f2e54c4ac89c8e9b4f028ea820a7471d49fce40dd7"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/shore31-clear.webp",
+      "status": 200,
+      "bytes": 261934,
+      "sha256": "6dc4cd51e47fd2ce0074734f6658d136e314c43f8f30b6285793f7f769a9c018"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/shore31-downpour.webp",
+      "status": 200,
+      "bytes": 141258,
+      "sha256": "fb0645eb084b8f8c2462277b268affc352a19a337fe12d5a1939ede3d2439625"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/shore31-drag.webp",
+      "status": 200,
+      "bytes": 193404,
+      "sha256": "f498ca207a95117c9e13aa70f008caed48c81bed31c6a41c7264bd78d7d1258d"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/shore31-hood.webp",
+      "status": 200,
+      "bytes": 92260,
+      "sha256": "0c17068c5c8a474370a5df21ecb408c95b0f80472de229696c2496c486e373a4"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/shore31-ocean.webp",
+      "status": 200,
+      "bytes": 315744,
+      "sha256": "f2b89561f9db2cc4bbc380d4222814792a7039e94f4189566c1b4021b622f90a"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/soundings.webp",
+      "status": 200,
+      "bytes": 376878,
+      "sha256": "c81058c2db664d937244cc631de695476f0e644997aefce3288a805f2cc3af34"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/images/storm.webp",
+      "status": 200,
+      "bytes": 166714,
+      "sha256": "bdfcf7a988b6aa36338ee5ef81e2583f81f7d1867f4753b8ac07c9488c8ef33e"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/index.html",
+      "status": 200,
+      "bytes": 459226,
+      "sha256": "559a499351aa85105211e908956f7d5d990138faf6de71b6add1fa33ad913d7d"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/music/01.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 96621
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/music/02.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 96621
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/music/03.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 96621
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/music/04.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 96621
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/music/05.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 96621
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/music/06.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 96621
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/music/07.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 96621
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/music/08.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 96621
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/music/09.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 96621
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/music/10.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 96621
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/music/11.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 96621
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/music/12.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 96621
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/music/13.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 96621
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/music/14.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 96621
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/music/15.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 96621
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/music/16.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 96621
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/music/17.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 96621
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/music/18.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 96621
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/music/19.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 96621
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/music/gel.mp3",
+      "status": 200,
+      "method": "HEAD",
+      "declaredBytes": 4800
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/index.html",
+      "status": 200,
+      "bytes": 4152,
+      "sha256": "c1e5bc9ed50b18294e72c5bef548d61f8b6ed9e03a2ce6b69119fe81b86125f8"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/mark.svg",
+      "status": 200,
+      "bytes": 572,
+      "sha256": "22e823b2aaf3f21532009ee87a4e4518838d0bc275192e36e58cfa0f4c83f24e"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/",
+      "status": 200,
+      "bytes": 4152,
+      "sha256": "c1e5bc9ed50b18294e72c5bef548d61f8b6ed9e03a2ce6b69119fe81b86125f8"
+    },
+    {
+      "url": "https://yangwei251003.github.io/jelly-tide/guide/",
+      "status": 200,
+      "bytes": 459226,
+      "sha256": "559a499351aa85105211e908956f7d5d990138faf6de71b6add1fa33ad913d7d"
+    }
+  ]
+}

@@ -68,6 +68,16 @@ export function packingList(w: World, c: Chart) {
     .map((k) => `${itemName(k)} ${w.player.tools[k]}/${items[k].life}`)
   return { goods, gear: packed, low, missing: packed.filter((k) => !w.player.tools[k]).map(itemName) }
 }
+// A charted current on either side helps only on a direct mooring-to-mooring
+// trip. It never grants access. The free route home and swimming are separate.
+export function passageMinutes(w: World, id: number) {
+  const c = charts[id],
+    from = charts[w.atlas.current]
+  if (!c || !from || id === from.id || !(c.from === from.id || from.from === id)) return c?.passage ?? 0
+  const known = w.passage.fairways
+  const legs = Number(known.includes(id)) + Number(known.includes(from.id))
+  return Math.ceil(c.passage * [1, 0.6, 0.35][legs])
+}
 export function travelError(w: World, id: number) {
   const c = charts[id]
   if (!c || !Number.isInteger(id)) return '未知海域'
@@ -88,10 +98,10 @@ export function travel(w: World, id: number, send: Send = noop, swimming = false
   const saved = a.maps.find((f) => f.id === id)
   const next = saved ?? generateIsland(w.seed, id, w.passage.level)
   const ground = next.ground ?? chartTerrain(w.seed, id, profileOf(w, id))
+  const sailing = swimming ? 0 : passageMinutes(w, id)
   if (w.mode === 'survival') {
     if (w.lesson < 5) w.lesson = 5
-    if (!swimming && c.passage && !advance(w, c.passage, '航行', send))
-      return no('途中失去意识，已送回出发地')
+    if (sailing && !advance(w, sailing, '航行', send)) return no('途中失去意识，已送回出发地')
   }
   if (!a.current) a.baseWeather = w.weather
   const parked = parkIsland(w)
@@ -136,6 +146,8 @@ export function travel(w: World, id: number, send: Send = noop, swimming = false
   }
   if (w.mode === 'survival') ecology(w, send)
   if (id === 0) learn(a.homeZones, 0)
+  if (w.mode === 'survival' && !swimming && sailing < c.passage)
+    log(w, `顺潮航线 · 本次航行 ${sailing} 分钟，节省 ${c.passage - sailing} 分钟。`)
   log(w, `${swimming ? '游抵' : '靠岸'} · ${c.name}。${c.brief}`)
   send({ type: 'change', what: 'world' })
   send({ type: 'auto', why: `靠岸 · ${c.name}` })
@@ -240,7 +252,7 @@ export function targetId(w: World) {
   if (n < c.jobs.length) return goalId(n - Number(expired(w)))
   return w.atlas.found.includes(c.id) ? 'landing' : cacheId
 }
-function award(w: World, goods: Bag) {
+export function award(w: World, goods: Bag) {
   if (w.mode === 'creative') return '已记入创造航志'
   if (room(w, goods)) {
     add(w.player.bag, goods)

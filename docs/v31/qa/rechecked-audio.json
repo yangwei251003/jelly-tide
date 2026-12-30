@@ -1,0 +1,20 @@
+{
+  "type": "Playwright, clean context per case, local test build",
+  "physicalDevice": false,
+  "stats": {
+    "startTime": "2026-12-30T03:04:39.890Z",
+    "duration": 30900.244000000002,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "cases": [
+    {
+      "title": "只在手势后启动音频，分析最终输出的电平、静音和两个独立音量",
+      "status": "passed",
+      "file": "audio.spec.ts",
+      "durationMs": 17996
+    }
+  ]
+}

@@ -1,0 +1,296 @@
+{
+  "physicalDevice": false,
+  "threshold": 0.00005,
+  "samples": [
+    {
+      "entry": "index-B8cNGj_I.js",
+      "touch": false,
+      "connected": 690,
+      "states": [
+        {
+          "ms": 690,
+          "audioMs": 0,
+          "state": "running"
+        },
+        {
+          "ms": 779,
+          "audioMs": 0,
+          "state": "running"
+        }
+      ],
+      "firstOutput": {
+        "ms": 1686,
+        "audioMs": 11
+      },
+      "firstTick": {
+        "ms": 1686,
+        "audioMs": 11
+      },
+      "peaks": 0.02079806200142191,
+      "start": {
+        "ms": 1452,
+        "audioMs": 0
+      },
+      "end": {
+        "ms": 2464,
+        "audioMs": 789
+      },
+      "rms": 0.005655846833149839,
+      "finish": {
+        "ms": 2464,
+        "audioMs": 789
+      },
+      "hostCpuPercent": 100,
+      "levels": [
+        {
+          "key": "sound",
+          "audible": true,
+          "clock": {
+            "ms": 2479,
+            "audioMs": 811
+          },
+          "from": {
+            "ms": 3005,
+            "audioMs": 1333
+          },
+          "to": {
+            "ms": 3198,
+            "audioMs": 1525
+          },
+          "rms": 0.007313652230804569
+        },
+        {
+          "key": "muted",
+          "audible": false,
+          "clock": {
+            "ms": 3426,
+            "audioMs": 1755
+          },
+          "from": {
+            "ms": 3956,
+            "audioMs": 2283
+          },
+          "to": {
+            "ms": 4147,
+            "audioMs": 2475
+          },
+          "rms": 0
+        },
+        {
+          "key": "musicOnly",
+          "audible": true,
+          "clock": {
+            "ms": 4705,
+            "audioMs": 2923
+          },
+          "from": {
+            "ms": 5278,
+            "audioMs": 3456
+          },
+          "to": {
+            "ms": 5463,
+            "audioMs": 3640
+          },
+          "rms": 0.0070455098435617805
+        },
+        {
+          "key": "bothOff",
+          "audible": false,
+          "clock": {
+            "ms": 5512,
+            "audioMs": 3691
+          },
+          "from": {
+            "ms": 6034,
+            "audioMs": 4213
+          },
+          "to": {
+            "ms": 6230,
+            "audioMs": 4405
+          },
+          "rms": 0
+        },
+        {
+          "key": "fxOnly",
+          "audible": true,
+          "clock": {
+            "ms": 6255,
+            "audioMs": 4437
+          },
+          "from": {
+            "ms": 6789,
+            "audioMs": 4971
+          },
+          "to": {
+            "ms": 6981,
+            "audioMs": 5163
+          },
+          "rms": 0.004940752429264782
+        },
+        {
+          "key": "volumeOff",
+          "audible": false,
+          "clock": {
+            "ms": 7026,
+            "audioMs": 5205
+          },
+          "from": {
+            "ms": 7608,
+            "audioMs": 5728
+          },
+          "to": {
+            "ms": 7797,
+            "audioMs": 5920
+          },
+          "rms": 0
+        }
+      ]
+    },
+    {
+      "entry": "index-B8cNGj_I.js",
+      "touch": true,
+      "connected": 47,
+      "states": [
+        {
+          "ms": 47,
+          "audioMs": 0,
+          "state": "running"
+        },
+        {
+          "ms": 125,
+          "audioMs": 0,
+          "state": "running"
+        }
+      ],
+      "firstOutput": {
+        "ms": 144,
+        "audioMs": 32
+      },
+      "firstTick": {
+        "ms": 144,
+        "audioMs": 32
+      },
+      "peaks": 0.020884417529383664,
+      "start": {
+        "ms": 720,
+        "audioMs": 608
+      },
+      "end": {
+        "ms": 1196,
+        "audioMs": 1088
+      },
+      "rms": 0.007204125398608434,
+      "finish": {
+        "ms": 1196,
+        "audioMs": 1088
+      },
+      "hostCpuPercent": 100,
+      "levels": [
+        {
+          "key": "sound",
+          "audible": true,
+          "clock": {
+            "ms": 1206,
+            "audioMs": 1099
+          },
+          "from": {
+            "ms": 1720,
+            "audioMs": 1611
+          },
+          "to": {
+            "ms": 1913,
+            "audioMs": 1803
+          },
+          "rms": 0.008801525929300556
+        },
+        {
+          "key": "muted",
+          "audible": false,
+          "clock": {
+            "ms": 2004,
+            "audioMs": 1899
+          },
+          "from": {
+            "ms": 2525,
+            "audioMs": 2411
+          },
+          "to": {
+            "ms": 2712,
+            "audioMs": 2603
+          },
+          "rms": 0
+        },
+        {
+          "key": "musicOnly",
+          "audible": true,
+          "clock": {
+            "ms": 3083,
+            "audioMs": 2976
+          },
+          "from": {
+            "ms": 3617,
+            "audioMs": 3509
+          },
+          "to": {
+            "ms": 3814,
+            "audioMs": 3701
+          },
+          "rms": 0.007693273616832772
+        },
+        {
+          "key": "bothOff",
+          "audible": false,
+          "clock": {
+            "ms": 3887,
+            "audioMs": 3776
+          },
+          "from": {
+            "ms": 4437,
+            "audioMs": 4331
+          },
+          "to": {
+            "ms": 4629,
+            "audioMs": 4523
+          },
+          "rms": 0
+        },
+        {
+          "key": "fxOnly",
+          "audible": true,
+          "clock": {
+            "ms": 4729,
+            "audioMs": 4619
+          },
+          "from": {
+            "ms": 5279,
+            "audioMs": 5173
+          },
+          "to": {
+            "ms": 5479,
+            "audioMs": 5376
+          },
+          "rms": 0.005133490568504006
+        },
+        {
+          "key": "volumeOff",
+          "audible": false,
+          "clock": {
+            "ms": 5534,
+            "audioMs": 5429
+          },
+          "from": {
+            "ms": 6054,
+            "audioMs": 5952
+          },
+          "to": {
+            "ms": 6246,
+            "audioMs": 6133
+          },
+          "rms": 0
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "version": "161.0.8219.4"
+}

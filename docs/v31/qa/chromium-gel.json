@@ -1,0 +1,52 @@
+{
+  "engine": "chromium",
+  "base": false,
+  "physicalDevice": false,
+  "network": [
+    {
+      "ms": 1220,
+      "file": "gel-deep-Ccoe8HDv.mp3"
+    }
+  ],
+  "problems": [],
+  "taps": [
+    {
+      "id": 1,
+      "ready": 0,
+      "level": 0.30964780162323485,
+      "latency": 1550,
+      "staleSuppressed": true
+    },
+    {
+      "id": 1,
+      "ready": 1,
+      "level": 0.30964780162323485,
+      "latency": 17,
+      "staleSuppressed": false
+    },
+    {
+      "id": 1,
+      "ready": 1,
+      "level": 0.30964780162323485,
+      "latency": 20,
+      "staleSuppressed": false
+    },
+    {
+      "id": 1,
+      "ready": 1,
+      "level": 0.30964780162323485,
+      "latency": 17,
+      "staleSuppressed": false
+    },
+    {
+      "id": 1,
+      "ready": 1,
+      "level": 0.30964780162323485,
+      "latency": 16,
+      "staleSuppressed": false
+    }
+  ],
+  "version": "161.0.8219.4",
+  "entry": "index-Bu9m4GRA.js",
+  "muted": true
+}

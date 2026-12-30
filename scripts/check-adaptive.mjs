@@ -86,6 +86,10 @@ try {
   await atWidth(335)
   const low = await read('sustained pressure')
   assert.equal(low.island, initial.island)
+  await hold(90)
+  await atWidth(280)
+  const severe = await read('heavy sustained pressure')
+  assert.equal(severe.island, initial.island)
   await tap('tool:raise')
   await page.touchscreen.tap(192, 423)
   await page.waitForTimeout(780)
@@ -96,6 +100,8 @@ try {
   await tap('save')
   assert.match(await page.locator('#notice').innerText(), /已保存/)
   await hold(0)
+  await atWidth(335, 65000)
+  await read('heavy pressure eased')
   await atWidth(390, 65000)
   await read('initial recovery')
   await atWidth(475, 65000)
@@ -131,7 +137,7 @@ try {
         browser: browser.version(),
         physicalDevice: false,
         ratio: 2,
-        requestAnimationFrameDelayMs: 50,
+        requestAnimationFrameDelayMs: [50, 90],
         steps,
         issues,
       },

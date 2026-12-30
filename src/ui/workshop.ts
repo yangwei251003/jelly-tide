@@ -63,13 +63,13 @@ export function toolCard(e: Editor) {
   if (b && e.folded)
     return btn('foldBrush', `${toolNames[e.tool]} · 调节`, 'gear', 'glass unfold', '', '展开笔刷设置')
   if (b)
-    return `<section class="glass editor-panel">
+    return `<section class="glass editor-panel" data-brush="${e.tool}">
   <div class="between"><h3>${icon(e.tool, 20)}${toolNames[e.tool]}</h3>${round('foldBrush', 'next', '收起设置，继续塑形', 'tiny fold')}</div>
   ${range('半径', 'size', e.size, 0.75, 11, 0.05)}
   ${e.tool !== 'paint' ? range('硬度', 'hardness', e.hardness, 0, 0.9, 0.01, '%', 100) : ''}
   ${e.tool === 'terrace' ? range('阶高', 'terrace', e.terrace, 0.25, 1.4, 0.01) : ''}
   ${e.tool === 'stamp' ? btn('resample', e.stamp ? '重新取样' : '先点地图取样', 'pin', 'small', e.stamp ? '' : 'disabled') : ''}
-  ${e.tool === 'paint' ? `<div class="soils" aria-label="地表材质">${soils.map((name, i) => btn(`soil:${i}`, name, '', `soil s${i}${e.soil === i ? ' chosen' : ''}`)).join('')}</div>` : range('强度', 'strength', e.strength, 0.05, 1, 0.05, '%', 100)}
+  ${e.tool === 'paint' ? `<div class="palette-row"><div class="soils" aria-label="地表材质">${soils.map((name, i) => btn(`soil:${i}`, name, '', `soil s${i}${e.soil === i ? ' chosen' : ''}`, `aria-pressed="${e.soil === i}"`)).join('')}</div>${round('soilMore', 'next', '浏览更多材质', 'soil-next tiny')}</div>` : range('强度', 'strength', e.strength, 0.05, 1, 0.05, '%', 100)}
   ${range('海面', 'sea', e.w.ground.sea, -1.8, 2.6, 0.05)}
  </section>`
   if (!pick && e.tool !== 'place') return ''

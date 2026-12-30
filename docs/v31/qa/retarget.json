@@ -1,0 +1,73 @@
+{
+  "physicalDevice": false,
+  "browser": "WebKit 27.2",
+  "script": "index-Bu9m4GRA.js",
+  "delayMs": 1486,
+  "captured": {
+    "width": 360,
+    "height": 623,
+    "i": 0,
+    "trace": [
+      {
+        "time": 231147,
+        "type": "pointerdown",
+        "id": 0,
+        "trusted": true,
+        "x": 296,
+        "y": 120,
+        "action": "map"
+      },
+      {
+        "time": 231147,
+        "type": "pointerup",
+        "id": 0,
+        "trusted": true,
+        "x": 296,
+        "y": 120,
+        "action": "map"
+      },
+      {
+        "time": 231148,
+        "type": "click",
+        "id": -1,
+        "trusted": false,
+        "x": 0,
+        "y": 0,
+        "action": "map",
+        "handled": true
+      },
+      {
+        "time": 232633,
+        "type": "click",
+        "id": 1,
+        "trusted": true,
+        "x": 296,
+        "y": 120,
+        "action": "atlas",
+        "dialog": "岛屿地图",
+        "handled": true
+      }
+    ],
+    "result": "群岛航图"
+  },
+  "replay": [
+    {
+      "scriptInCorrespondingRelease": "index-Bu9m4GRA.js",
+      "testBuild": "Chromium with local read-only state probe",
+      "trustedPointerRelease": true,
+      "delayedClick": "synthetic, pointer identifier changed, position retained",
+      "delayMs": 1874,
+      "propagated": true,
+      "after": "atlas"
+    },
+    {
+      "scriptInCorrespondingRelease": "index-X1Ej1R4z.js",
+      "testBuild": "Chromium with local read-only state probe",
+      "trustedPointerRelease": true,
+      "delayedClick": "synthetic, pointer identifier changed, position retained",
+      "delayMs": 1609,
+      "propagated": false,
+      "after": "map"
+    }
+  ]
+}

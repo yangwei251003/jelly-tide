@@ -40,10 +40,11 @@ export const toolNames: Record<Tool, string> = {
 }
 export const isBrush = (t: Tool): t is Brush => (brushes as readonly Tool[]).includes(t)
 const floatKinds = ['boat', 'bridge', 'dock', 'shoal']
-import { bridgePose } from './structures'
+import { bridgePose, pierY } from './structures'
 export { bridgePose } from './structures'
 export function baseY(w: World, o: Placed) {
   const y = surfaceY(w.ground, o.x, o.z)
+  if (o.kind === 'dock') return pierY(w, o)
   if (w.mode === 'survival') return o.fixedY ?? y
   if (o.kind === 'bridge') return bridgePose(w, o).fixedY
   if (floatKinds.includes(o.kind)) return Math.max(y, w.ground.sea + 0.027)
@@ -98,6 +99,7 @@ export class Editor {
   private remainder = new Map<number, number>()
   private anchor: Point | null = null
   private onset = true
+  private traced = false
   private flattenLevel = 0
   private last: Point | null = null
   private seaStart: number | null = null
@@ -131,6 +133,7 @@ export class Editor {
     this.dose = 0
     this.remainder.clear()
     this.onset = true
+    this.traced = false
     this.anchor = this.last = { ...p }
     this.flattenLevel = groundY(this.w.ground, p.x, p.z)
     this.sampling = this.tool === 'stamp' && !this.stamp
@@ -175,6 +178,7 @@ export class Editor {
     const interval = clamp(this.size * 0.245, 0.195, 0.89)
     const d = dist(this.anchor, p)
     if (d < interval) return
+    this.traced = true
     const from = this.anchor
     if (this.onset && this.tool !== 'drag') this.paint(from)
     this.onset = false
@@ -194,6 +198,7 @@ export class Editor {
       b = clamp(this.strength, 0.05, 1)
     const h = this.tool === 'smooth' || this.tool === 'drag' ? g.height.slice() : g.height
     const beforePaint = this.tool === 'drag' ? g.paint.slice() : g.paint
+    let changed = false
     const hard = clamp(this.hardness, 0, 0.9)
     for (let j = Math.max(1, Math.floor(v - r)); j <= Math.min(N - 2, Math.ceil(v + r)); j++) {
       for (let i = Math.max(1, Math.floor(u - r)); i <= Math.min(N - 2, Math.ceil(u + r)); i++) {
@@ -267,17 +272,30 @@ export class Editor {
         g.height[k] = height
         g.paint[k] = change.newSoil
         this.changes.set(k, change)
+        changed = true
       }
     }
-    g.revision++
+    // Sub-millimetre doses still accumulate in remainder. Keep the committed
+    // height map, shoreline and object positions cached until a cell changes.
+    if (changed) g.revision++
   }
-  // The second fingertip can arrive after the first pointerdown. A pinch or a
-  // cancelled touch must not leave a single dot, or take an accidental stamp.
+  // A slow pinch can arrive after a stationary brush has already painted.
+  // Roll back just that contact, without consuming a redo or erasing a real line.
   finishGesture() {
-    if (!this.last || this.changes.size) {
+    if (!this.last || (this.traced && this.changes.size)) {
       this.end()
       return
     }
+    if (this.changes.size) {
+      const g = this.w.ground
+      for (const c of this.changes.values()) {
+        g.height[c.i] = c.before
+        g.paint[c.i] = c.soil
+      }
+      g.revision++
+      this.changes.clear()
+    }
+    this.remainder.clear()
     if (this.sampling) this.stamp = undefined
     this.sampling = false
     this.bed.release()
@@ -310,9 +328,12 @@ export class Editor {
     this.seaStart = null
   }
   sea(value: number) {
-    this.seaStart ??= this.w.ground.sea
-    this.w.ground.sea = round3(clamp(value, -1.8, 2.6))
-    this.w.ground.revision++
+    const ground = this.w.ground
+    const sea = round3(clamp(value, -1.8, 2.6))
+    if (sea === ground.sea) return
+    this.seaStart ??= ground.sea
+    ground.sea = sea
+    ground.revision++
   }
   lighting(kind: 'time' | 'sky' | 'weather' | 'active', value: number) {
     if (kind === 'time') this.w.editor.time = Math.floor(clamp(value, 0, 1439))

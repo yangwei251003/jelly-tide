@@ -20,6 +20,7 @@ export type Screen =
   | 'log'
   | 'book'
   | 'map'
+  | 'reef'
   | 'rest'
   | 'interact'
   | 'craft'
@@ -178,10 +179,11 @@ export function settings(o: Options, w?: World, audioNote = '') {
   ${toggle('触感反馈（设备支持时）', 'haptic', o.haptic)}
   <h3>画面与操作</h3>
   <label class="setting-select">画质<select data-field="quality">${['high', 'medium', 'low'].map((q, i) => `<option value="${q}" ${o.quality === q ? 'selected' : ''}>${['高 · 水晶', '中 · 柔光', '低 · 轻盈'][i]}</option>`).join('')}</select></label>
+  ${toggle('省电模式（目标 30 帧/秒）', 'saver', o.saver)}
   ${toggle('减少动态效果', 'reduced', o.reduced)}
   ${toggle('放大界面文字', 'large', o.large)}
   ${toggle('始终显示触屏控件', 'touch', o.touch)}
-  ${notes('设置自动保存。触屏设备中画质会随流畅度调节分辨率，各档玩法和互动相同。')}
+  ${notes('设置自动保存。手机中画质会自动调节分辨率。省电模式降低画面刷新频率，操作和游戏计时照常。')}
   ${btn('back', '完成', 'check', 'wide primary')}
  </div>`,
     'compact',
@@ -200,6 +202,7 @@ const controls = [
     ['C', '制作与烹饪'],
     ['B / R', '建造 / 旋转预览'],
     ['M', '本岛地图与已知采集点'],
+    ['K', '近海浅潜。方向键游动，G 跟随目标，空格打捞，R 上浮'],
     ['G', '群岛航图、行前准备与返航'],
     ['J / L', '手记目标 / 行动日志'],
     ['H', '休息，需在营地'],
@@ -228,8 +231,8 @@ export function helpScreen(mode: Mode | null, tab: number, offshore = false) {
   const current = tab === 0 ? 0 : 1
   const tip =
     tab === 0
-      ? '点资源自动靠近，点亮起的工作台可直接制作。按住潮团能拉动伞面。点体力条切换步行和快跑。走进海里开始游泳，留意体温和体力，浮力腰带、脚蹼和潜水衣能帮你游得更远。'
-      : '点岛名任选目的地。用“无敌探索”徒步调查，用“返回塑形”继续编辑。底栏左右滑动或点箭头换页，收起参数后仍能雕刻。双指移动或缩放视野。'
+      ? '点资源自动靠近，点亮起的工作台可直接制作。按住潮团能拉动伞面。点体力条切换步行和快跑。走进海里开始游泳，留意体温和体力，浮力腰带、脚蹼和潜水衣能帮你游得更远。点小地图，选“近海浅潜”。用“游向”靠近标记，打捞后记得上浮。'
+      : '点岛名任选目的地。切到“无敌探索”能徒步调查，也能点小地图进入“近海浅潜”，潜息无限。点“返回塑形”继续编辑。底栏左右滑动或点箭头换页，收起参数后仍能雕刻。双指移动或缩放视野。'
   return heading(
     '操作帮助',
     'help',

@@ -1,0 +1,93 @@
+{
+  "engine": "chromium",
+  "physicalDevice": false,
+  "rounds": [
+    {
+      "width": 390,
+      "height": 844,
+      "i": 0,
+      "accepted": 6,
+      "duplicatesStopped": 2
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "i": 1,
+      "accepted": 6,
+      "duplicatesStopped": 2
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "i": 2,
+      "accepted": 6,
+      "duplicatesStopped": 2
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "i": 0,
+      "accepted": 6,
+      "duplicatesStopped": 2
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "i": 1,
+      "accepted": 6,
+      "duplicatesStopped": 2
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "i": 2,
+      "accepted": 6,
+      "duplicatesStopped": 2
+    },
+    {
+      "width": 360,
+      "height": 623,
+      "i": 0,
+      "accepted": 6,
+      "duplicatesStopped": 2
+    },
+    {
+      "width": 360,
+      "height": 623,
+      "i": 1,
+      "accepted": 6,
+      "duplicatesStopped": 2
+    },
+    {
+      "width": 360,
+      "height": 623,
+      "i": 2,
+      "accepted": 6,
+      "duplicatesStopped": 2
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "i": 0,
+      "accepted": 6,
+      "duplicatesStopped": 2
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "i": 1,
+      "accepted": 6,
+      "duplicatesStopped": 2
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "i": 2,
+      "accepted": 6,
+      "duplicatesStopped": 2
+    }
+  ],
+  "issues": [],
+  "version": "161.0.8219.4",
+  "entry": "index-Bu9m4GRA.js"
+}

@@ -1,12 +1,12 @@
-import { test, expect, type Pilot } from './pilot'
+import { test, expect, slowHost, type Pilot } from './pilot'
 import { PhonePilot } from './phone-pilot'
-import { campPanel } from './camp'
+import { campPanel, makeSpace } from './camp'
 import { amount, recipes, weaponStats, type Bag } from '../../src/data/catalog'
-import { beaconCost, boatSteps, builds, chargeCost, gateCosts, nodes, tune } from '../../src/data/world'
-import { type Route, day, findBy, minute, atCamp } from '../../src/game/state'
+import { beaconCost, boatSteps, builds, chargeCost, enemies, gateCosts, nodes } from '../../src/data/world'
+import { type Route, day, findBy, minute, atCamp, near } from '../../src/game/state'
 import { dist } from '../../src/core/math'
 import { home } from '../../src/data/regions'
-import { pathTo } from '../../src/game/navigation'
+import { inWater, pathTo } from '../../src/game/navigation'
 import { threat, load, repairCost } from '../../src/game/actions'
 import { charts, goalId, cacheId } from '../../src/data/charts'
 import { cleared, unlocked, packingList, explored } from '../../src/game/voyage'
@@ -15,7 +15,14 @@ import { cleared, unlocked, packingList, explored } from '../../src/game/voyage'
 // desired materials and inspects progress. Simulation speed and save data are untouched.
 async function voyage(p: Pilot, route: Route) {
   const { page } = p
-  const world = () => p.world()
+  const character = async () => (await p.state()).player!
+  // Inspect only the island we are in. Avoid transferring all previous maps
+  // on every tick. The read-only probe always returns a clone.
+  const world = () =>
+    page.evaluate(() => {
+      const w = window.tide.world()!
+      return { ...w, atlas: { ...w.atlas, maps: [] } }
+    })
   const click = (a: string) => p.click(a)
   let count = 0,
     battles = 0
@@ -48,7 +55,7 @@ async function voyage(p: Pilot, route: Route) {
   }
   const eat = (id: string) => bagUse('eat', id)
   async function care() {
-    const { player } = await world(),
+    const player = await character(),
       s = player.stats,
       b = player.bag
     if (s.water < 43 && b.water) await eat('water')
@@ -102,7 +109,7 @@ async function voyage(p: Pilot, route: Route) {
         }
         if (!state.threat) break
         const a = state.player!
-        if (wound > 18 && a.bag.wrap) {
+        if ((wound > 15 || a.stats.hp < 40) && a.bag.wrap) {
           await setMove([])
           await eat('wrap')
           continue
@@ -121,7 +128,11 @@ async function voyage(p: Pilot, route: Route) {
         }
         const d = dist(a, enemy),
           r = weaponStats[weapon].range
-        if (d >= r - 0.31) {
+        // A running animal will cover the final step during the wind-up.
+        // Don't also push the stick towards it, particularly on a slow display.
+        const closing = enemy.intent === 'chase' || enemy.intent === 'rush'
+        const reserve = closing && weapon === 'spear' ? 0.17 : -0.31
+        if (d >= r + reserve) {
           const direction = []
           if (Math.abs(enemy.x - a.x) > 0.57) direction.push(enemy.x > a.x ? 'd' : 'a')
           if (Math.abs(enemy.z - a.z) > 0.57) direction.push(enemy.z > a.z ? 's' : 'w')
@@ -135,12 +146,15 @@ async function voyage(p: Pilot, route: Route) {
             count++
           }
         }
-        await p.frames(4)
+        await p.frames(slowHost ? 1 : 4)
       }
     } finally {
       await setMove([])
     }
-    if ((await p.state()).threat) throw Error('战斗未结束')
+    const after = await p.state()
+    if (after.threat) throw Error('战斗未结束')
+    expect(after.screen).not.toBe('rescue')
+    if (after.player && (after.player.stats.hp < 65 || after.player.stats.wound >= 16)) await care()
   }
   async function camp() {
     await p.clear()
@@ -162,7 +176,7 @@ async function voyage(p: Pilot, route: Route) {
       const w = await world(),
         where = findBy(w, id)!
       expect(w.rescueCount).toBe(0)
-      if (dist(w.player, where) <= tune.reach) {
+      if (near(w, where)) {
         await p.press('e')
         if ((await p.state()).screen === 'near') await click(`interact:${id}`)
       } else {
@@ -179,12 +193,19 @@ async function voyage(p: Pilot, route: Route) {
           if (await p.button(`travel:${id}`).count()) await click(`travel:${id}`)
           else {
             await p.clear()
-            const path = pathTo(w, where, 1.75)
+            const marine = !!nodes[where.kind]?.marine
+            const range = marine ? (w.player.tools.goggles ? 1.19 : 0.73) : 1.75
+            const path = pathTo(w, where, range, w.player, marine || inWater(w))
             if (!path.length) throw Error(`暂时没有路线 ${id}`)
             await p.chart(path.at(-1)!)
           }
         }
-        await p.walk()
+        const began = performance.now()
+        try {
+          await p.walk()
+        } finally {
+          if (id.startsWith('lock')) console.log('关口寻路等待', id, Math.round(performance.now() - began))
+        }
       }
       if (id === 'camp-bench' && (await p.state()).screen === 'craft') await click(`benchManage:${id}`)
       if ((await p.state()).screen === 'interact') {
@@ -234,7 +255,7 @@ async function voyage(p: Pilot, route: Route) {
           await craft(id)
           continue
         }
-        if (a.stats.tired > 84) {
+        if (a.stats.tired > 84 || (!w.atlas.current && a.stats.hp < 72)) {
           await rest()
           continue
         }
@@ -247,27 +268,44 @@ async function voyage(p: Pilot, route: Route) {
             continue
           }
         }
-        const targets = w.objects
-          .filter(
-            (o) =>
-              nodes[o.kind]?.yield[id] &&
-              o.stock &&
-              (o.z >= 0 || (w.gates[0] && o.x < 0) || (w.gates[1] && o.x > 0)),
+        const targets = w.objects.filter(
+          (o) =>
+            nodes[o.kind]?.yield[id] &&
+            o.stock &&
+            (o.z >= 0 || (w.gates[0] && o.x < 0) || (w.gates[1] && o.x > 0)),
+        )
+        if (!w.atlas.current && (id === 'hard' || id === 'resin')) {
+          // Prefer a short walk across the bridge over a detour that
+          // wakes a second hunter. This only selects a map destination.
+          const danger = new Map(
+            targets.map((o) => {
+              const path = pathTo(w, o, 1.75)
+              const risk = w.enemies
+                .filter((e) => e.hp && path.some((v) => dist(e, v) < enemies[e.kind].sight + 0.45))
+                .reduce((sum, e) => sum + enemies[e.kind].power, 0)
+              return [o.id, risk] as const
+            }),
           )
-          .sort((u, v) => dist(a, u) - dist(a, v))
+          targets.sort((u, v) => danger.get(u.id)! - danger.get(v.id)! || dist(a, u) - dist(a, v))
+        } else {
+          // A nearer crab reef may involve a long swim in the middle of a storm.
+          // Use a salt pan on land when available, then compare distances.
+          const wet = (kind: string) => Number(id === 'seaSalt' && !!nodes[kind].marine)
+          targets.sort((u, v) => wet(u.kind) - wet(v.kind) || dist(a, u) - dist(a, v))
+        }
         const site = targets[0]
         if (!site) {
           await rest(4)
           continue
         }
+        if (id === 'seaSalt') console.log('取盐', nodes[site.kind].name, site.id)
         const tool = nodes[site.kind].tool
         if (tool && !a.tools[tool]) {
           await craft(tool)
           continue
         }
         await visit(site.id)
-        if (await p.button(`gather:${site.id}`).isDisabled())
-          throw Error(`无法采集 ${site.id} ${await page.locator('#dialogs').innerText()}`)
+        await makeSpace(p, site.id, resources)
         await click(`gather:${site.id}`)
         count++
       }
@@ -294,11 +332,37 @@ async function voyage(p: Pilot, route: Route) {
     await click('confirmBuild')
     count++
   }
+  // A supply run between the bridge and the cave can use up every
+  // bandage. Treat injuries and sleep before entering the next fight.
+  async function recoverBeforeTrip() {
+    await p.clear()
+    await fight()
+    await care()
+    for (let night = 0; night < 2; night++) {
+      const a = await character()
+      if (a.stats.hp >= 79 && a.stats.tired < 69 && a.stats.wound < 17) break
+      if (a.stats.wound >= 17 && !a.bag.wrap && a.bag.vine && a.bag.herb) {
+        await craft('wrap')
+        await care()
+      }
+      await rest(8)
+    }
+  }
   async function gate(i: number) {
     await need(gateCosts[i])
+    const start = performance.now()
     await visit(`lock${i}`)
+    const atDoor = performance.now()
     await click(`gate:${i}`)
     expect((await world()).gates[i]).toBe(true)
+    console.log(
+      '关口计时',
+      JSON.stringify({
+        i,
+        visitMs: Math.round(atDoor - start),
+        openMs: Math.round(performance.now() - atDoor),
+      }),
+    )
     await report(`门 ${i}`)
   }
   async function shed(voyage = false) {
@@ -334,7 +398,7 @@ async function voyage(p: Pilot, route: Route) {
         return state.chart === to && !state.crossing && window.tide.state().playing
       },
       id,
-      { timeout: 11000 },
+      { timeout: slowHost ? 60000 : 11000 },
     )
     count++
   }
@@ -348,7 +412,7 @@ async function voyage(p: Pilot, route: Route) {
       await need(repairCost(id))
       await camp()
       // Collecting repair materials can trigger another fight or an hourly wear tick.
-      if (!(await world()).player.tools[id]) {
+      if (!(await character()).tools[id]) {
         await craft(id)
         return
       }
@@ -364,38 +428,51 @@ async function voyage(p: Pilot, route: Route) {
     )
     for (const c of path) {
       expect(unlocked(await world(), c.id)).toBe(true)
+      await recoverBeforeTrip()
       await shed(true)
       await prepare('axe')
       await prepare('bow', 19)
       const pack = packingList(await world(), c)
       for (const id of pack.gear) await prepare(id)
-      const tools = (await world()).player.tools
+      const tools = (await character()).tools
       for (const k of ['coat', 'lamp']) if (tools[k]) await prepare(k, 6)
       // A bandage stops bleeding, but does nothing for prolonged sulphur
       // exposure. Pack medicine before the crossing, even if the route has a
       // later cache. Gather and cook it using normal UI and time costs.
       if (c.risk === '硫雾') {
         await need({ broth: 1 })
-        const stock = (await world()).player.bag
+        const stock = (await character()).bag
         expect(amount(stock, 'broth')).toBeGreaterThan(0)
         console.log('硫雾前备药', c.name, amount(stock, 'broth'))
       }
+      // The sea gate has two approaches before the final warden. Sail with a
+      // crafted bracer, plus enough arrows and dressings for all three fights.
+      if (c.id === 10) {
+        await prepare('shield', 16)
+        await need({ wrap: 4, ammo: 21, broth: 1 })
+      }
       await need({ roast: 3, water: 2, wrap: 2, ammo: 16 })
       await need(pack.goods)
-      if (!(await world()).player.tools.bow) await prepare('bow')
+      if (!(await character()).tools.bow) await prepare('bow')
       await need(pack.goods)
-      const stats = (await world()).player.stats
+      const stats = (await character()).stats
       if (stats.tired > 38 || stats.hp < 84) await rest(8)
+      if ((await character()).stats.hp < 70) await recoverBeforeTrip()
       await care()
-      const player = (await world()).player
+      const player = await character()
       if ((player.stats.food < 66 || player.stats.temp < 36) && player.bag.roast) await eat('roast')
       await camp()
+      if (c.id === 10) {
+        const brace = (await character()).tools.shield
+        expect(brace).toBeGreaterThan(0)
+        console.log('护臂耐久', c.name, '起航', brace)
+      }
       await report(`起航 ${c.name}`)
       await sail(c.id)
       for (const [j, job] of c.jobs.entries()) {
         await fight()
         await care()
-        const a = (await world()).player
+        const a = await character()
         if (a.stats.temp < 35.8 && a.bag.roast) await eat('roast')
         const id = goalId(j)
         await visit(id)
@@ -411,8 +488,9 @@ async function voyage(p: Pilot, route: Route) {
       count++
       expect(explored(await world(), c.id)).toBe(100)
       await report(`完成 ${c.name}`)
+      if (c.id === 10) console.log('护臂耐久', c.name, '完成', (await character()).tools.shield ?? 0)
       await sail(0)
-      if ((await world()).player.stats.hp < 80) await rest()
+      if ((await character()).stats.hp < 80) await rest()
       await care()
     }
     const w = await world()
@@ -429,6 +507,12 @@ async function voyage(p: Pilot, route: Route) {
     await p.clear()
     await p.newGame('survival', seed)
     await p.tutorial()
+    if (p instanceof PhonePilot) {
+      // Take a few steps at the safe campsite before relying on map routes.
+      const start = await character()
+      await p.press('s')
+      expect(dist(start, await character())).toBeGreaterThan(0)
+    }
     await p.press('j')
     await click(`track:${route}`)
     await p.clear()
@@ -438,9 +522,17 @@ async function voyage(p: Pilot, route: Route) {
     await craft('pack')
     await report('出营')
     await gate(0)
+    await recoverBeforeTrip()
     await craft('roast')
     await craft('water')
-    await craft('wrap')
+    // Stock medical supplies, cordage and ammunition on the near shore.
+    // The first trip across the bridge can supply both ingredients for a bow.
+    await need({ wrap: 3, vine: 4, ammo: 16 })
+    await recoverBeforeTrip()
+    await report('入林前')
+    await craft('bow')
+    await recoverBeforeTrip()
+    await report('初制猎弓')
     if (route === 'boat') {
       await expeditions()
       await construct('slip')
@@ -463,14 +555,16 @@ async function voyage(p: Pilot, route: Route) {
     } else {
       await craft('pick')
       await craft('lamp')
-      await craft('bow')
-      await craft('ammo')
-      await craft('ammo')
+      await need({ ammo: 16 })
       await need(builds.bench.upgrade!)
       await visit('camp-bench')
       await click('upgrade:camp-bench')
       await p.clear()
+      await recoverBeforeTrip()
+      await need({ wrap: 2, ammo: 14 })
       await gate(1)
+      await recoverBeforeTrip()
+      await report('进洞前')
       await visit('obelisk')
       await click('read:obelisk')
       await p.snap('17-cave')
@@ -480,13 +574,14 @@ async function voyage(p: Pilot, route: Route) {
       // stingers in the cave and the keeper, including after the ore run.
       await prepare('bow', 21)
       await need({ ammo: 20, wrap: 3, water: 2, roast: 2 })
-      if ((await world()).player.stats.hp < 85) await rest(8)
+      if ((await character()).stats.hp < 85) await rest(8)
+      await recoverBeforeTrip()
       await gate(2)
       await need(beaconCost)
       await need(chargeCost)
       await prepare('bow', 14)
       await need({ ammo: 12, wrap: 2 })
-      const beforeSummit = (await world()).player.stats
+      const beforeSummit = (await character()).stats
       if (beforeSummit.tired > 52 || beforeSummit.hp < 80) await rest(8)
       await care()
       await visit('tower')
@@ -529,7 +624,7 @@ async function voyage(p: Pilot, route: Route) {
         '战斗',
         threat(w),
         '最后日志',
-        w.journal.slice(0, 3),
+        w.journal.slice(0, 12),
       )
       console.log(
         '面板',
@@ -553,7 +648,7 @@ test.use({
 test.describe('从零开始的远航', () => {
   for (const route of ['signal', 'boat'] as const) {
     test(`只用页面操作达成 ${route}`, async ({ pilot }) => {
-      test.setTimeout(touch ? 3300000 : 2200000)
+      test.setTimeout(slowHost ? 10800000 : touch ? 3300000 : 2200000)
       if (!touch) return voyage(pilot, route)
       const phone = new PhonePilot(pilot.page)
       const verifyInput = await phone.instrument()

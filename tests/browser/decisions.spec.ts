@@ -1,7 +1,8 @@
-import { test, expect, type Pilot } from './pilot'
+import { test, expect, slowHost, type Pilot } from './pilot'
 import { makeWorld, type World } from '../../src/game/state'
 import { moorings, swimming } from '../../src/game/swimming'
 import { idleCondition } from '../../src/game/time'
+import { makeSpace } from './camp'
 import { fileJSON } from '../../src/game/snapshots'
 
 test.use({ viewport: { width: 360, height: 640 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true })
@@ -21,6 +22,27 @@ async function openFixture(p: Pilot, w: World) {
   await tap('to:1')
   await p.page.waitForFunction(() => window.tide.state().mode === 'survival')
 }
+
+test('修船前采藤丝差 0.25 负重，保留修理用料，腾出一条鱼的空间后继续', async ({ page, pilot: p }) => {
+  const w = makeWorld('survival', 842719)
+  w.lesson = 5
+  w.player.x = 4.37
+  w.player.z = 10.95
+  w.player.tools.axe = 2
+  w.player.bag = { fish: 4, stone: 37, ammo: 6 }
+  await openFixture(p, w)
+  await p.frames(22)
+  const loc = await p.id('start-vine', 0.27)
+  await page.touchscreen.tap(loc.x, loc.y)
+  await p.menu('interact')
+  await expect(page.getByText(/背包满了，请腾出 0.25 点负重/)).toBeVisible()
+  const tap = (a: string) => p.button(a).tap()
+  expect(await makeSpace(p, 'start-vine', { wood: 6, stone: 4, vine: 2 }, tap)).toBe(1)
+  await tap('gather:start-vine')
+  const now = await p.world()
+  expect(now.player.bag).toMatchObject({ fish: 3, stone: 37, ammo: 6, vine: 5 })
+  expect(now.player.tools.axe).toBe(1)
+})
 
 test('背包超重给出确切缺口，临时排序、减重和再次采集', async ({ page, pilot: p }) => {
   const w = makeWorld('survival', 842719)
@@ -69,12 +91,37 @@ test('首领惊惧只触发一次，战退决定前暂停，撤退记录随存�
   w.gates = [true, true, true]
   const boss = w.enemies.find((e) => e.id === 'guard')!
   Object.assign(w.player, { x: boss.x + 0.58, z: boss.z + 3.79, facing: 3.36 })
-  await openFixture(p, w)
-  await page.waitForFunction(() => window.tide.state().alarm)
-  const a = await p.world()
-  await expect(page.getByRole('alertdialog')).toBeVisible()
-  await expect(page.locator('.ambush img')).toBeVisible()
+  // The portrait is replaced by the choice after 1.18 s. Start watching before
+  // import so transferring a full world to the runner cannot hide a short frame.
+  const [face] = await Promise.all([
+    page.waitForFunction(
+      () => {
+        const img = document.querySelector<HTMLImageElement>('.ambush img')
+        if (!img?.complete || !img.naturalWidth) return false
+        const box = img.getBoundingClientRect()
+        const style = getComputedStyle(img)
+        if (style.visibility !== 'visible' || Number(style.opacity) === 0) return false
+        if (Math.min(box.right, innerWidth) <= Math.max(box.left, 0)) return false
+        if (Math.min(box.bottom, innerHeight) <= Math.max(box.top, 0)) return false
+        const { alarm, clock, playing } = window.tide.state()
+        return { alarm, clock, playing, width: img.naturalWidth, height: img.naturalHeight }
+      },
+      undefined,
+      { polling: 'raf', timeout: slowHost ? 180000 : 30000 },
+    ),
+    openFixture(p, w),
+  ])
   if (process.env.TIDE_SHOTS) await page.screenshot({ path: 'docs/screenshots/48-cry.png' })
+  const first = await face.jsonValue()
+  await face.dispose()
+  if (!first) throw new Error('No visible portrait')
+  expect(first.alarm).toBe(true)
+  expect(first.playing).toBe(false)
+  expect(first.height).toBeGreaterThan(0)
+  const a = await p.world()
+  expect(a.clock).toBe(first.clock)
+  await expect(page.getByRole('alertdialog')).toBeVisible()
+  console.log('首领出场', first, '读取世界后仍在特写', await page.locator('.ambush img').isVisible())
   await p.press('Tab')
   await p.press('j')
   await expect(p.button('flee')).toBeVisible()

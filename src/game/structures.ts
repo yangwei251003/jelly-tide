@@ -1,5 +1,23 @@
 import { surfaceY } from './elastic'
 import type { World, Placed } from './state'
+// The original harbour was pegged to a single sea level. A taller beach can
+// swallow an entire row of planks. Measure the actual support on both sides
+// of the pier. The model and the walkable surface share this same datum.
+export function pierY(w: World, o: Placed) {
+  const sin = Math.sin(o.angle),
+    cos = Math.cos(o.angle)
+  let y = w.ground.sea + 0.087 * o.scale
+  for (let i = -3; i <= 3; i++) {
+    const dz = 0.49 * i * o.scale
+    for (let j = -1; j <= 1; j++) {
+      const dx = 0.75 * j * o.scale
+      const h = surfaceY(w.ground, o.x + dx * cos + dz * sin, o.z - dx * sin + dz * cos)
+      y = Math.max(y, h + 0.057 * o.scale)
+    }
+  }
+  return y
+}
+
 // A plank spans both banks. Re-sample both end points after terraforming.
 export function bridgePose(w: World, o: Placed) {
   const span = 5.06 * o.scale
@@ -43,8 +61,7 @@ export function deckHeight(w: World, p: { x: number; z: number }, base: number) 
       Math.abs(across) > (dock ? 0.811 : 0.69) * o.scale
     )
       continue
-    if (dock)
-      y = Math.max(y, Math.max(w.ground.sea + 0.027, surfaceY(w.ground, o.x, o.z)) + 0.032 * o.scale)
+    if (dock) y = Math.max(y, pierY(w, o) + 0.032 * o.scale)
     else {
       const pose = bridgePose(w, o)
       y = Math.max(y, pose.fixedY - along * Math.tan(pose.pitch) + 0.032 * o.scale)

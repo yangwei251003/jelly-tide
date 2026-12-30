@@ -1,5 +1,6 @@
 import { clamp, point } from './core/math'
 import { pulse } from './ui/contact'
+import { jelly } from './render/critters'
 import { isBrush } from './game/editor'
 import type { App } from './app'
 type Drag = 'turn' | 'pan' | 'body' | 'brush' | 'place' | 'pinch' | 'rest'
@@ -22,6 +23,7 @@ const play: Record<string, string> = {
   KeyC: 'craft',
   KeyB: 'buildMenu',
   KeyH: 'rest',
+  KeyK: 'reef',
   KeyL: 'log',
   KeyJ: 'book',
   KeyM: 'map',
@@ -41,6 +43,7 @@ const same: Record<string, string> = {
   KeyC: 'craft',
   KeyB: 'build',
   KeyH: 'rest',
+  KeyK: 'reef',
   KeyL: 'log',
   KeyJ: 'book',
   KeyM: 'map',
@@ -48,8 +51,8 @@ const same: Record<string, string> = {
 export class Inputs {
   private keys = new Set<string>()
   private points = new Map<number, Contact>()
-  private historyTouch?: { id: number; button: HTMLButtonElement; x: number; y: number }
-  private historyRelease = -Infinity
+  private actionTap?: { id: number; button: HTMLButtonElement; x: number; y: number; moved?: boolean }
+  private actionRelease?: { id: number; x: number; y: number }
   private joy?: HTMLElement
   private joyId = -1
   private pressedForward = -Infinity
@@ -61,10 +64,33 @@ export class Inputs {
     const canvas = app.stage.canvas
     window.addEventListener('keydown', this.keydown)
     window.addEventListener('keyup', (e) => {
+      app.plunge?.keyup(e.code)
       this.keys.delete(e.code)
       if (e.code === 'KeyW' || e.code === 'ArrowUp') this.quickRun = false
     })
-    window.addEventListener('pointerdown', () => app.sound.unlock(), { capture: true, passive: true })
+    // The fixed title controls can be the first touch after a cold start.
+    // Let the finger land and capture before a slow audio device opens.
+    // A trusted touch release is also a user activation on mobile.
+    const coverKeys = '.cover button[data-act]'
+    window.addEventListener(
+      'pointerdown',
+      (e) => {
+        // A fresh press, even on the canvas or outside the HUD, owns the
+        // next pointer click. Reused IDs must not suppress this new gesture.
+        this.actionRelease = undefined
+        if (e.pointerType === 'touch' && e.target instanceof Element && e.target.closest(coverKeys)) return
+        app.sound.unlock()
+      },
+      { capture: true, passive: true },
+    )
+    // A finger down doesn't activate audio on all mobile engines. A trusted
+    // release (or an accessible click) is the next chance to resume a WebAudio
+    // context that is still suspended. Never queue delayed actions for it.
+    const resumeAudio = (e: Event) => {
+      if (e.isTrusted && !app.sound.running) app.sound.unlock()
+    }
+    window.addEventListener('pointerup', resumeAudio, { capture: true, passive: true })
+    window.addEventListener('click', resumeAudio, { capture: true, passive: true })
     canvas.addEventListener('contextmenu', (e) => e.preventDefault())
     canvas.addEventListener('pointerdown', this.down)
     canvas.addEventListener('pointermove', this.move)
@@ -81,6 +107,7 @@ export class Inputs {
         if (
           !app.game ||
           app.overlays.active ||
+          app.plunge ||
           app.game?.alarm ||
           app.crossing ||
           app.view.islet.mode === 'intro'
@@ -94,12 +121,24 @@ export class Inputs {
     )
     // A fast tap after a canvas stroke can arrive as down/up without a click.
     // Act on the release once. Preserve mouse, keyboard and assistive clicks.
-    const history = '.history button[data-act="undo"], .history button[data-act="redo"]'
+    // A browser does not synthesize click for the second finger. One thumb
+    // can stay on the stick while the other presses a field or dive action.
+    // Compact Chromium/WebView can omit the first click following a joystick
+    // drag even though pointerdown and pointerup hit the same belt control.
+    // The fixed title controls and HUD accept release. Scrolling lists,
+    // native selects, text fields and the rest of the dialogs keep clicks.
+    const activeThumb =
+      '#base .actions .action, #base .stride, #base .belt-item, #base .minimap, #base .vitals, #base .top-world [data-act="pause"], .submerged .dive-action'
+    const quickAction = `${coverKeys}, .history button[data-act="undo"], .history button[data-act="redo"], .top-world button[data-act="save"], ${activeThumb}`
     app.root.addEventListener('pointerdown', (e) => {
-      if (e.pointerType === 'mouse') this.historyRelease = -Infinity
-      const button = (e.target as Element).closest<HTMLButtonElement>(history)
-      if (button && !button.disabled && e.isPrimary && e.pointerType === 'touch') {
-        this.historyTouch = { id: e.pointerId, button, x: e.clientX, y: e.clientY }
+      const button = (e.target as Element).closest<HTMLButtonElement>(quickAction)
+      if (
+        button &&
+        !button.disabled &&
+        (e.isPrimary || button.matches(activeThumb)) &&
+        e.pointerType === 'touch'
+      ) {
+        this.actionTap = { id: e.pointerId, button, x: e.clientX, y: e.clientY }
         button.setPointerCapture(e.pointerId)
         return
       }
@@ -111,11 +150,27 @@ export class Inputs {
       node.setPointerCapture(e.pointerId)
       this.joystick(e)
     })
-    app.root.addEventListener('pointermove', this.joystick)
+    app.root.addEventListener('pointermove', (e) => {
+      this.joystick(e)
+      const tap = this.actionTap
+      if (tap?.id === e.pointerId && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 14) tap.moved = true
+    })
     app.root.addEventListener(
       'click',
       (e) => {
-        if (e.detail && e.timeStamp - this.historyRelease < 700 && (e.target as Element).closest(history)) {
+        // Native compatibility clicks can be retargeted to another element
+        // when the release replaces the HUD, e.g. minimap → voyage atlas.
+        // Match the last release until consumed or a fresh press arrives.
+        // A blocked UI can deliver this click seconds later with a new ID.
+        // Keyboard and programmatic activations have no click count.
+        const hit = this.actionRelease
+        if (
+          hit &&
+          e.detail &&
+          (('pointerId' in e && e.pointerId === hit.id) ||
+            Math.hypot(e.clientX - hit.x, e.clientY - hit.y) <= 20)
+        ) {
+          this.actionRelease = undefined
           e.preventDefault()
           e.stopImmediatePropagation()
         }
@@ -125,11 +180,12 @@ export class Inputs {
     for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'] as const)
       app.root.addEventListener(type, (e) => {
         if (e.pointerId === this.joyId) this.restJoy()
-        const tap = this.historyTouch
+        const tap = this.actionTap
         if (tap?.id !== e.pointerId) return
-        this.historyTouch = undefined
-        if (type !== 'pointerup') return
-        this.historyRelease = e.timeStamp
+        this.actionTap = undefined
+        this.actionRelease = { id: e.pointerId, x: e.clientX, y: e.clientY }
+        if (type !== 'pointerup' || tap.moved || !tap.button.isConnected || tap.button.closest('[inert]'))
+          return
         if (Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 14) return
         const hit = document.elementFromPoint(e.clientX, e.clientY)
         if (hit && tap.button.contains(hit)) tap.button.click()
@@ -153,14 +209,21 @@ export class Inputs {
     this.stick = point(0, 0)
   }
   clear() {
-    this.historyTouch = undefined
+    if (this.actionTap) {
+      const { id, x, y } = this.actionTap
+      this.actionRelease = { id, x, y }
+    }
+    this.actionTap = undefined
     this.keys.clear()
     this.pressedForward = -Infinity
     this.quickRun = false
     this.points.clear()
     this.restJoy()
     this.app.stage.release()
-    this.app.editor?.end()
+    // A blur, suspension or device reset can end pointer capture without
+    // delivering a pointerup. Keep completed strokes, cancel a pending hold.
+    if (this.app.editor?.painting) this.app.editor.finishGesture()
+    else this.app.editor?.end()
     this.app.hint()
   }
   private keydown = (e: KeyboardEvent) => {
@@ -170,6 +233,7 @@ export class Inputs {
       mod = e.ctrlKey || e.metaKey
     app.sound.unlock()
     if (e.isComposing || e.altKey) return
+    if (app.plunge) return app.plunge.key(e)
     if (app.game?.alarm) return app.encounter.key(e)
     if (app.crossing) {
       if (!e.repeat && ['Space', 'Enter', 'Escape'].includes(code)) {
@@ -195,6 +259,7 @@ export class Inputs {
       }
     }
     if (menu.active) {
+      if (!mod && menu.pocketKey(e)) return
       if (code === 'Escape') {
         e.preventDefault()
         if (!e.repeat) app.run('back')
@@ -326,6 +391,7 @@ export class Inputs {
       if (pos) {
         app.changed()
         app.preview(pos)
+        s.ripple(pos)
         e.begin(pos, ev.pressure || 0.5)
       }
       return
@@ -335,11 +401,15 @@ export class Inputs {
       app.preview(s.world(x, y))
       return
     }
-    const kind = s.press(x, y)
+    const kind = s.press(x, y, ev.pressure || 0.5)
+    if (!kind) s.ripple(s.world(x, y))
     if (kind) {
       p.body = s.pressed?.root.userData.id ?? ''
       p.action = 'body'
-      app.sound.play('bubble', s.pressed?.root.scale.x ?? 1, kind === 'tuan' ? 0.3 : 0.55)
+      if (jelly(kind)) {
+        app.sound.duang(Math.max(0.91, (s.pressed?.root.scale.x ?? 1) * 1.37))
+        pulse(app.options, [12, 114, 8])
+      } else app.sound.play('bubble', s.pressed?.root.scale.x ?? 1, 0.55)
     }
   }
   private move = (ev: PointerEvent) => {
@@ -384,7 +454,7 @@ export class Inputs {
         if (e && !app.view.islet.mode)
           app.view.pan(-dx * s.scaleScreen * 0.5, (-dy * s.scaleScreen * 0.5) / Math.sin(s.pitch))
       }
-    } else if (p.action === 'body') s.pull(x, y)
+    } else if (p.action === 'body') s.pull(x, y, ev.pressure || 0.5)
     else if (p.action === 'brush' || p.action === 'place') {
       const pos = s.world(x, y)
       app.preview(pos)

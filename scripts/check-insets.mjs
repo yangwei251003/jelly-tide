@@ -129,6 +129,8 @@ try {
   await tap('skip')
   await inspect('survival', 'pause .minimap .joystick dodge attack use bag craft .belt-item[data-act=map]')
   await tap('craft')
+  // Wait for the clasp feedback to finish before rotating the workshop.
+  await button('back').waitFor({ state: 'visible', timeout: 1500 })
   await inspect('workshop', 'back')
   await tap('back')
   await tap('pause')

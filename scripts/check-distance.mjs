@@ -6,7 +6,7 @@ import { createServer } from 'vite'
 const out = process.env.TIDE_DISTANCE ?? 'docs/distance'
 await mkdir(out, { recursive: true })
 const server = await createServer({
-  server: { host: '127.0.0.1', port: 4338, open: false, strictPort: true, watch: null, hmr: false },
+  server: { host: '127.0.0.1', port: 17595, open: false, strictPort: false, watch: null, hmr: false },
   logLevel: 'error',
 })
 await server.listen()

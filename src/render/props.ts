@@ -203,7 +203,7 @@ function bridge(m: Kit, dock: boolean) {
     const knots: V[] = []
     for (let i = 0; i < 4; i++) {
       const z = (i / 3 - 0.5) * total * 0.913
-      m.rod(oak, [x, dock ? -1.372 : -0.613, z], [x, 0.626, z], 0.081, 0.075)
+      m.rod(oak, [x, dock ? -2.05 : -0.613, z], [x, 0.626, z], 0.081, 0.075)
       m.rod(hemp, [x, 0.424, z], [x, 0.53, z], 0.088)
       knots.push([x, 0.51, z])
       if (i < 3) knots.push([x * 0.98, 0.357, z + total * 0.152])

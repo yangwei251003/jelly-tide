@@ -1,14 +1,60 @@
-import { activate } from '../src/ui/contact'
 import { Sound } from '../src/assets/audio'
 import { VoyageMusic } from '../src/assets/ensemble'
+import { activate } from '../src/ui/contact'
+
 const get = (id) => document.getElementById(id)
-const { places, tools, shots, samples, journeys, pocket, gallery, pairs } = JSON.parse(
+const { places, tools, shots, newViews, samples, journeys, pocket, gallery, pairs } = JSON.parse(
   get('logbook').textContent,
 )
 let current = 0
 let media = 0
 let tab = 'pack'
 let sector = '全部'
+
+// Reserve the initial connection for the cover and the current island. Keep
+// the embedded, scaled sheets until their detailed counterparts have decoded.
+function detailedSupplies() {
+  for (const key of ['inventory', 'forage', 'galley']) {
+    const load = () => {
+      // WebKit can reuse the previous failure if the URL is simply assigned
+      // to the old element. Each reconnect gets its own image decoder.
+      const sheet = new Image()
+      sheet.onload = () => {
+        get('provisions').style.setProperty(`--book-${key}`, `url("${sheet.src}")`)
+      }
+      sheet.onerror = () => window.addEventListener('online', load, { once: true })
+      sheet.src = `images/${key}.webp`
+    }
+    load()
+  }
+}
+window.addEventListener(
+  'load',
+  () => {
+    if (!('IntersectionObserver' in window)) return detailedSupplies()
+    const shelf = get('provisions')
+    let started = false
+    const reveal = () => {
+      if (started) return
+      started = true
+      watch.disconnect()
+      shelf.removeEventListener('focusin', reveal)
+      shelf.removeEventListener('pointerdown', reveal)
+      detailedSupplies()
+    }
+    const watch = new IntersectionObserver(
+      (rows) => {
+        if (rows.some((row) => row.isIntersecting)) reveal()
+      },
+      { rootMargin: '260px' },
+    )
+    watch.observe(shelf)
+    // An explicit choice need not wait for the next observer notification.
+    shelf.addEventListener('focusin', reveal)
+    shelf.addEventListener('pointerdown', reveal)
+  },
+  { once: true },
+)
 
 function mark(container, active) {
   const row = typeof container === 'string' ? get(container) : container
@@ -157,7 +203,7 @@ document.addEventListener('visibilitychange', () => {
 })
 window.addEventListener('pagehide', stopSong)
 
-const captions = ['实景', '大地图', '小地图']
+const captions = ['实景', '大地图', '小地图', '水下实景']
 function setupFieldbook() {
   const frame = get('entryShot')
   const root = get('fieldbook')
@@ -167,22 +213,90 @@ function setupFieldbook() {
   const options = { volume: 0.63, effects: 0.78, music: 0, haptic: true, muted: false, reduced: false }
   const sample = new Sound(options, (name) => (name === 'gel' ? 'music/gel.mp3' : ''))
   let freeze = 0
-  const soundOff = () => {
-    clearTimeout(freeze)
-    sample.hide()
-  }
   const visual = { duang: () => {}, play: () => {} }
   const available = canSynth || canStream
   if (!available) {
     tryButton.querySelector('span').textContent = '按一下试回弹'
     intro.textContent = '当前浏览器不支持声音，仍可试按回弹。'
   } else if (!navigator.vibrate) intro.textContent = '和游戏里相同的双响。这台设备的浏览器没有开放震动。'
-  tryButton.onclick = () => {
-    pauseSong()
-    if (available) sample.unlock()
-    activate(root, tryButton, options, available ? sample : visual, () => {})
+  // A deliberate preview can wait for a slow first download. Ordinary game
+  // controls still discard late clicks. Only this one button plays the sample.
+  const message = intro.textContent
+  const clip = !canSynth && canStream ? new Audio() : null
+  let requested = false
+  let requestId = 0
+  const soundOff = () => {
     clearTimeout(freeze)
-    freeze = setTimeout(soundOff, 720)
+    sample.hide()
+    if (!requested) return
+    requestId++
+    requested = false
+    clip?.pause()
+    intro.textContent = message
+  }
+  if (clip) {
+    const prepare = () => {
+      if (!clip.src || clip.error) clip.src = 'music/gel.mp3'
+    }
+    clip.volume = (options.volume * options.effects) ** 1.65
+    clip.preload = 'auto'
+    clip.onplaying = () => {
+      if (!requested) return clip.pause()
+      if (document.hidden) return soundOff()
+      clearTimeout(freeze)
+      intro.textContent = message
+    }
+    clip.onended = soundOff
+    if ('IntersectionObserver' in window) {
+      const watch = new IntersectionObserver(
+        (rows) => {
+          if (rows.some((row) => row.isIntersecting)) prepare()
+          else if (requested) soundOff()
+        },
+        { rootMargin: '160px' },
+      )
+      watch.observe(tryButton)
+    }
+    document.addEventListener(
+      'pointerdown',
+      (e) => {
+        if (requested && !tryButton.contains(e.target)) soundOff()
+      },
+      true,
+    )
+    document.addEventListener(
+      'keydown',
+      (e) => {
+        if (requested && (e.key === 'Escape' || !tryButton.contains(e.target))) soundOff()
+      },
+      true,
+    )
+    tryButton.onclick = () => {
+      pauseSong()
+      activate(root, tryButton, options, visual, () => {})
+      prepare()
+      if (requested && clip.readyState < 2) return
+      clearTimeout(freeze)
+      if (clip.readyState >= 2) clip.currentTime = 0
+      else intro.textContent = '正在加载双响…离开这里会停止试听。'
+      const id = ++requestId
+      requested = true
+      const failed = () => {
+        if (requestId !== id) return
+        soundOff()
+        intro.textContent = '未能播放双响。检查声音权限或连接后，轻按重试。'
+      }
+      freeze = setTimeout(failed, 15000)
+      void clip.play().catch(failed)
+    }
+  } else {
+    tryButton.onclick = () => {
+      pauseSong()
+      if (available) sample.unlock()
+      activate(root, tryButton, options, available ? sample : visual, () => {})
+      clearTimeout(freeze)
+      freeze = setTimeout(soundOff, 720)
+    }
   }
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) soundOff()
@@ -211,12 +325,21 @@ function setupFieldbook() {
 }
 setupFieldbook()
 
-const photo = (isle, index) => `images/${isle.n}${['.jpg', '-chart.webp', '-mini.webp'][index]}`
+const photo = (isle, index) =>
+  `images/${isle.n}${['.jpg', '-chart.webp', '-mini.webp', '-dive.webp'][index]}`
 function showMedia() {
   const c = places[current]
   get('scene').src = photo(c, media)
   get('scene').alt = `${c.name} · ${captions[media]}`
   get('scene').classList.toggle('mini', media === 2)
+  const preview = get('reefPreview')
+  preview.hidden = media !== 3
+  get('enlarge').classList.toggle('has-reef', !preview.hidden)
+  if (media === 3) {
+    const r = c.reef
+    preview.innerHTML = `<span class="find-order">浅潜　/　${c.n}</span>${r.icon}<strong>${r.salvage}</strong><b>${r.name}</b><small>${r.biome}　·　${r.method}</small><span class="find-tip">${r.tip}</span>`
+    get('scene').alt += ` · ${r.name} · ${r.salvage} · ${r.tip}`
+  }
   get('enlarge').setAttribute('aria-label', `放大${get('scene').alt}`)
   mark('medium', get('medium').children[media])
 }
@@ -246,7 +369,7 @@ function showNotes() {
   if (tab === 'tasks') {
     content = current
       ? `<ol class="tasks">${c.jobs.map((j) => task(j.action, [j.site, j.detail].filter(Boolean).join(' · '))).join('')}</ol>` +
-        note('可选', `《${c.note}》只计入探索进度`) +
+        note('可选', `《${c.note}》计入探索进度，读完可处理遗址`) +
         note('奖励', c.reward)
       : `<ol class="tasks">${[
           ['沿岸收集', '拾漂流木和燧石，做出石刃斧'],
@@ -265,6 +388,26 @@ function showNotes() {
       '<small>留意采集所需的工具、次数和再生时间。<a href="#provisions">翻查物资与配方</a></small>'
   }
   get('facts').innerHTML = content
+}
+function showReef(c) {
+  const { reef: r, post: p } = c
+  get('reefName').textContent = `近海浅潜 · ${r.name}`
+  get('reefEntry').innerHTML = `
+    <div class="cutaway">
+      <div><b>${r.biome}</b>　全长 ${r.span} 米　最深 ${r.depth} 米</div>
+      ${r.profile}
+      <div>○ 补气　→ 涡流　▼ 顺潮标</div>
+    </div>
+    <p>① ${r.sample}，每日可采　② ${r.salvage}　③ 防水札记</p>
+    <p><b>${r.method}</b>　${r.tip}拿到札记，再游到右上方的顺潮标，安全上浮就能绘制邻岛捷径。</p>
+    ${
+      p
+        ? `<h3>${p.name}</h3>
+    <p>读完《${c.note}》再做决定。生存模式只能选一次，创造模式可复原。</p>
+    <p><b>修复</b>　用${p.needs}，耗时 ${p.repair} 分钟，已带回札记可减半。立即领取${p.supplies}，${p.effect}。次日起可每天回来补给。</p>
+    <p><b>拆取</b>　用时 ${p.strip} 分钟，换取${p.salvage}。以后无法在这里补给。</p>`
+        : '<p>这是营地旁的练习水域。点当地地图的“近海浅潜”或按 K，游到目标处打捞。回到气泡或水面换气，按 R 上浮结算。</p>'
+    }`
 }
 const routeKeys = ['boat', 'signal']
 const tripUrl = (index, num) => `#${routeKeys[index]}-${num}`
@@ -404,8 +547,10 @@ function show(id, permalink = true) {
   get('risk').innerHTML = `<b>${c.risk}</b>　${c.danger}`
   showMedia()
   showNotes()
+  showReef(c)
   linkSailings(current)
-  if (permalink && location.protocol !== 'file:') history.replaceState(null, '', `#sea-${c.n}`)
+  if (permalink && location.protocol !== 'file:')
+    history.replaceState(null, '', `#${media === 3 ? 'dive' : 'sea'}-${c.n}`)
 }
 function readAnchor() {
   const object = /^#item-([A-Za-z]+)$/.exec(location.hash)
@@ -436,8 +581,13 @@ function readAnchor() {
     panel.open = true
     requestAnimationFrame(() => panel.scrollIntoView({ block: 'start' }))
   }
-  const match = /^#sea-(\d\d)$/.exec(location.hash)
-  const id = match ? Number(match[1]) - 1 : current
+  const match = /^#(sea|dive)-(\d\d)$/.exec(location.hash)
+  if (match) {
+    const dive = match[1] === 'dive'
+    if (dive || media === 3) media = dive ? 3 : 0
+    if (dive) get('soundings').open = true
+  }
+  const id = match ? Number(match[2]) - 1 : current
   show(places[id] ? id : 0, false)
   if (match) requestAnimationFrame(() => get('islands').scrollIntoView({ block: 'start' }))
 }
@@ -447,6 +597,8 @@ for (const button of get('medium').children)
   button.onclick = () => {
     media = Number(button.dataset.m)
     showMedia()
+    if (location.protocol !== 'file:')
+      history.replaceState(null, '', `#${media === 3 ? 'dive' : 'sea'}-${places[current].n}`)
   }
 for (const button of document.querySelectorAll('[data-t]'))
   button.onclick = () => {
@@ -496,7 +648,7 @@ get('lookup').oninput = catalog
 function magnify(source) {
   get('bigScene').alt = source.alt
   get('bigScene').src = source.src
-  get('magnify').classList.toggle('portrait-frame', source.id !== 'scene')
+  get('magnify').classList.toggle('portrait-frame', source.id !== 'scene' || media === 3)
   get('magnify').showModal()
 }
 get('enlarge').onclick = () => magnify(get('scene'))
@@ -513,11 +665,18 @@ function screenPairs() {
     picker.selectedIndex = current
     get('pairTitle').textContent = item.title
     get('pairNote').textContent = item.note
+    const a = item.current ? '3.0' : '2.0',
+      b = item.current ? '3.1' : '3.0'
+    get('twinSize').textContent = item.current ? '同一种子　/　360 × 748' : '同一份存档　/　390 × 844'
+    get('twinWas').textContent = a
+    get('twinNow').textContent = b
     for (const [id, prefix, src] of [
-      ['wasPic', '2.0', item.old],
-      ['nowPic', '3.0', item.now],
+      ['wasPic', a, item.old],
+      ['nowPic', b, item.now],
     ]) {
       const img = get(id)
+      img.width = item.current ? 360 : 780
+      img.height = item.current ? 748 : 1688
       img.alt = `${prefix} · ${item.label}`
       img.parentElement.setAttribute('aria-label', `放大 ${img.alt}`)
       img.parentElement.href = src
@@ -559,17 +718,31 @@ choices(
   tools.map((t) => t.name),
   method,
 )
-choices(
-  'viewButtons',
-  shots.map((s) => s.name),
-  (i) => {
-    const s = shots[i]
+function compareVersions(version) {
+  const scenes = version ? shots : newViews
+  const a = version ? '2.0' : '3.0',
+    b = version ? '3.0' : '3.1'
+  get('sideBySide').classList.toggle('current-shore', !version)
+  get('oldNum').textContent = a
+  get('newNum').textContent = b
+  const choose = (i) => {
+    const s = scenes[i]
     get('oldImage').src = s.old
     get('newImage').src = s.now
-    get('oldImage').alt = `原版${s.name}`
-    get('newImage').alt = `新版${s.name}`
-  },
-)
+    get('oldImage').alt = `${a} · ${s.name}`
+    get('newImage').alt = `${b} · ${s.name}`
+    get('sceneText').textContent =
+      s.note || '从 2.0 到 3.0 保留了 19 座岛和 18 关，岛体扩大，新增游泳和船行，物资从 34 种增至 95 种。'
+  }
+  choices(
+    'viewButtons',
+    scenes.map((s) => s.name),
+    choose,
+  )
+  choose(0)
+}
+choices('versions', ['3.0 与 3.1', '回看 2.0 与 3.0'], compareVersions)
+compareVersions(0)
 get('divider').oninput = (e) => {
   e.currentTarget.parentNode.style.setProperty('--cut', `${e.target.value}%`)
 }

@@ -7,11 +7,68 @@
 <meta name="description" content="从泊舟岛启航，游过暗礁，划船穿越海雾。潜入浅海采集补给、重建营地，探索两条逃生航线，或自由塑造整片群岛。">
 <link rel="icon" href="./mark.svg" type="image/svg+xml">
 <title>果冻屿 · 孤岛求生｜雾海航记</title>
+<style>
+#boot{position:fixed;inset:0;display:grid;place-items:center;box-sizing:border-box;padding:12px 20px;overflow:auto;color:#ffe9bc;background:radial-gradient(ellipse at 50% 43%,#244943,#12282a 65%,#0e1e21);text-align:center;z-index:99}
+#boot>div{max-width:23em}
+#boot img{display:block;width:clamp(52px,13vh,84px);height:auto;filter:drop-shadow(0 6px 8px #04151566)}
+#boot .bearing{display:table;margin:0 auto;padding:6px;border:1px solid #deb07162;border-radius:50%;box-shadow:0 0 0 4px #ddb4720c}
+#boot strong{display:flex;align-items:center;justify-content:center;gap:12px;margin:22px 0 0;font:700 19px/1.5 'Songti SC',SimSun,serif;letter-spacing:.16em}
+#boot strong::before,#boot strong::after{content:'';width:28px;border-top:1px solid #e0bd7f99}
+#boot p{margin:8px auto 0;color:#deebe0;font:500 15px/1.65 system-ui,sans-serif;text-wrap:balance}
+#boot button{display:inline-flex;align-items:center;justify-content:center;margin-top:20px;min-width:148px;min-height:48px;border:1px solid #efd5a0aa;border-radius:9px;background:linear-gradient(#407468,#1d4e49);box-shadow:inset 0 2px 0 #ffffff20,0 3px #0e2527;color:#fff1cf;font:bold 16px system-ui;touch-action:manipulation;cursor:pointer}
+#boot button:active{transform:scale(1.04,.91);box-shadow:inset 0 2px 5px #152f31}
+#boot button:focus-visible{outline:3px solid #ffe8a3;outline-offset:4px}
+@media(max-height:350px){#boot strong{margin-top:12px}#boot button{margin-top:12px}}
+@media(prefers-reduced-motion:no-preference){html:not([data-missing]) #boot img{animation:searchBearing 2.8s ease-in-out infinite alternate}}
+@keyframes searchBearing{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+</style>
+<script>
+(() => {
+  // Listen before the module graph and stylesheet load. A failed import cannot
+  // use the game's own reload control, so this one has no CSS or JS dependencies.
+  const root = document.documentElement
+  function offer() {
+    const panel = document.getElementById('boot')
+    if (!panel || panel.hasAttribute('data-starting')) return
+    const p = panel.querySelector('p')
+    p.textContent = root.hasAttribute('data-missing')
+      ? '没能载入完整的航图。请检查连接后重试。'
+      : '航图还在载入。可以继续等，也可以重试。'
+    if (panel.querySelector('button')) return
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.textContent = '重新加载'
+    button.onclick = () => location.reload()
+    p.after(button)
+  }
+  function failed(event) {
+    const t = event.target
+    if (!(t instanceof HTMLScriptElement && t.type === 'module') &&
+        !(t instanceof HTMLLinkElement && t.rel === 'stylesheet')) return
+    root.dataset.missing = ''
+    offer()
+  }
+  document.addEventListener('error', failed, true)
+  const delay = setTimeout(offer, 12000)
+  document.addEventListener('DOMContentLoaded', () => {
+    clearTimeout(delay)
+    document.removeEventListener('error', failed, true)
+    if (root.hasAttribute('data-missing')) offer()
+  }, {once:true})
+})()
+</script>
 </head>
 <body style="margin:0;background:#12282a">
 <canvas id="sea" aria-label="果冻屿三维场景"></canvas>
 <main id="ui"></main>
 <div id="notice" role="status" aria-live="polite"></div>
-<div id="boot" style="position:fixed;inset:0;display:grid;place-items:center;color:#e5cf9c;background:#12282a;text-align:center;font:bold 17px system-ui;z-index:99"><div><img alt="" width="84" height="84" src="./mark.svg"><p>正在展开航图…</p></div></div>
+<div id="boot">
+  <div>
+    <span class="bearing"><img alt="" width="84" height="84" src="./mark.svg"></span>
+    <strong>雾海航记</strong>
+    <p role="status">正在展开航图…</p>
+    <noscript>需开启 JavaScript 才能进入小岛。</noscript>
+  </div>
+</div>
 <script type="module" src="/src/main.ts"></script>
 </body></html>

@@ -1,30 +1,35 @@
-import { charts, site, goalId, cacheId, hazardHelp, type Chart } from '../data/charts'
-import { neighbours, moorings } from '../game/swimming'
-import { paintIslet, routeSheet } from './searoutes'
+import { reefs } from '../data/reefs'
+import { posts } from '../data/tideposts'
+import { passageMinutes } from '../game/voyage'
+import { diveCount } from '../game/diving'
+import { dueStores, postLabel } from '../game/tideposts'
+import { reefDoor } from './soundings'
+import { dist, type Point } from '../core/math'
+import { bagText, itemName } from '../data/catalog'
+import { type Chart, cacheId, charts, goalId, hazardHelp, site } from '../data/charts'
+import { gates, home, regions } from '../data/regions'
+import { assetName, nodes, weatherNames } from '../data/world'
 import { localFinds } from '../game/foraging'
-import { regions, home, gates } from '../data/regions'
-import { weatherNames, assetName, nodes } from '../data/world'
-import { itemName, bagText } from '../data/catalog'
-import { type World, day, minute, formatTime, exploring } from '../game/state'
-import { type Point, dist } from '../core/math'
-import { chartTerrain, edges, profileOf } from '../game/islands'
-import { groundY, extent, spacing, half, N, type Ground } from '../game/terrain'
 import { firstSail } from '../game/guide'
-import { findBy } from '../game/state'
+import { chartTerrain, edges, profileOf } from '../game/islands'
 import { goal } from '../game/journey'
+import { day, exploring, findBy, formatTime, minute, type World } from '../game/state'
+import { moorings, neighbours } from '../game/swimming'
+import { extent, type Ground, groundY, half, N, spacing } from '../game/terrain'
 import {
-  travelError,
-  packingList,
-  unlocked,
   currentChart,
-  totalExplored,
   explored,
   missionAt,
   onward,
+  packingList,
+  totalExplored,
+  travelError,
+  unlocked,
 } from '../game/voyage'
+import { icon, iconFor, tile, weatherIcon } from './icons'
 import { goalButton } from './journal'
-import { heading, btn, badge, notes, tabs, costs } from './parts'
-import { icon, iconFor, weatherIcon, tile } from './icons'
+import { badge, btn, costs, heading, notes, tabs } from './parts'
+import { isletInk, paintIslet, routeSheet } from './searoutes'
 import type { MenuState } from './system'
 
 const tones = [
@@ -83,7 +88,7 @@ const homePaths: Point[][] = [
 ]
 // Give the whole atlas a coastline in its first paint. The cross sections below
 // are the ones used to build the walkable island, at the same scale as its trails.
-function outline(p: CanvasRenderingContext2D, c: Chart) {
+function outline(p: CanvasRenderingContext2D, c: Chart, pin = false) {
   const k = 256 / extent
   const links = edges(c)
   const color: Record<Chart['coast'], string> = {
@@ -97,13 +102,25 @@ function outline(p: CanvasRenderingContext2D, c: Chart) {
     灯港: '#ad825f',
     礁群: '#a4ac9c',
   }
-  p.fillStyle = '#183d49'
-  p.fillRect(0, 0, 512, 512)
+  if (!pin) {
+    p.fillStyle = '#183d49'
+    p.fillRect(0, 0, 512, 512)
+  }
   p.save()
   p.translate(256, 256)
   p.scale(k, k)
   for (const inset of [0.92, 0, -0.65]) {
-    p.fillStyle = inset > 0 ? '#3e9092' : inset === 0 ? '#efd7a2' : color[c.coast]
+    p.fillStyle = pin
+      ? inset > 0
+        ? '#36574966'
+        : inset === 0
+          ? '#573d23'
+          : isletInk(c)
+      : inset > 0
+        ? '#3e9092'
+        : inset === 0
+          ? '#efd7a2'
+          : color[c.coast]
     p.beginPath()
     for (const [[x, z, r], [u, v, t]] of links) {
       const len = Math.hypot(u - x, v - z) || 1
@@ -305,6 +322,7 @@ export function paintCharts(root: HTMLElement, w: World | undefined, seed: numbe
       ? w.ground
       : (w?.atlas.maps.find((m) => m.id === id)?.ground ?? chartsMemo.get(id))
   }
+  const painted = new Set<number>()
   function render(el: HTMLCanvasElement, id: number, full: boolean) {
     let g = ground(id)
     if (full && !g) {
@@ -315,9 +333,19 @@ export function paintCharts(root: HTMLElement, w: World | undefined, seed: numbe
     const style = el.width >= 256 ? 'detail' : full ? 'stamp' : 'outline'
     drawChart(el, g, charts[id], live, style)
     el.dataset.relief = full ? 'full' : 'outline'
-    if (g && full) {
-      const pin = root.querySelector<HTMLCanvasElement>(`canvas[data-islet="${id}"]`)
-      if (pin) paintIslet(pin, charts[id], g)
+    // The sea chart and its list share one itinerary. Show both on the first
+    // paint, including saved coastlines. The later height cut replaces all pixels.
+    if (painted.has(id)) return
+    const pin = root.querySelector<HTMLCanvasElement>(`canvas[data-islet="${id}"]`)
+    if (!pin) return
+    if (g) {
+      paintIslet(pin, charts[id], g)
+      painted.add(id)
+    } else {
+      const pen = pin.getContext('2d')!
+      pen.setTransform(pin.width / 512, 0, 0, pin.height / 512, 0, 0)
+      pen.clearRect(0, 0, 512, 512)
+      outline(pen, charts[id], true)
     }
   }
   // Draw the home island and detail panels synchronously. Reuse completed
@@ -354,6 +382,7 @@ export function atlasScreen(w?: World) {
     'compass',
     `<div class="stack"><div class="atlas-head"><strong>${summary}</strong> ${w ? badge(`到访 ${w.atlas.visited.length}/${charts.length} · 探索 ${totalExplored(w)}%`) : badge('全岛开放')}</div>
  ${w && !free && w.atlas.current ? btn('sail:0', '免费返航 · 泊舟营地', 'home', 'primary wide') : ''}
+ ${w ? `<div class="atlas-ledger"><span>${icon('wave', 16)}浅潜 ${w.passage.diving.finds.length}/${3 * reefs.length}</span><span>${icon('logbook', 16)}遗址抉择 ${w.passage.posts.filter(Boolean).length}/${posts.length}</span><span>${icon('boat', 16)}顺潮标 ${w.passage.fairways.length}/${charts.length}</span></div>` : ''}
  <div class="sea-atlas">
  <div class="atlas-drawing">
   ${routeSheet(w)}
@@ -376,13 +405,13 @@ export function atlasScreen(w?: World) {
        visited = w?.atlas.visited.includes(c.id)
      return `<button class="isle ${here ? 'here' : ok ? '' : 'locked'}" data-act="inspect:${c.id}">${image(c, 160)}<span>
  <small>${order(c.id)}　${c.coast} ${!free && next === c ? ' · 推荐' : ''}</small><strong>${c.name}</strong>
- <em>${here ? '当前 · ' : visited ? '到访 · ' : ''}${visited && w ? `${explored(w, c.id)}%` : ok ? '可出发' : `需完成${charts[c.from].name}`}</em></span>${icon(ok ? 'next' : 'lock', 17)}</button>`
+ <em>${here ? '当前 · ' : visited ? '到访 · ' : ''}${visited && w ? `${explored(w, c.id)}%` : ok ? '可出发' : `需完成${charts[c.from].name}`}</em>${visited && w ? `<small class="isle-soundings">浅潜 ${diveCount(w, c.id)}/3${w.passage.fairways.includes(c.id) ? ' · 顺潮' : ''}${dueStores(w, c.id) ? ' · 可补给' : ''}</small>` : ''}</span>${icon(ok ? 'next' : 'lock', 17)}</button>`
    })
    .join('')}</div>`,
    )
    .join('')}
  </div></div>
- ${notes(`探索度按主线进度和失落记录统计。泊舟岛按六个陆区统计。${free ? '创造存档单独记录，进度不限制进入。' : '航行消耗游戏时间。返航会保留各岛进度。'}`)}</div>`,
+ ${notes(`探索度按主线进度和失落记录统计。泊舟岛按六个陆区统计。浅潜和遗址抉择单独记录。${free ? '创造存档单独记录，进度不限制进入。' : '航行消耗游戏时间。返航会保留各岛进度。'}`)}</div>`,
     'wide-panel atlas',
   )
 }
@@ -433,6 +462,7 @@ export function departureScreen(id: number, w?: World) {
       'compact',
     )
   }
+  const sailing = w ? passageMinutes(w, id) : c.passage
   const brief = w && !free && c.id && !here
   const fog = brief && c.risk === '硫雾' ? fogPreparation(w) : ''
   const advice = brief && !fog ? notes(hazardHelp[c.risk]) : ''
@@ -446,8 +476,10 @@ export function departureScreen(id: number, w?: World) {
     c.name,
     'compass',
     `<div class="map-layout"><div>${fog}${image(c, 512)}<div class="legend">${c.id ? '数字为调查点　? 遗失记录　红圈为险区' : '泊舟营地和周边五片陆区'}</div></div>
- <div class="stack"><div class="between">${badge(`${c.sector} · ${c.coast}`)} ${badge(free ? '无敌' : c.passage ? `航行 ${c.passage} 分钟` : '免费返航')}</div>
+ <div class="stack"><div class="between">${badge(`${c.sector} · ${c.coast}`)} ${badge(free ? '无敌' : c.passage ? `${sailing < c.passage ? '顺潮' : '航行'} ${sailing} 分钟` : '免费返航')}</div>
+ ${!free && sailing < c.passage ? notes(`顺潮航线已生效。原需 ${c.passage} 分钟，本次节省 ${c.passage - sailing} 分钟。`) : ''}
  <p>${c.brief}</p>${c.id ? `<div class="line"><b>${icon(weatherIcon[c.weather], 18)} ${weatherNames[c.weather]}　${c.risk}</b><span>${c.jobs.length} 站 · 1 份记录</span></div>` : ''}
+ ${w?.atlas.visited.includes(id) ? `<div class="atlas-ledger"><span>${icon('wave', 16)}${reefs[id].name} · ${diveCount(w, id)}/3${w.passage.fairways.includes(id) ? ' · 已标记顺潮' : ''}</span>${postLabel(w, id) ? `<span>${icon('logbook', 16)}${posts[id - 1].name} · ${postLabel(w, id)}</span>` : ''}</div>` : ''}
  ${advice}<h3>当地资源</h3><div class="sources">${[...new Set([...c.sources, ...(w?.passage.oldShores.includes(c.id) ? (c.id === w.atlas.current ? w.objects : (w.atlas.maps.find((m) => m.id === c.id)?.objects ?? [])).filter((o) => o.id.startsWith('wild-')).map((o) => o.kind) : localFinds(c.id))])].map((k) => `<span>${tile(k, 25, true)}${assetName(k)}</span>`).join('')}</div>
  ${pack && c.id && w ? `<p>${pack.gear.length ? `建议携带 ${pack.gear.map(itemName).join('、')}` : '可就地取材'}</p>${pack.missing.length ? notes(`尚未携带 ${pack.missing.join('、')}，可随时返航补给。`) : ''}${pack.low.length ? notes(`耐久偏低 · ${pack.low.join('、')}，建议在营地修理。`) : ''}${costs(w.player.bag, pack.goods)}${notes(`岛上可采集部分所需材料。成功后获得 ${bagText(c.reward)}`)}` : ''}
  </div></div>`,
@@ -479,7 +511,7 @@ export function mapScreen(w: World, m: MenuState) {
             ...c.jobs.map((j, i) =>
               go(goalId(i), `${i + 1} · ${j.action}`, i < w.atlas.steps[c.id] ? 'check' : 'flag'),
             ),
-            go(cacheId, c.find[1], 'logbook'),
+            go(cacheId, [c.find[1], postLabel(w)].filter(Boolean).join(' · '), 'logbook'),
           ].join('')
         : regions
             .map((r, i) =>
@@ -509,6 +541,7 @@ export function mapScreen(w: World, m: MenuState) {
     'map',
     `<div class="stack">
  <div class="between"><b>${c.name} · ${explored(w, c.id)}%</b><span class="map-sight">${btn('overview', '全岛', 'island', 'small soft', '', '俯瞰全岛 Z')}${btn('atlas', '群岛航图', 'compass', 'small primary')}</span></div>
+ ${!edit ? reefDoor(w) : ''}
  <div class="map-layout"><div>${image(c, 512, true)}<div class="legend">${edit ? '点地图移动视角' : '白箭头 · 你　金圈 · 目标'}　${c.id ? '红圈 · 险区' : '橙点 · 关隘'}${!edit ? '　橙旗 · 水道' : ''}</div></div>
  <div class="stack nav-list"><div class="between">第 ${day(w)} 天　${formatTime(minute(w))} ${badge(`${icon(weatherIcon[w.weather], 15)} ${weatherNames[w.weather]} · ${c.id ? c.risk : `明日${weatherNames[w.forecast]}`}`)}</div>
  ${edit ? btn('toggleWalk', '无敌探索', 'play', 'primary') : `<h3>${current.name}</h3><p>${current.detail}</p>${goalButton(w, current.id)}`}
@@ -540,7 +573,7 @@ export function landfall(w: World) {
  ${free ? notes('已记入本次创造航志。') : `<h3>补给 · ${bagText(c.reward)}</h3>${Object.values(w.atlas.supplies).some((v) => v) ? notes('有补给寄存在泊舟岛，回营后可在小屋领取。') : ''}`}
  <div class="between"><strong>本岛探索 ${explored(w, c.id)}%</strong>${badge(note ? '记录已收录' : '记录未找到')}</div>
  ${next.map((a) => btn(`inspect:${a.id}`, (free ? '推荐航线 · ' : '已解锁 · ') + a.name, 'boat', 'primary wide')).join('')}
- ${note ? '' : btn(`travel:${cacheId}`, `寻找${c.find[1]}`, 'logbook', 'soft wide')}
+ ${btn(`travel:${cacheId}`, note ? `${c.find[1]} · ${postLabel(w)}` : `寻找${c.find[1]}`, 'logbook', 'soft wide')}
  ${btn('atlas', '查看全部航线', 'compass', 'soft wide')}</div>`,
     'compact',
   )

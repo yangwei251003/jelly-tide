@@ -1,4 +1,4 @@
-import { test, expect } from './pilot'
+import { test, expect, slowHost } from './pilot'
 import { brushes, toolNames } from '../../src/game/editor'
 import { makeWorld } from '../../src/game/state'
 import { prefix } from '../../src/game/save'
@@ -15,7 +15,7 @@ test.use({
 const geometry = (g: Ground) => JSON.stringify([g.height, g.paint, g.sea])
 
 test('手指按压、快速划过、双指缩放、取消和 11 项塑形的撤销重做', async ({ page, pilot: p }) => {
-  test.setTimeout(169000)
+  test.setTimeout(slowHost ? 900000 : 169000)
   const tap = (act: string) => p.button(act).tap()
   await tap('new:creative')
   await page.locator('[data-field=seed]').fill('842719')
@@ -40,8 +40,22 @@ test('手指按压、快速划过、双指缩放、取消和 11 项塑形的撤�
       const f = window.tide.expedition()
       return [f.stroke, f.bed, Math.min(...f.displacement!), Math.max(...f.displacement!)] as const
     })
-  await dispatch('touchStart', [[150, 405]])
+  // Let the brush make provisional changes before cancelling. Also reproduce
+  // a late second finger. Neither should commit an isolated dot to the world.
+  const hold = async (at: number[]) => {
+    const revision = (await p.world()).ground.revision
+    await dispatch('touchStart', [at])
+    await page.waitForFunction((revision) => window.tide.world()!.ground.revision > revision, revision, {
+      timeout: slowHost ? 60000 : 7000,
+    })
+    const held = await p.world()
+    expect(geometry(held.ground) !== geometry(first.ground), '按住期间形变').toBe(true)
+  }
+  await hold([150, 405])
   await dispatch('touchCancel')
+  expect(geometry((await p.world()).ground) === geometry(first.ground), '取消长按').toBe(true)
+  expect((await p.state()).undo).toBe(0)
+  await hold([122, 309])
   await dispatch('touchStart', [
     [122, 309],
     [241, 311],
@@ -49,6 +63,15 @@ test('手指按压、快速划过、双指缩放、取消和 11 项塑形的撤�
   await dispatch('touchMove', [
     [95, 309],
     [270, 311],
+  ])
+  await dispatch('touchEnd')
+  expect(geometry((await p.world()).ground) === geometry(first.ground), '长按后转双指').toBe(true)
+  expect((await p.state()).undo).toBe(0)
+  await dispatch('touchStart', [[150, 405]])
+  await dispatch('touchCancel')
+  await dispatch('touchStart', [
+    [122, 309],
+    [241, 311],
   ])
   await dispatch('touchEnd')
   expect(geometry((await p.world()).ground) === geometry(first.ground), '捏合和中断不应留下笔迹').toBe(true)
@@ -93,7 +116,9 @@ test('手指按压、快速划过、双指缩放、取消和 11 项塑形的撤�
     expect(edit.label).toBe(toolNames[tool])
     expect(edit.cells!.length).toBeGreaterThan(2)
     if (tool === 'raise') {
-      await page.waitForFunction(() => !window.tide.expedition().bed, undefined, { timeout: 7000 })
+      await page.waitForFunction(() => !window.tide.expedition().bed, undefined, {
+        timeout: slowHost ? 90000 : 7000,
+      })
       const settled = await inspect()
       expect(settled).toEqual([false, false, 0, 0])
       expect(geometry((await p.world()).ground) === geometry(after.ground)).toBe(true)
@@ -141,6 +166,42 @@ test('手指按压、快速划过、双指缩放、取消和 11 项塑形的撤�
   expect(geometry(restored.ground) === geometry(after.ground)).toBe(true)
   expect(restored.editor.undo.length).toBe(brushes.length)
   console.log('指尖位移', pressure, '撤销重做与重载', restored.editor.undo.length)
+})
+
+test('松手立即俯瞰时清除弹性凹痕，保留实际笔迹和撤销', async ({ page, pilot: p }) => {
+  test.setTimeout(slowHost ? 190000 : 65000)
+  await p.newGame('creative')
+  const tap = (key: string) => p.button(key).tap()
+  await tap('tool:raise')
+  await tap('foldBrush')
+  const first = geometry((await p.world()).ground)
+  const cdp = await page.context().newCDPSession(page)
+  await cdp.send('Input.dispatchTouchEvent', {
+    type: 'touchStart',
+    touchPoints: [{ id: 3, x: 150, y: 405, force: 0.85 }],
+  })
+  await page.waitForFunction(() => {
+    const e = window.tide.expedition()
+    return e.stroke && Math.min(...e.displacement!) < -0.09 && window.tide.world()!.ground.revision > 0
+  })
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+  await p.press('z')
+  await page.locator('#ui[data-lens=high]').waitFor()
+  await p.frames(6)
+  const cleared = await page.evaluate(() => window.tide.terrainDelta())
+  console.log('松手后的全岛高度对照', cleared)
+  expect(cleared.live).toBe(false)
+  expect(cleared.offset).toBe(0)
+  const edited = geometry((await p.world()).ground)
+  expect(edited === first).toBe(false)
+  await tap('land')
+  await p.frames(6)
+  expect((await page.evaluate(() => window.tide.terrainDelta())).offset).toBe(0)
+  expect(geometry((await p.world()).ground) === edited).toBe(true)
+  await tap('undo')
+  await p.frames(6)
+  expect(geometry((await p.world()).ground) === first).toBe(true)
+  expect((await page.evaluate(() => window.tide.terrainDelta())).offset).toBe(0)
 })
 
 test('风暴深夜失血、雨丝与落地溅水，包扎后暗角恢复，控件保持可用', async ({ page, pilot: p }) => {

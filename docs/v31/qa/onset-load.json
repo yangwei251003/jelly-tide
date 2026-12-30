@@ -1,0 +1,250 @@
+{
+  "physicalDevice": false,
+  "threshold": 5e-05,
+  "samples": [
+    {
+      "entry": "index-X1Ej1R4z.js",
+      "touch": false,
+      "connected": 2881,
+      "states": [
+        {
+          "ms": 2881,
+          "audioMs": 0,
+          "state": "running"
+        },
+        {
+          "ms": 2982,
+          "audioMs": 0,
+          "state": "running"
+        }
+      ],
+      "firstOutput": {
+        "ms": 8002,
+        "audioMs": 11
+      },
+      "firstTick": {
+        "ms": 8002,
+        "audioMs": 11
+      },
+      "peaks": 6.760944189904768e-05,
+      "start": {
+        "ms": 3648,
+        "audioMs": 0
+      },
+      "end": {
+        "ms": 4600,
+        "audioMs": 0
+      },
+      "rms": 0,
+      "finish": {
+        "ms": 8019,
+        "audioMs": 11
+      },
+      "hostCpuPercent": 100
+    },
+    {
+      "entry": "index-X1Ej1R4z.js",
+      "touch": true,
+      "connected": 705,
+      "states": [
+        {
+          "ms": 705,
+          "audioMs": 0,
+          "state": "running"
+        },
+        {
+          "ms": 794,
+          "audioMs": 0,
+          "state": "running"
+        }
+      ],
+      "firstOutput": {
+        "ms": 837,
+        "audioMs": 32
+      },
+      "firstTick": {
+        "ms": 837,
+        "audioMs": 32
+      },
+      "peaks": 0.0189060865853737,
+      "start": {
+        "ms": 1363,
+        "audioMs": 565
+      },
+      "end": {
+        "ms": 1927,
+        "audioMs": 1131
+      },
+      "rms": 0.007066194304049812,
+      "finish": {
+        "ms": 1927,
+        "audioMs": 1131
+      },
+      "hostCpuPercent": 100
+    },
+    {
+      "entry": "index-X1Ej1R4z.js",
+      "touch": false,
+      "connected": 327,
+      "states": [
+        {
+          "ms": 327,
+          "audioMs": 0,
+          "state": "running"
+        },
+        {
+          "ms": 409,
+          "audioMs": 0,
+          "state": "running"
+        }
+      ],
+      "firstOutput": {
+        "ms": 1206,
+        "audioMs": 43
+      },
+      "firstTick": {
+        "ms": 1206,
+        "audioMs": 43
+      },
+      "peaks": 0.0046579300025225015,
+      "start": {
+        "ms": 1027,
+        "audioMs": 0
+      },
+      "end": {
+        "ms": 1224,
+        "audioMs": 64
+      },
+      "rms": 0.0003881608335435418,
+      "finish": {
+        "ms": 1224,
+        "audioMs": 64
+      },
+      "hostCpuPercent": 100
+    },
+    {
+      "entry": "index-X1Ej1R4z.js",
+      "touch": true,
+      "connected": 68,
+      "states": [
+        {
+          "ms": 68,
+          "audioMs": 0,
+          "state": "running"
+        },
+        {
+          "ms": 167,
+          "audioMs": 0,
+          "state": "running"
+        }
+      ],
+      "firstOutput": {
+        "ms": 495,
+        "audioMs": 149
+      },
+      "firstTick": {
+        "ms": 495,
+        "audioMs": 149
+      },
+      "peaks": 0.020657212810361123,
+      "start": {
+        "ms": 1006,
+        "audioMs": 661
+      },
+      "end": {
+        "ms": 1196,
+        "audioMs": 853
+      },
+      "rms": 0.007358074214184562,
+      "finish": {
+        "ms": 1196,
+        "audioMs": 853
+      },
+      "hostCpuPercent": 100
+    },
+    {
+      "entry": "index-X1Ej1R4z.js",
+      "touch": false,
+      "connected": 56,
+      "states": [
+        {
+          "ms": 56,
+          "audioMs": 0,
+          "state": "running"
+        },
+        {
+          "ms": 143,
+          "audioMs": 0,
+          "state": "running"
+        }
+      ],
+      "firstOutput": {
+        "ms": 537,
+        "audioMs": 11
+      },
+      "firstTick": {
+        "ms": 537,
+        "audioMs": 11
+      },
+      "peaks": 0.020101662302651868,
+      "start": {
+        "ms": 738,
+        "audioMs": 224
+      },
+      "end": {
+        "ms": 929,
+        "audioMs": 416
+      },
+      "rms": 0.01048126034764803,
+      "finish": {
+        "ms": 929,
+        "audioMs": 416
+      },
+      "hostCpuPercent": 100
+    },
+    {
+      "entry": "index-X1Ej1R4z.js",
+      "touch": true,
+      "connected": 204,
+      "states": [
+        {
+          "ms": 204,
+          "audioMs": 0,
+          "state": "running"
+        },
+        {
+          "ms": 310,
+          "audioMs": 0,
+          "state": "running"
+        }
+      ],
+      "firstOutput": {
+        "ms": 561,
+        "audioMs": 11
+      },
+      "firstTick": {
+        "ms": 561,
+        "audioMs": 11
+      },
+      "peaks": 0.02066525789878205,
+      "start": {
+        "ms": 1007,
+        "audioMs": 192
+      },
+      "end": {
+        "ms": 1191,
+        "audioMs": 373
+      },
+      "rms": 0.01324537879794728,
+      "finish": {
+        "ms": 1192,
+        "audioMs": 373
+      },
+      "hostCpuPercent": 100
+    }
+  ],
+  "issues": [
+    "assert(r.rms > report.threshold && r.rms < 0.7)"
+  ],
+  "version": "161.0.8219.4"
+}

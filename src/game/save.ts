@@ -1,4 +1,6 @@
 import { populate, localFinds } from './foraging'
+import { firstDive, gearNames, surveyCredits } from '../data/reefs'
+import { freshPosts } from '../data/tideposts'
 import { freshPassage } from '../data/journey'
 import { expand, maxFile, maxSamples, retrieve, stageSnapshot, snapshotKeys, type Store } from './snapshots'
 import { items, vitals, weaponStats, type Bag } from '../data/catalog'
@@ -30,6 +32,7 @@ export interface Options {
   large: boolean
   touch: boolean
   haptic: boolean
+  saver: boolean
 }
 export const defaults: Options = {
   volume: 0.63,
@@ -41,6 +44,7 @@ export const defaults: Options = {
   large: false,
   touch: false,
   haptic: true,
+  saver: false,
 }
 export const errorText = (e: unknown) => (e instanceof Error ? e.message : String(e))
 function ensure(test: unknown, msg = '数据字段无效'): asserts test {
@@ -155,7 +159,12 @@ export function migrate(value: unknown) {
     }
     value.saveVersion = 4
   }
-  if (value.saveVersion === 4 && plain(value.passage)) value.passage.frights ??= []
+  if (value.saveVersion === 4 && plain(value.passage)) {
+    value.passage.frights ??= []
+    if (!Object.hasOwn(value.passage, 'fairways')) value.passage.fairways = []
+    if (!Object.hasOwn(value.passage, 'posts')) value.passage.posts = freshPosts()
+    if (!Object.hasOwn(value.passage, 'diving')) value.passage.diving = firstDive()
+  }
   if (Array.isArray(value.objects)) {
     // The first island plans marked broken piers with a single bell.
     for (const o of value.objects) {
@@ -285,6 +294,45 @@ function validateWorld(w: World, parked: boolean) {
     validAtlas(w)
     const t = w.passage
     const unique = (a: (string | number)[]) => a.length === new Set(a).size
+    ensure(
+      Array.isArray(t.posts) &&
+        t.posts.length === charts.length &&
+        t.posts.every(
+          (v, i) =>
+            integer(v, -1, 1 + Math.floor(w.clock / 1440)) && (v === 0 || w.atlas.found.includes(i)),
+        ),
+      '外岛修复或补给记录无效',
+    )
+    const { finds, kit, daily } = t.diving
+    ensure(
+      kit.length === gearNames.length &&
+        list(kit, gearNames.length, (n) => integer(n, 0, 3)) &&
+        list(
+          finds,
+          3 * charts.length,
+          (i) =>
+            integer(i, 0, 3 * charts.length - 1) &&
+            w.atlas.visited.includes(Math.floor(i / 3)) &&
+            (i % 3 !== 2 || finds.includes(i - 1)),
+        ) &&
+        unique(finds) &&
+        (w.mode === 'creative' || surveyCredits(t.diving) >= 0) &&
+        daily.length === charts.length &&
+        daily.every(
+          (stamp, i) =>
+            integer(stamp, 0, 1 + Math.floor(w.clock / 1440)) &&
+            (!stamp || (w.mode === 'survival' && finds.includes(i * 3))),
+        ),
+      '浅潜记录、勘探点或潜具等级无效',
+    )
+    ensure(
+      list(
+        t.fairways,
+        charts.length,
+        (id) => integer(id, 0, charts.length - 1) && finds.includes(id * 3 + 2),
+      ) && unique(t.fairways),
+      '顺潮航线缺少札记或存在重复记录',
+    )
     ensure(
       typeof t.guide === 'boolean' &&
         typeof t.byWeight === 'boolean' &&
@@ -666,7 +714,10 @@ export class Shelf {
   options(): Options {
     try {
       const o = JSON.parse(this.db.getItem(`${prefix}settings`) || 'null')
-      if (plain(o) && o.haptic === undefined) o.haptic = true
+      if (plain(o)) {
+        if (o.haptic === undefined) o.haptic = true
+        if (o.saver === undefined) o.saver = false
+      }
       if (!shape(o, defaults) || !['low', 'medium', 'high'].includes(o.quality)) return { ...defaults }
       return { ...o, volume: clamp(o.volume), music: clamp(o.music), effects: clamp(o.effects) }
     } catch {

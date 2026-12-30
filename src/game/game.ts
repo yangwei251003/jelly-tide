@@ -2,6 +2,7 @@ import { clamp, step, dist, point, FixedClock, type Point } from '../core/math'
 import { canGuide } from './guide'
 import { alarmAt, answer } from './encounter'
 import { hazardAt } from './climate'
+import { resolvePost, type PostAction } from './tideposts'
 import { investigate, claim, travelError } from './voyage'
 import {
   exploring,
@@ -40,6 +41,7 @@ import {
 } from './actions'
 
 export type Command =
+  | { cmd: 'post'; choice: PostAction }
   | { cmd: 'survey'; id: string; answer?: number }
   | { cmd: 'claim' }
   | { cmd: 'face' | 'flee' }
@@ -166,6 +168,8 @@ export class Game {
     )
       return no('切到造岛工具即可布置营地')
     switch (c.cmd) {
+      case 'post':
+        return resolvePost(w, c.choice, send)
       case 'survey':
         return investigate(w, c.id, c.answer, send)
       case 'claim':

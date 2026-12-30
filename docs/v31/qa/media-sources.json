@@ -1,0 +1,581 @@
+{
+  "clip": "gel-deep",
+  "results": [
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "mode": "file-offline",
+      "features": {
+        "context": "undefined",
+        "webkitAudio": "undefined",
+        "source": "undefined",
+        "mediaStream": "undefined",
+        "support": [
+          [
+            "audio/mpeg",
+            "probably",
+            false
+          ],
+          [
+            "audio/mp3",
+            "probably",
+            false
+          ],
+          [
+            "audio/wav",
+            "probably",
+            false
+          ],
+          [
+            "audio/mp4; codecs=\"mp4a.40.2\"",
+            "probably",
+            false
+          ]
+        ]
+      },
+      "entries": [
+        {
+          "fmt": "mp3",
+          "mime": "audio/mpeg",
+          "kind": "file",
+          "state": 0,
+          "code": 4,
+          "events": [
+            "error"
+          ],
+          "time": 0,
+          "ended": false,
+          "error": "NotSupportedError"
+        },
+        {
+          "fmt": "mp3",
+          "mime": "audio/mpeg",
+          "kind": "data",
+          "state": 0,
+          "code": 4,
+          "events": [
+            "error"
+          ],
+          "time": 0,
+          "ended": false,
+          "error": "NotSupportedError"
+        },
+        {
+          "fmt": "mp3",
+          "mime": "audio/mpeg",
+          "kind": "blob",
+          "state": 0,
+          "code": 4,
+          "events": [
+            "error"
+          ],
+          "time": 0,
+          "ended": false,
+          "error": "NotSupportedError"
+        },
+        {
+          "fmt": "wav",
+          "mime": "audio/wav",
+          "kind": "file",
+          "state": 0,
+          "code": 4,
+          "events": [
+            "error"
+          ],
+          "time": 0,
+          "ended": false,
+          "error": "NotSupportedError"
+        },
+        {
+          "fmt": "wav",
+          "mime": "audio/wav",
+          "kind": "data",
+          "state": 0,
+          "code": 4,
+          "events": [
+            "error"
+          ],
+          "time": 0,
+          "ended": false,
+          "error": "NotSupportedError"
+        },
+        {
+          "fmt": "wav",
+          "mime": "audio/wav",
+          "kind": "blob",
+          "state": 0,
+          "code": 4,
+          "events": [
+            "error"
+          ],
+          "time": 0,
+          "ended": false,
+          "error": "NotSupportedError"
+        },
+        {
+          "fmt": "mp3",
+          "mime": "audio/mp3",
+          "kind": "data",
+          "state": 0,
+          "code": 4,
+          "events": [
+            "error"
+          ],
+          "time": 0,
+          "ended": false,
+          "error": "NotSupportedError"
+        },
+        {
+          "fmt": "mp3",
+          "mime": "audio/mp3",
+          "kind": "blob",
+          "state": 0,
+          "code": 4,
+          "events": [
+            "error"
+          ],
+          "time": 0,
+          "ended": false,
+          "error": "NotSupportedError"
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "mode": "file",
+      "features": {
+        "context": "undefined",
+        "webkitAudio": "undefined",
+        "source": "undefined",
+        "mediaStream": "undefined",
+        "support": [
+          [
+            "audio/mpeg",
+            "probably",
+            false
+          ],
+          [
+            "audio/mp3",
+            "probably",
+            false
+          ],
+          [
+            "audio/wav",
+            "probably",
+            false
+          ],
+          [
+            "audio/mp4; codecs=\"mp4a.40.2\"",
+            "probably",
+            false
+          ]
+        ]
+      },
+      "entries": [
+        {
+          "fmt": "mp3",
+          "mime": "audio/mpeg",
+          "kind": "file",
+          "state": 0,
+          "code": 4,
+          "events": [
+            "error"
+          ],
+          "time": 0,
+          "ended": false,
+          "error": "NotSupportedError"
+        },
+        {
+          "fmt": "mp3",
+          "mime": "audio/mpeg",
+          "kind": "data",
+          "state": 0,
+          "code": 4,
+          "events": [
+            "error"
+          ],
+          "time": 0,
+          "ended": false,
+          "error": "NotSupportedError"
+        },
+        {
+          "fmt": "mp3",
+          "mime": "audio/mpeg",
+          "kind": "blob",
+          "state": 0,
+          "code": 4,
+          "events": [
+            "error"
+          ],
+          "time": 0,
+          "ended": false,
+          "error": "NotSupportedError"
+        },
+        {
+          "fmt": "wav",
+          "mime": "audio/wav",
+          "kind": "file",
+          "state": 0,
+          "code": 4,
+          "events": [
+            "error"
+          ],
+          "time": 0,
+          "ended": false,
+          "error": "NotSupportedError"
+        },
+        {
+          "fmt": "wav",
+          "mime": "audio/wav",
+          "kind": "data",
+          "state": 0,
+          "code": 4,
+          "events": [
+            "error"
+          ],
+          "time": 0,
+          "ended": false,
+          "error": "NotSupportedError"
+        },
+        {
+          "fmt": "wav",
+          "mime": "audio/wav",
+          "kind": "blob",
+          "state": 0,
+          "code": 4,
+          "events": [
+            "error"
+          ],
+          "time": 0,
+          "ended": false,
+          "error": "NotSupportedError"
+        },
+        {
+          "fmt": "mp3",
+          "mime": "audio/mp3",
+          "kind": "data",
+          "state": 0,
+          "code": 4,
+          "events": [
+            "error"
+          ],
+          "time": 0,
+          "ended": false,
+          "error": "NotSupportedError"
+        },
+        {
+          "fmt": "mp3",
+          "mime": "audio/mp3",
+          "kind": "blob",
+          "state": 0,
+          "code": 4,
+          "events": [
+            "error"
+          ],
+          "time": 0,
+          "ended": false,
+          "error": "NotSupportedError"
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "mode": "http",
+      "features": {
+        "context": "undefined",
+        "webkitAudio": "undefined",
+        "source": "undefined",
+        "mediaStream": "undefined",
+        "support": [
+          [
+            "audio/mpeg",
+            "probably",
+            false
+          ],
+          [
+            "audio/mp3",
+            "probably",
+            false
+          ],
+          [
+            "audio/wav",
+            "probably",
+            false
+          ],
+          [
+            "audio/mp4; codecs=\"mp4a.40.2\"",
+            "probably",
+            false
+          ]
+        ]
+      },
+      "entries": [
+        {
+          "fmt": "mp3",
+          "mime": "audio/mpeg",
+          "kind": "file",
+          "state": 4,
+          "code": 0,
+          "events": [
+            "loadeddata",
+            "canplay",
+            "playing"
+          ],
+          "time": 0.1079167,
+          "ended": false,
+          "error": ""
+        },
+        {
+          "fmt": "mp3",
+          "mime": "audio/mpeg",
+          "kind": "data",
+          "state": 0,
+          "code": 4,
+          "events": [
+            "error"
+          ],
+          "time": 0,
+          "ended": false,
+          "error": "NotSupportedError"
+        },
+        {
+          "fmt": "mp3",
+          "mime": "audio/mpeg",
+          "kind": "blob",
+          "state": 0,
+          "code": 4,
+          "events": [
+            "error"
+          ],
+          "time": 0,
+          "ended": false,
+          "error": "NotSupportedError"
+        },
+        {
+          "fmt": "wav",
+          "mime": "audio/wav",
+          "kind": "file",
+          "state": 3,
+          "code": 0,
+          "events": [
+            "loadeddata",
+            "canplay",
+            "playing"
+          ],
+          "time": 0.1155834,
+          "ended": false,
+          "error": ""
+        },
+        {
+          "fmt": "wav",
+          "mime": "audio/wav",
+          "kind": "data",
+          "state": 0,
+          "code": 4,
+          "events": [
+            "error"
+          ],
+          "time": 0,
+          "ended": false,
+          "error": "NotSupportedError"
+        },
+        {
+          "fmt": "wav",
+          "mime": "audio/wav",
+          "kind": "blob",
+          "state": 0,
+          "code": 4,
+          "events": [
+            "error"
+          ],
+          "time": 0,
+          "ended": false,
+          "error": "NotSupportedError"
+        },
+        {
+          "fmt": "mp3",
+          "mime": "audio/mp3",
+          "kind": "data",
+          "state": 0,
+          "code": 4,
+          "events": [
+            "error"
+          ],
+          "time": 0,
+          "ended": false,
+          "error": "NotSupportedError"
+        },
+        {
+          "fmt": "mp3",
+          "mime": "audio/mp3",
+          "kind": "blob",
+          "state": 0,
+          "code": 4,
+          "events": [
+            "error"
+          ],
+          "time": 0,
+          "ended": false,
+          "error": "NotSupportedError"
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "version": "161.0.8219.4",
+      "mode": "file-offline",
+      "features": {
+        "context": "function",
+        "webkitAudio": "undefined",
+        "source": "function",
+        "mediaStream": "function",
+        "support": [
+          [
+            "audio/mpeg",
+            "probably",
+            true
+          ],
+          [
+            "audio/mp3",
+            "probably",
+            false
+          ],
+          [
+            "audio/wav",
+            "maybe",
+            false
+          ],
+          [
+            "audio/mp4; codecs=\"mp4a.40.2\"",
+            "probably",
+            true
+          ]
+        ]
+      },
+      "entries": [
+        {
+          "fmt": "mp3",
+          "mime": "audio/mpeg",
+          "kind": "file",
+          "state": 4,
+          "code": 0,
+          "events": [
+            "loadeddata",
+            "canplay",
+            "playing"
+          ],
+          "time": 0.100547,
+          "ended": false,
+          "error": ""
+        },
+        {
+          "fmt": "mp3",
+          "mime": "audio/mpeg",
+          "kind": "data",
+          "state": 4,
+          "code": 0,
+          "events": [
+            "loadeddata",
+            "canplay",
+            "playing"
+          ],
+          "time": 0.130835,
+          "ended": false,
+          "error": ""
+        },
+        {
+          "fmt": "mp3",
+          "mime": "audio/mpeg",
+          "kind": "blob",
+          "state": 4,
+          "code": 0,
+          "events": [
+            "loadeddata",
+            "canplay",
+            "playing"
+          ],
+          "time": 0.119074,
+          "ended": false,
+          "error": ""
+        },
+        {
+          "fmt": "wav",
+          "mime": "audio/wav",
+          "kind": "file",
+          "state": 4,
+          "code": 0,
+          "events": [
+            "loadeddata",
+            "canplay",
+            "playing"
+          ],
+          "time": 0.113545,
+          "ended": false,
+          "error": ""
+        },
+        {
+          "fmt": "wav",
+          "mime": "audio/wav",
+          "kind": "data",
+          "state": 4,
+          "code": 0,
+          "events": [
+            "loadeddata",
+            "canplay",
+            "playing"
+          ],
+          "time": 0.123202,
+          "ended": false,
+          "error": ""
+        },
+        {
+          "fmt": "wav",
+          "mime": "audio/wav",
+          "kind": "blob",
+          "state": 4,
+          "code": 0,
+          "events": [
+            "loadeddata",
+            "canplay",
+            "playing"
+          ],
+          "time": 0.126749,
+          "ended": false,
+          "error": ""
+        },
+        {
+          "fmt": "mp3",
+          "mime": "audio/mp3",
+          "kind": "data",
+          "state": 4,
+          "code": 0,
+          "events": [
+            "loadeddata",
+            "canplay",
+            "playing"
+          ],
+          "time": 0.138676,
+          "ended": false,
+          "error": ""
+        },
+        {
+          "fmt": "mp3",
+          "mime": "audio/mp3",
+          "kind": "blob",
+          "state": 4,
+          "code": 0,
+          "events": [
+            "loadeddata",
+            "canplay",
+            "playing"
+          ],
+          "time": 0.140206,
+          "ended": false,
+          "error": ""
+        }
+      ]
+    }
+  ]
+}

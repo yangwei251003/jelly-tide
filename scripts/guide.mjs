@@ -30,6 +30,14 @@ try {
   const { nodes, enemies, assetName, weatherNames, tune } = await get('data/world')
   const { itemName, bagText, items, recipes, vitals } = await get('data/catalog')
   const { makeWorld } = await get('game/state')
+  const { reefs } = await get('data/reefs')
+  const { posts } = await get('data/tideposts')
+  const { traceDepth } = await get('ui/soundings')
+  const { findIcon } = await get('ui/relic')
+  const { actionTips } = await get('game/diving')
+  const { postTime, relief } = await get('game/tideposts')
+  assert.equal(reefs.length, charts.length)
+  assert.equal(posts.length, charts.length - 1)
   const { packingList } = await get('game/voyage')
   const { brushes, toolNames } = await get('game/editor')
   const { neighbours } = await get('game/swimming')
@@ -49,6 +57,7 @@ try {
   assert.equal(songs.length, charts.length)
   await prepareGuideAudio(output, songs)
 
+  await copyFile('src/art/soundings.webp', `${output}/images/soundings.webp`)
   for (const id of ['inventory.webp', 'forage.webp', 'galley.webp', 'arrows.svg']) {
     await copyFile(`src/art/${id}`, `${output}/images/${id}`)
   }
@@ -60,6 +69,7 @@ try {
   for (const c of charts) {
     const n = two(c.id + 1)
     assert.equal(compare.results[c.id].name, c.name)
+    await copyFile(`docs/v31/dives/${n}.webp`, `${output}/images/${n}-dive.webp`)
     for (const ext of ['.jpg', '-chart.webp', '-mini.webp']) {
       await copyFile(`${folder}${n}${ext}`, `${output}/images/${n}${ext}`)
     }
@@ -86,7 +96,40 @@ try {
         from(id, `击退${foeName(k)} × ${count}`, c.id)
     for (const [id, count] of Object.entries(c.reward)) from(id, `调查奖励 × ${count}`, c.id)
     const yields = [...new Set(highlights.flatMap((k) => Object.keys(nodes[k]?.yield ?? {})).map(itemName))]
+    const local = { ...world, atlas: { ...world.atlas, current: c.id } }
+    const r = reefs[c.id]
+    const post = posts[c.id - 1]
+    from(r.catchId, '近海浅潜 · 每日可采', c.id)
+    from('pearlGem', '近海浅潜 · 打捞遗物', c.id)
+    if (post) {
+      for (const [kind, bag] of [
+        ['修复后每日补给', post.stores],
+        ['一次性拆取', post.salvage],
+      ])
+        for (const [id, count] of Object.entries(bag)) from(id, `遗址 · ${kind} × ${count}`, c.id)
+    }
     places.push({
+      reef: {
+        name: r.name,
+        profile: traceDepth(local),
+        icon: findIcon(c.id, 1, 78),
+        sample: itemName(r.catchId),
+        salvage: r.salvage,
+        method: r.method,
+        tip: actionTips[r.method],
+        span: r.span,
+        depth: Math.max(...r.depths),
+        biome: r.biome,
+      },
+      post: post && {
+        name: post.name,
+        needs: bagText(post.cost),
+        supplies: bagText(post.stores),
+        repair: postTime(local, 'repair'),
+        strip: postTime(local, 'strip'),
+        effect: relief(post.use),
+        salvage: bagText(post.salvage),
+      },
       n,
       song: scoreName(c.id),
       wildlife: wildlife.map(foeName),
@@ -252,6 +295,47 @@ try {
     old: image(`same2-${key}`, `docs/before-v3/same-${key}.jpg`),
     now: image(`same3-${key}`, `docs/screenshots/same-${key}.jpg`),
   }))
+  const newViews = [
+    ['clear', '浅滩', '从栈桥往下看。浅水能辨出砂砾和礁石，远处水色逐渐加深。'],
+    ['ocean', '离岸', '从低处看远海。风浪改变反光的形状，近岸水下仍能看到鱼。'],
+    ['downpour', '雨夜', '暴雨中看潮线与潮团。篝火照亮近处，海面保留微光。'],
+    ['hood', '装备', '拉近到防风帽、肩带与旧夹克。两幅图都用同一人物和背包。'],
+    ['drag', '潮团', '按住潮团向右上拖动。观察伞面倾斜、触须滞后和背后的火光。'],
+  ].map(([key, name, note]) => ({
+    name,
+    note,
+    old: `images/shore30-${key}.webp`,
+    now: `images/shore31-${key}.webp`,
+    key,
+  }))
+  const latestPairs = [
+    [
+      'bag',
+      '随身行囊',
+      '先看图，再看数量',
+      '留出数量角标的位置。手指滑出格子再放开会取消选择，点已选中的物品可查看用途。',
+    ],
+    ['craft', '制作工坊', '一格一件工具', '把手斧、长矛与麻绳放在一起看。选中配方，点缺少的材料查来源。'],
+    [
+      'camp',
+      '竖屏海岸',
+      '从营地看海床',
+      '观察浅滩的亮斑、栈桥和水下的石块。点背包或制作时，开扣动作随按键的双响展开。',
+    ],
+  ].map(([key, label, title, note]) => ({
+    key,
+    label,
+    title,
+    note,
+    old: `images/same30-${key}.webp`,
+    now: `images/same31-${key}.webp`,
+    current: true,
+  }))
+  for (const frame of [...newViews, ...latestPairs]) {
+    await copyFile(`docs/v31/views/30-${frame.key}.webp`, `${output}/${frame.old}`)
+    await copyFile(`docs/v31/views/31-${frame.key}.webp`, `${output}/${frame.now}`)
+  }
+  pairs.unshift(...latestPairs)
   const gallery = [
     [
       '44-pockets',
@@ -341,10 +425,10 @@ try {
       )
     }
   }
-  await copyFile('docs/physics/contact.svg', `${output}/images/contact.svg`)
+  await copyFile('docs/v31/qa/contact.svg', `${output}/images/contact.svg`)
   await copyFile('docs/play.png', `${output}/images/play.png`)
   await copyFile('public/mark.svg', `${output}/images/mark.svg`)
-  const rows = (await text('docs/physics/contact.csv'))
+  const rows = (await text('docs/v31/qa/contact.csv'))
     .trim()
     .split(/\r?\n/)
     .slice(1)
@@ -359,7 +443,7 @@ try {
     assert.equal(values.at(-1)[1], 0)
     return { hz, values }
   })
-  const sessions = JSON.parse(await text('docs/phone/results.json'))
+  const sessions = JSON.parse(await text('docs/v31/phone.json'))
   const seen = new Set()
   const journeys = sessions.routes.map((route, i) => {
     assert.equal(route.route, i ? 'signal' : 'boat')
@@ -384,8 +468,20 @@ try {
   })
   assert.equal(journeys.length, 2)
   assert.equal(seen.size, 18)
-  const data = { places, tools, shots, samples, journeys, pocket, gallery, pairs }
-  const style = await text('guide/reader.css')
+  const data = { places, tools, shots, newViews, samples, journeys, pocket, gallery, pairs }
+  // Supply cards are well below the fold. Keep the first frame and offline
+  // navigation legible without making a new reader fetch every sprite sheet.
+  let style = await text('guide/reader.css')
+  for (const key of ['inventory', 'forage', 'galley', 'arrows']) {
+    const arrow = key === 'arrows'
+    const file = arrow ? 'arrows.svg' : `${key}-preview.webp`
+    const type = arrow ? 'svg+xml' : 'webp'
+    const bytes = await readFile(`src/art/${file}`)
+    const token = `url(images/${key}.${arrow ? 'svg' : 'webp'})`
+    assert(style.includes(token))
+    const preview = `url("data:image/${type};base64,${bytes.toString('base64')}")`
+    style = style.replace(token, () => (arrow ? preview : `var(--book-${key}, ${preview})`))
+  }
   // Share the game's voice graph. For file playback the fieldbook only
   // needs the pressure button sample alongside its short island previews.
   await copyFile('src/art/radio/gel.mp3', `${output}/music/gel.mp3`)

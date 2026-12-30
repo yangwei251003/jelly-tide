@@ -1,0 +1,48 @@
+{
+  "engine": "chromium",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "live": false,
+  "physicalDevice": false,
+  "measuredIn": "ms",
+  "samples": [
+    {
+      "entry": "index-X1Ej1R4z.js",
+      "downToClick": 35.1,
+      "mounted": 535.6,
+      "eventComplete": 535.6,
+      "firstFrame": 1426,
+      "control": "land",
+      "secondFrame": 1438.3,
+      "command": 2088,
+      "hostObserved": 2150,
+      "withinOriginalClickTimeout": true,
+      "mapOpened": true,
+      "hostCpuPercent": 100,
+      "boot": {
+        "lost": 0,
+        "overlay": 251,
+        "script": 1613,
+        "domReady": 1616,
+        "loaded": 1843,
+        "firstDraw": 6336,
+        "scriptArrived": 397,
+        "hostObserved": 6490,
+        "hostCpuPercent": 100
+      },
+      "touch": false,
+      "creationMenu": {
+        "firstFrame": 87,
+        "secondFrame": 93,
+        "command": 257,
+        "withinOriginalClickTimeout": true,
+        "enabled": 19,
+        "hostCpuPercent": 100
+      }
+    }
+  ],
+  "issues": [],
+  "version": "161.0.8219.4"
+}

@@ -1,7 +1,7 @@
 import * as T from 'three'
 import { clamp, pi, step, type Point, stream } from '../core/math'
 import { type Ground, terrain } from '../game/terrain'
-import { Palette } from './materials'
+import { explicitPCF, Palette } from './materials'
 import { touchDevice } from '../core/device'
 import { Composite } from './composite'
 import { TouchResolution } from './resolution'
@@ -49,6 +49,8 @@ export class Stage {
   ray = new T.Raycaster()
   private frustum = new T.Frustum()
   private projectionView = new T.Matrix4()
+  private culledView = new T.Matrix4()
+  private boundsChanged = true
   private pose = new T.Matrix4()
   private swap = new T.Matrix4()
   private bounds = new T.Sphere()
@@ -61,8 +63,11 @@ export class Stage {
   atlas = new T.WebGLRenderTarget(1, 1)
   opaque = new T.WebGLRenderTarget(1, 1, { depthBuffer: true })
   private readonly budget = new TouchResolution()
-  private readonly composite = touchDevice() ? new Composite(this.opaque) : null
+  private readonly touch = touchDevice()
+  private readonly composite = new Composite(this.opaque, this.bloom)
   shadowDirty = true
+  private shadowTime = -Infinity
+  private sculpting = false
   models = new T.Group()
   fires: { id: string; position: T.Vector3; scale: number }[] = []
   groundAt: ((x: number, z: number) => number) | null = null
@@ -108,12 +113,9 @@ export class Stage {
   ) {
     this.renderer = new T.WebGLRenderer({
       canvas,
-      antialias: !this.composite,
+      antialias: false,
       powerPreference: 'high-performance',
       alpha: false,
-    })
-    canvas.addEventListener('webglcontextrestored', () => {
-      this.seaPrepared = false
     })
     this.renderer.info.autoReset = false
     this.renderer.toneMapping = T.NeutralToneMapping
@@ -129,10 +131,32 @@ export class Stage {
     this.ground = new Landscape(this.colours, terrain(771, true), true)
     this.contact.frustumCulled = false
     this.contact.count = 0
+    // All three passes share the same world transforms. The root is fixed
+    // at identity. Update its descendants once before drawing any layer.
+    this.scene.matrixWorldAutoUpdate = false
     this.scene.add(this.models, this.ground.sea, this.ground.land, this.contact, this.lagoon.fish)
     this.dynamic.add(this.lagoon.fish)
     this.setQuality(quality)
     this.menu()
+
+    // These objects outlive the WebGL context. Detach its disposal listeners
+    // before a later resize or island change tries to free the old handles.
+    // Three uploads the same CPU data again on the next render.
+    canvas.addEventListener('webglcontextlost', () => {
+      this.bloom.releaseTargets()
+      this.opaque.dispose()
+      this.atlas.dispose()
+      this.colours.shared.soilAtlas.value.dispose()
+      this.colours.shared.windField.value.dispose()
+      this.colours.shared.slopes.value.dispose()
+      this.ground.dispose()
+      this.scene.traverse((node) => {
+        if (node instanceof T.InstancedMesh) node.dispose()
+      })
+    })
+    canvas.addEventListener('webglcontextrestored', () => {
+      this.seaPrepared = false
+    })
   }
   menu() {
     if (!this.title) this.changeGround(terrain(771, true), true)
@@ -217,6 +241,7 @@ export class Stage {
     this.colours.shared.darkness.value = 0
     this.colours.shared.settingSun.value = title ? 0.52 : 0
     this.colours.shared.current.value.w = 0
+    for (const hit of this.colours.shared.impacts.value) hit.w = 0
     this.colours.shared.keel.value.w = 0
     this.colours.shared.cave.value = 0
     this.colours.shared.unease.value = 0
@@ -242,12 +267,18 @@ export class Stage {
     this.shadowDirty = true
   }
   setQuality(q: Quality) {
+    this.boundsChanged = true
     this.quality = q
     this.budget.reset()
     this.atlas.dispose()
     const size = q === 'high' ? 2048 : q === 'medium' ? 1024 : 512
+    // Use the GPU's comparison sampler. Each bilinear tap resolves four
+    // depth comparisons without another texture, loop or CPU readback.
+    const depthTexture = new T.DepthTexture(size, size, T.UnsignedIntType)
+    depthTexture.compareFunction = T.LessEqualCompare
+    depthTexture.minFilter = depthTexture.magFilter = explicitPCF ? T.NearestFilter : T.LinearFilter
     this.atlas = new T.WebGLRenderTarget(size, size, {
-      depthTexture: new T.DepthTexture(size, size, T.UnsignedIntType),
+      depthTexture,
       generateMipmaps: false,
     })
     this.colours.shared.shadowStep.value = 1 / size
@@ -265,17 +296,8 @@ export class Stage {
     // return from offscreen passes. Align to the actual whole-pixel canvas.
     this.renderer.setViewport(0, 0, this.canvas.width / scale, this.canvas.height / scale)
     this.bloom.resize(this.canvas.width, this.canvas.height, this.budget.filter ? this.quality : 'low')
-    const d = this.composite
-      ? 1
-      : this.quality === 'high'
-        ? 0.746
-        : this.quality === 'medium'
-          ? 0.515
-          : 0.344
-    this.opaque.setSize(
-      Math.max(1, Math.round(this.canvas.width * d)),
-      Math.max(1, Math.round(this.canvas.height * d)),
-    )
+    // Keep one depth-aligned colour sample for every display pixel.
+    this.opaque.setSize(this.canvas.width, this.canvas.height)
     this.positionCamera()
   }
   positionCamera() {
@@ -305,6 +327,7 @@ export class Stage {
     cam.updateMatrixWorld()
   }
   setModels(items: ModelPoint[]) {
+    this.boundsChanged = true
     this.overrides.clear()
     this.fires.length = 0
     const sets = new Map<string, ModelPoint[]>()
@@ -499,6 +522,7 @@ export class Stage {
     if (!entry) return
     const { item, mesh, index, disc, flame } = entry
     if (item.fixedY === y && (item.pitch ?? 0) === pitch && (item.stretch ?? 1) === stretch) return
+    this.boundsChanged = true
     item.fixedY = y
     if (item.kind === 'bridge') {
       item.pitch = pitch
@@ -518,6 +542,7 @@ export class Stage {
   flex(id: string, value: number, lean: number) {
     const o = this.overrides.get(id)
     if (!o) return
+    this.boundsChanged = true
     const { item: i, index, mesh } = o
     const h = i.fixedY ?? this.ground.at(i.x, i.z)
     echo.position.set(i.x, h, i.z)
@@ -529,7 +554,15 @@ export class Stage {
     mesh.setMatrixAt(index, echo.matrix)
     mesh.instanceMatrix.needsUpdate = true
   }
-  press(x: number, y: number) {
+  ripple(p: Point | null) {
+    if (!p || this.reduced || this.ground.at(p.x, p.z) > this.ground.g.sea + 0.012) return
+    const waves = this.colours.shared.impacts.value
+    const last = waves[2]
+    waves[2] = waves[1]
+    waves[1] = waves[0]
+    waves[0] = last.set(p.x, p.z, 0, 1)
+  }
+  press(x: number, y: number, pressure = 0.5) {
     const ray = this.cast(x, y)
     let d = Infinity,
       hit: T.Vector3 | undefined,
@@ -546,16 +579,16 @@ export class Stage {
     if (chosen && hit) {
       this.pressed = chosen
       this.start.set(x, y)
-      chosen.down(hit)
+      chosen.down(hit, pressure)
       return chosen.type
     }
   }
-  pull(x: number, y: number) {
+  pull(x: number, y: number, pressure = 0.5) {
     if (!this.pressed) return
     const delta = new T.Vector3(x - this.start.x, this.start.y - y, 0)
       .multiplyScalar(this.scaleScreen)
       .applyQuaternion(this.camera.quaternion)
-    this.pressed.drag(delta)
+    this.pressed.drag(delta, pressure)
   }
   release() {
     this.pressed?.release()
@@ -563,15 +596,19 @@ export class Stage {
   }
   private visibleInstances() {
     const { camera, frustum, pose, swap, bounds } = this
-    frustum.setFromProjectionMatrix(
-      this.projectionView.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse),
-    )
+    this.projectionView.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)
+    // Idle hands, fish, foliage and the tide animate without changing the
+    // camera or the model bounds. Keep the previous compacted draw ranges.
+    if (!this.boundsChanged && this.projectionView.equals(this.culledView)) return
+    this.boundsChanged = false
+    this.culledView.copy(this.projectionView)
+    frustum.setFromProjectionMatrix(this.projectionView)
     // Keep visible instances at the front of the same buffers. Only upload
     // when an instance actually crosses the boundary. Picking uses the same order.
     for (const { mesh, items } of this.batches.values()) {
       if (
         items[0].kind.startsWith('detail-') &&
-        (this.zoom > 32 || this.quality === 'low') &&
+        (this.zoom > 32 || this.quality === 'low' || this.budget.overloaded) &&
         !this.title
       ) {
         mesh.visible = false
@@ -604,9 +641,21 @@ export class Stage {
       mesh.visible = visible > 0
     }
   }
+  terrainShadow(moving: boolean, pressed: boolean) {
+    // Contact discs, support heights and surface normals still follow every
+    // sample. Cache only the sun's atlas during the spring's intermediate
+    // frames. Flush on both gesture edges and on the last settled frame.
+    const period = this.quality === 'high' ? 1 / 30 : 1 / 12
+    if (!moving || pressed !== this.sculpting || this.time - this.shadowTime >= period - 1e-6) {
+      this.shadowDirty = true
+      this.shadowTime = this.time
+    }
+    this.sculpting = pressed
+  }
   shadow() {
     if (!this.shadowDirty) return
     this.shadowDirty = false
+    this.boundsChanged = true
     const { renderer, scene, sun } = this
     const span = this.title ? 15 : 30
     sun.left = sun.bottom = -span
@@ -640,16 +689,25 @@ export class Stage {
   }
   draw(dt: number) {
     this.renderer.info.reset()
-    if (this.composite && this.quality === 'medium' && this.budget.sample(dt))
+    if (this.touch && this.quality === 'medium' && this.budget.sample(dt)) {
+      this.boundsChanged = true
       this.resize(this.width, this.height)
+    }
     this.time += dt
     this.accumulator += dt
     while (this.accumulator >= step) {
       for (const b of this.bodies.values()) b.tick(this.title ? 0 : b.speed, this.reduced)
       this.accumulator -= step
     }
+    for (const w of this.colours.shared.impacts.value) {
+      if (w.w <= 0) continue
+      w.z += dt
+      w.w = this.reduced ? 0 : Math.max(0, 1 - w.z * 0.89) ** 2
+    }
     this.colours.shared.uTime.value = this.time
     this.colours.shared.marineTime.value += dt * (this.reduced ? 0.22 : 1)
+    this.colours.shared.reflectShore.value =
+      this.quality === 'high' ? 1 : this.quality === 'medium' && this.budget.filter ? 0.79 : 0
     this.colours.shared.seaView.value.y = this.reduced ? 0.32 : this.quality === 'low' ? 0.74 : 1
     this.colours.shared.breeze.value = this.reduced ? 0 : 0.046 + 0.681 * this.colours.shared.roughSea.value
     for (const b of this.bodies.values()) {
@@ -658,7 +716,6 @@ export class Stage {
     }
     this.positionCamera()
     const far =
-      !!this.composite &&
       !this.title &&
       this.quality !== 'high' &&
       this.zoom > 30 &&
@@ -680,9 +737,15 @@ export class Stage {
   }
   private renderLayers(dt: number) {
     const { renderer, scene, camera } = this
+    scene.updateMatrixWorld()
     this.shadow()
     this.visibleInstances()
-    this.lagoon.draw(this.frustum, this.title ? 13 : this.zoom, this.quality === 'low', dt)
+    this.lagoon.draw(
+      this.frustum,
+      this.title ? 13 : this.zoom,
+      this.quality === 'low' || this.budget.overloaded,
+      dt,
+    )
     if (this.dirtyContacts && this.contact.count) {
       const m = this.contact.instanceMatrix
       m.clearUpdateRanges()
@@ -711,17 +774,14 @@ export class Stage {
     this.bloom.filter(renderer, this.opaque.texture)
     renderer.setRenderTarget(null)
     this.colours.shared.screen.value.set(this.canvas.width, this.canvas.height)
-    if (this.composite) {
-      this.composite.blit(renderer)
-      renderer.autoClear = false
+    this.composite.blit(renderer)
+    renderer.autoClear = false
+    try {
       camera.layers.set(1)
       renderer.render(scene, camera)
+    } finally {
       renderer.autoClear = true
       camera.layers.enable(0)
-    } else {
-      camera.layers.enable(1)
-      renderer.render(scene, camera)
     }
-    this.bloom.composite(renderer)
   }
 }

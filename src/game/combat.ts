@@ -1,5 +1,6 @@
 import { type Point, point, dist, step, clamp, nextRandom } from '../core/math'
 import { impact, shot, windup, hesitant } from './attacks'
+import { enemyName } from './encounter'
 import { rushMove } from '../data/fauna'
 import { observe, pursue, retreat, anticipate, resetPursuit } from './pursuit'
 import { tides } from '../data/journey'
@@ -12,6 +13,10 @@ import { room } from './actions'
 import { applyState, rescue, wear, dark } from './time'
 import { type Send, yes, no } from './events'
 
+// At the same centre there is no direction to test against an attack arc.
+// Use the same tolerance as auto-aim. Existing reach, dodge and shelter checks
+// still apply, and the locked heading provides a finite push at zero distance.
+const contactDistance = 0.01
 export function unit(a: Point, b: Point): Point {
   const d = dist(a, b) || 1
   return { x: (b.x - a.x) / d, z: (b.z - a.z) / d }
@@ -36,7 +41,7 @@ export function attack(w: World, send: Send, aim?: Point) {
       .sort((a, b) => dist(a, p) - dist(b, p))[0]
     if (closest) target = closest
   }
-  const dir = target && dist(target, p) > 0.01 ? unit(p, target) : forward(p.facing)
+  const dir = target && dist(target, p) > contactDistance ? unit(p, target) : forward(p.facing)
   if ((k === 'bow' || k === 'crossbow') && w.mode === 'survival') add(p.bag, { ammo: 1 }, -1)
   p.facing = facing(dir)
   p.target = point(dir.x, dir.z)
@@ -69,7 +74,7 @@ function strike(w: World, e: Enemy, damage: number, dir: Point, k: number, send:
   e.intent = e.hp ? 'hurt' : 'dead'
   e.timer = 0.265
   push(w, e, dir, k * (e.kind === 'warden' ? 0.31 : 1))
-  const name = enemies[e.kind].name
+  const name = enemyName(w, e.kind)
   log(
     w,
     w.player.armed === 'bow' || w.player.armed === 'crossbow'
@@ -110,7 +115,7 @@ function damage(w: World, e: Enemy, amount: number, send: Send) {
   if (w.mode === 'creative' || p.invuln > 0 || p.dodge > 0 || (!e.raid && protectedAt(w, p))) return
   amount = Math.max(1, Math.round(amount * tides[w.passage.level].damage * (p.tools.shield ? 0.7 : 1)))
   if (p.tools.shield) wear(w, 'shield', send)
-  const direction = unit(e, p)
+  const direction = dist(e, p) <= contactDistance ? forward(e.facing) : unit(e, p)
   applyState(
     w,
     {
@@ -118,7 +123,7 @@ function damage(w: World, e: Enemy, amount: number, send: Send) {
       wound: Math.round(amount * 0.46) + (enemies[e.kind].move === 'venom' ? 6 : 0),
       mind: -1.7,
     },
-    `${enemies[e.kind].name}袭击`,
+    `${enemyName(w, e.kind)}袭击`,
   )
   p.invuln = 0.72
   push(w, p, direction, e.kind === 'warden' ? 0.92 : 0.44)
@@ -165,7 +170,9 @@ function resolveAttack(w: World, send: Send) {
   } else {
     const inCone = w.enemies
       .filter((e) => {
-        if (e.hp <= 0 || dist(p, e) > g.range || (!e.raid && protectedAt(w, p))) return false
+        const distance = dist(p, e)
+        if (e.hp <= 0 || distance > g.range || (!e.raid && protectedAt(w, p))) return false
+        if (distance <= contactDistance) return true
         const d = unit(p, e)
         return d.x * dir.x + d.z * dir.z > (k === 'spear' ? 0.75 : 0.28)
       })
@@ -288,7 +295,7 @@ function brain(w: World, e: Enemy, send: Send) {
       send({ type: 'effect', at: e, id: e.id, cue: 'arrow' })
     } else if (
       d <= data.reach + impact.reachPad &&
-      (data.move === 'sweep' || dir.x * v.x + dir.z * v.z > impact.arcDot)
+      (d <= contactDistance || data.move === 'sweep' || dir.x * v.x + dir.z * v.z > impact.arcDot)
     )
       damage(w, e, data.power, send)
     return

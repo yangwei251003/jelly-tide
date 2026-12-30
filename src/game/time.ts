@@ -20,6 +20,7 @@ import { origin, atCamp, minute, day, enemy, level, log, type World, type Placed
 import { noop, type Send } from './events'
 export type Activity =
   | '游泳'
+  | '浅潜'
   | '脱险'
   | '调查'
   | '静息'

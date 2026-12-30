@@ -13,6 +13,9 @@ export class Recordings {
   private air: AirLayer
   private theme = new Audio()
   private effects = new Map<string, HTMLAudioElement>()
+  // Only the four short interface sounds can stay decoded between taps.
+  private buttons = new Map<string, HTMLAudioElement>()
+  private requested = new WeakMap<HTMLAudioElement, number>()
   private enabled = false
   private userRetry = false
   private until = 0
@@ -130,7 +133,13 @@ export class Recordings {
     const key = alias[cue as Cue] ?? cue
     const url = this.file(key)
     if (!url) return
+    const button = key === 'tap' || key === 'gel' || key === 'gel-small' || key === 'gel-deep'
     const old = this.effects.get(key)
+    if (old && button && !old.paused && !old.error && old.readyState < 2) {
+      // A burst of touches while loading still produces at most one sound.
+      this.requested.set(old, time)
+      return
+    }
     if (old) {
       old.pause()
       this.effects.delete(key)
@@ -143,26 +152,33 @@ export class Recordings {
         break
       }
     }
-    const player = new Audio()
+    const cached = this.buttons.get(key)
+    const reuse = cached && !cached.error && cached.readyState >= 2
+    const player = reuse ? cached : new Audio()
+    if (reuse) player.currentTime = 0
+    this.requested.set(player, time)
     player.volume = volume
     const drop = () => {
+      if (player.onended !== drop) return
+      if (player.error && this.buttons.get(key) === player) this.buttons.delete(key)
       if (this.effects.get(key) === player) this.effects.delete(key)
       player.onended = player.onerror = player.onplaying = null
     }
     player.onended = player.onerror = drop
     player.onplaying = () => {
+      if (button && this.effects.get(key) === player) this.buttons.set(key, player)
       // Never play a late warning or a whole train of clicks after reconnect.
       if (
         !this.playing ||
         this.effects.get(key) !== player ||
-        performance.now() - time > (cue === 'alarm' ? 780 : 510)
+        performance.now() - (this.requested.get(player) ?? time) > (cue === 'alarm' ? 780 : 510)
       ) {
         player.pause()
         drop()
       }
     }
     this.effects.set(key, player)
-    player.src = url
+    if (!reuse) player.src = url
     void player.play()?.catch(drop)
   }
 }

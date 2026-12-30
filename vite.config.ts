@@ -19,6 +19,9 @@ export default defineConfig({
             path.endsWith('/src/assets/score.ts')
           )
             return 'archipelago'
+          // Terrain, combat and save migration are independent of rendered
+          // frames. Updating UI art no longer invalidates those cached bytes.
+          if (path.includes('/src/game/') || path.includes('/node_modules/fflate/')) return 'survival'
           if (id.includes('node_modules/three/'))
             return id.includes('three.core') ? 'three-core' : 'three-renderer'
         },

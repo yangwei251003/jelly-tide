@@ -1,0 +1,130 @@
+{
+  "platform": "Windows",
+  "test": "fresh Firefox, 1440x900, local Vite preview, separate fresh Firefox process for each launch",
+  "engine": "Firefox 162.0.1",
+  "physicalMobileDevice": false,
+  "unit": "ms since navigation start",
+  "note": "The frame marker records removal of the loading screen after submitting the first render. It does not directly measure display presentation. The first trusted click follows a screenshot. This test only measures initial entry and opening the survival form.",
+  "app": {
+    "A": "index-CCuaFvML.js",
+    "B": "index-9QMa_dtm.js"
+  },
+  "files": {
+    "A": {
+      "file": "index-CCuaFvML.js",
+      "sha256": "9afd9be76a1756a1926bca9e7611829e127aaab9dea7f0f1086b3f0a5a63f7cf",
+      "bytes": 511821
+    },
+    "B": {
+      "file": "index-9QMa_dtm.js",
+      "sha256": "9c693aea1178c8b29bbfbb0e317718a30a58cd5a56be1431f35d9edce2d2fbd3",
+      "bytes": 511893
+    }
+  },
+  "runs": [
+    {
+      "id": 1,
+      "test": "A",
+      "dom": 2607,
+      "load": 15995,
+      "firstFrame": 15936,
+      "after": 18209,
+      "activated": 19830,
+      "classificationWarnings": 1,
+      "candidateRecorded": true,
+      "removedOnClick": true,
+      "ready": "complete",
+      "contextLost": false,
+      "issues": []
+    },
+    {
+      "id": 2,
+      "test": "B",
+      "dom": 3980,
+      "load": 4254,
+      "firstFrame": 14180,
+      "after": 14204,
+      "activated": 23592,
+      "classificationWarnings": 0,
+      "candidateRecorded": false,
+      "removedOnClick": false,
+      "ready": "complete",
+      "contextLost": false,
+      "issues": []
+    },
+    {
+      "id": 3,
+      "test": "B",
+      "dom": 2955,
+      "load": 3685,
+      "firstFrame": 19932,
+      "after": 20096,
+      "activated": 24704,
+      "classificationWarnings": 0,
+      "candidateRecorded": false,
+      "removedOnClick": false,
+      "ready": "complete",
+      "contextLost": false,
+      "issues": []
+    },
+    {
+      "id": 4,
+      "test": "A",
+      "dom": 4694,
+      "load": 24436,
+      "firstFrame": 24319,
+      "after": 24433,
+      "activated": 27623,
+      "classificationWarnings": 1,
+      "candidateRecorded": true,
+      "removedOnClick": true,
+      "ready": "complete",
+      "contextLost": false,
+      "issues": []
+    },
+    {
+      "id": 5,
+      "test": "A",
+      "dom": 3304,
+      "load": 18400,
+      "firstFrame": 18205,
+      "after": 18478,
+      "activated": 20234,
+      "classificationWarnings": 1,
+      "candidateRecorded": true,
+      "removedOnClick": true,
+      "ready": "complete",
+      "contextLost": false,
+      "issues": []
+    },
+    {
+      "id": 6,
+      "test": "B",
+      "dom": 3032,
+      "load": 3307,
+      "firstFrame": 13901,
+      "after": 14017,
+      "activated": 20473,
+      "classificationWarnings": 0,
+      "candidateRecorded": false,
+      "removedOnClick": false,
+      "ready": "complete",
+      "contextLost": false,
+      "issues": []
+    }
+  ],
+  "groups": {
+    "A": {
+      "n": 3,
+      "warnings": 3,
+      "medianLoad": 18400,
+      "medianFirstFrame": 18205
+    },
+    "B": {
+      "n": 3,
+      "warnings": 0,
+      "medianLoad": 3685,
+      "medianFirstFrame": 14180
+    }
+  }
+}

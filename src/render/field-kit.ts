@@ -104,6 +104,12 @@ export class Kit extends Sculpt {
     )
     return this
   }
+  // Pebbles project to a handful of pixels. Reuse two faceted hulls with
+  // the same scale, centre and two seed draws as their larger neighbours.
+  pebble(p: V, s: V, c: string, tilt: number, large: boolean) {
+    const phase = this.random() * 10
+    return this.part(large ? ico : octa, c, p, s, [tilt * (this.random() - 0.5), phase, tilt], 0.11, 0.012)
+  }
   stone(p: V, s: V, c = rockColors[Math.floor(this.random() * 5)], tilt = 0.11, detail = 0) {
     const g = new T.DodecahedronGeometry(1, this.far ? 0 : detail),
       v = g.attributes.position

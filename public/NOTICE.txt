@@ -1,7 +1,11 @@
-Jelly Tide | 果冻屿 · 孤岛求生 3.0.0
+Jelly Tide | 果冻屿 · 孤岛求生 3.1.0
 MIT License
 
 Copyright (c) 2026 yangwei251003
+
+The original diving atlas (soundings.webp and its embedded preview) was
+created with ImageGen for Jelly Tide. The 19 relics and waterproof journal
+are illustrated props. The reef environments and swimmers are procedural.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

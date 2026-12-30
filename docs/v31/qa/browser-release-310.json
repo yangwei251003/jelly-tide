@@ -1,0 +1,333 @@
+{
+  "type": "Playwright, clean context per case, local test build",
+  "physicalDevice": false,
+  "stats": {
+    "startTime": "2026-12-30T01:54:17.321Z",
+    "duration": 3763035.512,
+    "expected": 52,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  },
+  "cases": [
+    {
+      "title": "首次创造可直达 19 岛并独立回读 · 无生存存档",
+      "status": "passed",
+      "file": "archipelago.spec.ts",
+      "durationMs": 82926
+    },
+    {
+      "title": "首次创造可直达 19 岛并独立回读 · 部分解锁",
+      "status": "passed",
+      "file": "archipelago.spec.ts",
+      "durationMs": 74386
+    },
+    {
+      "title": "原发布版生成的两个样本能读入、再保存、跨岛并读回",
+      "status": "passed",
+      "file": "archipelago.spec.ts",
+      "durationMs": 28890
+    },
+    {
+      "title": "只在手势后启动音频，分析最终输出的电平、静音和两个独立音量",
+      "status": "failed",
+      "file": "audio.spec.ts",
+      "durationMs": 27166,
+      "errorBrief": "Error: expect(received).toBeGreaterThan(expected)"
+    },
+    {
+      "title": "窄屏和旋转时可触达主操作，地形镜头按屏幕尺寸重排",
+      "status": "passed",
+      "file": "compact.spec.ts",
+      "durationMs": 24437
+    },
+    {
+      "title": "造岛、笔刷、物体变换与历史、天气、照片及再读取",
+      "status": "passed",
+      "file": "creative.spec.ts",
+      "durationMs": 61012
+    },
+    {
+      "title": "转创造副本、另存和 JSON，损坏文件隔离与备份恢复",
+      "status": "passed",
+      "file": "creative.spec.ts",
+      "durationMs": 22238
+    },
+    {
+      "title": "武器射程、攻击冷却、战斗中禁止保存、受伤、闪避、撤回营地",
+      "status": "passed",
+      "file": "danger.spec.ts",
+      "durationMs": 47180
+    },
+    {
+      "title": "真实战败、潮团救援与小继承，开新岛保留旧档",
+      "status": "passed",
+      "file": "danger.spec.ts",
+      "durationMs": 40488
+    },
+    {
+      "title": "修船前采藤丝差 0.25 负重，保留修理用料，腾出一条鱼的空间后继续",
+      "status": "passed",
+      "file": "decisions.spec.ts",
+      "durationMs": 8323
+    },
+    {
+      "title": "背包超重给出确切缺口，临时排序、减重和再次采集",
+      "status": "passed",
+      "file": "decisions.spec.ts",
+      "durationMs": 11037
+    },
+    {
+      "title": "首领惊惧只触发一次，战退决定前暂停，撤退记录随存档恢复",
+      "status": "passed",
+      "file": "decisions.spec.ts",
+      "durationMs": 16728
+    },
+    {
+      "title": "正午海里提示余力、散热与疲劳，触控查看体征后脱险，重载回到岸边",
+      "status": "passed",
+      "file": "decisions.spec.ts",
+      "durationMs": 41100
+    },
+    {
+      "title": "按钮换页后的两次回弹、双脉冲、触感和独立关闭",
+      "status": "passed",
+      "file": "departures.spec.ts",
+      "durationMs": 11921
+    },
+    {
+      "title": "水线、船桨、全岛视角和回落后的地形记录",
+      "status": "passed",
+      "file": "departures.spec.ts",
+      "durationMs": 62748
+    },
+    {
+      "title": "直接点营地工位，再下水采青口，存档保留库存和体温",
+      "status": "passed",
+      "file": "departures.spec.ts",
+      "durationMs": 34240
+    },
+    {
+      "title": "游向浮标时海产与航线标识避开角色头部、躯干和双脚",
+      "status": "passed",
+      "file": "departures.spec.ts",
+      "durationMs": 17044
+    },
+    {
+      "title": "云中短暂切后台，抵岸先暂停，继续后游回干地并能划船返程",
+      "status": "passed",
+      "file": "departures.spec.ts",
+      "durationMs": 26582
+    },
+    {
+      "title": "延迟的第二次触感不会追到下一步操作、切后台或长帧之后",
+      "status": "passed",
+      "file": "departures.spec.ts",
+      "durationMs": 6135
+    },
+    {
+      "title": "键盘浅潜 · 三处打捞、改装、背景暂停与重读",
+      "status": "passed",
+      "file": "diving.spec.ts",
+      "durationMs": 42963
+    },
+    {
+      "title": "潜息预警会停用游向，窄屏仍可点上浮带回第一件海产",
+      "status": "passed",
+      "file": "diving.spec.ts",
+      "durationMs": 25438
+    },
+    {
+      "title": "窄屏游向可由手动操作或暂停中断，到点后需亲自打捞",
+      "status": "passed",
+      "file": "diving.spec.ts",
+      "durationMs": 18761
+    },
+    {
+      "title": "推杆同时攻击或闪避只触发一次，滑出按键再返回也能取消",
+      "status": "passed",
+      "file": "diving.spec.ts",
+      "durationMs": 6351
+    },
+    {
+      "title": "竖屏触点、两指同时动摇杆和打捞、横屏回切、创造直达最远海域",
+      "status": "passed",
+      "file": "diving.spec.ts",
+      "durationMs": 13865
+    },
+    {
+      "title": "手指按压、快速划过、双指缩放、取消和 11 项塑形的撤销重做",
+      "status": "passed",
+      "file": "field.spec.ts",
+      "durationMs": 46415
+    },
+    {
+      "title": "松手立即俯瞰时清除弹性凹痕，保留实际笔迹和撤销",
+      "status": "passed",
+      "file": "field.spec.ts",
+      "durationMs": 6956
+    },
+    {
+      "title": "风暴深夜失血、雨丝与落地溅水，包扎后暗角恢复，控件保持可用",
+      "status": "passed",
+      "file": "field.spec.ts",
+      "durationMs": 14340
+    },
+    {
+      "title": "塑形、海平面与撤销会刷新海岸线，读图时转屏不丢地图",
+      "status": "passed",
+      "file": "field.spec.ts",
+      "durationMs": 17297
+    },
+    {
+      "title": "窄屏工具栏逐组点开所有笔刷并能从末组回到开头",
+      "status": "passed",
+      "file": "field.spec.ts",
+      "durationMs": 22757
+    },
+    {
+      "title": "真实切换 Chromium 标签页，战斗中自动暂停且不离线扣血",
+      "status": "passed",
+      "file": "lifecycle.spec.ts",
+      "durationMs": 15397
+    },
+    {
+      "title": "旋转到求生者和潮团相叠的角度，三档画质都保留形变和材质",
+      "status": "passed",
+      "file": "light.spec.ts",
+      "durationMs": 14485
+    },
+    {
+      "title": "创造模式按同一构图对照清晨、正午、黄昏、夜晚和风暴",
+      "status": "passed",
+      "file": "light.spec.ts",
+      "durationMs": 71012
+    },
+    {
+      "title": "首航旗标串起营地、断桥、渡海和三座调查点，完成后停用",
+      "status": "passed",
+      "file": "maiden.spec.ts",
+      "durationMs": 105681
+    },
+    {
+      "title": "竖屏触控，拖摇杆、旋转、捏合、教学与战斗按钮",
+      "status": "passed",
+      "file": "mobile.spec.ts",
+      "durationMs": 27498
+    },
+    {
+      "title": "竖屏造岛、切换工具、海面、天气与宽高变化",
+      "status": "passed",
+      "file": "mobile.spec.ts",
+      "durationMs": 8785
+    },
+    {
+      "title": "竖屏查缺料、已知采集点、配方跳转和拍照唤回",
+      "status": "passed",
+      "file": "mobile.spec.ts",
+      "durationMs": 15428
+    },
+    {
+      "title": "外岛遗址 · 触屏前往、确认前取消、修复、复原、拆取和重载",
+      "status": "passed",
+      "file": "outposts.spec.ts",
+      "durationMs": 42992
+    },
+    {
+      "title": "键盘行囊和制作 · 切换格子与分类、焦点保持、空收藏和末页滚动",
+      "status": "passed",
+      "file": "pockets.spec.ts",
+      "durationMs": 6055
+    },
+    {
+      "title": "内伤时先看睡眠预警，取消不耗时，查配方、服药与坚持入睡分开结算",
+      "status": "passed",
+      "file": "rest.spec.ts",
+      "durationMs": 49213
+    },
+    {
+      "title": "19 岛各 20 道大型笔迹，移动端本地存储、刷新、跨岛、文件导出和再次导入",
+      "status": "passed",
+      "file": "storage.spec.ts",
+      "durationMs": 50332
+    },
+    {
+      "title": "快速重复按键和连击不会重复领取或透支材料",
+      "status": "passed",
+      "file": "stress.spec.ts",
+      "durationMs": 12138
+    },
+    {
+      "title": "潮团的局部拖曳能恢复，心愿完成后跟随并保留羁绊",
+      "status": "passed",
+      "file": "stress.spec.ts",
+      "durationMs": 23366
+    },
+    {
+      "title": "笔刷连续越过海岸，拒绝水边和陡坡建房，撤销到起点并刷新恢复",
+      "status": "passed",
+      "file": "stress.spec.ts",
+      "durationMs": 23736
+    },
+    {
+      "title": "真实 WebGL 上下文丢失时冻结和提示，恢复后继续游戏",
+      "status": "passed",
+      "file": "stress.spec.ts",
+      "durationMs": 8651
+    },
+    {
+      "title": "无 WebGL 2 时有提示和重新加载入口，恢复支持后能回到首页",
+      "status": "passed",
+      "file": "stress.spec.ts",
+      "durationMs": 10552
+    },
+    {
+      "title": "图形精度暂不可读时有界重试，恢复或停止后原存档保持不变",
+      "status": "passed",
+      "file": "stress.spec.ts",
+      "durationMs": 14012
+    },
+    {
+      "title": "首屏、软体触感和完整营地循环，保存后连续刷新",
+      "status": "passed",
+      "file": "survival.spec.ts",
+      "durationMs": 75771
+    },
+    {
+      "title": "设置、音量、切换画质，帮助与图鉴，强制覆盖要确认",
+      "status": "passed",
+      "file": "survival.spec.ts",
+      "durationMs": 10135
+    },
+    {
+      "title": "摇杆松手后立即切手记与腰带，浏览器漏发点击时仍执行一次，滑走则取消",
+      "status": "passed",
+      "file": "touch-trip.spec.ts",
+      "durationMs": 14931
+    },
+    {
+      "title": "手机新生存档，仅触屏采集、制斧、战斗、解锁下一岛与刷新后重航",
+      "status": "passed",
+      "file": "touch-trip.spec.ts",
+      "durationMs": 72618
+    },
+    {
+      "title": "换页后迟到的兼容点击不会打开航图，后续触摸、鼠标和键盘仍可打开",
+      "status": "passed",
+      "file": "touch-trip.spec.ts",
+      "durationMs": 11044
+    },
+    {
+      "title": "只用页面操作达成 signal",
+      "status": "passed",
+      "file": "voyage.spec.ts",
+      "durationMs": 1117223
+    },
+    {
+      "title": "只用页面操作达成 boat",
+      "status": "passed",
+      "file": "voyage.spec.ts",
+      "durationMs": 1031519
+    }
+  ]
+}

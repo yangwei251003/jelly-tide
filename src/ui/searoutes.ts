@@ -1,7 +1,7 @@
-import { charts, type Chart } from '../data/charts'
+import { type Chart, charts } from '../data/charts'
 import type { World } from '../game/state'
-import { onward, explored, unlocked } from '../game/voyage'
-import { type Ground, groundY, extent } from '../game/terrain'
+import { extent, type Ground, groundY } from '../game/terrain'
+import { explored, onward, unlocked } from '../game/voyage'
 import { icon } from './icons'
 
 // Positions are bearings on the navigator's fold-out, not spawn coordinates.
@@ -38,6 +38,8 @@ const ink: Record<Chart['coast'], number> = {
   灯港: 0xab6b3d,
   礁群: 0x4e775e,
 }
+
+export const isletInk = (c: Chart) => `#${ink[c.coast].toString(16).padStart(6, '0')}`
 
 // The pencil outline is a height cut, including saved edits and sea level.
 // Sample a few offset points for the two tide lines, then lay diagonal hatching.

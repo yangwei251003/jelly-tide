@@ -1,0 +1,2659 @@
+{
+  "source": "index-BTXskbo6.js",
+  "current": "index-BY-yWDZp.js",
+  "guide": "b1dbc53bd93c74ff1c5748889e6d7ae936467e6667caa9db180ca3e6c7d1a86e",
+  "physicalDevice": false,
+  "browsers": [
+    {
+      "engine": "chromium",
+      "compact": {
+        "sizes": [
+          {
+            "css": [
+              390,
+              681
+            ],
+            "before": 6,
+            "now": 6,
+            "overflowBefore": 0,
+            "overflowNow": 0
+          },
+          {
+            "css": [
+              320,
+              480
+            ],
+            "before": 6,
+            "now": 6,
+            "overflowBefore": 0,
+            "overflowNow": 0
+          },
+          {
+            "css": [
+              412,
+              720
+            ],
+            "before": 6,
+            "now": 6,
+            "overflowBefore": 0,
+            "overflowNow": 0
+          },
+          {
+            "css": [
+              844,
+              390
+            ],
+            "before": 5,
+            "now": 6,
+            "overflowBefore": 4,
+            "overflowNow": 0
+          },
+          {
+            "css": [
+              680,
+              352
+            ],
+            "before": 5,
+            "now": 6,
+            "overflowBefore": 42,
+            "overflowNow": 0
+          },
+          {
+            "css": [
+              667,
+              311
+            ],
+            "before": 4,
+            "now": 6,
+            "overflowBefore": 83,
+            "overflowNow": 0
+          },
+          {
+            "css": [
+              568,
+              280
+            ],
+            "before": 3,
+            "now": 6,
+            "overflowBefore": 114,
+            "overflowNow": 0
+          },
+          {
+            "css": [
+              570,
+              260
+            ],
+            "before": 2,
+            "now": 6,
+            "overflowBefore": 134,
+            "overflowNow": 0
+          },
+          {
+            "css": [
+              480,
+              320
+            ],
+            "before": 4,
+            "now": 6,
+            "overflowBefore": 74,
+            "overflowNow": 0
+          },
+          {
+            "css": [
+              533,
+              240
+            ],
+            "before": 2,
+            "now": 6,
+            "overflowBefore": 154,
+            "overflowNow": 0
+          },
+          {
+            "css": [
+              754,
+              296
+            ],
+            "before": 3,
+            "now": 6,
+            "overflowBefore": 98,
+            "overflowNow": 0
+          }
+        ],
+        "actions": [
+          "dropped",
+          "regular",
+          "dropped",
+          "regular",
+          "keyboard",
+          "mouse"
+        ],
+        "writesBefore": [
+          0,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "writesAfter": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "savedAfterLostClick": true,
+        "palette": [
+          [
+            "soil:0",
+            "soil:1",
+            "soil:2"
+          ],
+          [
+            "soil:3",
+            "soil:4",
+            "soil:5"
+          ],
+          [
+            "soil:6",
+            "soil:7",
+            "soil:8"
+          ],
+          [
+            "soil:9",
+            "soil:10",
+            "soil:11"
+          ]
+        ],
+        "reselected": true
+      },
+      "soil": {
+        "old": [],
+        "throughOutage": [
+          224
+        ],
+        "afterReconnect": [
+          224,
+          1254
+        ],
+        "loadStateWhileHeld": "complete",
+        "requests": 2
+      },
+      "boot": {
+        "before": [
+          {
+            "mode": "deferred",
+            "attempts": [
+              [
+                "high-performance",
+                false
+              ]
+            ],
+            "coarse": true,
+            "touches": 1,
+            "message": "当前浏览器没有可用的 WebGL 2。请打开硬件加速，或使用支持 WebGL 2 的浏览器再来。",
+            "choices": 1,
+            "menu": false,
+            "saveUnchanged": true
+          },
+          {
+            "mode": "absent",
+            "attempts": [
+              [
+                "high-performance",
+                false
+              ]
+            ],
+            "coarse": true,
+            "touches": 1,
+            "message": "当前浏览器没有可用的 WebGL 2。请打开硬件加速，或使用支持 WebGL 2 的浏览器再来。",
+            "choices": 1,
+            "menu": false,
+            "saveUnchanged": true
+          },
+          {
+            "mode": "slow",
+            "attempts": [
+              [
+                "high-performance",
+                false
+              ]
+            ],
+            "coarse": true,
+            "touches": 1,
+            "message": "正在展开航图…",
+            "choices": 0,
+            "menu": true,
+            "firstFrameRestored": true,
+            "saveUnchanged": true
+          }
+        ],
+        "after": [
+          {
+            "mode": "deferred",
+            "attempts": [
+              [
+                "high-performance",
+                false
+              ],
+              [
+                "default",
+                false
+              ],
+              [
+                "low-power",
+                false
+              ]
+            ],
+            "coarse": true,
+            "touches": 1,
+            "message": "",
+            "choices": 0,
+            "menu": true,
+            "saveUnchanged": true
+          },
+          {
+            "mode": "absent",
+            "attempts": [
+              [
+                "high-performance",
+                false
+              ],
+              [
+                "default",
+                false
+              ],
+              [
+                "low-power",
+                false
+              ]
+            ],
+            "coarse": true,
+            "touches": 1,
+            "message": "当前浏览器没有可用的 WebGL 2。请打开硬件加速，或使用支持 WebGL 2 的浏览器再来。",
+            "choices": 1,
+            "menu": false,
+            "saveUnchanged": true
+          },
+          {
+            "mode": "slow",
+            "attempts": [
+              [
+                "high-performance",
+                false
+              ]
+            ],
+            "coarse": true,
+            "touches": 1,
+            "message": "还在等待第一帧画面。可以继续等，也可以重新加载。",
+            "choices": 1,
+            "menu": true,
+            "firstFrameRestored": true,
+            "saveUnchanged": true
+          }
+        ],
+        "continued": true
+      },
+      "buttons": [
+        {
+          "players": 5,
+          "firstHeld": 2101,
+          "suppressed": true,
+          "following": [
+            114,
+            87,
+            100,
+            127
+          ],
+          "dropped": 0,
+          "muted": true
+        },
+        {
+          "players": 1,
+          "firstHeld": 2200,
+          "suppressed": true,
+          "following": [
+            23,
+            32,
+            24,
+            15
+          ],
+          "dropped": 0,
+          "muted": true
+        }
+      ],
+      "frames": {
+        "pins": [
+          {
+            "case": "empty",
+            "count": 19,
+            "old": 1,
+            "now": 19,
+            "png": 0,
+            "rgba": 0,
+            "readyMs": 992
+          },
+          {
+            "case": "restored",
+            "count": 19,
+            "old": 2,
+            "now": 19,
+            "png": 0,
+            "rgba": 0,
+            "readyMs": 615
+          },
+          {
+            "case": "closed",
+            "count": 2,
+            "old": 2,
+            "now": 2,
+            "png": 0,
+            "rgba": 0,
+            "readyMs": 6
+          }
+        ],
+        "missing": [
+          "entry",
+          "dependency",
+          "stylesheet"
+        ],
+        "retained": true,
+        "oldPrivacy": 0,
+        "privacy": 0
+      },
+      "book": {
+        "requestsBefore": [
+          3,
+          0
+        ],
+        "faults": [
+          "inventory.webp",
+          "forage.webp",
+          "galley.webp"
+        ],
+        "previews": {
+          "inventory": {
+            "tiles": 33,
+            "inline": true,
+            "source": "inline",
+            "pixels": [
+              278,
+              274
+            ]
+          },
+          "arrows": {
+            "tiles": 1,
+            "inline": true,
+            "source": "inline",
+            "pixels": [
+              150,
+              150
+            ]
+          },
+          "forage": {
+            "tiles": 36,
+            "inline": true,
+            "source": "inline",
+            "pixels": [
+              300,
+              300
+            ]
+          },
+          "galley": {
+            "tiles": 25,
+            "inline": true,
+            "source": "inline",
+            "pixels": [
+              250,
+              250
+            ]
+          }
+        },
+        "delivered": {
+          "inventory": {
+            "tiles": 33,
+            "inline": false,
+            "source": "inventory.webp",
+            "pixels": [
+              1261,
+              1247
+            ]
+          },
+          "arrows": {
+            "tiles": 1,
+            "inline": true,
+            "source": "inline",
+            "pixels": [
+              150,
+              150
+            ]
+          },
+          "forage": {
+            "tiles": 36,
+            "inline": false,
+            "source": "forage.webp",
+            "pixels": [
+              1254,
+              1254
+            ]
+          },
+          "galley": {
+            "tiles": 25,
+            "inline": false,
+            "source": "galley.webp",
+            "pixels": [
+              1254,
+              1254
+            ]
+          }
+        },
+        "recovered": 95,
+        "geometryKept": true,
+        "afterMs": 470
+      },
+      "audition": {
+        "oldStopMs": 724,
+        "startAfterMs": 1981,
+        "held": "正在加载双响…离开这里会停止试听。",
+        "events": [
+          [
+            "play",
+            1000
+          ],
+          [
+            "playing",
+            2981
+          ],
+          [
+            "pause",
+            4089
+          ],
+          [
+            "ended",
+            4089
+          ],
+          [
+            "play",
+            4231
+          ],
+          [
+            "playing",
+            4240
+          ],
+          [
+            "pause",
+            4792
+          ],
+          [
+            "ended",
+            4792
+          ]
+        ],
+        "exited": [
+          [
+            "play",
+            1016
+          ],
+          [
+            "pause",
+            2432
+          ]
+        ]
+      },
+      "version": "161.0.8219.4"
+    },
+    {
+      "engine": "firefox",
+      "compact": {
+        "sizes": [
+          {
+            "css": [
+              390,
+              681
+            ],
+            "before": 6,
+            "now": 6,
+            "overflowBefore": 0,
+            "overflowNow": 0
+          },
+          {
+            "css": [
+              320,
+              480
+            ],
+            "before": 6,
+            "now": 6,
+            "overflowBefore": 0,
+            "overflowNow": 0
+          },
+          {
+            "css": [
+              412,
+              720
+            ],
+            "before": 6,
+            "now": 6,
+            "overflowBefore": 0,
+            "overflowNow": 0
+          },
+          {
+            "css": [
+              844,
+              390
+            ],
+            "before": 5,
+            "now": 6,
+            "overflowBefore": 4,
+            "overflowNow": 0
+          },
+          {
+            "css": [
+              680,
+              352
+            ],
+            "before": 5,
+            "now": 6,
+            "overflowBefore": 42,
+            "overflowNow": 0
+          },
+          {
+            "css": [
+              667,
+              311
+            ],
+            "before": 4,
+            "now": 6,
+            "overflowBefore": 83,
+            "overflowNow": 0
+          },
+          {
+            "css": [
+              568,
+              280
+            ],
+            "before": 3,
+            "now": 6,
+            "overflowBefore": 114,
+            "overflowNow": 0
+          },
+          {
+            "css": [
+              570,
+              260
+            ],
+            "before": 2,
+            "now": 6,
+            "overflowBefore": 134,
+            "overflowNow": 0
+          },
+          {
+            "css": [
+              480,
+              320
+            ],
+            "before": 4,
+            "now": 6,
+            "overflowBefore": 74,
+            "overflowNow": 0
+          },
+          {
+            "css": [
+              533,
+              240
+            ],
+            "before": 2,
+            "now": 6,
+            "overflowBefore": 154,
+            "overflowNow": 0
+          },
+          {
+            "css": [
+              754,
+              296
+            ],
+            "before": 3,
+            "now": 6,
+            "overflowBefore": 98,
+            "overflowNow": 0
+          }
+        ],
+        "actions": [
+          "dropped",
+          "regular",
+          "dropped",
+          "regular",
+          "keyboard",
+          "mouse"
+        ],
+        "writesBefore": [
+          0,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "writesAfter": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "savedAfterLostClick": true,
+        "palette": [
+          [
+            "soil:0",
+            "soil:1",
+            "soil:2"
+          ],
+          [
+            "soil:3",
+            "soil:4",
+            "soil:5"
+          ],
+          [
+            "soil:6",
+            "soil:7",
+            "soil:8"
+          ],
+          [
+            "soil:9",
+            "soil:10",
+            "soil:11"
+          ]
+        ],
+        "reselected": true
+      },
+      "soil": {
+        "old": [],
+        "throughOutage": [
+          224
+        ],
+        "afterReconnect": [
+          224,
+          1254
+        ],
+        "loadStateWhileHeld": "complete",
+        "requests": 2
+      },
+      "boot": {
+        "before": [
+          {
+            "mode": "deferred",
+            "attempts": [
+              [
+                "high-performance",
+                false
+              ]
+            ],
+            "coarse": true,
+            "touches": 0,
+            "message": "当前浏览器没有可用的 WebGL 2。请打开硬件加速，或使用支持 WebGL 2 的浏览器再来。",
+            "choices": 1,
+            "menu": false,
+            "saveUnchanged": true
+          },
+          {
+            "mode": "absent",
+            "attempts": [
+              [
+                "high-performance",
+                false
+              ]
+            ],
+            "coarse": true,
+            "touches": 0,
+            "message": "当前浏览器没有可用的 WebGL 2。请打开硬件加速，或使用支持 WebGL 2 的浏览器再来。",
+            "choices": 1,
+            "menu": false,
+            "saveUnchanged": true
+          },
+          {
+            "mode": "slow",
+            "attempts": [
+              [
+                "high-performance",
+                false
+              ]
+            ],
+            "coarse": true,
+            "touches": 0,
+            "message": "正在展开航图…",
+            "choices": 0,
+            "menu": true,
+            "firstFrameRestored": true,
+            "saveUnchanged": true
+          }
+        ],
+        "after": [
+          {
+            "mode": "deferred",
+            "attempts": [
+              [
+                "high-performance",
+                false
+              ],
+              [
+                "default",
+                false
+              ],
+              [
+                "low-power",
+                false
+              ]
+            ],
+            "coarse": true,
+            "touches": 0,
+            "message": "",
+            "choices": 0,
+            "menu": true,
+            "saveUnchanged": true
+          },
+          {
+            "mode": "absent",
+            "attempts": [
+              [
+                "high-performance",
+                false
+              ],
+              [
+                "default",
+                false
+              ],
+              [
+                "low-power",
+                false
+              ]
+            ],
+            "coarse": true,
+            "touches": 0,
+            "message": "当前浏览器没有可用的 WebGL 2。请打开硬件加速，或使用支持 WebGL 2 的浏览器再来。",
+            "choices": 1,
+            "menu": false,
+            "saveUnchanged": true
+          },
+          {
+            "mode": "slow",
+            "attempts": [
+              [
+                "high-performance",
+                false
+              ]
+            ],
+            "coarse": true,
+            "touches": 0,
+            "message": "还在等待第一帧画面。可以继续等，也可以重新加载。",
+            "choices": 1,
+            "menu": true,
+            "firstFrameRestored": true,
+            "saveUnchanged": true
+          }
+        ],
+        "continued": true
+      },
+      "buttons": [
+        {
+          "players": 5,
+          "firstHeld": 1451,
+          "suppressed": true,
+          "following": [
+            34,
+            27,
+            75,
+            69
+          ],
+          "dropped": 0,
+          "muted": true
+        },
+        {
+          "players": 1,
+          "firstHeld": 1358,
+          "suppressed": true,
+          "following": [
+            14,
+            60,
+            68,
+            36
+          ],
+          "dropped": 0,
+          "muted": true
+        }
+      ],
+      "frames": {
+        "pins": [
+          {
+            "case": "empty",
+            "count": 19,
+            "old": 1,
+            "now": 19,
+            "png": 19,
+            "rgba": 0,
+            "readyMs": 3458
+          },
+          {
+            "case": "restored",
+            "count": 19,
+            "old": 2,
+            "now": 19,
+            "png": 19,
+            "rgba": 0,
+            "readyMs": 3283
+          },
+          {
+            "case": "closed",
+            "count": 2,
+            "old": 2,
+            "now": 2,
+            "png": 2,
+            "rgba": 0,
+            "readyMs": 1
+          }
+        ],
+        "missing": [
+          "entry",
+          "dependency",
+          "stylesheet"
+        ],
+        "retained": true,
+        "oldPrivacy": 0,
+        "privacy": 0
+      },
+      "book": {
+        "requestsBefore": [
+          3,
+          0
+        ],
+        "faults": [
+          "inventory.webp",
+          "forage.webp",
+          "galley.webp"
+        ],
+        "previews": {
+          "inventory": {
+            "tiles": 33,
+            "inline": true,
+            "source": "inline",
+            "pixels": [
+              278,
+              274
+            ]
+          },
+          "arrows": {
+            "tiles": 1,
+            "inline": true,
+            "source": "inline",
+            "pixels": [
+              300,
+              300
+            ]
+          },
+          "forage": {
+            "tiles": 36,
+            "inline": true,
+            "source": "inline",
+            "pixels": [
+              300,
+              300
+            ]
+          },
+          "galley": {
+            "tiles": 25,
+            "inline": true,
+            "source": "inline",
+            "pixels": [
+              250,
+              250
+            ]
+          }
+        },
+        "delivered": {
+          "inventory": {
+            "tiles": 33,
+            "inline": false,
+            "source": "inventory.webp",
+            "pixels": [
+              1261,
+              1247
+            ]
+          },
+          "arrows": {
+            "tiles": 1,
+            "inline": true,
+            "source": "inline",
+            "pixels": [
+              300,
+              300
+            ]
+          },
+          "forage": {
+            "tiles": 36,
+            "inline": false,
+            "source": "forage.webp",
+            "pixels": [
+              1254,
+              1254
+            ]
+          },
+          "galley": {
+            "tiles": 25,
+            "inline": false,
+            "source": "galley.webp",
+            "pixels": [
+              1254,
+              1254
+            ]
+          }
+        },
+        "recovered": 95,
+        "geometryKept": true,
+        "afterMs": 285
+      },
+      "audition": {
+        "oldStopMs": 723,
+        "startAfterMs": 2352,
+        "held": "正在加载双响…离开这里会停止试听。",
+        "events": [
+          [
+            "play",
+            3123
+          ],
+          [
+            "playing",
+            5475
+          ],
+          [
+            "pause",
+            6182
+          ],
+          [
+            "ended",
+            6182
+          ],
+          [
+            "play",
+            7195
+          ],
+          [
+            "playing",
+            7199
+          ],
+          [
+            "pause",
+            7856
+          ],
+          [
+            "ended",
+            7856
+          ]
+        ],
+        "exited": [
+          [
+            "play",
+            2502
+          ],
+          [
+            "pause",
+            3916
+          ]
+        ]
+      },
+      "version": "162.0.1"
+    },
+    {
+      "engine": "webkit",
+      "compact": {
+        "sizes": [
+          {
+            "css": [
+              390,
+              681
+            ],
+            "before": 6,
+            "now": 6,
+            "overflowBefore": 0,
+            "overflowNow": 0
+          },
+          {
+            "css": [
+              320,
+              480
+            ],
+            "before": 6,
+            "now": 6,
+            "overflowBefore": 0,
+            "overflowNow": 0
+          },
+          {
+            "css": [
+              412,
+              720
+            ],
+            "before": 6,
+            "now": 6,
+            "overflowBefore": 0,
+            "overflowNow": 0
+          },
+          {
+            "css": [
+              844,
+              390
+            ],
+            "before": 5,
+            "now": 6,
+            "overflowBefore": 4,
+            "overflowNow": 0
+          },
+          {
+            "css": [
+              680,
+              352
+            ],
+            "before": 5,
+            "now": 6,
+            "overflowBefore": 42,
+            "overflowNow": 0
+          },
+          {
+            "css": [
+              667,
+              311
+            ],
+            "before": 4,
+            "now": 6,
+            "overflowBefore": 83,
+            "overflowNow": 0
+          },
+          {
+            "css": [
+              568,
+              280
+            ],
+            "before": 3,
+            "now": 6,
+            "overflowBefore": 114,
+            "overflowNow": 0
+          },
+          {
+            "css": [
+              570,
+              260
+            ],
+            "before": 2,
+            "now": 6,
+            "overflowBefore": 134,
+            "overflowNow": 0
+          },
+          {
+            "css": [
+              480,
+              320
+            ],
+            "before": 4,
+            "now": 6,
+            "overflowBefore": 74,
+            "overflowNow": 0
+          },
+          {
+            "css": [
+              533,
+              240
+            ],
+            "before": 2,
+            "now": 6,
+            "overflowBefore": 154,
+            "overflowNow": 0
+          },
+          {
+            "css": [
+              754,
+              296
+            ],
+            "before": 3,
+            "now": 6,
+            "overflowBefore": 98,
+            "overflowNow": 0
+          }
+        ],
+        "actions": [
+          "dropped",
+          "regular",
+          "dropped",
+          "regular",
+          "keyboard",
+          "mouse"
+        ],
+        "writesBefore": [
+          0,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "writesAfter": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "savedAfterLostClick": true,
+        "palette": [
+          [
+            "soil:0",
+            "soil:1",
+            "soil:2"
+          ],
+          [
+            "soil:3",
+            "soil:4",
+            "soil:5"
+          ],
+          [
+            "soil:6",
+            "soil:7",
+            "soil:8"
+          ],
+          [
+            "soil:9",
+            "soil:10",
+            "soil:11"
+          ]
+        ],
+        "reselected": true
+      },
+      "soil": {
+        "old": [],
+        "throughOutage": [
+          224
+        ],
+        "afterReconnect": [
+          224,
+          1254
+        ],
+        "loadStateWhileHeld": "complete",
+        "requests": 2
+      },
+      "boot": {
+        "before": [
+          {
+            "mode": "deferred",
+            "attempts": [
+              [
+                "high-performance",
+                false
+              ]
+            ],
+            "coarse": true,
+            "touches": 0,
+            "message": "当前浏览器没有可用的 WebGL 2。请打开硬件加速，或使用支持 WebGL 2 的浏览器再来。",
+            "choices": 1,
+            "menu": false,
+            "saveUnchanged": true
+          },
+          {
+            "mode": "absent",
+            "attempts": [
+              [
+                "high-performance",
+                false
+              ]
+            ],
+            "coarse": true,
+            "touches": 0,
+            "message": "当前浏览器没有可用的 WebGL 2。请打开硬件加速，或使用支持 WebGL 2 的浏览器再来。",
+            "choices": 1,
+            "menu": false,
+            "saveUnchanged": true
+          },
+          {
+            "mode": "slow",
+            "attempts": [
+              [
+                "high-performance",
+                false
+              ]
+            ],
+            "coarse": true,
+            "touches": 0,
+            "message": "正在展开航图…",
+            "choices": 0,
+            "menu": true,
+            "firstFrameRestored": true,
+            "saveUnchanged": true
+          }
+        ],
+        "after": [
+          {
+            "mode": "deferred",
+            "attempts": [
+              [
+                "high-performance",
+                false
+              ],
+              [
+                "default",
+                false
+              ],
+              [
+                "low-power",
+                false
+              ]
+            ],
+            "coarse": true,
+            "touches": 0,
+            "message": "",
+            "choices": 0,
+            "menu": true,
+            "saveUnchanged": true
+          },
+          {
+            "mode": "absent",
+            "attempts": [
+              [
+                "high-performance",
+                false
+              ],
+              [
+                "default",
+                false
+              ],
+              [
+                "low-power",
+                false
+              ]
+            ],
+            "coarse": true,
+            "touches": 0,
+            "message": "当前浏览器没有可用的 WebGL 2。请打开硬件加速，或使用支持 WebGL 2 的浏览器再来。",
+            "choices": 1,
+            "menu": false,
+            "saveUnchanged": true
+          },
+          {
+            "mode": "slow",
+            "attempts": [
+              [
+                "high-performance",
+                false
+              ]
+            ],
+            "coarse": true,
+            "touches": 0,
+            "message": "还在等待第一帧画面。可以继续等，也可以重新加载。",
+            "choices": 1,
+            "menu": true,
+            "firstFrameRestored": true,
+            "saveUnchanged": true
+          }
+        ],
+        "continued": true
+      },
+      "buttons": [
+        {
+          "players": 5,
+          "firstHeld": 2971,
+          "suppressed": true,
+          "following": [
+            1186,
+            855,
+            984,
+            1161
+          ],
+          "dropped": 4,
+          "muted": true
+        },
+        {
+          "players": 1,
+          "firstHeld": 2735,
+          "suppressed": true,
+          "following": [
+            18,
+            17,
+            21,
+            14
+          ],
+          "dropped": 0,
+          "muted": true
+        }
+      ],
+      "frames": {
+        "pins": [
+          {
+            "case": "empty",
+            "count": 19,
+            "old": 1,
+            "now": 19,
+            "png": 0,
+            "rgba": 0,
+            "readyMs": 3573
+          },
+          {
+            "case": "restored",
+            "count": 19,
+            "old": 2,
+            "now": 19,
+            "png": 0,
+            "rgba": 0,
+            "readyMs": 2898
+          },
+          {
+            "case": "closed",
+            "count": 2,
+            "old": 2,
+            "now": 2,
+            "png": 0,
+            "rgba": 0,
+            "readyMs": 75
+          }
+        ],
+        "missing": [
+          "entry",
+          "dependency",
+          "stylesheet"
+        ],
+        "retained": true,
+        "oldPrivacy": 0,
+        "privacy": 0
+      },
+      "book": {
+        "requestsBefore": [
+          3,
+          0
+        ],
+        "faults": [
+          "inventory.webp",
+          "forage.webp",
+          "galley.webp"
+        ],
+        "previews": {
+          "inventory": {
+            "tiles": 33,
+            "inline": true,
+            "source": "inline",
+            "pixels": [
+              278,
+              274
+            ]
+          },
+          "arrows": {
+            "tiles": 1,
+            "inline": true,
+            "source": "inline",
+            "pixels": [
+              150,
+              150
+            ]
+          },
+          "forage": {
+            "tiles": 36,
+            "inline": true,
+            "source": "inline",
+            "pixels": [
+              300,
+              300
+            ]
+          },
+          "galley": {
+            "tiles": 25,
+            "inline": true,
+            "source": "inline",
+            "pixels": [
+              250,
+              250
+            ]
+          }
+        },
+        "delivered": {
+          "inventory": {
+            "tiles": 33,
+            "inline": false,
+            "source": "inventory.webp",
+            "pixels": [
+              1261,
+              1247
+            ]
+          },
+          "arrows": {
+            "tiles": 1,
+            "inline": true,
+            "source": "inline",
+            "pixels": [
+              150,
+              150
+            ]
+          },
+          "forage": {
+            "tiles": 36,
+            "inline": false,
+            "source": "forage.webp",
+            "pixels": [
+              1254,
+              1254
+            ]
+          },
+          "galley": {
+            "tiles": 25,
+            "inline": false,
+            "source": "galley.webp",
+            "pixels": [
+              1254,
+              1254
+            ]
+          }
+        },
+        "recovered": 95,
+        "geometryKept": true,
+        "afterMs": 273
+      },
+      "audition": {
+        "oldStopMs": 737,
+        "startAfterMs": 2164,
+        "held": "正在加载双响…离开这里会停止试听。",
+        "events": [
+          [
+            "play",
+            5715
+          ],
+          [
+            "playing",
+            7879
+          ],
+          [
+            "pause",
+            8482
+          ],
+          [
+            "ended",
+            8482
+          ],
+          [
+            "play",
+            8617
+          ],
+          [
+            "playing",
+            8617
+          ],
+          [
+            "pause",
+            9275
+          ],
+          [
+            "ended",
+            9275
+          ]
+        ],
+        "exited": [
+          [
+            "play",
+            5444
+          ],
+          [
+            "pause",
+            6814
+          ]
+        ]
+      },
+      "version": "27.2"
+    }
+  ],
+  "images": [],
+  "disclosure": {
+    "entry": [
+      "index-BTXskbo6.js",
+      "index-BY-yWDZp.js"
+    ],
+    "engine": "161.0.8219.4",
+    "physicalDevice": false,
+    "before": 1,
+    "after": 19,
+    "canvasSha256": "024b1acaa85b87b87c0672fd3da57338c2e0052cb9984c609adb15d3755f336f",
+    "identicalPixels": 221616,
+    "oldEncodingDelta": 18,
+    "newEncodingDelta": 0,
+    "maxima": [
+      {
+        "id": 0,
+        "pngToPng": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "previousPngToCanvas": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "newPngToCanvas": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "put": "fd37f11e5bf326aedb0e931dc1683b757fa086b70ea52236a2ce0bc9ce3bec7a",
+        "read": "246deda2314351166247f69940de298cb97c6ba63311f47099cadc353f5cab31"
+      },
+      {
+        "id": 1,
+        "pngToPng": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "previousPngToCanvas": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "newPngToCanvas": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "put": "f5615f9b97c446a235a3104f01ec7dbf854dca911aaa9bfe2e7b4e7f22a42cc9",
+        "read": "a9e91d0a8137cc282fd4042dadf33c9f09d600c15f2b5b7bbc64bcf06fde9fa5"
+      },
+      {
+        "id": 2,
+        "pngToPng": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "previousPngToCanvas": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "newPngToCanvas": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "put": "1b3173bcaba020090c1013605230ed0373a43cc122f8d5656fb1b471a92f5b74",
+        "read": "d40e4666519e4c55a50ab50906c3e92a2d67e15666a6d2df312495755d65f25e"
+      },
+      {
+        "id": 3,
+        "pngToPng": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "previousPngToCanvas": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "newPngToCanvas": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "put": "bbb15ecf61c831f575d6aa5669f2e16f287fdb24ce485c2248bc27fb37aa36f1",
+        "read": "e91c9385be5c73ee50c37b308ddc7317f9d0e351f4ae6bda3216777f4f43a085"
+      },
+      {
+        "id": 4,
+        "pngToPng": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "previousPngToCanvas": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "newPngToCanvas": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "put": "5c2d0aa6c4128fc56e84447c89d874efa62eb65d5e2db10b2b2a2d731f567437",
+        "read": "28e7099515b080e99fb2d429ddb98655862e4a7eca12ca1dfb8e321a042b0508"
+      },
+      {
+        "id": 5,
+        "pngToPng": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "previousPngToCanvas": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "newPngToCanvas": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "put": "cb55aca11fd0aeb79b031c71a3003d571df0988c7d402087421b818b49b37fdd",
+        "read": "36363090c6dfba812dcfc951c412c0c56bad888f22b112ab97e78278f2858ae4"
+      },
+      {
+        "id": 6,
+        "pngToPng": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "previousPngToCanvas": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "newPngToCanvas": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "put": "554d2606ee456ddddadd492f614278188f94ea1a9ea5cc5818c971206ce687af",
+        "read": "fd274c384a4e991cb579c25f392aee0e3ba4e24b0d06486a3a78a19d4c35d630"
+      },
+      {
+        "id": 7,
+        "pngToPng": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "previousPngToCanvas": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "newPngToCanvas": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "put": "2991c24a3ab29898c81d545da2ff38b05ec3c240a4a7aa4429a43ac935f2a9f1",
+        "read": "4c0b9e458f7962b99d415e6463f41c188423f01352e81776f380153340e4d902"
+      },
+      {
+        "id": 8,
+        "pngToPng": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "previousPngToCanvas": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "newPngToCanvas": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "put": "79b0ad524de95366526cc17317414351720934294200b0f6bdc489019827b96b",
+        "read": "b51e324493dd8227b6968c7f4142316ed01d7aa13d9d7fec6116b4ef17484480"
+      },
+      {
+        "id": 9,
+        "pngToPng": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "previousPngToCanvas": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "newPngToCanvas": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "put": "4cd59e6c2919848dbef6ddf7c560daa88b03dc883c7d128eda876cafc8c6032f",
+        "read": "523f07496c8e10b7d3e9e36d8433693ce4a98feaf81dc8c6ceb20791f8499140"
+      },
+      {
+        "id": 10,
+        "pngToPng": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "previousPngToCanvas": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "newPngToCanvas": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "put": "31de463da641bac8e8b547c338876137c8cc682cec1dfa06ff5c8b89d7894b12",
+        "read": "f39477630eab9b8041d5a3e3e7d2a05274cc379c451ba243cec2eb0e48254c24"
+      },
+      {
+        "id": 11,
+        "pngToPng": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "previousPngToCanvas": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "newPngToCanvas": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "put": "a7c609f378007ff30f995c455a27260e22632c2d9d1573f30645630c3d1fb613",
+        "read": "edacf0e7359396b94c6704c4e7b7301909cdd233bcfd4060079c3eabd603060f"
+      },
+      {
+        "id": 12,
+        "pngToPng": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "previousPngToCanvas": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "newPngToCanvas": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "put": "da59e40e127aeb4b656586394a84ae02bf3df799ced32afc588763ac1d73b61d",
+        "read": "74733c1273274fc350640a4f90f32fec67efad9b51d4d4f1b04666ff17c228c7"
+      },
+      {
+        "id": 13,
+        "pngToPng": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "previousPngToCanvas": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "newPngToCanvas": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "put": "b81245c54c4747ba9344da39835618e325ab8b55dfc21471ccac387205c29c97",
+        "read": "f33c580743a8a91649cce01416a983d3a9086ac80ad6217be971573f800cc10b"
+      },
+      {
+        "id": 14,
+        "pngToPng": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "previousPngToCanvas": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "newPngToCanvas": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "put": "3531599243c81d4f5da30b791d0c9431e16e07e9d7f9b5e214fd6100ae0ac5bf",
+        "read": "625994e1f3c5e6656ffafdae381642421bb4e20f236e1610f8de9ea0f1139432"
+      },
+      {
+        "id": 15,
+        "pngToPng": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "previousPngToCanvas": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "newPngToCanvas": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "put": "5346ac294ccf92821b56923a86c9285d59d6f1e4b5e502f3b7aa9043273bc04d",
+        "read": "007924b452ffc80023ee4ed12207c1a8fc09df9559a2afc51a60e176dc61576d"
+      },
+      {
+        "id": 16,
+        "pngToPng": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "previousPngToCanvas": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "newPngToCanvas": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "put": "6509f4afd57df20b9277cf5be0e06d8c8c56d6389b5a24eb79f87dbce543041d",
+        "read": "2fdb87739296fa2a45deaed17afb5c80f90fe053449fa5b2ed4d9cc1b567ca48"
+      },
+      {
+        "id": 17,
+        "pngToPng": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "previousPngToCanvas": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "newPngToCanvas": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "put": "6a4e47ddd43aff8fc0d53be799f33bbf0ab344cd58bace99f8fa1fd6b3c89160",
+        "read": "babe971e80a931f8a8cd1e8b63fb4525a1cc772e0bb031ec18485a457582ce07"
+      },
+      {
+        "id": 18,
+        "pngToPng": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "previousPngToCanvas": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "newPngToCanvas": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "put": "f9571510b710a53e42c8ee95bf714b1a9abecda3555475ef6ca572095bf3cb20",
+        "read": "1ccb5d31679cfb4e1feb8bac85998ccf47083c6ccb78b4a7e6fbb1d5c516ee85"
+      }
+    ]
+  },
+  "firefoxControls": {
+    "engine": "firefox",
+    "version": "162.0.1",
+    "cleared": false,
+    "independent": [
+      {
+        "land": 4018,
+        "readback": "09e010bb9c5b9b2903caaa62d018f9541b85836f6f3e2be834f03b375f7977f2",
+        "export": "91947deecc4c5e69704e984b3ada83b1f18426292107472ab54ddb6c4e962f62",
+        "repeat": "91947deecc4c5e69704e984b3ada83b1f18426292107472ab54ddb6c4e962f62"
+      },
+      {
+        "land": 4018,
+        "readback": "09e010bb9c5b9b2903caaa62d018f9541b85836f6f3e2be834f03b375f7977f2",
+        "export": "3475af25c4275699be95cdcafff0dbce4e9956d4172708e28aaf610b38c29d4c",
+        "repeat": "3475af25c4275699be95cdcafff0dbce4e9956d4172708e28aaf610b38c29d4c"
+      },
+      {
+        "land": 4018,
+        "readback": "09e010bb9c5b9b2903caaa62d018f9541b85836f6f3e2be834f03b375f7977f2",
+        "export": "517246e57f00c149190e0f95fec0248d0bf91d5a4e8ea645e22ff4230a04305e",
+        "repeat": "517246e57f00c149190e0f95fec0248d0bf91d5a4e8ea645e22ff4230a04305e"
+      }
+    ],
+    "test": "Compare three standard contexts showing the same previously measured map image. No game script, no settings altered.",
+    "unique": 3
+  },
+  "imageDecoder": {
+    "events": [
+      [
+        "same",
+        "cold",
+        511,
+        "request"
+      ],
+      [
+        "new",
+        "cold",
+        513,
+        "request"
+      ],
+      [
+        "clear",
+        "cold",
+        513,
+        "request"
+      ],
+      [
+        "query",
+        "cold",
+        513,
+        "request"
+      ],
+      [
+        "newquery",
+        "cold",
+        513,
+        "request"
+      ],
+      [
+        "same",
+        "cold",
+        511,
+        "onerror",
+        526
+      ],
+      [
+        "new",
+        "cold",
+        513,
+        "onerror",
+        526
+      ],
+      [
+        "clear",
+        "cold",
+        513,
+        "onerror",
+        641
+      ],
+      [
+        "query",
+        "cold",
+        513,
+        "onerror",
+        641
+      ],
+      [
+        "newquery",
+        "cold",
+        513,
+        "onerror",
+        641
+      ],
+      [
+        "online",
+        895
+      ],
+      [
+        "same",
+        "retry",
+        895,
+        "request"
+      ],
+      [
+        "new",
+        "retry",
+        895,
+        "request"
+      ],
+      [
+        "clear",
+        "retry",
+        895,
+        "request"
+      ],
+      [
+        "query",
+        "retry",
+        896,
+        "request"
+      ],
+      [
+        "newquery",
+        "retry",
+        896,
+        "request"
+      ],
+      [
+        "same",
+        "retry",
+        895,
+        "onerror",
+        897
+      ],
+      [
+        "new",
+        "retry",
+        895,
+        "onload",
+        1165
+      ],
+      [
+        "clear",
+        "retry",
+        895,
+        "onload",
+        1165
+      ],
+      [
+        "query",
+        "retry",
+        896,
+        "onload",
+        1165
+      ],
+      [
+        "newquery",
+        "retry",
+        896,
+        "onload",
+        1165
+      ]
+    ],
+    "lines": [
+      [
+        true,
+        "same.webp"
+      ],
+      [
+        true,
+        "new.webp"
+      ],
+      [
+        true,
+        "clear.webp"
+      ],
+      [
+        true,
+        "query.webp"
+      ],
+      [
+        true,
+        "newquery.webp"
+      ],
+      [
+        false,
+        "new.webp"
+      ],
+      [
+        false,
+        "clear.webp"
+      ],
+      [
+        false,
+        "query.webp?v=1"
+      ],
+      [
+        false,
+        "newquery.webp?v=1"
+      ]
+    ]
+  },
+  "editor": {
+    "engine": "161.0.8219.4",
+    "style": "index-BJS1-oUM.css",
+    "variants": [
+      [
+        390,
+        844,
+        47,
+        0,
+        34,
+        0
+      ],
+      [
+        320,
+        480,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        360,
+        640,
+        24,
+        0,
+        12,
+        0
+      ],
+      [
+        375,
+        812,
+        44,
+        0,
+        34,
+        0
+      ],
+      [
+        393,
+        852,
+        59,
+        0,
+        34,
+        0
+      ],
+      [
+        430,
+        932,
+        59,
+        0,
+        34,
+        0
+      ],
+      [
+        932,
+        430,
+        0,
+        59,
+        21,
+        59
+      ],
+      [
+        852,
+        393,
+        0,
+        59,
+        21,
+        59
+      ],
+      [
+        844,
+        390,
+        0,
+        47,
+        21,
+        47
+      ],
+      [
+        812,
+        375,
+        0,
+        44,
+        21,
+        44
+      ],
+      [
+        734,
+        346,
+        0,
+        44,
+        21,
+        44
+      ],
+      [
+        698,
+        311,
+        0,
+        47,
+        21,
+        47
+      ],
+      [
+        667,
+        298,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        754,
+        296,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        754,
+        296,
+        0,
+        44,
+        20,
+        44
+      ],
+      [
+        652,
+        288,
+        0,
+        46,
+        20,
+        46
+      ],
+      [
+        668,
+        286,
+        0,
+        47,
+        21,
+        47
+      ],
+      [
+        568,
+        280,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        568,
+        280,
+        0,
+        37,
+        16,
+        37
+      ],
+      [
+        480,
+        320,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        533,
+        240,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        533,
+        240,
+        0,
+        31,
+        12,
+        31
+      ],
+      [
+        741,
+        323,
+        0,
+        50,
+        21,
+        50
+      ],
+      [
+        768,
+        353,
+        0,
+        44,
+        20,
+        44
+      ],
+      [
+        736,
+        331,
+        0,
+        44,
+        20,
+        44
+      ]
+    ],
+    "tests": 1250,
+    "layoutIssuesBefore": {
+      "flightDown": 150,
+      "flightUp": 150,
+      "out": 72,
+      "in": 24,
+      "foldBrush": 4
+    },
+    "layoutIssuesAfter": {},
+    "earlierProject": {
+      "asset": "index-CqwIUReE.js",
+      "gestures": [
+        {
+          "left": false,
+          "before": {
+            "y": 0,
+            "range": "2.2",
+            "materials": 0
+          },
+          "after": {
+            "y": 0,
+            "range": "7.05",
+            "materials": 0
+          }
+        },
+        {
+          "left": true,
+          "before": {
+            "y": 0,
+            "range": "7.05",
+            "materials": 0
+          },
+          "after": {
+            "y": 69,
+            "range": "7.05",
+            "materials": 4
+          }
+        }
+      ],
+      "issues": []
+    },
+    "actions": {
+      "sheets": [
+        [
+          "soil:0",
+          "soil:1",
+          "soil:2"
+        ],
+        [
+          "soil:3",
+          "soil:4",
+          "soil:5"
+        ],
+        [
+          "soil:6",
+          "soil:7",
+          "soil:8"
+        ],
+        [
+          "soil:9",
+          "soil:10",
+          "soil:11"
+        ]
+      ],
+      "drags": [
+        {
+          "name": "size",
+          "before": {
+            "size": 2.2,
+            "hardness": 0.22,
+            "strength": 0.45,
+            "sea": 0
+          },
+          "after": {
+            "size": 9.8,
+            "hardness": 0.22,
+            "strength": 0.45,
+            "sea": 0
+          }
+        },
+        {
+          "name": "hardness",
+          "before": {
+            "size": 9.8,
+            "hardness": 0.22,
+            "strength": 0.45,
+            "sea": 0
+          },
+          "after": {
+            "size": 9.8,
+            "hardness": 0.79,
+            "strength": 0.45,
+            "sea": 0
+          }
+        },
+        {
+          "name": "strength",
+          "before": {
+            "size": 9.8,
+            "hardness": 0.79,
+            "strength": 0.45,
+            "sea": 0
+          },
+          "after": {
+            "size": 9.8,
+            "hardness": 0.79,
+            "strength": 0.9,
+            "sea": 0
+          }
+        },
+        {
+          "name": "terrace",
+          "before": {
+            "size": 9.8,
+            "hardness": 0.79,
+            "terrace": 0.66,
+            "strength": 0.9,
+            "sea": 0
+          },
+          "after": {
+            "size": 9.8,
+            "hardness": 0.79,
+            "terrace": 1.28,
+            "strength": 0.9,
+            "sea": 0
+          }
+        },
+        {
+          "name": "sea",
+          "before": {
+            "size": 9.8,
+            "hardness": 0.79,
+            "terrace": 1.28,
+            "strength": 0.9,
+            "sea": 0
+          },
+          "after": {
+            "size": 9.8,
+            "hardness": 0.79,
+            "terrace": 1.28,
+            "strength": 0.9,
+            "sea": 2.15
+          }
+        }
+      ],
+      "swiped": [
+        "soil:2",
+        "soil:3",
+        "soil:4"
+      ],
+      "rotated": [
+        "soil:9",
+        "soil:10",
+        "soil:11"
+      ],
+      "repairHit": true
+    },
+    "checks": [
+      {
+        "name": "tool:raise",
+        "rows": 4,
+        "hits": 4,
+        "scroll": 0,
+        "fold": true
+      },
+      {
+        "name": "tool:lower",
+        "rows": 4,
+        "hits": 4,
+        "scroll": 0,
+        "fold": true
+      },
+      {
+        "name": "tool:smooth",
+        "rows": 4,
+        "hits": 4,
+        "scroll": 0,
+        "fold": true
+      },
+      {
+        "name": "tool:flatten",
+        "rows": 4,
+        "hits": 4,
+        "scroll": 0,
+        "fold": true
+      },
+      {
+        "name": "tool:paint",
+        "rows": 14,
+        "hits": 14,
+        "scroll": 0,
+        "fold": true
+      },
+      {
+        "name": "tool:drag",
+        "rows": 4,
+        "hits": 4,
+        "scroll": 0,
+        "fold": true
+      },
+      {
+        "name": "tool:channel",
+        "rows": 4,
+        "hits": 4,
+        "scroll": 0,
+        "fold": true
+      },
+      {
+        "name": "tool:ridge",
+        "rows": 4,
+        "hits": 4,
+        "scroll": 0,
+        "fold": true
+      },
+      {
+        "name": "tool:terrace",
+        "rows": 5,
+        "hits": 5,
+        "scroll": 0,
+        "fold": true
+      },
+      {
+        "name": "tool:stamp",
+        "rows": 5,
+        "hits": 5,
+        "scroll": 0,
+        "fold": true
+      },
+      {
+        "name": "tool:restore",
+        "rows": 4,
+        "hits": 4,
+        "scroll": 0,
+        "fold": true
+      }
+    ],
+    "input": [
+      "cd880d3b6967bb542678e18b44c03891939b97a2a2968cac93a93fcd11e3d574",
+      "6371e95bbfe14a40cc31933da80467366422b13fda5a6549f3e2b563633162a9"
+    ]
+  },
+  "firstBuild": {
+    "entry": "index-C0e1R2mn.js",
+    "style": "index-dQC8dX2e.css",
+    "portableSHA": "6383beafaa1ebbc8cb734bb1d78433d4f97306e770c203ed76e17045aac7ddc7",
+    "file": "./initial.json"
+  },
+  "portable": "e062d6f70d14c11c9c22b90ae066f3ace321be48c48d0e1c9ea6d7fc29365f88",
+  "digests": {
+    "chromium/compact/original": "a462fa75c9a06977eb36fd7a2dfc2376a081dc61373082bd0b972ae32b4b6992",
+    "chromium/compact/revised": "1b2eaf811f02b4227aa554c8b14c1e7afc1f859115e11d4e65723323d2a4f682",
+    "chromium/soil-test/before": "e3bdecdc1d244e0085c37bd6ab89581f1ecfa472fcb74b7e748a20547240d2c3",
+    "chromium/soil-test/after": "c3374ac17e2014cf78149c9a71eb0c6f04954a2c1ee6249ae0459debb684eb05",
+    "chromium/retry-start/original": "81573088a396190752912bec7eea124e88a0229b42713e8c5e6e7bd53d81d4d3",
+    "chromium/retry-start/revised": "7fe14341a3794354ac95329c28e4a1cf43e6d62051f6c501b2337e20b66376ee",
+    "chromium/gel/original": "7b535c95ae643c0b19d524859619598c091c6ce81e75050ccc85856302e211f6",
+    "chromium/gel/revised": "bff3973b0129ba277f8ae014c97ee2a3ee9f61c6ca07a07f9290044bbc5839a1",
+    "chromium/first-frame/original": "f1645ea9b40992c0cc552f77a94fb1767e8ff4b91768d2f54af057ebc5661888",
+    "chromium/first-frame/revised": "73db3e8aad3ed385f39419d3c4c86dcae7b4cf151ac27238fd678ccdb9d54a25",
+    "chromium/supplies/original": "7e648448413053d4d32885b7dd2acbebf92a219a7e7ce400d73041d012fc36a2",
+    "chromium/supplies/revised": "fb703a2cfa8286dbf5c51facb384bfddb1236b4e3788b1a71bb550fc843121e5",
+    "chromium/handbook-sound/original": "cb85079759f69c76b3a8d446973e7449231e3656e12178d15687432418aae77f",
+    "chromium/handbook-sound/revised": "4b744fd80b3caee5623becce08efe427b5544c0c3b0e365f7389143e571d08be",
+    "firefox/compact/original": "29c42bd07cdab1182a4dde30643324bc8aba6502e06bdc61ccb3354014077279",
+    "firefox/compact/revised": "4c573e3d6c601dada0eb8dc2546a2590d71673afa64d88289acef2e503c62a1b",
+    "firefox/soil-test/before": "9d784605e7ae79949fab1046d46deb7c0729004a8c4062009e76d693ece106f7",
+    "firefox/soil-test/after": "17cb2256e598bad421f1a5b61cede8409fc2d7d3e66997868baf6f2de838fdf4",
+    "firefox/retry-start/original": "293286af890f500026813ecb1e783671d521098625104b3f040ed283762ab00e",
+    "firefox/retry-start/revised": "98496f0d87bdb30565defb903d049612baa229c7ab331d51bdfe95d350b5a2a5",
+    "firefox/gel/original": "0c9164a64e0e904baa214739397168dce9ff665285abd15c25c7bda2bb9c4b5f",
+    "firefox/gel/revised": "3b300e078bcef842e09657234b7e0b4cf664a795d6b1ea9504979d9796c0675e",
+    "firefox/first-frame/original": "effcfeb849138d9098fcdc33ffe21d08d1c8a80227c5b2d72fea14d79144e675",
+    "firefox/first-frame/revised": "91397e21095919ba440cb02d34d2b63a71f0041c50a257b378d0c497466b986d",
+    "firefox/supplies/original": "a297d63e1304ee5f7f963eaf96ac48379f5c8ee11985fe628028929626595f53",
+    "firefox/supplies/revised": "f306a3cbf02dc6cfa6150c3cb1b54089ef6fa995fbdf628585f7c378cc5d4a63",
+    "firefox/handbook-sound/original": "1973811d0ad584fcf1e09ceae97fe39fe107f5bac8a7b6c9620349630849a5b8",
+    "firefox/handbook-sound/revised": "669a2bed2eec324ccd45f1459212102d5439a1ede7dd9c1514d8402d7ba92ee5",
+    "webkit/compact/original": "895201958bba32029e20f4b24233638a76aa72ea765655d6ac093ac18ab7c3b1",
+    "webkit/compact/revised": "a0c35212ba6b6ec4c9b21401ed0e2b0fb496fc140f6fca96d92fdddc18582bd9",
+    "webkit/soil-test/before": "8f316d25029c80af0cb02fed405058769e8dc9b27291b8905f4858945ee802ef",
+    "webkit/soil-test/after": "9a776dccd9f2e347e9585676e5b2acbf65041e2de9aaf9c4ee0a876a49f58134",
+    "webkit/retry-start/original": "c007d39971f07ee231f6c85ea2b562e20b21596e149a0c755c352f0289c48e7d",
+    "webkit/retry-start/revised": "17da320364d190f5dd8d2644dcd4201cd8e8177b8f57f475b9312990c24581c9",
+    "webkit/gel/original": "dc375221b3bb7bb34ddc63a13525ea76a8369b794741baff0139de37182b2b90",
+    "webkit/gel/revised": "36dcf3420100b42ba19b5eb1e1d444398cba9005f449b1c9e4f18ce964f82691",
+    "webkit/first-frame/original": "0d786c30a4ed7b67535854c3925a049e6c8962e3039648a3e9ed8af3f5a4dd53",
+    "webkit/first-frame/revised": "542ff817bcfeed745766f7cb7eadc1739d103fdbc4711779bdf885af7c28f6ff",
+    "webkit/supplies/original": "3320daba7cff375d6b05b43fbbbb32d9b06f3bd5d872a0249139766aa188eb09",
+    "webkit/supplies/revised": "6de5552b2cd910bffb76613dc27a6d8f1a5ba555a48ce67b03fd8478c8d8f764",
+    "webkit/handbook-sound/original": "25639bf3ca779a4bc9da4860dde259c42dcf5db183bd387d3d331a161f11ec1c",
+    "webkit/handbook-sound/revised": "7da4b915d20af35593271b679d6f79dec2b8ddfabe75af549c041fafadbc0a5f"
+  }
+}

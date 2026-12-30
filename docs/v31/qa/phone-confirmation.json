@@ -1,0 +1,559 @@
+{
+  "command": "TIDE_PHONE=1 TIDE_SHOTS=1 npx playwright test --config docs/standby/playwright.config.ts voyage.spec.ts --reporter=list,json",
+  "browser": "Chromium 161.0.8219.4",
+  "runner": "Playwright 1.66.1",
+  "viewport": [
+    393,
+    681
+  ],
+  "dpr": 2.75,
+  "mode": "touch emulation",
+  "routes": [
+    {
+      "route": "boat",
+      "seed": 842719,
+      "passed": true,
+      "startTime": "2026-12-29T15:31:36.140Z",
+      "durationMs": 991695,
+      "input": {
+        "touch": 1199,
+        "otherPointers": 0,
+        "keys": 0,
+        "stick": 9,
+        "attack": 86,
+        "chart": 5
+      },
+      "path": [
+        {
+          "start": {
+            "name": "白沫浅湾",
+            "id": "02",
+            "clock": "第 2 天 02:42",
+            "time": 1602,
+            "hp": "100",
+            "tired": "0",
+            "mass": "20",
+            "ammo": 16
+          },
+          "end": {
+            "name": "白沫浅湾",
+            "id": "02",
+            "clock": "第 2 天 04:44",
+            "time": 1724,
+            "hp": "100",
+            "tired": "8",
+            "mass": "22",
+            "ammo": 16
+          }
+        },
+        {
+          "start": {
+            "name": "芦汊三角洲",
+            "id": "03",
+            "clock": "第 2 天 05:20",
+            "time": 1760,
+            "hp": "100",
+            "tired": "12",
+            "mass": "22",
+            "ammo": 16
+          },
+          "end": {
+            "name": "芦汊三角洲",
+            "id": "03",
+            "clock": "第 2 天 08:13",
+            "time": 1933,
+            "hp": "100",
+            "tired": "25",
+            "mass": "26",
+            "ammo": 13
+          }
+        },
+        {
+          "start": {
+            "name": "伏松断垣",
+            "id": "04",
+            "clock": "第 2 天 10:00",
+            "time": 2040,
+            "hp": "100",
+            "tired": "37",
+            "mass": "29",
+            "ammo": 18
+          },
+          "end": {
+            "name": "伏松断垣",
+            "id": "04",
+            "clock": "第 2 天 13:12",
+            "time": 2232,
+            "hp": "100",
+            "tired": "52",
+            "mass": "36",
+            "ammo": 12
+          }
+        },
+        {
+          "start": {
+            "name": "残阳盐田",
+            "id": "05",
+            "clock": "第 2 天 22:05",
+            "time": 2765,
+            "hp": "100",
+            "tired": "0",
+            "mass": "33",
+            "ammo": 20
+          },
+          "end": {
+            "name": "残阳盐田",
+            "id": "05",
+            "clock": "第 3 天 01:00",
+            "time": 2940,
+            "hp": "100",
+            "tired": "12",
+            "mass": "35",
+            "ammo": 18
+          }
+        },
+        {
+          "start": {
+            "name": "双岬分水岭",
+            "id": "06",
+            "clock": "第 3 天 01:21",
+            "time": 2961,
+            "hp": "100",
+            "tired": "13",
+            "mass": "34",
+            "ammo": 18
+          },
+          "end": {
+            "name": "双岬分水岭",
+            "id": "06",
+            "clock": "第 3 天 04:32",
+            "time": 3152,
+            "hp": "100",
+            "tired": "27",
+            "mass": "38",
+            "ammo": 13
+          }
+        },
+        {
+          "start": {
+            "name": "钉船墓场",
+            "id": "07",
+            "clock": "第 3 天 05:29",
+            "time": 3209,
+            "hp": "100",
+            "tired": "32",
+            "mass": "34",
+            "ammo": 21
+          },
+          "end": {
+            "name": "钉船墓场",
+            "id": "07",
+            "clock": "第 3 天 09:09",
+            "time": 3429,
+            "hp": "100",
+            "tired": "49",
+            "mass": "39",
+            "ammo": 15
+          }
+        },
+        {
+          "start": {
+            "name": "回鲨环礁",
+            "id": "08",
+            "clock": "第 3 天 18:11",
+            "time": 3971,
+            "hp": "100",
+            "tired": "0",
+            "mass": "35",
+            "ammo": 23
+          },
+          "end": {
+            "name": "回鲨环礁",
+            "id": "08",
+            "clock": "第 3 天 21:53",
+            "time": 4193,
+            "hp": "100",
+            "tired": "18",
+            "mass": "39",
+            "ammo": 19
+          }
+        },
+        {
+          "start": {
+            "name": "赤松炭谷",
+            "id": "09",
+            "clock": "第 3 天 22:44",
+            "time": 4244,
+            "hp": "100",
+            "tired": "23",
+            "mass": "32",
+            "ammo": 19
+          },
+          "end": {
+            "name": "赤松炭谷",
+            "id": "09",
+            "clock": "第 4 天 02:34",
+            "time": 4474,
+            "hp": "100",
+            "tired": "40",
+            "mass": "33",
+            "ammo": 13
+          }
+        },
+        {
+          "start": {
+            "name": "逆浪风槽",
+            "id": "10",
+            "clock": "第 4 天 12:36",
+            "time": 5076,
+            "hp": "100",
+            "tired": "0",
+            "mass": "32",
+            "ammo": 21
+          },
+          "end": {
+            "name": "逆浪风槽",
+            "id": "10",
+            "clock": "第 4 天 16:56",
+            "time": 5336,
+            "hp": "100",
+            "tired": "18",
+            "mass": "35",
+            "ammo": 18
+          }
+        },
+        {
+          "start": {
+            "name": "鲸骨海门",
+            "id": "11",
+            "clock": "第 5 天 04:38",
+            "time": 6038,
+            "hp": "100",
+            "tired": "0",
+            "mass": "43",
+            "ammo": 22
+          },
+          "end": {
+            "name": "鲸骨海门",
+            "id": "11",
+            "clock": "第 5 天 08:48",
+            "time": 6288,
+            "hp": "100",
+            "tired": "21",
+            "mass": "52",
+            "ammo": 9
+          }
+        },
+        {
+          "start": {
+            "name": "潮间药圃",
+            "id": "17",
+            "clock": "第 5 天 19:54",
+            "time": 6954,
+            "hp": "100",
+            "tired": "0",
+            "mass": "46",
+            "ammo": 22
+          },
+          "end": {
+            "name": "潮间药圃",
+            "id": "17",
+            "clock": "第 5 天 22:15",
+            "time": 7095,
+            "hp": "100",
+            "tired": "14",
+            "mass": "52",
+            "ammo": 18
+          }
+        },
+        {
+          "start": {
+            "name": "落星灯船",
+            "id": "18",
+            "clock": "第 5 天 22:58",
+            "time": 7138,
+            "hp": "100",
+            "tired": "19",
+            "mass": "50",
+            "ammo": 18
+          },
+          "end": {
+            "name": "落星灯船",
+            "id": "18",
+            "clock": "第 6 天 02:17",
+            "time": 7337,
+            "hp": "100",
+            "tired": "36",
+            "mass": "52",
+            "ammo": 12
+          }
+        }
+      ],
+      "battles": "32",
+      "time": "第 7 天 06:26",
+      "hp": "92"
+    },
+    {
+      "route": "signal",
+      "seed": 472046,
+      "passed": true,
+      "startTime": "2026-12-29T15:16:02.776Z",
+      "durationMs": 932918,
+      "input": {
+        "touch": 1231,
+        "otherPointers": 0,
+        "keys": 0,
+        "stick": 13,
+        "attack": 104,
+        "chart": 11
+      },
+      "path": [
+        {
+          "start": {
+            "name": "白沫浅湾",
+            "id": "02",
+            "clock": "第 2 天 21:28",
+            "time": 2728,
+            "hp": "100",
+            "tired": "0",
+            "mass": "30",
+            "ammo": 21
+          },
+          "end": {
+            "name": "白沫浅湾",
+            "id": "02",
+            "clock": "第 2 天 23:27",
+            "time": 2847,
+            "hp": "100",
+            "tired": "7",
+            "mass": "32",
+            "ammo": 21
+          }
+        },
+        {
+          "start": {
+            "name": "芦汊三角洲",
+            "id": "03",
+            "clock": "第 2 天 23:52",
+            "time": 2872,
+            "hp": "100",
+            "tired": "9",
+            "mass": "28",
+            "ammo": 21
+          },
+          "end": {
+            "name": "芦汊三角洲",
+            "id": "03",
+            "clock": "第 3 天 02:40",
+            "time": 3040,
+            "hp": "100",
+            "tired": "22",
+            "mass": "33",
+            "ammo": 18
+          }
+        },
+        {
+          "start": {
+            "name": "伏松断垣",
+            "id": "04",
+            "clock": "第 3 天 03:48",
+            "time": 3108,
+            "hp": "100",
+            "tired": "30",
+            "mass": "29",
+            "ammo": 15
+          },
+          "end": {
+            "name": "伏松断垣",
+            "id": "04",
+            "clock": "第 3 天 06:53",
+            "time": 3293,
+            "hp": "100",
+            "tired": "44",
+            "mass": "35",
+            "ammo": 9
+          }
+        },
+        {
+          "start": {
+            "name": "残阳盐田",
+            "id": "05",
+            "clock": "第 3 天 15:06",
+            "time": 3786,
+            "hp": "100",
+            "tired": "0",
+            "mass": "28",
+            "ammo": 17
+          },
+          "end": {
+            "name": "残阳盐田",
+            "id": "05",
+            "clock": "第 3 天 17:55",
+            "time": 3955,
+            "hp": "100",
+            "tired": "11",
+            "mass": "31",
+            "ammo": 15
+          }
+        },
+        {
+          "start": {
+            "name": "双岬分水岭",
+            "id": "06",
+            "clock": "第 3 天 18:41",
+            "time": 4001,
+            "hp": "100",
+            "tired": "16",
+            "mass": "31",
+            "ammo": 23
+          },
+          "end": {
+            "name": "双岬分水岭",
+            "id": "06",
+            "clock": "第 3 天 21:44",
+            "time": 4184,
+            "hp": "100",
+            "tired": "29",
+            "mass": "37",
+            "ammo": 18
+          }
+        },
+        {
+          "start": {
+            "name": "石耳采坑",
+            "id": "12",
+            "clock": "第 3 天 22:55",
+            "time": 4255,
+            "hp": "100",
+            "tired": "38",
+            "mass": "33",
+            "ammo": 16
+          },
+          "end": {
+            "name": "石耳采坑",
+            "id": "12",
+            "clock": "第 4 天 02:55",
+            "time": 4495,
+            "hp": "100",
+            "tired": "54",
+            "mass": "35",
+            "ammo": 12
+          }
+        },
+        {
+          "start": {
+            "name": "折光石林",
+            "id": "13",
+            "clock": "第 4 天 11:21",
+            "time": 5001,
+            "hp": "100",
+            "tired": "0",
+            "mass": "32",
+            "ammo": 20
+          },
+          "end": {
+            "name": "折光石林",
+            "id": "13",
+            "clock": "第 4 天 14:33",
+            "time": 5193,
+            "hp": "100",
+            "tired": "15",
+            "mass": "36",
+            "ammo": 13
+          }
+        },
+        {
+          "start": {
+            "name": "雪线驿道",
+            "id": "14",
+            "clock": "第 4 天 15:26",
+            "time": 5246,
+            "hp": "100",
+            "tired": "23",
+            "mass": "43",
+            "ammo": 21
+          },
+          "end": {
+            "name": "雪线驿道",
+            "id": "14",
+            "clock": "第 4 天 18:55",
+            "time": 5455,
+            "hp": "100",
+            "tired": "38",
+            "mass": "43",
+            "ammo": 18
+          }
+        },
+        {
+          "start": {
+            "name": "黑沙缆场",
+            "id": "15",
+            "clock": "第 5 天 03:37",
+            "time": 5977,
+            "hp": "100",
+            "tired": "0",
+            "mass": "41",
+            "ammo": 18
+          },
+          "end": {
+            "name": "黑沙缆场",
+            "id": "15",
+            "clock": "第 5 天 07:35",
+            "time": 6215,
+            "hp": "88",
+            "tired": "18",
+            "mass": "41",
+            "ammo": 11
+          }
+        },
+        {
+          "start": {
+            "name": "静默天台",
+            "id": "16",
+            "clock": "第 5 天 18:25",
+            "time": 6865,
+            "hp": "100",
+            "tired": "0",
+            "mass": "41",
+            "ammo": 14
+          },
+          "end": {
+            "name": "静默天台",
+            "id": "16",
+            "clock": "第 5 天 22:36",
+            "time": 7116,
+            "hp": "100",
+            "tired": "21",
+            "mass": "44",
+            "ammo": 2
+          }
+        },
+        {
+          "start": {
+            "name": "旧气象所",
+            "id": "19",
+            "clock": "第 5 天 23:36",
+            "time": 7176,
+            "hp": "100",
+            "tired": "26",
+            "mass": "39",
+            "ammo": 18
+          },
+          "end": {
+            "name": "旧气象所",
+            "id": "19",
+            "clock": "第 6 天 02:56",
+            "time": 7376,
+            "hp": "100",
+            "tired": "40",
+            "mass": "43",
+            "ammo": 16
+          }
+        }
+      ],
+      "battles": "36",
+      "time": "第 7 天 00:27",
+      "hp": "88"
+    }
+  ]
+}

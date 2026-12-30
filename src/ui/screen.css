@@ -12,6 +12,8 @@
 @import "./navigator.css" layer(island);
 @import "./survey.css" layer(island);
 @import "./encounter.css" layer(island);
+@import "./depths.css" layer(island);
+@import "./tactile.css" layer(island);
 
 /* Accessibility takes precedence over every component animation. */
 @media (prefers-reduced-motion: reduce) {

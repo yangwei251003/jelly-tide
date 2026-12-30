@@ -4,6 +4,9 @@ import type { Point } from '../../src/core/math'
 import type { World } from '../../src/game/state'
 import type {} from '../../src/probe'
 export { expect }
+// The optional slow-host profile only extends Playwright observation.
+// Simulation speed and the game's real-time timers stay unchanged.
+export const slowHost = process.env.TIDE_SLOW_DEVICE === '1'
 export class Pilot {
   errors: string[] = []
   warnings: string[] = []
@@ -23,7 +26,7 @@ export class Pilot {
   }
   async ready() {
     await this.page.waitForFunction(() => !!window.tide && !document.querySelector('#boot'), undefined, {
-      timeout: 20000,
+      timeout: slowHost ? 98000 : 20000,
     })
   }
   button(act: string) {
@@ -65,7 +68,9 @@ export class Pilot {
     return this.page.evaluate(() => window.tide.world()!)
   }
   async menu(s: string) {
-    await this.page.waitForFunction((screen) => window.tide.state().screen === screen, s, { timeout: 7500 })
+    await this.page.waitForFunction((screen) => window.tide.state().screen === screen, s, {
+      timeout: slowHost ? 36000 : 7500,
+    })
   }
   async clear() {
     for (let i = 0; i < 8; i++) {
@@ -108,7 +113,7 @@ export class Pilot {
         return s.path === 0 || s.threat || s.screen !== ''
       },
       undefined,
-      { timeout: 18000 },
+      { timeout: slowHost ? 99000 : 18000 },
     )
   }
   async lesson(n: number) {

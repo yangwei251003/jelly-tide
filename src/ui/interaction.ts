@@ -18,6 +18,7 @@ import { barrierError, bellNames, sailError, songText, towerError } from '../gam
 import { raidDay, duration } from '../game/time'
 import { icon, iconFor, tile } from './icons'
 import { btn, costs, notes, heading, badge, objectName, line } from './parts'
+import { outpost } from './outpost'
 import { facility } from './inventory'
 
 export function nearbyScreen(w: World) {
@@ -114,7 +115,9 @@ function investigate(w: World, id: string) {
   } else if (id === cacheId)
     body = `<div>${badge(`遗失记录 · ${c.name}`)}</div><p>${found ? c.find[2] : '缝隙里压着一件被潮水冲上来的遗物。'}</p>`
   const test = job?.test
-  if (error) body += notes(error) + btn('map', '查看本岛地图', 'map', 'soft wide')
+  if (id === cacheId && found && error === '已收录')
+    body += outpost(w) + btn('map', '查看本岛地图', 'map', 'soft wide')
+  else if (error) body += notes(error) + btn('map', '查看本岛地图', 'map', 'soft wide')
   else if (test && !rearm)
     body += `<h3>${test.question}</h3>${test.choices.map((text, i) => btn(`survey:${id}:${i}`, text, '', 'soft wide')).join('')}`
   else body += btn(`survey:${id}`, id === cacheId ? '读记录' : title, 'check', 'primary wide')

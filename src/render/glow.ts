@@ -43,25 +43,17 @@ export class Bloom {
     gl_FragColor=vec4(col,1.);
   }`,
   })
-  private blend = new T.ShaderMaterial({
-    vertexShader,
-    depthTest: false,
-    depthWrite: false,
-    transparent: true,
-    blending: T.AdditiveBlending,
-    uniforms: { light: { value: this.b.texture }, strength: { value: 0.079 } },
-    fragmentShader: `
-    uniform sampler2D light;
-    uniform float strength;
-    varying vec2 tex;
-    void main(){gl_FragColor=vec4(texture2D(light,tex).rgb,strength);}
-   `,
-  })
+  readonly light = { value: this.b.texture }
+  readonly strength = { value: 0.079 }
   private quad = new T.Mesh(new T.PlaneGeometry(2, 2), this.pass)
   enabled = true
   constructor() {
     this.quad.frustumCulled = false
     this.scene.add(this.quad)
+  }
+  releaseTargets() {
+    this.a.dispose()
+    this.b.dispose()
   }
   resize(width: number, height: number, q: Quality) {
     this.enabled = q !== 'low'
@@ -71,12 +63,11 @@ export class Bloom {
     this.a.setSize(w, h)
     this.b.setSize(w, h)
     this.texel.set(1 / w, 1 / h)
-    this.blend.uniforms.strength.value = q === 'high' ? 0.077 : 0.054
+    this.strength.value = !this.enabled ? 0 : q === 'high' ? 0.077 : 0.054
   }
   filter(r: T.WebGLRenderer, source: T.Texture) {
     if (!this.enabled) return
     const u = this.pass.uniforms
-    this.quad.material = this.pass
     u.map.value = source
     u.delta.value.set(this.texel.x * 1.4, 0)
     u.extract.value = 1
@@ -87,14 +78,6 @@ export class Bloom {
     u.extract.value = 0
     r.setRenderTarget(this.b)
     r.render(this.scene, this.camera)
-  }
-  composite(r: T.WebGLRenderer) {
-    if (!this.enabled) return
-    const clear = r.autoClear
-    this.quad.material = this.blend
-    r.autoClear = false
-    r.render(this.scene, this.camera)
-    r.autoClear = clear
   }
 }
 

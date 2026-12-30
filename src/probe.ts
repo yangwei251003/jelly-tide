@@ -37,6 +37,36 @@ export function attachProbe(app: App) {
         preview: app.view.preview ? structuredClone(app.view.preview) : null,
       }
     },
+    dive: () => {
+      const d = app.plunge?.d
+      return d
+        ? {
+            id: d.id,
+            x: d.x,
+            depth: d.depth,
+            air: d.air,
+            age: d.age,
+            sites: structuredClone(d.sites),
+            buoy: d.buoy,
+            charted: d.charted,
+            success: [...d.recovered],
+            heading: d.heading,
+            at: d.actionAt,
+            safe: d.safe,
+            comingUp: d.comingUp,
+          }
+        : null
+    },
+    terrainDelta: () => {
+      const { positions, g, lastWave } = s.ground,
+        bed = app.editor?.bed
+      let offset = 0
+      for (let i = 0; i < g.height.length; i++) {
+        const target = Math.fround(g.height[i] + (bed?.y[i] ?? 0))
+        offset = Math.max(offset, Math.abs(positions[i * 3 + 1] - target))
+      }
+      return { live: !!bed?.moving, offset, lastWave, wave: bed?.revision }
+    },
     expedition: () => ({
       crossing: app.crossing,
       lens: app.view.islet.mode,

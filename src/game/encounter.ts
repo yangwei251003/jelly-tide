@@ -5,6 +5,12 @@ import { resetPursuit } from './pursuit'
 import type { Send } from './events'
 
 export const titles: Record<number, string> = { 0: '铃塔守卫', 10: '鲸骨守卫', 15: '守夜者' }
+// The journal persists across crossings, so resolve the local name at the
+// instant of the encounter instead of substituting it when the log opens.
+export function enemyName(w: World, kind: string) {
+  const base = enemies[kind].name
+  return kind === 'warden' ? (titles[w.atlas.current] ?? base) : base
+}
 export function alarmAt(w: World) {
   if (w.mode !== 'survival' || w.passage.frights.includes(w.atlas.current) || !titles[w.atlas.current])
     return false
@@ -21,7 +27,7 @@ export function alarmAt(w: World) {
 // or count as a victory, and resets a wounded guardian to full strength.
 export function answer(w: World, fight: boolean, send: Send) {
   const p = w.player,
-    name = titles[w.atlas.current]
+    name = enemyName(w, 'warden')
   learn(w.passage.frights, w.atlas.current)
   if (fight) {
     p.invuln = Math.max(p.invuln, 0.84)

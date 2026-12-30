@@ -1,0 +1,77 @@
+{
+  "kind": "webkit",
+  "version": "27.2",
+  "physicalDevice": false,
+  "active": false,
+  "blocks": 0,
+  "cpuFactor": 1,
+  "series": [
+    {
+      "scene": "camp",
+      "seconds": 6.723,
+      "frames": 7,
+      "painted": 7,
+      "callbacks": 1.04,
+      "fps": 1.04,
+      "p95": 1103,
+      "over50": 7,
+      "width": 259,
+      "height": 448,
+      "hostCpuPercent": 100
+    },
+    {
+      "scene": "paused",
+      "seconds": 0.796,
+      "frames": 9,
+      "painted": 0,
+      "callbacks": 11.31,
+      "fps": 0,
+      "p95": 0,
+      "over50": 0,
+      "width": 259,
+      "height": 448,
+      "hostCpuPercent": 100,
+      "drawCallsWithRepeatedStamp": 0
+    },
+    {
+      "scene": "camp-30",
+      "seconds": 6.69,
+      "frames": 8,
+      "painted": 8,
+      "callbacks": 1.2,
+      "fps": 1.2,
+      "p95": 1091,
+      "over50": 8,
+      "width": 309,
+      "height": 535,
+      "hostCpuPercent": 100
+    },
+    {
+      "scene": "dive-30",
+      "seconds": 6.401,
+      "frames": 8,
+      "painted": 8,
+      "callbacks": 1.25,
+      "fps": 1.25,
+      "p95": 977,
+      "over50": 8,
+      "width": 309,
+      "height": 535,
+      "hostCpuPercent": 100
+    },
+    {
+      "scene": "dive-paused",
+      "seconds": 0.917,
+      "frames": 17,
+      "painted": 0,
+      "callbacks": 18.54,
+      "fps": 0,
+      "p95": 0,
+      "over50": 0,
+      "width": 309,
+      "height": 535,
+      "hostCpuPercent": 100
+    }
+  ],
+  "errors": []
+}
